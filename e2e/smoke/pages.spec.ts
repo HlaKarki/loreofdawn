@@ -24,13 +24,24 @@ type Wiki = {
 };
 type WikiDetail = {
 	metadata: { openingLine: string; relationships: { allies: string[] } };
-	sections: { profile: { markdown: string } };
+	sections: {
+		profile: { markdown: string };
+		story: { markdown: string };
+		side_story: { chapters: { title: string; content: { markdown: string } }[] };
+		trivia: { markdown: string }[];
+	};
 };
 type RoleStats = { data: { role: string; averageWinRate: number; heroCount: string }[] };
 type QuadrantPoint = { winRate: number | null; pickRate: number | null };
 
 const topBanned = (heroes: Hero[]): string =>
 	[...heroes].sort((a, b) => b.meta.ban_rate - a.meta.ban_rate)[0].profile.name;
+
+const firstQuotation = (texts: string[]): string => {
+	const found = texts.join("\n").match(/"[^"\n]+"/);
+	if (!found) throw new Error("the fixture has no double quoted text");
+	return found[0];
+};
 
 const open = async (page: Page, path: string) => {
 	const response = await page.goto(path);
@@ -207,6 +218,34 @@ test("lore detail shows every section", async ({ page, expectApiRoutes }, info) 
 			.first(),
 	).toBeVisible();
 	await screenshot(page, "lore-edith", info);
+});
+
+test("lore detail keeps the double quotes in the text", async ({ page, expectApiRoutes }) => {
+	expectApiRoutes("/v1/heroes/assets/edith", "/v1/wikis/edith");
+	const { story, side_story, trivia } = fixture<WikiDetail>("/v1/wikis/edith").sections;
+
+	await open(page, "/lores/edith");
+	await page.waitForLoadState("networkidle");
+	await expect
+		.soft(sectionWith(page, 2, "Backstory"))
+		.toContainText(firstQuotation([story.markdown]));
+	const quoted = sectionWith(page, 2, "Backstory").locator("blockquote p").first();
+	const generated = await quoted.evaluate((paragraph) =>
+		["::before", "::after"].map((pseudo) => getComputedStyle(paragraph, pseudo).content),
+	);
+	expect
+		.soft(generated, "marks added around a quotation that has its own")
+		.toEqual(["none", "none"]);
+	const quoting = side_story.chapters.find((chapter) => chapter.content.markdown.includes('"'));
+	if (!quoting) throw new Error("the fixture has no chapter with double quotes");
+	await page.getByRole("button", { name: /^Chapters/ }).click();
+	await expect
+		.soft(sectionWith(page, 2, quoting.title))
+		.toContainText(firstQuotation([quoting.content.markdown]));
+	await page.getByRole("button", { name: "Trivia" }).click();
+	await expect
+		.soft(sectionWith(page, 2, "Did You Know?"))
+		.toContainText(firstQuotation(trivia.map((fact) => fact.markdown)));
 });
 
 test("meta shows every section", async ({ page, expectApiRoutes }, info) => {
