@@ -25,7 +25,7 @@ describe("fetchUser", () => {
 	);
 
 	it("resolves to the user and sends the token", async () => {
-		const user = { tier: "free", credits_total: 10, credits_remaining: 7 };
+		const user = { credits_total: 10, credits_remaining: 7 };
 		const fetch = respond(200, user);
 
 		await expect(fetchUser(URL_ME, "token")).resolves.toEqual(user);
