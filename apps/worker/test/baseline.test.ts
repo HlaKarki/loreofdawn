@@ -221,20 +221,24 @@ describe("GET /v1/heroes/stats_by_role", () => {
 		const { status, body } = await get("/v1/heroes/stats_by_role?rank=overall");
 		expect(status).toBe(200);
 		const rows = (body as { data: { role: string }[] }).data;
-		const role = (name: string, winRate: number, heroCount: string) => ({
+		const role = (
+			name: string,
+			[pickRate, banRate, winRate]: [number, number, number],
+			heroCount: string,
+		) => ({
 			rank: "overall",
 			role: name,
 			averageWinRate: expect.closeTo(winRate, 5),
-			averageBanRate: expect.any(Number),
-			averagePickRate: expect.any(Number),
+			averageBanRate: expect.closeTo(banRate, 5),
+			averagePickRate: expect.closeTo(pickRate, 5),
 			heroCount,
 		});
 		expect(byText(rows, (row) => row.role)).toEqual([
-			role("assassin", 0.54, "1"),
-			role("fighter", 0.45, "2"),
-			role("mage", 0.54, "2"),
-			role("marksman", 1.52 / 3, "3"),
-			role("tank", 0.5, "1"),
+			role("assassin", [0.04, 0.3, 0.54], "1"),
+			role("fighter", [0.04, 0.2, 0.45], "2"),
+			role("mage", [0.045, 0.35, 0.54], "2"),
+			role("marksman", [0.11 / 3, 0.8 / 3, 1.52 / 3], "3"),
+			role("tank", [0.02, 0.1, 0.5], "1"),
 		]);
 	});
 });
