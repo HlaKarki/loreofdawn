@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { formatDistanceToNow } from "date-fns";
-import { makeUrl } from "@/lib/utils.api";
+import { ALL_HEROES_LIMIT, makeUrl } from "@/lib/utils.api";
 import { tidyLabel } from "@/lib/utils";
 import type { ConsolidatedHeroOptional } from "@repo/database";
 import { Badge } from "@/components/ui/badge";
@@ -51,7 +51,9 @@ export function QuickStats() {
 		async function fetchHeroes() {
 			setIsLoading(true);
 			try {
-				const response = await fetch(makeUrl(`/v1/heroes?limit=200&include=meta&rank=${rank}`));
+				const response = await fetch(
+					makeUrl(`/v1/heroes?limit=${ALL_HEROES_LIMIT}&include=meta&rank=${rank}`),
+				);
 				if (response.ok) {
 					const data = (await response.json()) as ConsolidatedHeroOptional[];
 					setHeroes(data);

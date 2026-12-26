@@ -15,6 +15,7 @@ import {
 	ArrowRight,
 } from "lucide-react";
 import { cn, tidyLabel } from "@/lib/utils";
+import { pickFeaturedLores, pickLoreOfTheDay } from "./featured-lores";
 
 export type WikiListing = {
 	hero: string;
@@ -95,40 +96,15 @@ export const LorePageClient = ({ wikis }: LorePageClientProps) => {
 		[filteredWikis, visibleCount],
 	);
 
-	const loreOfTheDay = useMemo(() => {
-		if (wikis.length === 0) return null;
-		const daysSinceEpoch = Math.floor(Date.now() / (1000 * 60 * 60 * 24));
-		return wikis[daysSinceEpoch % wikis.length];
-	}, [wikis]);
-
-	const featuredLores = useMemo(() => {
-		if (wikis.length === 0) return [];
-		const featured: WikiListing[] = [];
-		const seen = new Set<string>(loreOfTheDay ? [loreOfTheDay.urlName] : []);
-		const daysSinceEpoch = Math.floor(Date.now() / (1000 * 60 * 60 * 24));
-
-		const epicLores = [...wikis]
-			.filter((wiki) => !seen.has(wiki.urlName))
-			.sort((a, b) => b.metadata.epicnessScore - a.metadata.epicnessScore)
-			.slice(0, 3);
-
-		epicLores.forEach((lore) => {
-			if (!seen.has(lore.urlName)) {
-				featured.push(lore);
-				seen.add(lore.urlName);
-			}
-		});
-
-		while (featured.length < 5 && seen.size < wikis.length) {
-			const candidate = wikis[(daysSinceEpoch + featured.length) % wikis.length];
-			if (!seen.has(candidate.urlName)) {
-				featured.push(candidate);
-				seen.add(candidate.urlName);
-			}
-		}
-
-		return featured.slice(0, 5);
-	}, [wikis, loreOfTheDay]);
+	const daysSinceEpoch = Math.floor(Date.now() / (1000 * 60 * 60 * 24));
+	const loreOfTheDay = useMemo(
+		() => pickLoreOfTheDay(wikis, daysSinceEpoch),
+		[wikis, daysSinceEpoch],
+	);
+	const featuredLores = useMemo(
+		() => pickFeaturedLores(wikis, daysSinceEpoch),
+		[wikis, daysSinceEpoch],
+	);
 
 	const filtersActive = search.trim() || selectedMoods.length > 0 || selectedThemes.length > 0;
 

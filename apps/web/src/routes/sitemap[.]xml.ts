@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { makeUrl } from "@/lib/utils.api";
+import { escapeXml } from "@/lib/escape-xml";
+import { ALL_HEROES_LIMIT, makeUrl } from "@/lib/utils.api";
 
 const BASE_URL = "https://loreofdawn.com";
 
@@ -27,10 +28,10 @@ const toXml = (entries: SitemapEntry[]) =>
 ${entries
 	.map(
 		(entry) => `<url>
-<loc>${entry.url}</loc>
-<lastmod>${entry.lastModified}</lastmod>
-<changefreq>${entry.changeFrequency}</changefreq>
-<priority>${entry.priority}</priority>
+<loc>${escapeXml(entry.url)}</loc>
+<lastmod>${escapeXml(entry.lastModified)}</lastmod>
+<changefreq>${escapeXml(entry.changeFrequency)}</changefreq>
+<priority>${escapeXml(String(entry.priority))}</priority>
 </url>`,
 	)
 	.join("\n")}
@@ -50,7 +51,7 @@ async function buildSitemap() {
 
 	let heroPages: SitemapEntry[] = [];
 	try {
-		const heroResponse = await fetch(makeUrl("/v1/heroes?limit=200"));
+		const heroResponse = await fetch(makeUrl(`/v1/heroes?limit=${ALL_HEROES_LIMIT}`));
 		if (heroResponse.ok) {
 			const heroes = (await heroResponse.json()) as HeroBasic[];
 			heroPages = heroes.map((hero) => ({

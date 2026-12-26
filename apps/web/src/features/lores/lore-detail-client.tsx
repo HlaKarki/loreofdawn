@@ -30,7 +30,7 @@ export const LoreDetailClient = ({ wiki }: LoreDetailClientProps) => {
 	const sections = wiki.sections;
 
 	return (
-		<div className="mx-auto w-full max-w-4xl px-4 pb-16 sm:px-6 lg:px-8">
+		<div className="mx-auto w-full max-w-4xl px-4 pb-16 sm:px-6 lg:px-8 [&_blockquote_p]:before:content-none [&_blockquote_p]:after:content-none">
 			<div className="py-6">
 				<Link
 					to="/lores"
@@ -117,9 +117,7 @@ export const LoreDetailClient = ({ wiki }: LoreDetailClientProps) => {
 						Profile
 					</h2>
 					<div className="prose prose-slate dark:prose-invert max-w-none">
-						<ReactMarkdown remarkPlugins={[remarkGfm]}>
-							{sections.profile.markdown.replaceAll('"', "")}
-						</ReactMarkdown>
+						<ReactMarkdown remarkPlugins={[remarkGfm]}>{sections.profile.markdown}</ReactMarkdown>
 					</div>
 				</section>
 			)}
@@ -189,9 +187,7 @@ export const LoreDetailClient = ({ wiki }: LoreDetailClientProps) => {
 							<p className="mb-6 text-sm italic text-muted-foreground">"{metadata.openingLine}"</p>
 						)}
 						<div className="prose prose-slate dark:prose-invert max-w-none prose-headings:font-semibold prose-a:text-amber-600 dark:prose-a:text-amber-400">
-							<ReactMarkdown remarkPlugins={[remarkGfm]}>
-								{sections.story.markdown.replaceAll('"', "")}
-							</ReactMarkdown>
+							<ReactMarkdown remarkPlugins={[remarkGfm]}>{sections.story.markdown}</ReactMarkdown>
 						</div>
 					</section>
 				)}
@@ -208,7 +204,7 @@ export const LoreDetailClient = ({ wiki }: LoreDetailClientProps) => {
 								</div>
 								<div className="prose prose-slate dark:prose-invert max-w-none">
 									<ReactMarkdown remarkPlugins={[remarkGfm]}>
-										{chapter.content.markdown.replaceAll('"', "")}
+										{chapter.content.markdown}
 									</ReactMarkdown>
 								</div>
 							</section>
@@ -248,7 +244,7 @@ export const LoreDetailClient = ({ wiki }: LoreDetailClientProps) => {
 								</div>
 								<div className="prose prose-slate dark:prose-invert max-w-none prose-sm">
 									<ReactMarkdown remarkPlugins={[remarkGfm]}>
-										{ability.details.markdown.replaceAll('"', "")}
+										{ability.details.markdown}
 									</ReactMarkdown>
 								</div>
 							</section>
@@ -269,9 +265,7 @@ export const LoreDetailClient = ({ wiki }: LoreDetailClientProps) => {
 										{index + 1}
 									</span>
 									<div className="prose prose-slate dark:prose-invert max-w-none prose-sm prose-p:m-0">
-										<ReactMarkdown remarkPlugins={[remarkGfm]}>
-											{fact.markdown.replaceAll('"', "")}
-										</ReactMarkdown>
+										<ReactMarkdown remarkPlugins={[remarkGfm]}>{fact.markdown}</ReactMarkdown>
 									</div>
 								</li>
 							))}

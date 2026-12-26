@@ -24,13 +24,24 @@ type Wiki = {
 };
 type WikiDetail = {
 	metadata: { openingLine: string; relationships: { allies: string[] } };
-	sections: { profile: { markdown: string } };
+	sections: {
+		profile: { markdown: string };
+		story: { markdown: string };
+		side_story: { chapters: { title: string; content: { markdown: string } }[] };
+		trivia: { markdown: string }[];
+	};
 };
 type RoleStats = { data: { role: string; averageWinRate: number; heroCount: string }[] };
 type QuadrantPoint = { winRate: number | null; pickRate: number | null };
 
 const topBanned = (heroes: Hero[]): string =>
 	[...heroes].sort((a, b) => b.meta.ban_rate - a.meta.ban_rate)[0].profile.name;
+
+const firstQuotation = (texts: string[]): string => {
+	const found = texts.join("\n").match(/"[^"\n]+"/);
+	if (!found) throw new Error("the fixture has no double quoted text");
+	return found[0];
+};
 
 const open = async (page: Page, path: string) => {
 	const response = await page.goto(path);
@@ -59,12 +70,12 @@ const statValue = (page: Page, label: string) =>
 
 test("home shows meta stats and finds a hero", async ({ page, expectApiRoutes }, info) => {
 	expectApiRoutes(
-		"/v1/heroes?include=meta&limit=100",
-		"/v1/heroes?include=meta&limit=200&rank=glory",
+		"/v1/heroes?include=meta&limit=500",
+		"/v1/heroes?include=meta&limit=500&rank=glory",
 		"/v1/heroes/meta?name=all&rank=glory",
 	);
-	const heroes = fixture<Hero[]>("/v1/heroes", { limit: "100", include: "meta" });
-	const glory = fixture<Hero[]>("/v1/heroes", { limit: "200", include: "meta", rank: "glory" });
+	const heroes = fixture<Hero[]>("/v1/heroes", { limit: "500", include: "meta" });
+	const glory = fixture<Hero[]>("/v1/heroes", { limit: "500", include: "meta", rank: "glory" });
 	const heroOfTheDay = heroes[today() % heroes.length];
 
 	await open(page, "/");
@@ -110,13 +121,41 @@ test("home shows meta stats and finds a hero", async ({ page, expectApiRoutes },
 });
 
 test("heroes lists every hero", async ({ page, expectApiRoutes }, info) => {
-	expectApiRoutes("/v1/heroes?include=meta&limit=200");
-	const heroes = fixture<Hero[]>("/v1/heroes", { limit: "200", include: "meta" });
+	expectApiRoutes("/v1/heroes?include=meta&limit=500");
+	const heroes = fixture<Hero[]>("/v1/heroes", { limit: "500", include: "meta" });
 
 	await open(page, "/heroes");
 	await expect(page.getByText(`Showing ${heroes.length} of ${heroes.length} heroes`)).toBeVisible();
 	await expect(page.getByRole("heading", { name: "Edith", exact: true })).toBeVisible();
 	await screenshot(page, "heroes", info);
+});
+
+test("the sitemap lists every hero", async ({ request, expectApiRoutes }) => {
+	expectApiRoutes("/v1/heroes?limit=500", "/v1/wikis");
+	const heroes = fixture<Hero[]>("/v1/heroes", { limit: "500" });
+
+	const response = await request.get("/sitemap.xml");
+	expect(response.status()).toBe(200);
+	const xml = await response.text();
+	expect(xml.match(/<loc>[^<]*\/heroes\/[^<]+<\/loc>/g)).toHaveLength(heroes.length);
+	expect(xml).toContain("<loc>https://loreofdawn.com/heroes/chang&apos;e</loc>");
+	expect(xml).toContain("<loc>https://loreofdawn.com/lores/chang&apos;e</loc>");
+});
+
+test("the manifest icons exist at their declared sizes", async ({ request, expectApiRoutes }) => {
+	expectApiRoutes();
+	const manifest = (await (await request.get("/manifest.webmanifest")).json()) as {
+		icons: { src: string; sizes: string }[];
+	};
+	expect(manifest.icons.length).toBeGreaterThan(0);
+
+	for (const icon of manifest.icons) {
+		const response = await request.get(icon.src);
+		expect.soft(response.status(), icon.src).toBe(200);
+		expect.soft(response.headers()["content-type"], icon.src).toBe("image/png");
+		const png = await response.body();
+		expect.soft(`${png.readUInt32BE(16)}x${png.readUInt32BE(20)}`, icon.src).toBe(icon.sizes);
+	}
 });
 
 test("hero detail shows every section", async ({ page, expectApiRoutes }, info) => {
@@ -206,7 +245,41 @@ test("lore detail shows every section", async ({ page, expectApiRoutes }, info) 
 			.getByRole("link", { name: slugName(wiki.metadata.relationships.allies[0]) })
 			.first(),
 	).toBeVisible();
+
+	const scripts = await page.locator('script[type="application/ld+json"]').allTextContents();
+	expect(scripts.map((script) => (JSON.parse(script) as { "@type": string })["@type"])).toContain(
+		"Article",
+	);
+	for (const script of scripts) expect(script).not.toMatch(/[<>&]/);
 	await screenshot(page, "lore-edith", info);
+});
+
+test("lore detail keeps the double quotes in the text", async ({ page, expectApiRoutes }) => {
+	expectApiRoutes("/v1/heroes/assets/edith", "/v1/wikis/edith");
+	const { story, side_story, trivia } = fixture<WikiDetail>("/v1/wikis/edith").sections;
+
+	await open(page, "/lores/edith");
+	await page.waitForLoadState("networkidle");
+	await expect
+		.soft(sectionWith(page, 2, "Backstory"))
+		.toContainText(firstQuotation([story.markdown]));
+	const quoted = sectionWith(page, 2, "Backstory").locator("blockquote p").first();
+	const generated = await quoted.evaluate((paragraph) =>
+		["::before", "::after"].map((pseudo) => getComputedStyle(paragraph, pseudo).content),
+	);
+	expect
+		.soft(generated, "marks added around a quotation that has its own")
+		.toEqual(["none", "none"]);
+	const quoting = side_story.chapters.find((chapter) => chapter.content.markdown.includes('"'));
+	if (!quoting) throw new Error("the fixture has no chapter with double quotes");
+	await page.getByRole("button", { name: /^Chapters/ }).click();
+	await expect
+		.soft(sectionWith(page, 2, quoting.title))
+		.toContainText(firstQuotation([quoting.content.markdown]));
+	await page.getByRole("button", { name: "Trivia" }).click();
+	await expect
+		.soft(sectionWith(page, 2, "Did You Know?"))
+		.toContainText(firstQuotation(trivia.map((fact) => fact.markdown)));
 });
 
 test("meta shows every section", async ({ page, expectApiRoutes }, info) => {
@@ -265,6 +338,17 @@ test("meta shows every section", async ({ page, expectApiRoutes }, info) => {
 		await expect(page.getByText(`${role.heroCount} heroes in pool`).first()).toBeVisible();
 	}
 
+	const insights = await card(page, "Meta Insights").boundingBox();
+	const leader = await card(page, "Meta Leader").boundingBox();
+	if (!insights || !leader) throw new Error("the role insight cards have no box");
+	if (info.project.name === "desktop") {
+		expect(leader.x).toBeGreaterThanOrEqual(insights.x + insights.width);
+		expect(leader.y).toBe(insights.y);
+	} else {
+		expect(leader.y).toBeGreaterThanOrEqual(insights.y + insights.height);
+		expect(leader.x).toBe(insights.x);
+	}
+
 	await expect(page.getByRole("heading", { name: "Performance Matrix" })).toBeVisible();
 	await expect(page.locator(".recharts-scatter-symbol")).toHaveCount(points.length);
 	await screenshot(page, "meta", info);
@@ -295,4 +379,127 @@ test("stats ranks heroes by ban rate", async ({ page, expectApiRoutes }, info) =
 			.first(),
 	).toBeVisible();
 	await screenshot(page, "stats", info);
+});
+
+test("stats restores the rank picked on an earlier visit", async ({ page, expectApiRoutes }) => {
+	expectApiRoutes("/v1/heroes/table?rank=glory", "/v1/heroes/table?rank=overall");
+	const leader = topBanned(fixture<Hero[]>("/v1/heroes/table", { rank: "overall" }));
+	const selector = page.getByRole("combobox").filter({ hasText: /^(Overall|Glory)$/ });
+	const firstRow = page.getByRole("table").locator("tbody tr").first();
+
+	await open(page, "/stats");
+	await page.waitForLoadState("networkidle");
+	await selector.click();
+	await page.getByRole("option", { name: "Overall" }).click();
+	await expect(page).toHaveURL(/\/stats\?rank=overall$/);
+	await expect(firstRow).toContainText(leader, { ignoreCase: true });
+
+	await open(page, "/stats");
+	await expect(selector).toHaveText("Overall");
+	await expect(page).toHaveURL(/\/stats\?rank=overall$/);
+	await expect(firstRow).toContainText(leader, { ignoreCase: true });
+});
+
+const rankSelector = (page: Page) =>
+	page.getByRole("combobox").filter({ hasText: /^(Overall|Glory)$/ });
+
+const pickRank = async (page: Page, name: "Overall" | "Glory") => {
+	await rankSelector(page).click();
+	await page.getByRole("option", { name }).click();
+	await expect(page).toHaveURL(new RegExp(`rank=${name.toLowerCase()}$`));
+	await expect(rankSelector(page)).toHaveText(name);
+};
+
+// Waiting for the new history entry stops a URL assertion from passing on the page before the click.
+const clickHeaderLink = async (page: Page, name: string) => {
+	const entries = await page.evaluate(() => history.length);
+	const toggle = page.getByRole("button", { name: "Toggle navigation" });
+	if (await toggle.isVisible()) await toggle.click();
+	await page.getByRole("navigation").getByRole("link", { name, exact: true }).click();
+	await expect.poll(() => page.evaluate(() => history.length)).toBe(entries + 1);
+};
+
+const savedRank = (page: Page) =>
+	page.evaluate(() => localStorage.getItem("stats-rank-preference"));
+
+test("stats restores the saved rank when a header link arrives without one", async ({
+	page,
+	expectApiRoutes,
+}) => {
+	expectApiRoutes("/v1/heroes/table?rank=glory", "/v1/heroes/table?rank=overall", "/v1/wikis");
+	const leader = topBanned(fixture<Hero[]>("/v1/heroes/table", { rank: "overall" }));
+	const firstRow = page.getByRole("table").locator("tbody tr").first();
+	const lores = page.getByRole("heading", { level: 1, name: /Explore epic/ });
+
+	await open(page, "/stats");
+	await page.waitForLoadState("networkidle");
+	await pickRank(page, "Overall");
+
+	await clickHeaderLink(page, "Stats");
+	await expect(page).toHaveURL(/\/stats\?rank=overall$/);
+	await expect(rankSelector(page)).toHaveText("Overall");
+	await expect(firstRow).toContainText(leader, { ignoreCase: true });
+
+	await clickHeaderLink(page, "Lores");
+	await expect(lores).toBeVisible();
+	await page.waitForLoadState("networkidle");
+	await expect(page).toHaveURL(/\/lores$/);
+
+	await clickHeaderLink(page, "Stats");
+	await expect(page).toHaveURL(/\/stats\?rank=overall$/);
+	await expect(rankSelector(page)).toHaveText("Overall");
+	await page.goBack();
+	await expect(page).toHaveURL(/\/lores$/);
+	await expect(lores).toBeVisible();
+});
+
+test("stats keeps the rank in the URL over the saved one", async ({ page, expectApiRoutes }) => {
+	expectApiRoutes("/v1/heroes/table?rank=glory", "/v1/heroes/table?rank=overall");
+	const leader = topBanned(fixture<Hero[]>("/v1/heroes/table", { rank: "glory" }));
+
+	await open(page, "/stats");
+	await page.waitForLoadState("networkidle");
+	await pickRank(page, "Overall");
+
+	await open(page, "/stats?rank=glory");
+	await page.waitForLoadState("networkidle");
+	await expect(rankSelector(page)).toHaveText("Glory");
+	await expect(page).toHaveURL(/\/stats\?rank=glory$/);
+	await expect(page.getByRole("table").locator("tbody tr").first()).toContainText(leader, {
+		ignoreCase: true,
+	});
+	expect(await savedRank(page)).toBe("overall");
+});
+
+test("stats lets the back button return to the default rank", async ({ page, expectApiRoutes }) => {
+	expectApiRoutes("/v1/heroes/table?rank=glory", "/v1/heroes/table?rank=overall");
+
+	await open(page, "/stats");
+	await page.waitForLoadState("networkidle");
+	await pickRank(page, "Overall");
+
+	await page.goBack();
+	await expect(rankSelector(page)).toHaveText("Glory");
+	await page.waitForLoadState("networkidle");
+	await expect(page).toHaveURL(/\/stats$/);
+});
+
+test("meta shows the rank picked on stats", async ({ page, expectApiRoutes }) => {
+	const bothRanks = ["glory", "overall"].flatMap((rank) => [
+		`/v1/heroes/table?rank=${rank}`,
+		`/v1/heroes/quadrant_data?rank=${rank}`,
+		`/v1/heroes/stats_by_role?rank=${rank}`,
+		`/v1/heroes?include=meta&limit=3&rank=${rank}&sort=-ban_rate,-win_rate,-pick_rate`,
+		`/v1/heroes?filter.max_ban_rate=0.08&filter.max_pick_rate=0.05&filter.min_ban_rate=0.01&filter.min_win_rate=0.52&include=meta&limit=3&rank=${rank}&sort=-win_rate,pick_rate`,
+	]);
+	expectApiRoutes("/v1/community/posts?type=hot", ...bothRanks);
+
+	await open(page, "/stats");
+	await page.waitForLoadState("networkidle");
+	await pickRank(page, "Overall");
+
+	await clickHeaderLink(page, "Meta");
+	await expect(page).toHaveURL(/\/meta\?rank=overall$/);
+	await expect(rankSelector(page)).toHaveText("Overall");
+	await expect(page.getByText(/^Rank: overall$/i)).toBeVisible();
 });

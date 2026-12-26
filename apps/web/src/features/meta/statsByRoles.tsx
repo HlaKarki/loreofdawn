@@ -105,7 +105,7 @@ export const StatsByRoles = ({ data, lastUpdated, rank }: StatsByRolesProps) => 
 			</div>
 
 			<div className="space-y-6">
-				<div className="grid gap-4 lg:grid-cols-[2fr,1fr]">
+				<div className="grid gap-4 lg:grid-cols-[2fr_1fr]">
 					<Card className="rounded-2xl border-border/60 bg-card/70">
 						<CardHeader className="space-y-4">
 							<div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
