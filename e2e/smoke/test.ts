@@ -1,9 +1,7 @@
 import { test as base, expect } from "@playwright/test";
+import { CLERK_HOST, handleBrowserRequest } from "../lib/browser-request";
 import { FIXTURE_PORT } from "../lib/ports";
 
-// The fake publishable key in e2e/site/.env.e2e decodes to this host.
-const CLERK_HOST = "clerk.e2e.invalid";
-const ANALYTICS_HOST = "assets.onedollarstats.com";
 const PIXEL = Buffer.from(
 	"iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4nGN4+fLlfwAJpgPNDBKPRAAAAABJRU5ErkJggg==",
 	"base64",
@@ -20,16 +18,19 @@ export const test = base.extend<{ expectApiRoutes: (...labels: string[]) => void
 
 			await context.route("**/*", (route) => {
 				const url = new URL(route.request().url());
-				if (url.hostname === "127.0.0.1") return route.continue();
-				if (url.hostname === CLERK_HOST) return route.abort();
-				if (url.hostname === ANALYTICS_HOST) {
-					return route.fulfill({ contentType: "text/javascript", body: "" });
+				switch (handleBrowserRequest(url, route.request().resourceType())) {
+					case "continue":
+						return route.continue();
+					case "abort":
+						return route.abort();
+					case "empty-script":
+						return route.fulfill({ contentType: "text/javascript", body: "" });
+					case "pixel":
+						return route.fulfill({ contentType: "image/png", body: PIXEL });
+					case "refuse":
+						problems.push(`outside request: ${url.href}`);
+						return route.abort();
 				}
-				if (route.request().resourceType() === "image") {
-					return route.fulfill({ contentType: "image/png", body: PIXEL });
-				}
-				problems.push(`outside request: ${url.href}`);
-				return route.abort();
 			});
 
 			page.on("console", (message) => {
