@@ -14,7 +14,7 @@ import type {
 
 export type HeroMap = Map<number, MlHeroList>;
 
-export const toUrlName = (name: string) => name.trim().toLowerCase().replaceAll(" ", "_");
+const toUrlName = (name: string) => name.trim().toLowerCase().replaceAll(" ", "_");
 
 // Site links spell one name several ways. `matchesName` repeats this rule in SQL, so change both.
 export const foldName = (name: string) =>

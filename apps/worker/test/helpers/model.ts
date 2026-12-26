@@ -1,6 +1,6 @@
 import { network } from "./network";
 
-export const MODEL_URL = "https://api.deepseek.com/chat/completions";
+const MODEL_URL = "https://api.deepseek.com/chat/completions";
 
 type Reply = () => Response | Promise<Response>;
 

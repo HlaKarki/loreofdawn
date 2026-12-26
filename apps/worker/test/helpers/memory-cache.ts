@@ -25,7 +25,7 @@ class MemoryCache {
 	}
 }
 
-export class MemoryCacheStorage {
+class MemoryCacheStorage {
 	private readonly caches = new Map<string, MemoryCache>();
 
 	async open(name: string) {

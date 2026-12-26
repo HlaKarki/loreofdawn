@@ -12,7 +12,7 @@ const rateLimiter = {
 	get: () => ({ fetch: async () => new Response("{}") }),
 };
 
-export function createEnv(kv: MemoryKv, overrides: Partial<Bindings> = {}): Bindings {
+function createEnv(kv: MemoryKv, overrides: Partial<Bindings> = {}): Bindings {
 	return {
 		HYPERDRIVE: { connectionString: databaseUrl } as unknown as Hyperdrive,
 		HYPERDRIVE_READONLY: {
