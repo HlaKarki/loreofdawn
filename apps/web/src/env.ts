@@ -2,6 +2,7 @@ import { z } from "zod";
 
 const envSchema = z.object({
 	VITE_SERVER_URL: z.url(),
+	// Clerk reads this one itself, so keep it here to fail at startup when it is missing.
 	VITE_CLERK_PUBLISHABLE_KEY: z.string().min(1),
 });
 
