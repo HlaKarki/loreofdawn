@@ -397,3 +397,107 @@ test("stats restores the rank picked on an earlier visit", async ({ page, expect
 	await expect(page).toHaveURL(/\/stats\?rank=overall$/);
 	await expect(firstRow).toContainText(leader, { ignoreCase: true });
 });
+
+const rankSelector = (page: Page) =>
+	page.getByRole("combobox").filter({ hasText: /^(Overall|Glory)$/ });
+
+const pickRank = async (page: Page, name: "Overall" | "Glory") => {
+	await rankSelector(page).click();
+	await page.getByRole("option", { name }).click();
+	await expect(page).toHaveURL(new RegExp(`rank=${name.toLowerCase()}$`));
+	await expect(rankSelector(page)).toHaveText(name);
+};
+
+// Waiting for the new history entry stops a URL assertion from passing on the page before the click.
+const clickHeaderLink = async (page: Page, name: string) => {
+	const entries = await page.evaluate(() => history.length);
+	const toggle = page.getByRole("button", { name: "Toggle navigation" });
+	if (await toggle.isVisible()) await toggle.click();
+	await page.getByRole("navigation").getByRole("link", { name, exact: true }).click();
+	await expect.poll(() => page.evaluate(() => history.length)).toBe(entries + 1);
+};
+
+const savedRank = (page: Page) =>
+	page.evaluate(() => localStorage.getItem("stats-rank-preference"));
+
+test("stats restores the saved rank when a header link arrives without one", async ({
+	page,
+	expectApiRoutes,
+}) => {
+	expectApiRoutes("/v1/heroes/table?rank=glory", "/v1/heroes/table?rank=overall", "/v1/wikis");
+	const leader = topBanned(fixture<Hero[]>("/v1/heroes/table", { rank: "overall" }));
+	const firstRow = page.getByRole("table").locator("tbody tr").first();
+	const lores = page.getByRole("heading", { level: 1, name: /Explore epic/ });
+
+	await open(page, "/stats");
+	await page.waitForLoadState("networkidle");
+	await pickRank(page, "Overall");
+
+	await clickHeaderLink(page, "Stats");
+	await expect(page).toHaveURL(/\/stats\?rank=overall$/);
+	await expect(rankSelector(page)).toHaveText("Overall");
+	await expect(firstRow).toContainText(leader, { ignoreCase: true });
+
+	await clickHeaderLink(page, "Lores");
+	await expect(lores).toBeVisible();
+	await page.waitForLoadState("networkidle");
+	await expect(page).toHaveURL(/\/lores$/);
+
+	await clickHeaderLink(page, "Stats");
+	await expect(page).toHaveURL(/\/stats\?rank=overall$/);
+	await expect(rankSelector(page)).toHaveText("Overall");
+	await page.goBack();
+	await expect(page).toHaveURL(/\/lores$/);
+	await expect(lores).toBeVisible();
+});
+
+test("stats keeps the rank in the URL over the saved one", async ({ page, expectApiRoutes }) => {
+	expectApiRoutes("/v1/heroes/table?rank=glory", "/v1/heroes/table?rank=overall");
+	const leader = topBanned(fixture<Hero[]>("/v1/heroes/table", { rank: "glory" }));
+
+	await open(page, "/stats");
+	await page.waitForLoadState("networkidle");
+	await pickRank(page, "Overall");
+
+	await open(page, "/stats?rank=glory");
+	await page.waitForLoadState("networkidle");
+	await expect(rankSelector(page)).toHaveText("Glory");
+	await expect(page).toHaveURL(/\/stats\?rank=glory$/);
+	await expect(page.getByRole("table").locator("tbody tr").first()).toContainText(leader, {
+		ignoreCase: true,
+	});
+	expect(await savedRank(page)).toBe("overall");
+});
+
+test("stats lets the back button return to the default rank", async ({ page, expectApiRoutes }) => {
+	expectApiRoutes("/v1/heroes/table?rank=glory", "/v1/heroes/table?rank=overall");
+
+	await open(page, "/stats");
+	await page.waitForLoadState("networkidle");
+	await pickRank(page, "Overall");
+
+	await page.goBack();
+	await expect(rankSelector(page)).toHaveText("Glory");
+	await page.waitForLoadState("networkidle");
+	await expect(page).toHaveURL(/\/stats$/);
+});
+
+test("meta shows the rank picked on stats", async ({ page, expectApiRoutes }) => {
+	const bothRanks = ["glory", "overall"].flatMap((rank) => [
+		`/v1/heroes/table?rank=${rank}`,
+		`/v1/heroes/quadrant_data?rank=${rank}`,
+		`/v1/heroes/stats_by_role?rank=${rank}`,
+		`/v1/heroes?include=meta&limit=3&rank=${rank}&sort=-ban_rate,-win_rate,-pick_rate`,
+		`/v1/heroes?filter.max_ban_rate=0.08&filter.max_pick_rate=0.05&filter.min_ban_rate=0.01&filter.min_win_rate=0.52&include=meta&limit=3&rank=${rank}&sort=-win_rate,pick_rate`,
+	]);
+	expectApiRoutes("/v1/community/posts?type=hot", ...bothRanks);
+
+	await open(page, "/stats");
+	await page.waitForLoadState("networkidle");
+	await pickRank(page, "Overall");
+
+	await clickHeaderLink(page, "Meta");
+	await expect(page).toHaveURL(/\/meta\?rank=overall$/);
+	await expect(rankSelector(page)).toHaveText("Overall");
+	await expect(page.getByText(/^Rank: overall$/i)).toBeVisible();
+});
