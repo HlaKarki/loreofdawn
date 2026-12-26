@@ -44,6 +44,12 @@ describe("fixture server", () => {
 		expect(await list("/__served")).toEqual([]);
 	});
 
+	it("answers a malformed URL with an unmatched 404 and stays up", async () => {
+		expect((await get("/v1/%zz")).status).toBe(404);
+		expect(await list("/__unmatched")).toEqual(["GET /v1/%zz"]);
+		expect((await get("/v1/wikis")).status).toBe(200);
+	});
+
 	it("records a request with no fixture as a 404", async () => {
 		expect((await get("/v1/nothing")).status).toBe(404);
 		expect(await list("/__unmatched")).toEqual(["GET /v1/nothing"]);

@@ -28,15 +28,15 @@ export const createFixtureServer = (dir: string): Server => {
 		}
 		if (url.pathname === "/__unmatched") return send(200, JSON.stringify(unmatched.splice(0)));
 
-		const route = request.method === "GET" ? routes.get(requestKey(url)) : undefined;
-		if (route) {
-			try {
+		try {
+			const route = request.method === "GET" ? routes.get(requestKey(url)) : undefined;
+			if (route) {
 				const body = await readFile(join(dir, fixtureFile(route)), "utf8");
 				served.push(routeLabel(route));
 				return send(route.status ?? 200, body);
-			} catch (error) {
-				console.error(error);
 			}
+		} catch (error) {
+			console.error(error);
 		}
 		unmatched.push(`${request.method} ${request.url}`);
 		console.error(`unmatched ${request.method} ${request.url}`);
