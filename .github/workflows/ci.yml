@@ -12,6 +12,20 @@ jobs:
   ci:
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_HOST_AUTH_METHOD: trust
+          POSTGRES_DB: loreofdawn_test
+        ports:
+          - 127.0.0.1:54329:5432
+        options: >-
+          --tmpfs /var/lib/postgresql/data
+          --health-cmd "pg_isready -h 127.0.0.1 -U postgres"
+          --health-interval 2s
+          --health-timeout 5s
+          --health-retries 30
     steps:
       - uses: actions/checkout@v7
       - uses: oven-sh/setup-bun@v2
@@ -29,6 +43,8 @@ jobs:
         run: bun run check-types
       - name: Unit tests
         run: bun run test
+      - name: API tests
+        run: bun run test:api
       - name: Build
         run: bun run build
       - name: Install Chromium
