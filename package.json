@@ -7,7 +7,7 @@
 		"packages/*"
 	],
 	"scripts": {
-		"check": "oxlint",
+		"check": "oxlint --deny-warnings",
 		"dev": "turbo dev",
 		"build": "turbo build",
 		"check-types": "turbo check-types && tsc -p e2e",
