@@ -1,5 +1,5 @@
 import { parseArgs } from "node:util";
-import { compareResponses } from "./lib/compare-responses";
+import { compareRoute } from "./lib/compare-responses";
 import { fetchRoute } from "./lib/fetch-api";
 import { routeLabel } from "./lib/route-url";
 import { PARITY_SKIPS } from "./parity-skips";
@@ -11,8 +11,7 @@ const MAX_VALUE = 100;
 const { values } = parseArgs({ options: { a: { type: "string" }, b: { type: "string" } } });
 const { a, b } = values;
 if (!a || !b) {
-	console.error("Usage: bun run api:parity --a <baseUrl> --b <baseUrl>");
-	process.exit(2);
+	console.error("Usage: bun run api:parity --a <baseUrl> --b <baseUrl>");	process.exit(2);
 }
 
 const labels = new Set(API_ROUTES.map(routeLabel));
@@ -41,7 +40,7 @@ for (const route of API_ROUTES) {
 	try {
 		const left = await fetchRoute(a, route);
 		const right = await fetchRoute(b, route);
-		const differences = compareResponses(left, right, route.ignoreKeys);
+		const differences = compareRoute(route, left, right);
 		if (differences.length === 0) {
 			console.log(`same ${left.status} ${label}`);
 			continue;
