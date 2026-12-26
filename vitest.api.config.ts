@@ -13,6 +13,6 @@ export default defineConfig({
 		fileParallelism: false,
 		silent: "passed-only",
 		// The app opens a client per request and never closes it, so idle ones must drop quickly.
-		env: { PGIDLE_TIMEOUT: "1" },
+		env: { PGIDLE_TIMEOUT: "0.1" },
 	},
 });
