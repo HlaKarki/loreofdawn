@@ -32,6 +32,35 @@ describe("list order", () => {
 		expect(metas.map((meta) => meta.id)).toEqual(ids);
 	});
 
+	it("orders the hero list by hero id", async () => {
+		const heroes = await rows<{ id: number }>("/v1/heroes/list");
+
+		expect(heroes.map((hero) => hero.id)).toEqual(ids);
+	});
+
+	it.each(RANKS)("orders the %s role stats by role", async (rank) => {
+		const { get } = createApi();
+
+		const { body } = await get(`/v1/heroes/stats_by_role?rank=${rank}`);
+
+		expect((body as { data: { role: string }[] }).data.map((row) => row.role)).toEqual(
+			[...new Set(HEROES.flatMap((hero) => hero.roles))].sort(),
+		);
+	});
+
+	it("orders heroes by name when no sort is given", async () => {
+		const heroes = await rows<{ profile: { name: string } }>("/v1/heroes");
+
+		expect(heroes.map((hero) => hero.profile.name)).toEqual([
+			"Chang'e",
+			"Edith",
+			"Luo Yi",
+			"Popol and Kupa",
+			"X.Borg",
+			"Yi Sun-shin",
+		]);
+	});
+
 	it("orders the lore list by hero", async () => {
 		const lores = await rows<{ hero: string }>("/v1/wikis");
 

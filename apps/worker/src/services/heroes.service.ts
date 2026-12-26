@@ -22,7 +22,7 @@ export class HeroService {
 	}
 
 	async getHeroList() {
-		const heroes = await this.db.select().from(heroesListTable);
+		const heroes = await this.db.select().from(heroesListTable).orderBy(asc(heroesListTable.id));
 
 		if (!heroes) {
 			throw new Error("Could not fetch data list from the database");
@@ -148,9 +148,9 @@ export class HeroService {
 				return isDesc ? desc(column) : asc(column);
 			});
 
-			query = query.orderBy(...orderClauses);
+			query = query.orderBy(...orderClauses, asc(heroProfileTable.id));
 		} else {
-			query = query.orderBy(asc(heroProfileTable.name));
+			query = query.orderBy(asc(heroProfileTable.name), asc(heroProfileTable.id));
 		}
 
 		const results = await query.limit(Math.min(limit, 500));
@@ -231,11 +231,12 @@ export class HeroService {
 
 	async getStatsByRoles(rank: string = "overall"): Promise<{ data: StatsByRolesType[] }> {
 		const resolvedRank = rank ?? "overall";
+		const role = sql<string>`jsonb_array_elements(roles)->>'title'`;
 
 		const stats: StatsByRolesType[] = await this.db
 			.select({
 				rank: sql<string>`${resolvedRank}`,
-				role: sql<string>`jsonb_array_elements(roles)->>'title'`,
+				role,
 				averageWinRate: sql<number>`AVG(win_rate)`,
 				averageBanRate: sql<number>`AVG(ban_rate)`,
 				averagePickRate: sql<number>`AVG(pick_rate)`,
@@ -249,7 +250,8 @@ export class HeroService {
 					eq(heroMetaDataTable.rank, resolvedRank),
 				),
 			)
-			.groupBy(sql`jsonb_array_elements(roles)->>'title'`);
+			.groupBy(role)
+			.orderBy(asc(role));
 
 		return {
 			data: stats,
