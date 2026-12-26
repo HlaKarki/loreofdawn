@@ -20,7 +20,6 @@ export interface RateFilter {
 	label: string;
 	min?: number;
 	max?: number;
-	sortBy?: boolean;
 }
 
 interface RatesFilterProps {
@@ -105,7 +104,6 @@ export function RatesFilter({ onFilterChange, onSortChange }: RatesFilterProps) 
 					type: rateType as RateFilterType,
 					label: `${operatorSymbol}${numValue}%`,
 					...(operator === "lte" ? { max: decimalValue } : { min: decimalValue }),
-					sortBy: true,
 				});
 			}
 		});
@@ -138,7 +136,6 @@ export function RatesFilter({ onFilterChange, onSortChange }: RatesFilterProps) 
 					type: rateType as RateFilterType,
 					label: `${operatorSymbol}${numValue}%`,
 					...(operator === "lte" ? { max: decimalValue } : { min: decimalValue }),
-					sortBy: true,
 				});
 			}
 		});
