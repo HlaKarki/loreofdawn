@@ -7,6 +7,8 @@ import { heroRolesEnum } from "@repo/database";
 import { requireSyncToken } from "@/middleware/syncToken";
 
 const cv = "v1.0.1";
+// Lore detail owns every `wiki:` key, so the hero list has to stay outside that prefix.
+const HERO_LIST_KEY = "heroes:list:all";
 
 export const heroesRouter = new Hono<Env>();
 
@@ -54,9 +56,8 @@ heroesRouter.get("/", async (c) => {
 });
 
 heroesRouter.get("/list", async (c) => {
-	const cacheKey = `wiki:list:all`;
 	const db = createDb(c.env.HYPERDRIVE.connectionString);
-	return cacheKvLayer.respond(c, cacheKey, async () => {
+	return cacheKvLayer.respond(c, HERO_LIST_KEY, async () => {
 		const heroService = new HeroService(db, c.env.KV);
 		return heroService.getHeroList();
 	});
@@ -160,7 +161,7 @@ heroesRouter.delete("/:name", requireSyncToken, async (c) => {
 			await cacheKvLayer.delete(`hero:assets:${heroName}`, c);
 		}
 
-		await cacheKvLayer.delete("wiki:list:all", c);
+		await cacheKvLayer.delete(HERO_LIST_KEY, c);
 	} else {
 		for (const rank of ranks) {
 			await cacheKvLayer.delete(`hero:${name}:${rank}`, c);
