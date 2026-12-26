@@ -39,7 +39,10 @@ const scheduled: ExportedHandlerScheduledHandler<Bindings> = async (_event, env,
 
 	const summary = await runMlSync(db, env);
 	const log = summary.ok ? console.log : console.error;
-	log(`[ml-sync] ${summary.ok ? "ok" : "FAILED"} in ${summary.durationMs}ms`, JSON.stringify(summary.stages));
+	log(
+		`[ml-sync] ${summary.ok ? "ok" : "FAILED"} in ${summary.durationMs}ms`,
+		JSON.stringify(summary.stages),
+	);
 
 	console.log("Starting KV seed job...");
 	const heroService = new HeroService(db, env.KV);

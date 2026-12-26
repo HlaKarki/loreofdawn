@@ -163,7 +163,6 @@ export const QuadrantChart = ({ data, rank }: { data: QuadrantDataType[]; rank: 
 
 			<Card className="rounded-2xl border-border/60 bg-gradient-to-br from-card via-card to-card/50">
 				<CardHeader className="space-y-3 pb-3 sm:space-y-4 sm:pb-4">
-
 					<div className="flex flex-wrap gap-1.5 sm:gap-2">
 						<Badge
 							variant={selectedRole === null ? "default" : "outline"}

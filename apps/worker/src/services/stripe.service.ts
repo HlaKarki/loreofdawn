@@ -86,7 +86,11 @@ export class StripeService {
 		});
 	}
 
-	async constructWebhookEvent(payload: string, signature: string, webhookSecret: string): Promise<Stripe.Event> {
+	async constructWebhookEvent(
+		payload: string,
+		signature: string,
+		webhookSecret: string,
+	): Promise<Stripe.Event> {
 		return await this.stripe.webhooks.constructEventAsync(payload, signature, webhookSecret);
 	}
 }

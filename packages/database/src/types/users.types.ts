@@ -1,6 +1,14 @@
 export type userTableTier = "free" | "master" | "mythical";
 
-export type subscriptionStatus = "active" | "canceled" | "past_due" | "incomplete" | "incomplete_expired" | "trialing" | "unpaid" | null;
+export type subscriptionStatus =
+	| "active"
+	| "canceled"
+	| "past_due"
+	| "incomplete"
+	| "incomplete_expired"
+	| "trialing"
+	| "unpaid"
+	| null;
 
 export type userSchemaType = {
 	id?: number;

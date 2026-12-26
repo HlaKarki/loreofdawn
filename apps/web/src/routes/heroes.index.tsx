@@ -61,16 +61,12 @@ function HeroesPage() {
 
 		if (search.trim()) {
 			const searchLower = search.toLowerCase();
-			result = result.filter((hero) =>
-				hero.profile.name.toLowerCase().includes(searchLower)
-			);
+			result = result.filter((hero) => hero.profile.name.toLowerCase().includes(searchLower));
 		}
 
 		if (selectedRole !== "All") {
 			result = result.filter((hero) =>
-				hero.profile.roles.some(
-					(role) => role.title.toLowerCase() === selectedRole.toLowerCase()
-				)
+				hero.profile.roles.some((role) => role.title.toLowerCase() === selectedRole.toLowerCase()),
 			);
 		}
 
@@ -142,9 +138,7 @@ function HeroesPage() {
 							size="sm"
 							onClick={() => setSelectedRole(role)}
 							className={
-								selectedRole === role
-									? "bg-amber-500 text-amber-950 hover:bg-amber-600"
-									: ""
+								selectedRole === role ? "bg-amber-500 text-amber-950 hover:bg-amber-600" : ""
 							}
 						>
 							{role}
@@ -186,7 +180,7 @@ function HeroesPage() {
 						const image = resolveImageSrc(
 							hero.profile.images.squarehead_big,
 							hero.profile.images.head_big,
-							hero.profile.images.painting
+							hero.profile.images.painting,
 						);
 						const winRate = hero.meta?.win_rate ?? 0;
 						const pickRate = hero.meta?.pick_rate ?? 0;
@@ -250,9 +244,7 @@ function HeroesPage() {
 										>
 											{formatPercent(winRate)} WR
 										</span>
-										<span className="text-muted-foreground">
-											{formatPercent(pickRate, 2)} PR
-										</span>
+										<span className="text-muted-foreground">{formatPercent(pickRate, 2)} PR</span>
 										<span
 											className={
 												isHighBanRate

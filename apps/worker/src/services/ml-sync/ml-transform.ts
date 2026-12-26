@@ -30,7 +30,8 @@ function parseRankNumber(n: string): string {
 	return "undefined";
 }
 
-const stripFontTags = (s: string) => s.replace(/<font color="[^"]*">/g, "").replace(/<\/font>/g, "");
+const stripFontTags = (s: string) =>
+	s.replace(/<font color="[^"]*">/g, "").replace(/<\/font>/g, "");
 
 function normalizeRelationSection(
 	relation: MlHeroApiRecord["data"]["relation"]["assist"] | undefined,
@@ -94,7 +95,10 @@ export function normalizeHeroProfiles(raw: MlHeroApiRecord[], heroMap: HeroMap):
 			.filter((l) => l.title.trim() !== "");
 
 		const roles = (heroData.sortid ?? [])
-			.map((entry) => ({ icon: entry?.data?.sort_icon ?? "", title: entry?.data?.sort_title ?? "" }))
+			.map((entry) => ({
+				icon: entry?.data?.sort_icon ?? "",
+				title: entry?.data?.sort_title ?? "",
+			}))
 			.filter((r) => r.title.trim() !== "");
 
 		return {

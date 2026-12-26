@@ -67,7 +67,10 @@ export class CreditService {
 		return result;
 	}
 
-	async resetCreditsForTier(clerkUserId: string, tier: userTableTier): Promise<{
+	async resetCreditsForTier(
+		clerkUserId: string,
+		tier: userTableTier,
+	): Promise<{
 		credits_remaining: number;
 		credits_total: number;
 	}> {

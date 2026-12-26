@@ -52,7 +52,13 @@ export const Route = createFileRoute("/stats")({
 	component: StatsPage,
 });
 
-function StatsContent({ rank, tableData }: { rank: string; tableData: ConsolidatedHeroOptional[] }) {
+function StatsContent({
+	rank,
+	tableData,
+}: {
+	rank: string;
+	tableData: ConsolidatedHeroOptional[];
+}) {
 	const totalHeroes = tableData.length;
 	const balancedHeroes = tableData.filter(
 		(h) =>
