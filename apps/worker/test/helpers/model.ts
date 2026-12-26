@@ -2,7 +2,7 @@ import { network } from "./network";
 
 export const MODEL_URL = "https://api.deepseek.com/chat/completions";
 
-type Reply = () => Response;
+type Reply = () => Response | Promise<Response>;
 
 export const says =
 	(content: string): Reply =>

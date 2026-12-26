@@ -141,8 +141,8 @@ export const askQuestionsHandler = async (c: Context<Env>) => {
 			ip,
 			clerkUserId,
 			message: "Failed to deduct credit (likely concurrent requests)",
-			error,
 		});
+		console.error("Credit deduction failed:", error);
 		return c.json(
 			{
 				error: "Credit deduction failed",

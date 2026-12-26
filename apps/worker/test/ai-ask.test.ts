@@ -40,6 +40,12 @@ function expectNoInternals(text: string) {
 
 let serverLog = "";
 
+// `Logger` writes JSON, which drops the stack, so a stack proves the error itself was logged.
+function expectLogged(message: string) {
+	expect(serverLog).toContain(message);
+	expect(serverLog).toMatch(/\bat .+:\d+:\d+/);
+}
+
 beforeAll(async () => {
 	await withDatabase((db) =>
 		db.insert(usersTable).values({
@@ -101,6 +107,7 @@ describe("POST /v1/ai/ask when the model fails", () => {
 		expectNoInternals(text);
 		expect(text).not.toContain("not json at all");
 		expect({ status, body: JSON.parse(text) }).toEqual({ status: 400, body: MODEL_FAILED });
+		expectLogged("not json at all");
 	});
 
 	it("uses the same code when the answer step fails", async () => {
@@ -109,14 +116,15 @@ describe("POST /v1/ai/ask when the model fails", () => {
 
 		expectNoInternals(text);
 		expect({ status, body: JSON.parse(text) }).toEqual({ status: 500, body: MODEL_FAILED });
-		expect(serverLog).toContain("upstream-secret-detail");
+		expectLogged("upstream-secret-detail");
 	});
 
-	it("streams nothing internal when the answer step fails", async () => {
+	it("streams nothing internal when the answer step fails, and logs the error", async () => {
 		serveModel({ sql: goodSql, answer: rejects });
 		const { text } = await ask({ question: "who wins most?" });
 
 		expectNoInternals(text);
+		expectLogged("upstream-secret-detail");
 	});
 });
 
@@ -140,8 +148,29 @@ describe("POST /v1/ai/ask when the database fails", () => {
 		expectNoInternals(text);
 		expect(text).not.toContain("users");
 		expect({ status, body: JSON.parse(text) }).toEqual({ status: 500, body: QUERY_FAILED });
-		expect(serverLog).toContain("permission denied for table users");
+		expectLogged("permission denied for table users");
 		expect(serverLog).toContain(FORBIDDEN_SQL);
+	});
+});
+
+describe("POST /v1/ai/ask when the last credit is spent mid request", () => {
+	const setCredits = (credits: number) =>
+		withDatabase((db) => db.update(usersTable).set({ credits_remaining: credits }));
+
+	afterEach(() => setCredits(100));
+
+	it("charges nothing and logs why the deduction failed", async () => {
+		serveModel({
+			sql: async () => {
+				await setCredits(0);
+				return goodSql();
+			},
+		});
+
+		const { status } = await ask({ question: "who?", ai: false });
+
+		expect(status).toBe(409);
+		expectLogged("Insufficient credits");
 	});
 });
 
