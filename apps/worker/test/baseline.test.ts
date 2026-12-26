@@ -13,7 +13,14 @@ import {
 	RANKS,
 } from "./helpers/seed";
 
-const AWKWARD = ["edith", "chang'e", "yi_sun-shin", "x.borg", "popol_and_kupa"] as const;
+const AWKWARD = [
+	"edith",
+	"chang'e",
+	"yi_sun-shin",
+	"lapu-lapu",
+	"x.borg",
+	"popol_and_kupa",
+] as const;
 
 const byId = <T extends { id: number }>(rows: T[]) => rows.toSorted((a, b) => a.id - b.id);
 const byText = <T>(rows: T[], key: (row: T) => string) =>
@@ -49,6 +56,7 @@ describe("GET /v1/heroes", () => {
 		expect(names(body)).toEqual([
 			"Chang'e",
 			"Edith",
+			"Lapu-Lapu",
 			"Luo Yi",
 			"Popol and Kupa",
 			"X.Borg",
@@ -223,7 +231,7 @@ describe("GET /v1/heroes/stats_by_role", () => {
 		});
 		expect(byText(rows, (row) => row.role)).toEqual([
 			role("assassin", 0.54, "1"),
-			role("fighter", 0.46, "1"),
+			role("fighter", 0.45, "2"),
 			role("mage", 0.54, "2"),
 			role("marksman", 1.52 / 3, "3"),
 			role("tank", 0.5, "1"),

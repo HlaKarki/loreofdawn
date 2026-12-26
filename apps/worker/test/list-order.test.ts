@@ -54,6 +54,7 @@ describe("list order", () => {
 		expect(heroes.map((hero) => hero.profile.name)).toEqual([
 			"Chang'e",
 			"Edith",
+			"Lapu-Lapu",
 			"Luo Yi",
 			"Popol and Kupa",
 			"X.Borg",

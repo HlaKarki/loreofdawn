@@ -30,6 +30,7 @@ export const HEROES = [
 	{ id: 25, name: "Chang'e", urlName: "chang'e", roles: ["mage"], rates: [3, 20, 52] },
 	{ id: 96, name: "Luo Yi", urlName: "luo_yi", roles: ["mage"], rates: [6, 50, 56] },
 	{ id: 83, name: "X.Borg", urlName: "x.borg", roles: ["fighter"], rates: [1, 5, 46] },
+	{ id: 19, name: "Lapu-Lapu", urlName: "lapu-lapu", roles: ["fighter"], rates: [7, 35, 44] },
 ] as const;
 
 export type SeedHero = (typeof HEROES)[number];

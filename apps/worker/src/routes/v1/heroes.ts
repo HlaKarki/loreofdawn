@@ -5,6 +5,7 @@ import type { Env } from "@/types";
 import { createDb } from "@/db";
 import { heroRolesEnum } from "@repo/database";
 import { requireSyncToken } from "@/middleware/syncToken";
+import { foldName } from "@/services/ml-sync/ml-transform";
 
 const cv = "v1.0.1";
 // Lore detail owns every `wiki:` key, so the hero list has to stay outside that prefix.
@@ -64,7 +65,7 @@ heroesRouter.get("/list", async (c) => {
 });
 
 heroesRouter.get("/meta", async (c) => {
-	const name = c.req.query("name")?.trim().toLowerCase();
+	const name = foldName(c.req.query("name") ?? "");
 	const rank = c.req.query("rank")?.trim().toLowerCase() || "overall";
 
 	if (!name) {
@@ -88,7 +89,7 @@ heroesRouter.get("/meta", async (c) => {
 });
 
 heroesRouter.get("/assets/:name", async (c) => {
-	const name = c.req.param("name");
+	const name = foldName(c.req.param("name"));
 	const cacheKey = buildCacheKey`hero:assets:${name}`;
 	const db = createDb(c.env.HYPERDRIVE.connectionString);
 
@@ -99,7 +100,7 @@ heroesRouter.get("/assets/:name", async (c) => {
 });
 
 heroesRouter.get("/:name/:rank", async (c) => {
-	const name = c.req.param("name");
+	const name = foldName(c.req.param("name"));
 	const rank = c.req.param("rank").toLowerCase();
 	const cacheKey = buildCacheKey`hero:${name}:${rank}`;
 
@@ -135,7 +136,7 @@ heroesRouter.get("/quadrant_data", async (c) => {
 });
 
 heroesRouter.delete("/:name", requireSyncToken, async (c) => {
-	const name = c.req.param("name")?.trim().toLowerCase();
+	const name = foldName(c.req.param("name"));
 
 	if (!name) {
 		return c.json({ error: "Hero name is required" }, 400);
@@ -151,7 +152,7 @@ heroesRouter.delete("/:name", requireSyncToken, async (c) => {
 
 		for (const hero of heroes) {
 			console.log(`deleting cache for ${hero.display_name}`);
-			const heroName = hero.display_name.toLowerCase();
+			const heroName = foldName(hero.display_name);
 
 			for (const rank of ranks) {
 				await cacheKvLayer.delete(buildCacheKey`hero:${heroName}:${rank}`, c);

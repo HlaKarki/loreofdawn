@@ -16,6 +16,13 @@ export type HeroMap = Map<number, MlHeroList>;
 
 export const toUrlName = (name: string) => name.trim().toLowerCase().replaceAll(" ", "_");
 
+// Site links spell one name several ways. `matchesName` repeats this rule in SQL, so change both.
+export const foldName = (name: string) =>
+	name
+		.trim()
+		.toLowerCase()
+		.replace(/[^a-z0-9]+/g, "_");
+
 function parseCooldownAndMana(s: string) {
 	const text = s.replace(/\s+/g, " ").trim();
 	const cd = text.match(/CD:\s*(\d+)/i);

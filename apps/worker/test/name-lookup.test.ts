@@ -1,17 +1,21 @@
 import { wikisTable } from "@repo/database";
 import { beforeAll, describe, expect, it } from "vitest";
+import { foldName } from "../src/services/ml-sync/ml-transform";
 import { createApi } from "./helpers/api";
 import { withDatabase } from "./helpers/database";
-import { loreRow } from "./helpers/seed";
+import { HEROES, loreRow, LORES } from "./helpers/seed";
 
 const NOT_FOUND = { status: 404, body: { error: "Hero not found" } };
 
+const EXTRA_LORES = [
+	loreRow(4, "luo_yi"),
+	loreRow(5, "yi_sun-shin"),
+	loreRow(6, "x.borg"),
+	loreRow(7, "lapu-lapu"),
+];
+
 beforeAll(async () => {
-	await withDatabase((db) =>
-		db
-			.insert(wikisTable)
-			.values([loreRow(4, "luo_yi"), loreRow(5, "yi_sun-shin"), loreRow(6, "x.borg")]),
-	);
+	await withDatabase((db) => db.insert(wikisTable).values(EXTRA_LORES));
 });
 
 async function lookUp(name: string) {
@@ -26,7 +30,14 @@ async function lookUp(name: string) {
 }
 
 describe("looking up one hero or lore by name", () => {
-	it.each(["%", "_", "\\", "ed_th", "e%h", "%dith", "chang_e", "x_borg"])(
+	it.each([
+		["hero", HEROES.map((hero) => hero.urlName)],
+		["lore", [...LORES, ...EXTRA_LORES].map((lore) => lore.urlName)],
+	])("has one folded name for each seeded %s", (_kind, urlNames) => {
+		expect(new Set(urlNames.map(foldName)).size).toBe(urlNames.length);
+	});
+
+	it.each(["%", "_", "\\", "ed_th", "e%h", "%dith"])(
 		"does not read %s as a pattern",
 		async (name) => {
 			expect(await lookUp(name)).toEqual({
@@ -51,6 +62,13 @@ describe("looking up one hero or lore by name", () => {
 		["Popol and Kupa", "popol_and_kupa"],
 		["luo_yi", "luo_yi"],
 		["Luo Yi", "luo_yi"],
+		["chang_e", "chang'e"],
+		["Chang E", "chang'e"],
+		["chang-e", "chang'e"],
+		["yi_sun_shin", "yi_sun-shin"],
+		["lapu_lapu", "lapu-lapu"],
+		["lapu-lapu", "lapu-lapu"],
+		["x_borg", "x.borg"],
 	])("finds %s", async (name, urlName) => {
 		const { detail, assets, lore, meta } = await lookUp(name);
 

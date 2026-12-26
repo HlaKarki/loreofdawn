@@ -34,7 +34,7 @@ describe("the scheduled handler", () => {
 		expect(network.calls).toHaveLength(10);
 		expect(log).toHaveBeenCalledWith(
 			expect.stringMatching(/^\[ml-sync\] ok in \d+ms$/),
-			expect.stringContaining('{"name":"heroList","rows":6}'),
+			expect.stringContaining(`{"name":"heroList","rows":${HEROES.length}}`),
 		);
 		expect(kv.puts).toEqual([]);
 	});

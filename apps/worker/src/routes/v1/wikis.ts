@@ -5,6 +5,7 @@ import type { Env } from "@/types";
 import { HeroService } from "@/services/heroes.service";
 import { createDb } from "@/db";
 import { requireSyncToken } from "@/middleware/syncToken";
+import { foldName } from "@/services/ml-sync/ml-transform";
 
 export const wikisRouter = new Hono<Env>();
 
@@ -25,7 +26,7 @@ wikisRouter.get("/", async (c) => {
 });
 
 wikisRouter.get("/:name", async (c) => {
-	const name = c.req.param("name")?.trim().toLowerCase();
+	const name = foldName(c.req.param("name"));
 
 	if (!name) {
 		return c.json({ error: "Hero name is required" }, 400);
@@ -47,7 +48,7 @@ wikisRouter.get("/:name", async (c) => {
 });
 
 wikisRouter.delete("/:name", requireSyncToken, async (c) => {
-	const name = c.req.param("name")?.trim().toLowerCase();
+	const name = foldName(c.req.param("name"));
 
 	if (!name) {
 		return c.json({ error: "Hero name is required" }, 400);
@@ -61,7 +62,7 @@ wikisRouter.delete("/:name", requireSyncToken, async (c) => {
 
 		for (const hero of heroes) {
 			console.log(`deleting cache for ${hero.display_name}`);
-			const cacheKey = buildCacheKey`wiki:${hero.display_name.toLowerCase()}`;
+			const cacheKey = buildCacheKey`wiki:${foldName(hero.display_name)}`;
 			await cacheKvLayer.delete(cacheKey, c);
 		}
 	} else {
