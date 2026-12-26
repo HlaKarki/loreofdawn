@@ -21,8 +21,9 @@ export const routeUrl = (route: ApiRoute, base: string = PLACEHOLDER_BASE): URL 
 	return url;
 };
 
+// Empty segments stay in the key because the API answers a trailing slash with 404.
 export const requestKey = (url: URL): string =>
-	JSON.stringify([pathSegments(url), sortedQuery(url)]);
+	JSON.stringify([url.pathname.split("/").map(decodeURIComponent), sortedQuery(url)]);
 
 export const routeKey = (route: ApiRoute): string => requestKey(routeUrl(route));
 

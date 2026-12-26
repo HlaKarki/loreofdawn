@@ -35,6 +35,12 @@ describe("requestKey", () => {
 		);
 	});
 
+	it("keeps a trailing or doubled slash, which the API answers with 404", () => {
+		expect(fromSite("/v1/wikis/")).not.toBe(routeKey({ path: "/v1/wikis" }));
+		expect(fromSite("/v1//wikis")).not.toBe(routeKey({ path: "/v1/wikis" }));
+		expect(fromSite("/")).toBe(routeKey({ path: "/" }));
+	});
+
 	it("keeps different query values apart", () => {
 		expect(fromSite("/v1/heroes?limit=200")).not.toBe(fromSite("/v1/heroes?limit=100"));
 		expect(fromSite("/v1/heroes")).not.toBe(fromSite("/v1/heroes?limit=100"));
