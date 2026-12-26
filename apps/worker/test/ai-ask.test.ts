@@ -1,0 +1,195 @@
+import { inspect } from "node:util";
+import { usersTable } from "@repo/database";
+import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
+import { createApi } from "./helpers/api";
+import { serveClerkKeys, sessionToken } from "./helpers/clerk";
+import { withDatabase } from "./helpers/database";
+import { rejects, says, serveModel } from "./helpers/model";
+
+const USER = "user_test";
+const SQL = "SELECT name, win_rate FROM hero_metas WHERE rank = 'glory' ORDER BY name LIMIT 1";
+const FORBIDDEN_SQL = "SELECT email FROM users";
+const goodSql = says(JSON.stringify({ sql: SQL, explanation: "top hero" }));
+
+const MODEL_FAILED = {
+	error: "AI request failed",
+	code: "model_failed",
+	details: "The AI model could not answer. Please try again.",
+};
+const QUERY_FAILED = {
+	error: "Query failed",
+	code: "query_failed",
+	details: "The query for this question could not be run. Try rephrasing it.",
+};
+
+const INTERNALS = [
+	/select\s/i,
+	/SQL Generator/,
+	/Safety Rules/,
+	/\bat .+:\d+:\d+/,
+	/stack/i,
+	/deepseek\.com/,
+	/upstream/,
+	/permission denied/,
+	/requestBodyValues|responseHeaders|total_tokens|totalTokens/,
+];
+
+function expectNoInternals(text: string) {
+	for (const pattern of INTERNALS) expect(text).not.toMatch(pattern);
+}
+
+let serverLog = "";
+
+beforeAll(async () => {
+	await withDatabase((db) =>
+		db.insert(usersTable).values({
+			clerk_user_id: USER,
+			name: "Test",
+			imageUrl: "https://images.test/u.png",
+			email: "test@example.test",
+			tier: "free",
+			credits_remaining: 100,
+			credits_total: 100,
+			credits_reset_at: 0,
+			createdAt: 0,
+			updatedAt: 0,
+		}),
+	);
+});
+
+beforeEach(() => {
+	serverLog = "";
+	// The model SDKs read their keys from the process env, which Workers fills from the bindings.
+	vi.stubEnv("DEEPSEEK_API_KEY", "fake-deepseek-key");
+	serveClerkKeys();
+	vi.spyOn(console, "error").mockImplementation((...args: unknown[]) => {
+		serverLog += args.map((arg) => (typeof arg === "string" ? arg : inspect(arg))).join(" ");
+	});
+});
+
+afterEach(() => {
+	vi.restoreAllMocks();
+	vi.unstubAllEnvs();
+});
+
+async function ask(body: object, token?: string, { request } = createApi()) {
+	const response = await request("/v1/ai/ask", {
+		method: "POST",
+		headers: { Authorization: `Bearer ${token ?? (await sessionToken(USER))}` },
+		body: JSON.stringify(body),
+	});
+	return { status: response.status, text: await response.text() };
+}
+
+describe("POST /v1/ai/ask when the model fails", () => {
+	it("hides the SDK error from the SQL step and logs it in full", async () => {
+		serveModel({ sql: rejects });
+		const { status, text } = await ask({ question: "who wins most?" });
+
+		expectNoInternals(text);
+		expect({ status, body: JSON.parse(text) }).toEqual({ status: 400, body: MODEL_FAILED });
+		expect(serverLog).toContain("api.deepseek.com");
+		expect(serverLog).toContain("SQL Generator");
+		expect(serverLog).toContain("upstream-secret-detail");
+		expect(serverLog).toMatch(/\bat .+:\d+:\d+/);
+	});
+
+	it("hides what the model sent when it cannot be parsed", async () => {
+		serveModel({ sql: says("not json at all") });
+		const { status, text } = await ask({ question: "who wins most?" });
+
+		expectNoInternals(text);
+		expect(text).not.toContain("not json at all");
+		expect({ status, body: JSON.parse(text) }).toEqual({ status: 400, body: MODEL_FAILED });
+	});
+
+	it("uses the same code when the answer step fails", async () => {
+		serveModel({ sql: goodSql, answer: rejects });
+		const { status, text } = await ask({ question: "who wins most?", stream: false });
+
+		expectNoInternals(text);
+		expect({ status, body: JSON.parse(text) }).toEqual({ status: 500, body: MODEL_FAILED });
+		expect(serverLog).toContain("upstream-secret-detail");
+	});
+
+	it("streams nothing internal when the answer step fails", async () => {
+		serveModel({ sql: goodSql, answer: rejects });
+		const { text } = await ask({ question: "who wins most?" });
+
+		expectNoInternals(text);
+	});
+});
+
+describe("POST /v1/ai/ask after a failure", () => {
+	it("asks the model again instead of serving a cached failure", async () => {
+		let attempts = 0;
+		serveModel({ sql: () => (attempts++ ? goodSql() : rejects()) });
+		const api = createApi();
+		const body = { question: "who wins most?", ai: false };
+
+		expect((await ask(body, undefined, api)).status).toBe(400);
+		expect((await ask(body, undefined, api)).status).toBe(200);
+	});
+});
+
+describe("POST /v1/ai/ask when the database fails", () => {
+	it("hides the database error and logs it in full", async () => {
+		serveModel({ sql: says(JSON.stringify({ sql: FORBIDDEN_SQL, explanation: "x" })) });
+		const { status, text } = await ask({ question: "list emails", debug: true });
+
+		expectNoInternals(text);
+		expect(text).not.toContain("users");
+		expect({ status, body: JSON.parse(text) }).toEqual({ status: 500, body: QUERY_FAILED });
+		expect(serverLog).toContain("permission denied for table users");
+		expect(serverLog).toContain(FORBIDDEN_SQL);
+	});
+});
+
+describe("POST /v1/ai/ask responses", () => {
+	it("ignores the debug flag", async () => {
+		serveModel({ sql: goodSql, answer: says("Luo Yi.") });
+		const { status, text } = await ask({ question: "who?", stream: false, debug: true });
+
+		expect(status).toBe(200);
+		expect(JSON.parse(text)).toEqual({
+			response: "Luo Yi.",
+			credits_remaining: expect.any(Number),
+		});
+	});
+
+	it("returns rows without the SQL or token usage when no answer is wanted", async () => {
+		serveModel({ sql: goodSql });
+		const { status, text } = await ask({ question: "who?", ai: false, debug: true });
+
+		expect(status).toBe(200);
+		expect(JSON.parse(text)).toEqual({
+			queryResult: [{ name: "Chang'e", win_rate: 0.53 }],
+			credits_remaining: expect.any(Number),
+		});
+	});
+
+	it("passes on the reason the model gives for refusing a question", async () => {
+		serveModel({ sql: says(JSON.stringify({ error: "I only answer hero questions." })) });
+		const { status, text } = await ask({ question: "what is the weather?" });
+
+		expect({ status, body: JSON.parse(text) }).toEqual({
+			status: 400,
+			body: {
+				error: "Invalid query",
+				code: "query_rejected",
+				details: "I only answer hero questions.",
+			},
+		});
+	});
+
+	it("does not say why a token was rejected", async () => {
+		const { status, text } = await ask({ question: "who?" }, await sessionToken(USER, "ins_other"));
+
+		expect(text).not.toMatch(/ins_|jwks|kid|secret/i);
+		expect({ status, body: JSON.parse(text) }).toEqual({
+			status: 401,
+			body: { error: "Invalid token", code: "invalid_token" },
+		});
+		expect(serverLog).toContain("ins_other");
+	});
+});

@@ -382,7 +382,10 @@ export class AiService {
 		pathname: string,
 		question: string,
 		heroList: string,
-	): Promise<{ sql: string; explanation: string; usage: LanguageModelUsage } | { error: string }> {
+	): Promise<
+		| { sql: string; explanation: string; usage: LanguageModelUsage }
+		| { error: string; code?: "model_failed" }
+	> {
 		try {
 			const ai_query_response = await generateObject({
 				model: this.get_model(),
@@ -394,7 +397,9 @@ export class AiService {
 			return { ...ai_query_response.object, usage: ai_query_response.usage };
 		} catch (error) {
 			Logger.error(pathname, { question, error });
-			return { error: JSON.stringify(error, null, 2) };
+			// Logger writes JSON, which drops an Error's message and stack.
+			console.error("SQL generation failed:", error);
+			return { error: "SQL generation failed", code: "model_failed" };
 		}
 	}
 
@@ -419,10 +424,11 @@ export class AiService {
 				return streamText(config);
 			}
 			Logger.info(pathname, { message: "generating ai response" });
-			return generateText(config);
+			return await generateText(config);
 		} catch (error) {
 			Logger.error(pathname, { error, message: "error generating ai response/stream" });
-			return { error: JSON.stringify(error, null, 2) };
+			console.error("Answer generation failed:", error);
+			return { error: "model_failed" };
 		}
 	}
 }

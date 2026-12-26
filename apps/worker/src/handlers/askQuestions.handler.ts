@@ -11,10 +11,21 @@ import { createDb } from "@/db";
 
 const cV = "v1.0.2";
 
+const MODEL_FAILED = {
+	error: "AI request failed",
+	code: "model_failed",
+	details: "The AI model could not answer. Please try again.",
+};
+
+const QUERY_FAILED = {
+	error: "Query failed",
+	code: "query_failed",
+	details: "The query for this question could not be run. Try rephrasing it.",
+};
+
 const input_schema = z.object({
 	question: z.string().min(1).max(500),
 	model: z.enum(models_enum).default("deepseek"),
-	debug: z.boolean().default(false),
 	ai: z.boolean().default(true),
 	stream: z.boolean().default(true),
 });
@@ -77,7 +88,11 @@ export const askQuestionsHandler = async (c: Context<Env>) => {
 
 	if ("error" in sqlResult) {
 		Logger.error(pathname, { ip, sqlResult });
-		return c.json({ error: "Invalid query", details: sqlResult.error }, 400);
+		if ("code" in sqlResult) return c.json(MODEL_FAILED, 400);
+		return c.json(
+			{ error: "Invalid query", code: "query_rejected", details: sqlResult.error },
+			400,
+		);
 	}
 
 	const shaSqlResult = await cacheKvLayer.shaCacheKey(sqlResult.sql, 16);
@@ -92,7 +107,7 @@ export const askQuestionsHandler = async (c: Context<Env>) => {
 
 	if ("error" in queryResult) {
 		Logger.error(pathname, { ip, queryResult });
-		return c.json({ error: "Query failed", details: queryResult.error }, 500);
+		return c.json(QUERY_FAILED, 500);
 	}
 
 	let aiResponse;
@@ -107,8 +122,7 @@ export const askQuestionsHandler = async (c: Context<Env>) => {
 			aiService.get_model(),
 		);
 		if ("error" in aiResponse) {
-			Logger.error(pathname, { ip, response: aiResponse });
-			return c.json({ error: aiResponse.error }, 500);
+			return c.json(MODEL_FAILED, 500);
 		}
 	}
 
@@ -151,22 +165,10 @@ export const askQuestionsHandler = async (c: Context<Env>) => {
 
 		Logger.info(pathname, { ip, model: aiService.modelToString(), usage: aiResponse.usage });
 
-		return c.json({
-			response: aiResponse.text,
-			credits_remaining: creditsRemaining,
-			model: input.debug ? aiService.modelToString() : undefined,
-			sql: input.debug ? sqlResult.sql : undefined,
-			queryResult: input.debug ? queryResult : undefined,
-			query_usage: input.debug ? sqlResult.usage : undefined,
-			response_usage: input.debug ? aiResponse.usage : undefined,
-		});
+		return c.json({ response: aiResponse.text, credits_remaining: creditsRemaining });
 	}
 
-	return c.json({
-		sqlResult: sqlResult,
-		queryResult: queryResult,
-		credits_remaining: creditsRemaining,
-	});
+	return c.json({ queryResult, credits_remaining: creditsRemaining });
 };
 
 const buildResponsePrompt = (queryResults: unknown) => `
