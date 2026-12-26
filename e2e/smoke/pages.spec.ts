@@ -25,7 +25,12 @@ const screenshot = async (page: Page, name: string, info: TestInfo) => {
 	});
 };
 
-test("home shows meta stats and finds a hero", async ({ page }, info) => {
+test("home shows meta stats and finds a hero", async ({ page, expectApiRoutes }, info) => {
+	expectApiRoutes(
+		"/v1/heroes?include=meta&limit=100",
+		"/v1/heroes?include=meta&limit=200&rank=glory",
+		"/v1/heroes/meta?name=all&rank=glory",
+	);
 	const heroes = fixture<Hero[]>("/v1/heroes", { limit: "100", include: "meta" });
 	const glory = fixture<Hero[]>("/v1/heroes", { limit: "200", include: "meta", rank: "glory" });
 
@@ -42,7 +47,8 @@ test("home shows meta stats and finds a hero", async ({ page }, info) => {
 	await screenshot(page, "home", info);
 });
 
-test("heroes lists every hero", async ({ page }, info) => {
+test("heroes lists every hero", async ({ page, expectApiRoutes }, info) => {
+	expectApiRoutes("/v1/heroes?include=meta&limit=200");
 	const heroes = fixture<Hero[]>("/v1/heroes", { limit: "200", include: "meta" });
 
 	await open(page, "/heroes");
@@ -51,13 +57,15 @@ test("heroes lists every hero", async ({ page }, info) => {
 	await screenshot(page, "heroes", info);
 });
 
-test("hero detail shows the hero", async ({ page }, info) => {
+test("hero detail shows the hero", async ({ page, expectApiRoutes }, info) => {
+	expectApiRoutes("/v1/heroes/edith/overall");
 	await open(page, "/heroes/edith");
 	await expect(page.getByRole("heading", { level: 1, name: exactly("Edith") })).toBeVisible();
 	await screenshot(page, "hero-edith", info);
 });
 
-test("lores lists stories and searches them", async ({ page }, info) => {
+test("lores lists stories and searches them", async ({ page, expectApiRoutes }, info) => {
+	expectApiRoutes("/v1/wikis");
 	const wikis = fixture<Wiki[]>("/v1/wikis");
 	const longest = [...wikis].sort((a, b) => b.metadata.wordCount - a.metadata.wordCount)[0];
 
@@ -75,7 +83,8 @@ test("lores lists stories and searches them", async ({ page }, info) => {
 	await expect(page.getByRole("heading", { level: 3, name: exactly("Edith") })).toBeVisible();
 });
 
-test("lore detail shows the backstory", async ({ page }, info) => {
+test("lore detail shows the backstory", async ({ page, expectApiRoutes }, info) => {
+	expectApiRoutes("/v1/heroes/assets/edith", "/v1/wikis/edith");
 	await open(page, "/lores/edith");
 	await expect(page.getByRole("heading", { level: 1, name: exactly("Edith") })).toBeVisible();
 	await expect(page.getByRole("heading", { name: "Backstory" })).toBeVisible();
@@ -83,7 +92,14 @@ test("lore detail shows the backstory", async ({ page }, info) => {
 	await screenshot(page, "lore-edith", info);
 });
 
-test("meta shows the current picks", async ({ page }, info) => {
+test("meta shows the current picks", async ({ page, expectApiRoutes }, info) => {
+	expectApiRoutes(
+		"/v1/community/posts?type=hot",
+		"/v1/heroes?filter.max_ban_rate=0.08&filter.max_pick_rate=0.05&filter.min_ban_rate=0.01&filter.min_win_rate=0.52&include=meta&limit=3&rank=glory&sort=-win_rate,pick_rate",
+		"/v1/heroes?include=meta&limit=3&rank=glory&sort=-ban_rate,-win_rate,-pick_rate",
+		"/v1/heroes/quadrant_data?rank=glory",
+		"/v1/heroes/stats_by_role?rank=glory",
+	);
 	const picks = fixture<Hero[]>("/v1/heroes", {
 		limit: "3",
 		sort: "-ban_rate,-win_rate,-pick_rate",
@@ -99,7 +115,8 @@ test("meta shows the current picks", async ({ page }, info) => {
 	await screenshot(page, "meta", info);
 });
 
-test("stats ranks heroes by ban rate", async ({ page }, info) => {
+test("stats ranks heroes by ban rate", async ({ page, expectApiRoutes }, info) => {
+	expectApiRoutes("/v1/heroes/table?rank=glory");
 	const rows = fixture<Hero[]>("/v1/heroes/table", { rank: "glory" });
 
 	await open(page, "/stats");
