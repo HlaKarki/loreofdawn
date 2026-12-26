@@ -154,19 +154,19 @@ heroesRouter.delete("/:name", requireSyncToken, async (c) => {
 			const heroName = hero.display_name.toLowerCase();
 
 			for (const rank of ranks) {
-				await cacheKvLayer.delete(`hero:${heroName}:${rank}`, c);
+				await cacheKvLayer.delete(buildCacheKey`hero:${heroName}:${rank}`, c);
 			}
 
-			await cacheKvLayer.delete(`hero:assets:${heroName}`, c);
+			await cacheKvLayer.delete(buildCacheKey`hero:assets:${heroName}`, c);
 		}
 
 		await cacheKvLayer.delete(HERO_LIST_KEY, c);
 	} else {
 		for (const rank of ranks) {
-			await cacheKvLayer.delete(`hero:${name}:${rank}`, c);
+			await cacheKvLayer.delete(buildCacheKey`hero:${name}:${rank}`, c);
 		}
 
-		await cacheKvLayer.delete(`hero:assets:${name}`, c);
+		await cacheKvLayer.delete(buildCacheKey`hero:assets:${name}`, c);
 	}
 
 	return c.json({ success: true, message: `Cache deleted for ${name}` });

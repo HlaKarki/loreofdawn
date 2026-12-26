@@ -61,11 +61,11 @@ wikisRouter.delete("/:name", requireSyncToken, async (c) => {
 
 		for (const hero of heroes) {
 			console.log(`deleting cache for ${hero.display_name}`);
-			const cacheKey = `wiki:${hero.display_name.toLowerCase()}`;
+			const cacheKey = buildCacheKey`wiki:${hero.display_name.toLowerCase()}`;
 			await cacheKvLayer.delete(cacheKey, c);
 		}
 	} else {
-		const cacheKey = `wiki:${name}`;
+		const cacheKey = buildCacheKey`wiki:${name}`;
 		await cacheKvLayer.delete(cacheKey, c);
 	}
 
