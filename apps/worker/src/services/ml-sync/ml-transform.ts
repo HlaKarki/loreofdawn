@@ -14,7 +14,7 @@ import type {
 
 export type HeroMap = Map<number, MlHeroList>;
 
-const toUrlName = (name: string) => name.trim().toLowerCase().replaceAll(" ", "_");
+export const toUrlName = (name: string) => name.trim().toLowerCase().replaceAll(" ", "_");
 
 function parseCooldownAndMana(s: string) {
 	const text = s.replace(/\s+/g, " ").trim();

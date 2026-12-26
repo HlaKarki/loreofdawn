@@ -1,8 +1,8 @@
 import { createDb } from "@/db";
 import { Bindings } from "@/types";
 import { wikisTable } from "@repo/database";
-import { ilike } from "drizzle-orm";
 import { HTTPException } from "hono/http-exception";
+import { matchesName } from "@/services/name-match";
 
 export class WikiService {
 	private db: ReturnType<typeof createDb>;
@@ -15,7 +15,7 @@ export class WikiService {
 		const [response] = await this.db
 			.select()
 			.from(wikisTable)
-			.where(ilike(wikisTable.hero, name))
+			.where(matchesName(wikisTable.urlName, name))
 			.limit(1);
 
 		if (!response) {

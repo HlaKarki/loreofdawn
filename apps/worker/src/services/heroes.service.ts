@@ -9,10 +9,11 @@ import {
 	StatsByRolesType,
 	MlMetaSummary,
 } from "@repo/database";
-import { and, eq, ilike, sql, desc, asc } from "drizzle-orm";
+import { and, eq, ilike, or, sql, desc, asc } from "drizzle-orm";
 import { HTTPException } from "hono/http-exception";
 import { PostgresJsDatabase } from "drizzle-orm/postgres-js";
 import { Bindings } from "@/types";
+import { containsText, matchesName } from "@/services/name-match";
 
 export class HeroService {
 	private db: PostgresJsDatabase;
@@ -89,7 +90,10 @@ export class HeroService {
 		const conditions = [];
 
 		if (name) {
-			conditions.push(ilike(heroProfileTable.name, `%${name}%`));
+			const pattern = containsText(name);
+			conditions.push(
+				or(ilike(heroProfileTable.name, pattern), ilike(heroProfileTable.url_name, pattern)),
+			);
 		}
 
 		if (roles && roles.length > 0) {
@@ -195,8 +199,6 @@ export class HeroService {
 	}
 
 	async getHeroProfile(name: string, rank: string) {
-		const normalizedName = name.trim().toLowerCase().replaceAll("_", " ");
-
 		const result = await this.db
 			.select()
 			.from(heroProfileTable)
@@ -215,7 +217,7 @@ export class HeroService {
 					ilike(heroGraphDataTable.rank, rank),
 				),
 			)
-			.where(ilike(heroProfileTable.name, normalizedName))
+			.where(matchesName(heroProfileTable.url_name, name))
 			.limit(1);
 
 		if (!result[0]) {
@@ -306,7 +308,7 @@ export class HeroService {
 				roles: heroProfileTable.roles,
 			})
 			.from(heroProfileTable)
-			.where(ilike(heroProfileTable.name, name))
+			.where(matchesName(heroProfileTable.url_name, name))
 			.limit(1);
 
 		if (!assets) {
@@ -344,7 +346,9 @@ export class HeroService {
 				return await this.db
 					.select()
 					.from(heroMetaDataTable)
-					.where(and(ilike(heroMetaDataTable.name, name), eq(heroMetaDataTable.rank, rank)));
+					.where(
+						and(matchesName(heroMetaDataTable.url_name, name), eq(heroMetaDataTable.rank, rank)),
+					);
 		}
 	}
 
