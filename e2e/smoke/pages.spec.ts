@@ -140,6 +140,22 @@ test("the sitemap lists every hero", async ({ request, expectApiRoutes }) => {
 	expect(urls).toHaveLength(heroes.length);
 });
 
+test("the manifest icons exist at their declared sizes", async ({ request, expectApiRoutes }) => {
+	expectApiRoutes();
+	const manifest = (await (await request.get("/manifest.webmanifest")).json()) as {
+		icons: { src: string; sizes: string }[];
+	};
+	expect(manifest.icons.length).toBeGreaterThan(0);
+
+	for (const icon of manifest.icons) {
+		const response = await request.get(icon.src);
+		expect.soft(response.status(), icon.src).toBe(200);
+		expect.soft(response.headers()["content-type"], icon.src).toBe("image/png");
+		const png = await response.body();
+		expect.soft(`${png.readUInt32BE(16)}x${png.readUInt32BE(20)}`, icon.src).toBe(icon.sizes);
+	}
+});
+
 test("hero detail shows every section", async ({ page, expectApiRoutes }, info) => {
 	expectApiRoutes("/v1/heroes/edith/overall");
 	const hero = fixture<HeroDetail>("/v1/heroes/edith/overall");
