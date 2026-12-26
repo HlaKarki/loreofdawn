@@ -2,6 +2,7 @@ import { createDb } from "@/db";
 import { Bindings } from "@/types";
 import { wikisTable } from "@repo/database";
 import { ilike } from "drizzle-orm";
+import { HTTPException } from "hono/http-exception";
 
 export class WikiService {
 	private db: ReturnType<typeof createDb>;
@@ -18,7 +19,7 @@ export class WikiService {
 			.limit(1);
 
 		if (!response) {
-			throw new Error("Hero not found");
+			throw new HTTPException(404, { message: "Hero not found" });
 		}
 
 		return {
