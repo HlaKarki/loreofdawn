@@ -330,6 +330,17 @@ test("meta shows every section", async ({ page, expectApiRoutes }, info) => {
 		await expect(page.getByText(`${role.heroCount} heroes in pool`).first()).toBeVisible();
 	}
 
+	const insights = await card(page, "Meta Insights").boundingBox();
+	const leader = await card(page, "Meta Leader").boundingBox();
+	if (!insights || !leader) throw new Error("the role insight cards have no box");
+	if (info.project.name === "desktop") {
+		expect(leader.x).toBeGreaterThanOrEqual(insights.x + insights.width);
+		expect(leader.y).toBe(insights.y);
+	} else {
+		expect(leader.y).toBeGreaterThanOrEqual(insights.y + insights.height);
+		expect(leader.x).toBe(insights.x);
+	}
+
 	await expect(page.getByRole("heading", { name: "Performance Matrix" })).toBeVisible();
 	await expect(page.locator(".recharts-scatter-symbol")).toHaveCount(points.length);
 	await screenshot(page, "meta", info);
