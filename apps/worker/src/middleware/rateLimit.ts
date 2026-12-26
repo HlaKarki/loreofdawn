@@ -78,10 +78,13 @@ export function tierBasedRateLimiter() {
 		}
 
 		if (result.status === 429) {
-			return c.json({
-				error: "Too Many Requests",
-				details: `You've exceeded the rate limit for your ${user.tier} tier. Please upgrade or wait before making more requests.`,
-			}, 429);
+			return c.json(
+				{
+					error: "Too Many Requests",
+					details: `You've exceeded the rate limit for your ${user.tier} tier. Please upgrade or wait before making more requests.`,
+				},
+				429,
+			);
 		}
 
 		await next();

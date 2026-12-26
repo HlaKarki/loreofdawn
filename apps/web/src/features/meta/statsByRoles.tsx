@@ -253,7 +253,10 @@ export const StatsByRoles = ({ data, lastUpdated, rank }: StatsByRolesProps) => 
 					const overlayGradient = makeOverlay(statusColor);
 
 					return (
-						<Card key={stat.role} className="relative overflow-hidden rounded-2xl border-border/60 bg-card/80">
+						<Card
+							key={stat.role}
+							className="relative overflow-hidden rounded-2xl border-border/60 bg-card/80"
+						>
 							<div
 								className="pointer-events-none absolute inset-0 opacity-50"
 								style={{ backgroundImage: overlayGradient }}

@@ -1,0 +1,738 @@
+[
+	{
+		"profile": {
+			"id": 111,
+			"name": "Edith",
+			"url_name": "edith",
+			"createdAt": 1710416512655,
+			"updatedAt": 1726805352355,
+			"images": {
+				"head": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/community/100_601469050705b388ede03c435ee5af41.png",
+				"head_big": "https://akmweb.youngjoygame.com/web/svnres/file/mlbb/homepage/100_0598a42d46dd271410f403b57eb02e2a.jpg",
+				"painting": "",
+				"smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_352f65059bc1180ae0fc066003d628e0.png",
+				"squarehead": "",
+				"squarehead_big": ""
+			},
+			"difficulty": "40",
+			"skills": [
+				{
+					"cd": 0,
+					"icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_2fea4f679f7fd59d6ee9062960fe8cb8.png",
+					"mana": 0,
+					"name": "Overload",
+					"tags": [],
+					"description": "After each skill cast, Edith and Phylax become Overloaded for 3s, during which all Basic Attacks will trigger chain lightning, dealing  (+0.2 Total Magic Power) (+ 3 (+0.2*Hero Level)% target's Max HP) extra Magic Damage to up to 4 enemies.\nChain lightning damage against minions is increased to 150%."
+				},
+				{
+					"cd": 8,
+					"icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_87a69f221b26b4ce2d0443e876ea8eba.png",
+					"mana": 0,
+					"name": "Earth Shatter",
+					"tags": [],
+					"description": "After a 0.75s delay, Edith controls Phylax to launch an earth-shattering blow in a designated direction, dealing 210 (+0.1 Max HP) Physical Damage to enemies hit (deals 120% damage to minions) and knocking them airborne for 0.8s.\nThis skill can only be interrupted by Suppression."
+				},
+				{
+					"cd": 10,
+					"icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_3f3bd7205e18b8af21c1e04ba5d8aafe.png",
+					"mana": 0,
+					"name": "Onward",
+					"tags": [],
+					"description": "Edith controls Phylax to charge in the target direction, dealing 90 (+0.03 Max HP) Physical Damage to enemies along the way.\n\nIf Phylax hits an enemy hero during the charge, it will stop immediately and throw them over its shoulder, dealing 108 (+0.05 Max HP) Physical Damage."
+				},
+				{
+					"cd": 40,
+					"icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_ef6910865a6be662572e4f8b43dc7a5a.png",
+					"mana": 0,
+					"name": "Primal Wrath",
+					"tags": [],
+					"description": "Passive: When inside Phylax, Edith accumulates Wrath by dealing skill damage to enemies and taking damage (calculated before damage reduction).\nActive: Edith ejects herself forward from Phylax, knocking back nearby enemies and taking flight for up to 8s (gaining 30 Movement Speed). During this time, she gains new skills and can perform ranged Basic Attacks, each dealing 130 (+0.25 Total Magic Power) Magic Damage. She also gains 350 (+0.05 Max HP) - 350 (+0.2 Max HP) extra shield, 50% - 150% extra Attack Speed, and 5% - 20% Hybrid Lifesteal based on accumulated Wrath, and converts each point of Extra Physical Defense and Extra Magic Defense into 3.5 Magic Power."
+				},
+				{
+					"cd": 0,
+					"icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_2fea4f679f7fd59d6ee9062960fe8cb8.png",
+					"mana": 0,
+					"name": "Overload",
+					"tags": [],
+					"description": "After each skill cast, Edith and Phylax become Overloaded for 3s, during which all Basic Attacks will trigger chain lightning, dealing  (+0.2 Total Magic Power) (+ 3 (+0.2*Hero Level)% target's Max HP) extra Magic Damage to up to 4 enemies.\nChain lightning damage against minions is increased to 150%."
+				},
+				{
+					"cd": 5,
+					"icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_0afd44b80c98596aaf29cafb3b3a8a1f.png",
+					"mana": 0,
+					"name": "Divine Retribution",
+					"tags": [],
+					"description": "Edith exacts Divine Retribution on a target area, dealing 170 (+0.4 Total Magic Power) Magic Damage to enemies hit and slowing them by 30%. She then continues to deal 68 (+0.16 Total Magic Power) Magic Damage to enemies in the area every 0.5s over the next 1.5s."
+				},
+				{
+					"cd": 10,
+					"icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_bc15a9e8821ea55e507269a984459154.png",
+					"mana": 0,
+					"name": "Lightning Bolt",
+					"tags": [],
+					"description": "Edith fires a Lightning Bolt in a designated direction, dealing 150 (+0.5 Total Magic Power) Magic Damage to the first enemy hero hit and immobilizing them for 0.8s."
+				},
+				{
+					"cd": 40,
+					"icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_ef6910865a6be662572e4f8b43dc7a5a.png",
+					"mana": 0,
+					"name": "Primal Wrath",
+					"tags": [],
+					"description": "Passive: When inside Phylax, Edith accumulates Wrath by dealing skill damage to enemies and taking damage (calculated before damage reduction).\nActive: Edith ejects herself forward from Phylax, knocking back nearby enemies and taking flight for up to 8s (gaining 30 Movement Speed). During this time, she gains new skills and can perform ranged Basic Attacks, each dealing 130 (+0.25 Total Magic Power) Magic Damage. She also gains 350 (+0.05 Max HP) - 350 (+0.2 Max HP) extra shield, 50% - 150% extra Attack Speed, and 5% - 20% Hybrid Lifesteal based on accumulated Wrath, and converts each point of Extra Physical Defense and Extra Magic Defense into 3.5 Magic Power."
+				}
+			],
+			"lanes": [
+				{
+					"icon": "https://akmweb.youngjoygame.com/web/gms/image/6a246099f7eb83a8856306d8b4c84fc2.svg",
+					"title": "Exp Lane"
+				}
+			],
+			"roles": [
+				{
+					"icon": "https://akmweb.youngjoygame.com/web/gms/image/60638c59536d9505c9c731af13f7fdfd.png",
+					"title": "tank"
+				},
+				{
+					"icon": "https://akmweb.youngjoygame.com/web/gms/image/025c69a764924f4bac526a2662f1a0b9.png",
+					"title": "Marksman"
+				}
+			],
+			"speciality": [
+				"Control",
+				"Burst"
+			],
+			"tagline": "A poor girl from a small fishing village, but in truth an ancient priestess of Primal Lightning with her memories sealed away.",
+			"tale": "",
+			"relation": {
+				"weak_against": [
+					{
+						"heroes": [
+							{
+								"id": 60,
+								"name": "Hanabi",
+								"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_8a9c1966feb34e85d7bdcc1ed01ffb5d.png"
+							},
+							{
+								"id": 89,
+								"name": "Wanwan",
+								"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_44bfa1dc44deb8d7620605faaa9ffae7.png"
+							}
+						],
+						"description": "Edith is countered by Marksmen that can negate CC like Hanabi and Wanwan, since she will have a hard time locking them down."
+					}
+				],
+				"strong_against": [
+					{
+						"heroes": [
+							{
+								"id": 16,
+								"name": "Zilong",
+								"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_9db57da4f0daef6d432676e4f19101ed.png"
+							},
+							{
+								"id": 108,
+								"name": "Aulus",
+								"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_1366d775809e52ee6526b5b58d93cdff.png"
+							}
+						],
+						"description": "Edith is strong against heroes that are not very agile and on the fragile side, such as Zilong and Aulus, because her skills deal enough burst damage to eliminate them after connecting with her 2nd Skill."
+					}
+				],
+				"compatible_with": [
+					{
+						"heroes": [
+							{
+								"id": 19,
+								"name": "Minotaur",
+								"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_3ecd2c0843df7ec85044dafff6bf4553.png"
+							},
+							{
+								"id": 93,
+								"name": "Atlas",
+								"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_d974ac796678180ff8724b88e192898b.png"
+							}
+						],
+						"description": "Edith works best with heroes like Minotaur and Atlas that can more reliably CC a target first, allowing her to follow up with her own CC."
+					}
+				]
+			},
+			"source_link": "https://play.mobilelegends.com/lore/hero/Edith"
+		},
+		"meta": {
+			"id": 111,
+			"name": "Edith",
+			"url_name": "edith",
+			"rank": "overall",
+			"pick_rate": 0.002559,
+			"ban_rate": 0.001473,
+			"win_rate": 0.535179,
+			"updatedAt": 1798236667576
+		},
+		"matchups": {
+			"id": 111,
+			"name": "Edith",
+			"url_name": "edith",
+			"rank": "overall",
+			"most_compatible": [
+				{
+					"id": 34,
+					"name": "Estes",
+					"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_ff4de3b0aabd1d2f6e184db1c831f6a9.png",
+					"index": 1,
+					"win_rate": 0.517964,
+					"pick_rate": 0.006116,
+					"min_win_rate6": 1,
+					"min_win_rate20": 0.458757,
+					"min_win_rate6_8": 0.552294,
+					"min_win_rate8_10": 0.681725,
+					"increase_win_rate": 0.018206,
+					"min_win_rate10_12": 0.659134,
+					"min_win_rate12_14": 0.599115,
+					"min_win_rate14_16": 0.55861,
+					"min_win_rate16_18": 0.520095,
+					"min_win_rate18_20": 0.508658
+				},
+				{
+					"id": 24,
+					"name": "Natalia",
+					"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_fbb5065b6ff174d1a20ccf5b7f523514.png",
+					"index": 2,
+					"win_rate": 0.505849,
+					"pick_rate": 0.003236,
+					"min_win_rate6": 0,
+					"min_win_rate20": 0.57898,
+					"min_win_rate6_8": 0.458333,
+					"min_win_rate8_10": 0.485876,
+					"increase_win_rate": 0.016636,
+					"min_win_rate10_12": 0.512081,
+					"min_win_rate12_14": 0.544506,
+					"min_win_rate14_16": 0.568462,
+					"min_win_rate16_18": 0.568761,
+					"min_win_rate18_20": 0.580845
+				},
+				{
+					"id": 51,
+					"name": "Helcurt",
+					"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_6abf0c552b59b8ca4cbc1af3662ef176.png",
+					"index": 3,
+					"win_rate": 0.466495,
+					"pick_rate": 0.006559,
+					"min_win_rate6": 1,
+					"min_win_rate20": 0.518562,
+					"min_win_rate6_8": 0.52349,
+					"min_win_rate8_10": 0.499581,
+					"increase_win_rate": 0.015115,
+					"min_win_rate10_12": 0.521256,
+					"min_win_rate12_14": 0.521236,
+					"min_win_rate14_16": 0.517191,
+					"min_win_rate16_18": 0.518507,
+					"min_win_rate18_20": 0.516407
+				},
+				{
+					"id": 3,
+					"name": "Saber",
+					"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_6bbfac806f29d29f17fea9e98d2d2fee.png",
+					"index": 4,
+					"win_rate": 0.500399,
+					"pick_rate": 0.01227,
+					"min_win_rate6": 0.714286,
+					"min_win_rate20": 0.507988,
+					"min_win_rate6_8": 0.545802,
+					"min_win_rate8_10": 0.627405,
+					"increase_win_rate": 0.013861,
+					"min_win_rate10_12": 0.614607,
+					"min_win_rate12_14": 0.572155,
+					"min_win_rate14_16": 0.553355,
+					"min_win_rate16_18": 0.52565,
+					"min_win_rate18_20": 0.522983
+				},
+				{
+					"id": 20,
+					"name": "Lolita",
+					"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_474cea36a4bfdc7bf7d94530853a99b2.png",
+					"index": 5,
+					"win_rate": 0.557191,
+					"pick_rate": 0.000707,
+					"min_win_rate6": 0,
+					"min_win_rate20": 0.558559,
+					"min_win_rate6_8": 0.409091,
+					"min_win_rate8_10": 0.611429,
+					"increase_win_rate": 0.012723,
+					"min_win_rate10_12": 0.647104,
+					"min_win_rate12_14": 0.632872,
+					"min_win_rate14_16": 0.60804,
+					"min_win_rate16_18": 0.597211,
+					"min_win_rate18_20": 0.579882
+				}
+			],
+			"least_compatible": [
+				{
+					"id": 106,
+					"name": "Phoveus",
+					"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_af21c0dd8b5308c27974bff900803a9a.png",
+					"index": 1,
+					"win_rate": 0.505273,
+					"pick_rate": 0.003295,
+					"min_win_rate6": 0,
+					"min_win_rate20": 0.488701,
+					"min_win_rate6_8": 0.277778,
+					"min_win_rate8_10": 0.255814,
+					"increase_win_rate": -0.057575,
+					"min_win_rate10_12": 0.471761,
+					"min_win_rate12_14": 0.472832,
+					"min_win_rate14_16": 0.526535,
+					"min_win_rate16_18": 0.480583,
+					"min_win_rate18_20": 0.49569
+				},
+				{
+					"id": 59,
+					"name": "Uranus",
+					"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_2e15a0a506aaecd9b3de40a8cc9f7ec7.png",
+					"index": 2,
+					"win_rate": 0.514479,
+					"pick_rate": 0.004139,
+					"min_win_rate6": 0,
+					"min_win_rate20": 0.471127,
+					"min_win_rate6_8": 0.438596,
+					"min_win_rate8_10": 0.445122,
+					"increase_win_rate": -0.055108,
+					"min_win_rate10_12": 0.537285,
+					"min_win_rate12_14": 0.497344,
+					"min_win_rate14_16": 0.505501,
+					"min_win_rate16_18": 0.497696,
+					"min_win_rate18_20": 0.46934
+				},
+				{
+					"id": 82,
+					"name": "Terizla",
+					"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_c4bb270c28c7be663f57e993b0d6d3d8.png",
+					"index": 3,
+					"win_rate": 0.511678,
+					"pick_rate": 0.003649,
+					"min_win_rate6": 0,
+					"min_win_rate20": 0.432658,
+					"min_win_rate6_8": 0.351351,
+					"min_win_rate8_10": 0.543689,
+					"increase_win_rate": -0.048687,
+					"min_win_rate10_12": 0.508746,
+					"min_win_rate12_14": 0.536609,
+					"min_win_rate14_16": 0.50165,
+					"min_win_rate16_18": 0.523447,
+					"min_win_rate18_20": 0.487267
+				},
+				{
+					"id": 131,
+					"name": "Sora",
+					"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_8143d7bbd4318d7c699908e808de885e.png",
+					"index": 4,
+					"win_rate": 0.500485,
+					"pick_rate": 0.007571,
+					"min_win_rate6": 0.5,
+					"min_win_rate20": 0.464586,
+					"min_win_rate6_8": 0.454545,
+					"min_win_rate8_10": 0.489796,
+					"increase_win_rate": -0.046998,
+					"min_win_rate10_12": 0.53495,
+					"min_win_rate12_14": 0.508642,
+					"min_win_rate14_16": 0.486188,
+					"min_win_rate16_18": 0.485525,
+					"min_win_rate18_20": 0.461415
+				},
+				{
+					"id": 81,
+					"name": "Esmeralda",
+					"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_4661a64a2c6b724e7b67032fcbface27.png",
+					"index": 5,
+					"win_rate": 0.485017,
+					"pick_rate": 0.008415,
+					"min_win_rate6": 0,
+					"min_win_rate20": 0.477328,
+					"min_win_rate6_8": 0.529915,
+					"min_win_rate8_10": 0.407595,
+					"increase_win_rate": -0.045325,
+					"min_win_rate10_12": 0.486294,
+					"min_win_rate12_14": 0.482477,
+					"min_win_rate14_16": 0.473808,
+					"min_win_rate16_18": 0.474471,
+					"min_win_rate18_20": 0.471292
+				}
+			],
+			"best_counter": [
+				{
+					"id": 20,
+					"name": "Lolita",
+					"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_474cea36a4bfdc7bf7d94530853a99b2.png",
+					"index": 1,
+					"win_rate": 0.557191,
+					"pick_rate": 0.000707,
+					"min_win_rate6": 0,
+					"min_win_rate20": 0.454545,
+					"min_win_rate6_8": 0.479592,
+					"min_win_rate8_10": 0.416058,
+					"increase_win_rate": -0.061809,
+					"min_win_rate10_12": 0.415377,
+					"min_win_rate12_14": 0.415397,
+					"min_win_rate14_16": 0.410475,
+					"min_win_rate16_18": 0.403018,
+					"min_win_rate18_20": 0.411677
+				},
+				{
+					"id": 105,
+					"name": "Beatrix",
+					"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_4687eca874feec9017b448a0b9110d65.png",
+					"index": 2,
+					"win_rate": 0.504716,
+					"pick_rate": 0.006416,
+					"min_win_rate6": 0.25,
+					"min_win_rate20": 0.492536,
+					"min_win_rate6_8": 0.380822,
+					"min_win_rate8_10": 0.459347,
+					"increase_win_rate": -0.029381,
+					"min_win_rate10_12": 0.506232,
+					"min_win_rate12_14": 0.509558,
+					"min_win_rate14_16": 0.517921,
+					"min_win_rate16_18": 0.495391,
+					"min_win_rate18_20": 0.496284
+				},
+				{
+					"id": 83,
+					"name": "X.Borg",
+					"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_efe9c7ed8d8f84f1bb0f88a3e08de5fc.png",
+					"index": 3,
+					"win_rate": 0.504332,
+					"pick_rate": 0.005064,
+					"min_win_rate6": 0.25,
+					"min_win_rate20": 0.511542,
+					"min_win_rate6_8": 0.478114,
+					"min_win_rate8_10": 0.439203,
+					"increase_win_rate": -0.022908,
+					"min_win_rate10_12": 0.497491,
+					"min_win_rate12_14": 0.504235,
+					"min_win_rate14_16": 0.519104,
+					"min_win_rate16_18": 0.514543,
+					"min_win_rate18_20": 0.513841
+				},
+				{
+					"id": 27,
+					"name": "Sun",
+					"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_117b5cdcc13232157075ce7b7f6177e9.png",
+					"index": 4,
+					"win_rate": 0.519132,
+					"pick_rate": 0.016158,
+					"min_win_rate6": 0.1,
+					"min_win_rate20": 0.448826,
+					"min_win_rate6_8": 0.507446,
+					"min_win_rate8_10": 0.529953,
+					"increase_win_rate": -0.019184,
+					"min_win_rate10_12": 0.560333,
+					"min_win_rate12_14": 0.527317,
+					"min_win_rate14_16": 0.508719,
+					"min_win_rate16_18": 0.458875,
+					"min_win_rate18_20": 0.453229
+				},
+				{
+					"id": 23,
+					"name": "Gord",
+					"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_9513f5e10ec33f76747732eaf2082259.png",
+					"index": 5,
+					"win_rate": 0.518669,
+					"pick_rate": 0.005006,
+					"min_win_rate6": 1,
+					"min_win_rate20": 0.487564,
+					"min_win_rate6_8": 0.505618,
+					"min_win_rate8_10": 0.500485,
+					"increase_win_rate": -0.018252,
+					"min_win_rate10_12": 0.51511,
+					"min_win_rate12_14": 0.501452,
+					"min_win_rate14_16": 0.500963,
+					"min_win_rate16_18": 0.498819,
+					"min_win_rate18_20": 0.499068
+				}
+			],
+			"worst_counter": [
+				{
+					"id": 90,
+					"name": "Silvanna",
+					"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_5e7b297af7c6e32a420b897aa4998071.png",
+					"index": 1,
+					"win_rate": 0.521684,
+					"pick_rate": 0.00875,
+					"min_win_rate6": 1,
+					"min_win_rate20": 0.505284,
+					"min_win_rate6_8": 0.549407,
+					"min_win_rate8_10": 0.606974,
+					"increase_win_rate": 0.036554,
+					"min_win_rate10_12": 0.608941,
+					"min_win_rate12_14": 0.571489,
+					"min_win_rate14_16": 0.550497,
+					"min_win_rate16_18": 0.539746,
+					"min_win_rate18_20": 0.529723
+				},
+				{
+					"id": 73,
+					"name": "Harith",
+					"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_d228a823b477fdf6c458c829c2e62bcf.png",
+					"index": 2,
+					"win_rate": 0.496819,
+					"pick_rate": 0.001476,
+					"min_win_rate6": 0,
+					"min_win_rate20": 0.550252,
+					"min_win_rate6_8": 0.336842,
+					"min_win_rate8_10": 0.523121,
+					"increase_win_rate": 0.035143,
+					"min_win_rate10_12": 0.557899,
+					"min_win_rate12_14": 0.585458,
+					"min_win_rate14_16": 0.609398,
+					"min_win_rate16_18": 0.57662,
+					"min_win_rate18_20": 0.565674
+				},
+				{
+					"id": 4,
+					"name": "Alice",
+					"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_18300163a5a912a84adb52b8d59b4618.png",
+					"index": 3,
+					"win_rate": 0.506792,
+					"pick_rate": 0.007706,
+					"min_win_rate6": 0.333333,
+					"min_win_rate20": 0.517838,
+					"min_win_rate6_8": 0.575368,
+					"min_win_rate8_10": 0.654006,
+					"increase_win_rate": 0.032789,
+					"min_win_rate10_12": 0.633398,
+					"min_win_rate12_14": 0.589705,
+					"min_win_rate14_16": 0.551539,
+					"min_win_rate16_18": 0.531957,
+					"min_win_rate18_20": 0.51407
+				},
+				{
+					"id": 76,
+					"name": "Faramis",
+					"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_04e575d648d7f7ac1174f4369595c3a2.png",
+					"index": 4,
+					"win_rate": 0.499812,
+					"pick_rate": 0.000698,
+					"min_win_rate6": 1,
+					"min_win_rate20": 0.499548,
+					"min_win_rate6_8": 0.589041,
+					"min_win_rate8_10": 0.607735,
+					"increase_win_rate": 0.026825,
+					"min_win_rate10_12": 0.61753,
+					"min_win_rate12_14": 0.571521,
+					"min_win_rate14_16": 0.578116,
+					"min_win_rate16_18": 0.545113,
+					"min_win_rate18_20": 0.535849
+				},
+				{
+					"id": 65,
+					"name": "Claude",
+					"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_e1097b9d3e1d5e9f14600d32e8b18acd.png",
+					"index": 5,
+					"win_rate": 0.490715,
+					"pick_rate": 0.00678,
+					"min_win_rate6": 0.333333,
+					"min_win_rate20": 0.525523,
+					"min_win_rate6_8": 0.553191,
+					"min_win_rate8_10": 0.645819,
+					"increase_win_rate": 0.023497,
+					"min_win_rate10_12": 0.644543,
+					"min_win_rate12_14": 0.581326,
+					"min_win_rate14_16": 0.566749,
+					"min_win_rate16_18": 0.53413,
+					"min_win_rate18_20": 0.544925
+				}
+			],
+			"updatedAt": 1798229468509
+		},
+		"graph": {
+			"id": 111,
+			"name": "Edith",
+			"url_name": "edith",
+			"rank": "overall",
+			"trend_start": "2026-11-25",
+			"trend_end": "2026-12-24",
+			"points": [
+				{
+					"date": "2026-11-25",
+					"ban_rate": 0.001298,
+					"win_rate": 0.532313,
+					"pick_rate": 0.00252
+				},
+				{
+					"date": "2026-11-26",
+					"ban_rate": 0.001304,
+					"win_rate": 0.532382,
+					"pick_rate": 0.002518
+				},
+				{
+					"date": "2026-11-27",
+					"ban_rate": 0.001317,
+					"win_rate": 0.532388,
+					"pick_rate": 0.002517
+				},
+				{
+					"date": "2026-11-28",
+					"ban_rate": 0.001317,
+					"win_rate": 0.532447,
+					"pick_rate": 0.002516
+				},
+				{
+					"date": "2026-11-29",
+					"ban_rate": 0.001323,
+					"win_rate": 0.532592,
+					"pick_rate": 0.002514
+				},
+				{
+					"date": "2026-11-30",
+					"ban_rate": 0.001331,
+					"win_rate": 0.532698,
+					"pick_rate": 0.002513
+				},
+				{
+					"date": "2026-12-01",
+					"ban_rate": 0.001341,
+					"win_rate": 0.5328,
+					"pick_rate": 0.002511
+				},
+				{
+					"date": "2026-12-02",
+					"ban_rate": 0.00135,
+					"win_rate": 0.532951,
+					"pick_rate": 0.002511
+				},
+				{
+					"date": "2026-12-03",
+					"ban_rate": 0.00136,
+					"win_rate": 0.533145,
+					"pick_rate": 0.002511
+				},
+				{
+					"date": "2026-12-04",
+					"ban_rate": 0.001371,
+					"win_rate": 0.533349,
+					"pick_rate": 0.002513
+				},
+				{
+					"date": "2026-12-05",
+					"ban_rate": 0.001383,
+					"win_rate": 0.533508,
+					"pick_rate": 0.002518
+				},
+				{
+					"date": "2026-12-06",
+					"ban_rate": 0.001395,
+					"win_rate": 0.53376,
+					"pick_rate": 0.002522
+				},
+				{
+					"date": "2026-12-07",
+					"ban_rate": 0.001408,
+					"win_rate": 0.533928,
+					"pick_rate": 0.002526
+				},
+				{
+					"date": "2026-12-08",
+					"ban_rate": 0.001423,
+					"win_rate": 0.534132,
+					"pick_rate": 0.002533
+				},
+				{
+					"date": "2026-12-09",
+					"ban_rate": 0.00144,
+					"win_rate": 0.534491,
+					"pick_rate": 0.002539
+				},
+				{
+					"date": "2026-12-10",
+					"ban_rate": 0.001458,
+					"win_rate": 0.534868,
+					"pick_rate": 0.002549
+				},
+				{
+					"date": "2026-12-11",
+					"ban_rate": 0.001478,
+					"win_rate": 0.535155,
+					"pick_rate": 0.00256
+				},
+				{
+					"date": "2026-12-12",
+					"ban_rate": 0.001502,
+					"win_rate": 0.535508,
+					"pick_rate": 0.002572
+				},
+				{
+					"date": "2026-12-13",
+					"ban_rate": 0.001527,
+					"win_rate": 0.535922,
+					"pick_rate": 0.002584
+				},
+				{
+					"date": "2026-12-14",
+					"ban_rate": 0.001555,
+					"win_rate": 0.536425,
+					"pick_rate": 0.002597
+				},
+				{
+					"date": "2026-12-15",
+					"ban_rate": 0.001586,
+					"win_rate": 0.536818,
+					"pick_rate": 0.002615
+				},
+				{
+					"date": "2026-12-16",
+					"ban_rate": 0.001617,
+					"win_rate": 0.537293,
+					"pick_rate": 0.002633
+				},
+				{
+					"date": "2026-12-17",
+					"ban_rate": 0.001581,
+					"win_rate": 0.537201,
+					"pick_rate": 0.002642
+				},
+				{
+					"date": "2026-12-18",
+					"ban_rate": 0.001581,
+					"win_rate": 0.536904,
+					"pick_rate": 0.002636
+				},
+				{
+					"date": "2026-12-19",
+					"ban_rate": 0.00155,
+					"win_rate": 0.536312,
+					"pick_rate": 0.002629
+				},
+				{
+					"date": "2026-12-20",
+					"ban_rate": 0.001525,
+					"win_rate": 0.535829,
+					"pick_rate": 0.002616
+				},
+				{
+					"date": "2026-12-21",
+					"ban_rate": 0.001501,
+					"win_rate": 0.535035,
+					"pick_rate": 0.0026
+				},
+				{
+					"date": "2026-12-22",
+					"ban_rate": 0.001483,
+					"win_rate": 0.534872,
+					"pick_rate": 0.002586
+				},
+				{
+					"date": "2026-12-23",
+					"ban_rate": 0.001471,
+					"win_rate": 0.53467,
+					"pick_rate": 0.002575
+				},
+				{
+					"date": "2026-12-24",
+					"ban_rate": 0.001473,
+					"win_rate": 0.535179,
+					"pick_rate": 0.002559
+				}
+			],
+			"updatedAt": 1798225867739
+		}
+	}
+]

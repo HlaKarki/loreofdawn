@@ -42,7 +42,6 @@ const formatPercent = (value?: number, digits = 1) =>
 const resolveImageSrc = (...sources: (string | undefined | null)[]) =>
 	sources.find((s) => s && s.trim() !== "") || null;
 
-
 export function QuickStats() {
 	const [rank, setRank] = useState<Rank>("glory");
 	const [heroes, setHeroes] = useState<ConsolidatedHeroOptional[]>([]);

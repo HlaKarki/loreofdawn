@@ -1,5 +1,5 @@
 import { bigint, doublePrecision, integer, jsonb, pgTable, text, uuid } from "drizzle-orm/pg-core";
-import { WikiMetadata, type AiMarkdownResponse } from "../types/wiki.types";
+import type { WikiMetadata, AiMarkdownResponse } from "../types/wiki.types";
 import { readonlySelectPolicy } from "./policies";
 
 export const wikisTable = pgTable(

@@ -1,0 +1,26 @@
+{
+	"images": {
+		"head": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/community/100_2c58c685825527c0643de5e0af8e0c2a.png",
+		"head_big": "https://akmweb.youngjoygame.com/web/svnres/file/mlbb/homepage/100_42a497ad29f61bdc1cea4bc6a9e1e163.jpg",
+		"painting": "",
+		"smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_3fe7fdb5f2aedef505f3728c28572e2e.png",
+		"squarehead": "",
+		"squarehead_big": ""
+	},
+	"lanes": [
+		{
+			"icon": "https://akmweb.youngjoygame.com/web/gms/image/de611167c7310681135f0b4198137bfa.svg",
+			"title": "Jungle"
+		}
+	],
+	"roles": [
+		{
+			"icon": "https://akmweb.youngjoygame.com/web/gms/image/d0b8b65a47fc43dc7bb2bac447072fd2.png",
+			"title": "assassin"
+		},
+		{
+			"icon": "https://akmweb.youngjoygame.com/web/gms/image/025c69a764924f4bac526a2662f1a0b9.png",
+			"title": "Marksman"
+		}
+	]
+}

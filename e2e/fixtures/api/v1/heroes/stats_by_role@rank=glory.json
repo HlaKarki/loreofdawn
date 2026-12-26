@@ -1,0 +1,52 @@
+{
+	"data": [
+		{
+			"rank": "glory",
+			"role": "mage",
+			"averageWinRate": 0.486700849099593,
+			"averageBanRate": 0.0222196362147136,
+			"averagePickRate": 0.00706839393894894,
+			"heroCount": "33"
+		},
+		{
+			"rank": "glory",
+			"role": "support",
+			"averageWinRate": 0.517712863286336,
+			"averageBanRate": 0.275513661070727,
+			"averagePickRate": 0.0090524668378445,
+			"heroCount": "15"
+		},
+		{
+			"rank": "glory",
+			"role": "assassin",
+			"averageWinRate": 0.488587309574259,
+			"averageBanRate": 0.0479745512149811,
+			"averagePickRate": 0.00849503443319479,
+			"heroCount": "29"
+		},
+		{
+			"rank": "glory",
+			"role": "tank",
+			"averageWinRate": 0.48791983962059,
+			"averageBanRate": 0.0622157191473525,
+			"averagePickRate": 0.00605215998832136,
+			"heroCount": "25"
+		},
+		{
+			"rank": "glory",
+			"role": "fighter",
+			"averageWinRate": 0.474284862930124,
+			"averageBanRate": 0.0462946139291903,
+			"averagePickRate": 0.0063822726885767,
+			"heroCount": "44"
+		},
+		{
+			"rank": "glory",
+			"role": "Marksman",
+			"averageWinRate": 0.481319520784461,
+			"averageBanRate": 0.0291890004199282,
+			"averagePickRate": 0.00901539137829905,
+			"heroCount": "23"
+		}
+	]
+}

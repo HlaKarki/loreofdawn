@@ -1,0 +1,12 @@
+{
+	"name": "loreofdawn-site-e2e",
+	"main": "../../apps/web/src/server.ts",
+	"compatibility_date": "2026-09-01",
+	"compatibility_flags": ["nodejs_compat"],
+	// A stray `wrangler deploy` after a smoke run must not publish a reachable Worker.
+	"workers_dev": false,
+	"preview_urls": false,
+	"vars": {
+		"CLERK_SECRET_KEY": "sk_live_e2e-fake",
+	},
+}

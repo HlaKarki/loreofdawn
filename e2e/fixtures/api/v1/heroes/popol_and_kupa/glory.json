@@ -1,0 +1,767 @@
+{
+	"profile": {
+		"id": 94,
+		"name": "Popol and Kupa",
+		"url_name": "popol_and_kupa",
+		"createdAt": 1710416512415,
+		"updatedAt": 1794377219620,
+		"images": {
+			"head": "https://akmweb.youngjoygame.com/web/gms/image/01e474e3cd7782dd32b303a10813fcfd.jpg",
+			"head_big": "https://akmweb.youngjoygame.com/web/gms/image/8f22c54eae8e1692e3fbd1996f4150fb.jpg",
+			"painting": "",
+			"smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_5f5c808673e8ed117a5c5325dcc32537.png",
+			"squarehead": "",
+			"squarehead_big": ""
+		},
+		"difficulty": "50",
+		"skills": [
+			{
+				"cd": 0,
+				"icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_3315a96589d194eec3fa2714715dbdfb.png",
+				"mana": 0,
+				"name": "We Are Friends",
+				"tags": [],
+				"description": "Kupa recovers 10% Max HP per second after not taking damage for 5s. When he's downed, Popol can Pray for 3s to bring him right back. Cooldown: 30s.\n\nKupa has 3500 (+350*Hero Level) Max HP and inherits 100% of Popol's other attributes and equipment effects.\nKupa deals 70 extra True Damage to creeps."
+			},
+			{
+				"cd": 7,
+				"icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_5e061dac50a6a3c47538d8fe18bdb946.png",
+				"mana": 50,
+				"name": "Bite 'em, Kupa!",
+				"tags": [],
+				"description": "Popol throws a spear at the target, signaling Kupa to attack and dealing 150 (+0.7 Total Physical Attack) Physical Damage. Kupa then bites the target, dealing 100 (+0.4 Total Physical Attack) Physical Damage and slowing them by 99% for 0.75s.\nWhile marked by the spear, whenever Popol or Kupa hits the target with a Basic Attack, both gain 3% Movement Speed for 4s (up to 3 stacks).\nAlpha Wolf Form: Kupa strikes fiercely, dealing 120 (+1.4 Total Physical Attack) Physical Damage to the target and nearby enemies and knocking them airborne for 0.5s."
+			},
+			{
+				"cd": 10,
+				"icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_b95c4c6d140d39665a43805a62f5da61.png",
+				"mana": 50,
+				"name": "Kupa, Help!",
+				"tags": [],
+				"description": "Popol calls Kupa back, removes any slow effects on himself, and gains a 350 (+2.0 Extra Physical Attack) shield. He can then ride Kupa for 1.5s, gaining 250 Movement Speed while mounted. Kupa also continuously recovers 20% of its Max HP.\nPopol can use a Basic Attack to end the Mounted state early. After returning, Kupa follows Popol until Popol attacks an enemy.\nAlpha Wolf Form: Shield effect increases to 125%, and Kupa recovers full HP while Mounted."
+			},
+			{
+				"cd": 1,
+				"icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_7db33104991653d4a6263db544dedc53.png",
+				"mana": 50,
+				"name": "Popol's Surprise",
+				"tags": [],
+				"description": "Popol sets a trap. After a short delay, it immobilizes the enemy stepping on it for 1s. It then explodes to create a frost zone for 4s, which continuously slows enemies within by 20%.\n\nPopol gains a trap charge every 22s (up to 3 charges). Up to 4 traps can exist at the same time, each lasting up to 60s."
+			},
+			{
+				"cd": 38,
+				"icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_18221b4e0906a111bfba53c143a9b624.png",
+				"mana": 100,
+				"name": "We Are Angry!",
+				"tags": [],
+				"description": "Popol and Kupa enter the Enraged state for 9s.\nDuring this time, Kupa turns into Alpha Wolf Form, immediately recovering full HP and gaining 1500 extra Max HP, while enhancing its other skills."
+			},
+			{
+				"cd": 0,
+				"icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_3315a96589d194eec3fa2714715dbdfb.png",
+				"mana": 0,
+				"name": "We Are Friends",
+				"tags": [],
+				"description": "Kupa recovers 10% Max HP per second after not taking damage for 5s. When he's downed, Popol can Pray for 3s to bring him right back. Cooldown: 30s.\n\nKupa has 3500 (+350*Hero Level) Max HP and inherits 100% of Popol's other attributes and equipment effects.\nKupa deals 70 extra True Damage to creeps."
+			},
+			{
+				"cd": 7,
+				"icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_ca94a1f265c0647d6006fad24b2d60d1.png",
+				"mana": 50,
+				"name": "Bite 'em, Kupa!",
+				"tags": [],
+				"description": "Popol throws a spear at the target, signaling Kupa to attack and dealing 150 (+0.7 Total Physical Attack) Physical Damage. Kupa then bites the target, dealing 100 (+0.4 Total Physical Attack) Physical Damage and slowing them by 99% for 0.75s.\nWhile marked by the spear, whenever Popol or Kupa hits the target with a Basic Attack, both gain 3% Movement Speed for 4s (up to 3 stacks).\nAlpha Wolf Form: Kupa strikes fiercely, dealing 120 (+1.4 Total Physical Attack) Physical Damage to the target and nearby enemies and knocking them airborne for 0.5s."
+			},
+			{
+				"cd": 10,
+				"icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_ce9a13fd6691b1eb1fe4a14eca1a615a.png",
+				"mana": 50,
+				"name": "Kupa, Help!",
+				"tags": [],
+				"description": "Popol calls Kupa back, removes any slow effects on himself, and gains a 350 (+2.0 Extra Physical Attack) shield. He can then ride Kupa for 1.5s, gaining 250 Movement Speed while mounted. Kupa also continuously recovers 20% of its Max HP.\nPopol can use a Basic Attack to end the Mounted state early. After returning, Kupa follows Popol until Popol attacks an enemy.\nAlpha Wolf Form: Shield effect increases to 125%, and Kupa recovers full HP while Mounted."
+			},
+			{
+				"cd": 1,
+				"icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_7db33104991653d4a6263db544dedc53.png",
+				"mana": 50,
+				"name": "Popol's Surprise",
+				"tags": [],
+				"description": "Popol sets a trap. After a short delay, it immobilizes the enemy stepping on it for 1s. It then explodes to create a frost zone for 4s, which continuously slows enemies within by 20%.\n\nPopol gains a trap charge every 22s (up to 3 charges). Up to 4 traps can exist at the same time, each lasting up to 60s."
+			},
+			{
+				"cd": 38,
+				"icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_18221b4e0906a111bfba53c143a9b624.png",
+				"mana": 100,
+				"name": "We Are Angry!",
+				"tags": [],
+				"description": "Popol and Kupa enter the Enraged state for 9s.\nDuring this time, Kupa turns into Alpha Wolf Form, immediately recovering full HP and gaining 1500 extra Max HP, while enhancing its other skills."
+			}
+		],
+		"lanes": [
+			{
+				"icon": "https://akmweb.youngjoygame.com/web/gms/image/de611167c7310681135f0b4198137bfa.svg",
+				"title": "Jungle"
+			},
+			{
+				"icon": "https://akmweb.youngjoygame.com/web/gms/image/91f817c656908a83c2e24eecb3b70986.svg",
+				"title": "Gold Lane"
+			}
+		],
+		"roles": [
+			{
+				"icon": "https://akmweb.youngjoygame.com/web/gms/image/025c69a764924f4bac526a2662f1a0b9.png",
+				"title": "Marksman"
+			}
+		],
+		"speciality": [
+			"Control",
+			"Burst"
+		],
+		"tagline": "The bravest young hunter and the fiercest Frost Wolf King were once mortal enemies. Now they roam the snowy plains as inseparable hunting partners.",
+		"tale": "",
+		"relation": {
+			"weak_against": [
+				{
+					"heroes": [
+						{
+							"id": 56,
+							"name": "Gusion",
+							"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_c6cd232de60da5372a7101a203e56554.png"
+						},
+						{
+							"id": 8,
+							"name": "Karina",
+							"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_f49394186dc0e55d545da8377be83280.png"
+						},
+						{
+							"id": 133,
+							"name": "Hirara",
+							"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_71224844b111f09367df00e4f9b97753.png"
+						}
+					],
+					"description": "But against bursty Assassins like Gusion, Karina, or Hirara, Popol and Kupa need to tread carefully. One misstep and they'll close in, putting an end to your hunt."
+				}
+			],
+			"strong_against": [
+				{
+					"heroes": [
+						{
+							"id": 100,
+							"name": "Brody",
+							"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_cbb309b63cdf838fce79bd9cb95d4ed7.png"
+						},
+						{
+							"id": 23,
+							"name": "Gord",
+							"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_9513f5e10ec33f76747732eaf2082259.png"
+						},
+						{
+							"id": 101,
+							"name": "Yve",
+							"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_d9b0a1d92b1c4b3643d6332fd66aa8e6.png"
+						}
+					],
+					"description": "Squishies with low mobility like Brody, Gord, and Yve are Popol and Kupa's favorite prey. Combo their Skill 1 and Skill 3 for an inescapable CC chain."
+				}
+			],
+			"compatible_with": [
+				{
+					"heroes": [
+						{
+							"id": 132,
+							"name": "Marcel",
+							"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_df7603c292198bf4aa7b551d401ea5c1.png"
+						},
+						{
+							"id": 6,
+							"name": "Tigreal",
+							"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_8b30576754be1a4f8bebd09df8d6bec7.png"
+						},
+						{
+							"id": 93,
+							"name": "Atlas",
+							"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_d974ac796678180ff8724b88e192898b.png"
+						}
+					],
+					"description": "Strong initiators like Marcel, Tigreal, and Atlas make ideal hunting companions. They can easily follow up on Popol's CC, diving the enemy formation to focus the main prey."
+				}
+			]
+		},
+		"source_link": "https://play.mobilelegends.com/lore/hero/Popol-and-Kupa"
+	},
+	"matchups": {
+		"id": 94,
+		"name": "Popol and Kupa",
+		"url_name": "popol_and_kupa",
+		"rank": "glory",
+		"most_compatible": [
+			{
+				"id": 28,
+				"name": "Alpha",
+				"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_86c9f91f530727db6498f920d19180d1.png",
+				"index": 1,
+				"win_rate": 0.370487,
+				"pick_rate": 0.000978,
+				"min_win_rate6": 0,
+				"min_win_rate20": 0.333333,
+				"min_win_rate6_8": 0,
+				"min_win_rate8_10": 0.857143,
+				"increase_win_rate": 0.121598,
+				"min_win_rate10_12": 0.421053,
+				"min_win_rate12_14": 0.538462,
+				"min_win_rate14_16": 0.7,
+				"min_win_rate16_18": 0.4,
+				"min_win_rate18_20": 0.4
+			},
+			{
+				"id": 79,
+				"name": "Granger",
+				"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_a7729262d5b4abdc34ae5181e964c235.png",
+				"index": 2,
+				"win_rate": 0.516686,
+				"pick_rate": 0.025895,
+				"min_win_rate6": 0,
+				"min_win_rate20": 0.580645,
+				"min_win_rate6_8": 0.8,
+				"min_win_rate8_10": 0.833333,
+				"increase_win_rate": 0.092126,
+				"min_win_rate10_12": 0.707317,
+				"min_win_rate12_14": 0.613445,
+				"min_win_rate14_16": 0.552941,
+				"min_win_rate16_18": 0.574074,
+				"min_win_rate18_20": 0.740741
+			},
+			{
+				"id": 49,
+				"name": "Hylos",
+				"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_195ad9af866afaab415ae23a6be13b45.png",
+				"index": 3,
+				"win_rate": 0.465671,
+				"pick_rate": 0.001182,
+				"min_win_rate6": 0,
+				"min_win_rate20": 0.8,
+				"min_win_rate6_8": 0,
+				"min_win_rate8_10": 0.25,
+				"increase_win_rate": 0.078138,
+				"min_win_rate10_12": 0.548387,
+				"min_win_rate12_14": 0.733333,
+				"min_win_rate14_16": 0.6,
+				"min_win_rate16_18": 0.833333,
+				"min_win_rate18_20": 0.5
+			},
+			{
+				"id": 105,
+				"name": "Beatrix",
+				"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_4687eca874feec9017b448a0b9110d65.png",
+				"index": 4,
+				"win_rate": 0.519073,
+				"pick_rate": 0.015068,
+				"min_win_rate6": 0,
+				"min_win_rate20": 0.73913,
+				"min_win_rate6_8": 0.666667,
+				"min_win_rate8_10": 0.702703,
+				"increase_win_rate": 0.077261,
+				"min_win_rate10_12": 0.614458,
+				"min_win_rate12_14": 0.6,
+				"min_win_rate14_16": 0.617021,
+				"min_win_rate16_18": 0.638889,
+				"min_win_rate18_20": 0.823529
+			},
+			{
+				"id": 127,
+				"name": "Lukas",
+				"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_63040edd0cf15b815fcbbb8b2d08d7f7.png",
+				"index": 5,
+				"win_rate": 0.507949,
+				"pick_rate": 0.015344,
+				"min_win_rate6": 0,
+				"min_win_rate20": 0.674419,
+				"min_win_rate6_8": 0.555556,
+				"min_win_rate8_10": 0.563636,
+				"increase_win_rate": 0.075472,
+				"min_win_rate10_12": 0.587838,
+				"min_win_rate12_14": 0.649635,
+				"min_win_rate14_16": 0.647619,
+				"min_win_rate16_18": 0.732143,
+				"min_win_rate18_20": 0.648649
+			}
+		],
+		"least_compatible": [
+			{
+				"id": 2,
+				"name": "Balmond",
+				"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_df9a6990b1946d045e4d3a46c90725cf.png",
+				"index": 1,
+				"win_rate": 0.304108,
+				"pick_rate": 0.000578,
+				"min_win_rate6": 0,
+				"min_win_rate20": 0,
+				"min_win_rate6_8": 0,
+				"min_win_rate8_10": 0,
+				"increase_win_rate": -0.226484,
+				"min_win_rate10_12": 0.142857,
+				"min_win_rate12_14": 0.166667,
+				"min_win_rate14_16": 0.2,
+				"min_win_rate16_18": 0.25,
+				"min_win_rate18_20": 0
+			},
+			{
+				"id": 7,
+				"name": "Alucard",
+				"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_0f51b6906e08897aa02330d65b0deeac.png",
+				"index": 2,
+				"win_rate": 0.476488,
+				"pick_rate": 0.003288,
+				"min_win_rate6": 0,
+				"min_win_rate20": 0.333333,
+				"min_win_rate6_8": 0.2,
+				"min_win_rate8_10": 0.142857,
+				"increase_win_rate": -0.208796,
+				"min_win_rate10_12": 0.375,
+				"min_win_rate12_14": 0.391304,
+				"min_win_rate14_16": 0.217391,
+				"min_win_rate16_18": 0.5,
+				"min_win_rate18_20": 0.5
+			},
+			{
+				"id": 42,
+				"name": "Harley",
+				"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_3aa6964c07a70f9b125da447f320e1ac.png",
+				"index": 3,
+				"win_rate": 0.486371,
+				"pick_rate": 0.002641,
+				"min_win_rate6": 0,
+				"min_win_rate20": 0.333333,
+				"min_win_rate6_8": 0.333333,
+				"min_win_rate8_10": 0.6,
+				"increase_win_rate": -0.168146,
+				"min_win_rate10_12": 0.333333,
+				"min_win_rate12_14": 0.384615,
+				"min_win_rate14_16": 0.285714,
+				"min_win_rate16_18": 0.375,
+				"min_win_rate18_20": 0.571429
+			},
+			{
+				"id": 48,
+				"name": "Diggie",
+				"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_b1bdf46136cb8a7903dae6d58e8349cb.png",
+				"index": 4,
+				"win_rate": 0.562218,
+				"pick_rate": 0.004275,
+				"min_win_rate6": 0,
+				"min_win_rate20": 0.857143,
+				"min_win_rate6_8": 0.25,
+				"min_win_rate8_10": 0.5,
+				"increase_win_rate": -0.160811,
+				"min_win_rate10_12": 0.387097,
+				"min_win_rate12_14": 0.32,
+				"min_win_rate14_16": 0.555556,
+				"min_win_rate16_18": 0.428571,
+				"min_win_rate18_20": 0.6
+			},
+			{
+				"id": 35,
+				"name": "Hilda",
+				"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_acd700708dc515f5c63a08f8835a9941.png",
+				"index": 5,
+				"win_rate": 0.413936,
+				"pick_rate": 0.000604,
+				"min_win_rate6": 0,
+				"min_win_rate20": 0.666667,
+				"min_win_rate6_8": 0,
+				"min_win_rate8_10": 0.333333,
+				"increase_win_rate": -0.143648,
+				"min_win_rate10_12": 0.266667,
+				"min_win_rate12_14": 0,
+				"min_win_rate14_16": 0.285714,
+				"min_win_rate16_18": 0.8,
+				"min_win_rate18_20": 0.666667
+			}
+		],
+		"best_counter": [
+			{
+				"id": 96,
+				"name": "Luo Yi",
+				"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_26e03fd72532d11c7b32911b95b8d559.png",
+				"index": 1,
+				"win_rate": 0.466431,
+				"pick_rate": 0.000681,
+				"min_win_rate6": 0,
+				"min_win_rate20": 0,
+				"min_win_rate6_8": 0.5,
+				"min_win_rate8_10": 0.75,
+				"increase_win_rate": -0.110293,
+				"min_win_rate10_12": 0.333333,
+				"min_win_rate12_14": 0.6,
+				"min_win_rate14_16": 0.333333,
+				"min_win_rate16_18": 0.333333,
+				"min_win_rate18_20": 0.666667
+			},
+			{
+				"id": 11,
+				"name": "Bane",
+				"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_7e4e74bb161da0f477cc0d1819fa39e6.png",
+				"index": 2,
+				"win_rate": 0.480953,
+				"pick_rate": 0.002402,
+				"min_win_rate6": 0,
+				"min_win_rate20": 0.714286,
+				"min_win_rate6_8": 0.5,
+				"min_win_rate8_10": 0.5,
+				"increase_win_rate": -0.082989,
+				"min_win_rate10_12": 0.451613,
+				"min_win_rate12_14": 0.481481,
+				"min_win_rate14_16": 0.304348,
+				"min_win_rate16_18": 0.684211,
+				"min_win_rate18_20": 0.166667
+			},
+			{
+				"id": 6,
+				"name": "Tigreal",
+				"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_8b30576754be1a4f8bebd09df8d6bec7.png",
+				"index": 3,
+				"win_rate": 0.439939,
+				"pick_rate": 0.005705,
+				"min_win_rate6": 0,
+				"min_win_rate20": 0.5,
+				"min_win_rate6_8": 0.75,
+				"min_win_rate8_10": 0.727273,
+				"increase_win_rate": -0.079491,
+				"min_win_rate10_12": 0.558824,
+				"min_win_rate12_14": 0.492754,
+				"min_win_rate14_16": 0.382979,
+				"min_win_rate16_18": 0.607143,
+				"min_win_rate18_20": 0.555556
+			},
+			{
+				"id": 28,
+				"name": "Alpha",
+				"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_86c9f91f530727db6498f920d19180d1.png",
+				"index": 4,
+				"win_rate": 0.370487,
+				"pick_rate": 0.000978,
+				"min_win_rate6": 0,
+				"min_win_rate20": 0.5,
+				"min_win_rate6_8": 0.333333,
+				"min_win_rate8_10": 1,
+				"increase_win_rate": -0.070365,
+				"min_win_rate10_12": 0.642857,
+				"min_win_rate12_14": 0.444444,
+				"min_win_rate14_16": 0.545455,
+				"min_win_rate16_18": 0.666667,
+				"min_win_rate18_20": 0
+			},
+			{
+				"id": 36,
+				"name": "Aurora",
+				"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_f9b2be0150361018bb98f941b9667c42.png",
+				"index": 5,
+				"win_rate": 0.431904,
+				"pick_rate": 0.002354,
+				"min_win_rate6": 0,
+				"min_win_rate20": 0.461538,
+				"min_win_rate6_8": 0,
+				"min_win_rate8_10": 0.285714,
+				"increase_win_rate": -0.066026,
+				"min_win_rate10_12": 0.592593,
+				"min_win_rate12_14": 0.714286,
+				"min_win_rate14_16": 0.411765,
+				"min_win_rate16_18": 0.4,
+				"min_win_rate18_20": 0.6
+			}
+		],
+		"worst_counter": [
+			{
+				"id": 42,
+				"name": "Harley",
+				"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_3aa6964c07a70f9b125da447f320e1ac.png",
+				"index": 1,
+				"win_rate": 0.486371,
+				"pick_rate": 0.002641,
+				"min_win_rate6": 0,
+				"min_win_rate20": 0.666667,
+				"min_win_rate6_8": 0,
+				"min_win_rate8_10": 0.625,
+				"increase_win_rate": 0.109944,
+				"min_win_rate10_12": 0.866667,
+				"min_win_rate12_14": 0.625,
+				"min_win_rate14_16": 0.5,
+				"min_win_rate16_18": 0.571429,
+				"min_win_rate18_20": 0.833333
+			},
+			{
+				"id": 106,
+				"name": "Phoveus",
+				"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_af21c0dd8b5308c27974bff900803a9a.png",
+				"index": 2,
+				"win_rate": 0.496609,
+				"pick_rate": 0.004496,
+				"min_win_rate6": 1,
+				"min_win_rate20": 0.5,
+				"min_win_rate6_8": 1,
+				"min_win_rate8_10": 0.5625,
+				"increase_win_rate": 0.102517,
+				"min_win_rate10_12": 0.807692,
+				"min_win_rate12_14": 0.666667,
+				"min_win_rate14_16": 0.5,
+				"min_win_rate16_18": 0.684211,
+				"min_win_rate18_20": 0.625
+			},
+			{
+				"id": 52,
+				"name": "Pharsa",
+				"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_10151d43910e62f7aa9ce08df481a20f.png",
+				"index": 3,
+				"win_rate": 0.502003,
+				"pick_rate": 0.001734,
+				"min_win_rate6": 0,
+				"min_win_rate20": 0.6,
+				"min_win_rate6_8": 0.4,
+				"min_win_rate8_10": 0.666667,
+				"increase_win_rate": 0.098832,
+				"min_win_rate10_12": 0.714286,
+				"min_win_rate12_14": 0.65,
+				"min_win_rate14_16": 0.454545,
+				"min_win_rate16_18": 0.7,
+				"min_win_rate18_20": 1
+			},
+			{
+				"id": 110,
+				"name": "Valentina",
+				"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_24837021ec9d7aaf41b13fa55b6d13c9.png",
+				"index": 4,
+				"win_rate": 0.499763,
+				"pick_rate": 0.004673,
+				"min_win_rate6": 0,
+				"min_win_rate20": 0.625,
+				"min_win_rate6_8": 0.333333,
+				"min_win_rate8_10": 0.5625,
+				"increase_win_rate": 0.09425,
+				"min_win_rate10_12": 0.676923,
+				"min_win_rate12_14": 0.580645,
+				"min_win_rate14_16": 0.68,
+				"min_win_rate16_18": 0.761905,
+				"min_win_rate18_20": 0.636364
+			},
+			{
+				"id": 72,
+				"name": "Thamuz",
+				"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_b5ad55e408b68acf6a86e7ff76f5f569.png",
+				"index": 5,
+				"win_rate": 0.450015,
+				"pick_rate": 0.003249,
+				"min_win_rate6": 1,
+				"min_win_rate20": 0.5,
+				"min_win_rate6_8": 0,
+				"min_win_rate8_10": 0.826087,
+				"increase_win_rate": 0.075914,
+				"min_win_rate10_12": 0.763158,
+				"min_win_rate12_14": 0.722222,
+				"min_win_rate14_16": 0.636364,
+				"min_win_rate16_18": 0.55,
+				"min_win_rate18_20": 0.444444
+			}
+		],
+		"updatedAt": 1798229468509
+	},
+	"meta": {
+		"id": 94,
+		"name": "Popol and Kupa",
+		"url_name": "popol_and_kupa",
+		"rank": "glory",
+		"pick_rate": 0.003791,
+		"ban_rate": 0.002565,
+		"win_rate": 0.542647,
+		"updatedAt": 1798236667576
+	},
+	"graph": {
+		"id": 94,
+		"name": "Popol and Kupa",
+		"url_name": "popol_and_kupa",
+		"rank": "glory",
+		"trend_start": "2026-11-25",
+		"trend_end": "2026-12-24",
+		"points": [
+			{
+				"date": "2026-11-25",
+				"ban_rate": 0.003995,
+				"win_rate": 0.507455,
+				"pick_rate": 0.002895
+			},
+			{
+				"date": "2026-11-26",
+				"ban_rate": 0.003946,
+				"win_rate": 0.508028,
+				"pick_rate": 0.002903
+			},
+			{
+				"date": "2026-11-27",
+				"ban_rate": 0.00389,
+				"win_rate": 0.508568,
+				"pick_rate": 0.002916
+			},
+			{
+				"date": "2026-11-28",
+				"ban_rate": 0.00389,
+				"win_rate": 0.509327,
+				"pick_rate": 0.002937
+			},
+			{
+				"date": "2026-11-29",
+				"ban_rate": 0.00389,
+				"win_rate": 0.510185,
+				"pick_rate": 0.002964
+			},
+			{
+				"date": "2026-11-30",
+				"ban_rate": 0.003896,
+				"win_rate": 0.510755,
+				"pick_rate": 0.002992
+			},
+			{
+				"date": "2026-12-01",
+				"ban_rate": 0.00393,
+				"win_rate": 0.511396,
+				"pick_rate": 0.003027
+			},
+			{
+				"date": "2026-12-02",
+				"ban_rate": 0.003986,
+				"win_rate": 0.511947,
+				"pick_rate": 0.003073
+			},
+			{
+				"date": "2026-12-03",
+				"ban_rate": 0.004062,
+				"win_rate": 0.511965,
+				"pick_rate": 0.003125
+			},
+			{
+				"date": "2026-12-04",
+				"ban_rate": 0.004161,
+				"win_rate": 0.511795,
+				"pick_rate": 0.00319
+			},
+			{
+				"date": "2026-12-05",
+				"ban_rate": 0.004286,
+				"win_rate": 0.511731,
+				"pick_rate": 0.003266
+			},
+			{
+				"date": "2026-12-06",
+				"ban_rate": 0.004185,
+				"win_rate": 0.51267,
+				"pick_rate": 0.003191
+			},
+			{
+				"date": "2026-12-07",
+				"ban_rate": 0.0041,
+				"win_rate": 0.513135,
+				"pick_rate": 0.003136
+			},
+			{
+				"date": "2026-12-08",
+				"ban_rate": 0.004013,
+				"win_rate": 0.513357,
+				"pick_rate": 0.003101
+			},
+			{
+				"date": "2026-12-09",
+				"ban_rate": 0.003946,
+				"win_rate": 0.513763,
+				"pick_rate": 0.003074
+			},
+			{
+				"date": "2026-12-10",
+				"ban_rate": 0.003913,
+				"win_rate": 0.514032,
+				"pick_rate": 0.003059
+			},
+			{
+				"date": "2026-12-11",
+				"ban_rate": 0.0039,
+				"win_rate": 0.514158,
+				"pick_rate": 0.00306
+			},
+			{
+				"date": "2026-12-12",
+				"ban_rate": 0.003875,
+				"win_rate": 0.514547,
+				"pick_rate": 0.003069
+			},
+			{
+				"date": "2026-12-13",
+				"ban_rate": 0.003827,
+				"win_rate": 0.515676,
+				"pick_rate": 0.003073
+			},
+			{
+				"date": "2026-12-14",
+				"ban_rate": 0.003821,
+				"win_rate": 0.516347,
+				"pick_rate": 0.003084
+			},
+			{
+				"date": "2026-12-15",
+				"ban_rate": 0.003748,
+				"win_rate": 0.517448,
+				"pick_rate": 0.003133
+			},
+			{
+				"date": "2026-12-16",
+				"ban_rate": 0.002327,
+				"win_rate": 0.549494,
+				"pick_rate": 0.003433
+			},
+			{
+				"date": "2026-12-17",
+				"ban_rate": 0.002327,
+				"win_rate": 0.549494,
+				"pick_rate": 0.003433
+			},
+			{
+				"date": "2026-12-18",
+				"ban_rate": 0.002327,
+				"win_rate": 0.549494,
+				"pick_rate": 0.003433
+			},
+			{
+				"date": "2026-12-19",
+				"ban_rate": 0.002334,
+				"win_rate": 0.549422,
+				"pick_rate": 0.003439
+			},
+			{
+				"date": "2026-12-20",
+				"ban_rate": 0.002337,
+				"win_rate": 0.549357,
+				"pick_rate": 0.003453
+			},
+			{
+				"date": "2026-12-21",
+				"ban_rate": 0.002347,
+				"win_rate": 0.549542,
+				"pick_rate": 0.003497
+			},
+			{
+				"date": "2026-12-22",
+				"ban_rate": 0.002318,
+				"win_rate": 0.54584,
+				"pick_rate": 0.003583
+			},
+			{
+				"date": "2026-12-23",
+				"ban_rate": 0.002357,
+				"win_rate": 0.539611,
+				"pick_rate": 0.003651
+			},
+			{
+				"date": "2026-12-24",
+				"ban_rate": 0.002565,
+				"win_rate": 0.542647,
+				"pick_rate": 0.003791
+			}
+		],
+		"updatedAt": 1798225867739
+	}
+}

@@ -1,0 +1,1410 @@
+[
+	{
+		"profile": {
+			"id": 78,
+			"name": "Khufra",
+			"url_name": "khufra",
+			"createdAt": 1710416512095,
+			"updatedAt": 1726805352355,
+			"images": {
+				"head": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/community/100_32c5294cfd0d1d51c8237d22e9c47a41.png",
+				"head_big": "https://akmweb.youngjoygame.com/web/svnres/file/mlbb/homepage/100_3ffc413118c62fc17f599cb35172ba9c.jpg",
+				"painting": "",
+				"smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_5e137ba2f4b8c5a6cd113926f8e8387b.png",
+				"squarehead": "",
+				"squarehead_big": ""
+			},
+			"difficulty": "60",
+			"skills": [
+				{
+					"cd": 0,
+					"icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_d94c4dc00e5a3b21b0f57614ea52969d.png",
+					"mana": 0,
+					"name": "Spell Curse",
+					"tags": [],
+					"description": "Khufra activates the Spell Curse left by Esmeralda every 8s, enhancing his next Basic Attack. The enhanced Basic Attack gains extra attack range and deals 100 (+1.2 Total Physical Attack) (+ 6% target's Max HP) Magic Damage. He also slows the target by 30% for 1.5s and recovers 8% of his Max HP on hit.\n\nEach time Khufra applies a control effect to an enemy hero with his skill, the cooldown of Spell Curse is reduced by 4s."
+				},
+				{
+					"cd": 15,
+					"icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_e0c4482b792fad7b1613c25e35c87c84.png",
+					"mana": 80,
+					"name": "Tyrant's Revenge",
+					"tags": [],
+					"description": "Khufra pulls the bandages on his arms to launch himself in the specified direction, dealing 50 (+ 7 (+0.015 Extra Physical Attack)% of his Max HP) Physical Damage to all enemies on the path. When blinking to the furthest distance or encountering the first enemy hero, Khufra will immediately stop, dealing 50 (+ 7 (+0.015 Extra Physical Attack)% of his Max HP) Physical Damage to nearby enemies and knocking them airborne for up to 1s."
+				},
+				{
+					"cd": 10,
+					"icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_fce03edaa914b7eb06de1f158250c7bb.png",
+					"mana": 70,
+					"name": "Bouncing Ball",
+					"tags": [],
+					"description": "Khufra uses bandages to wrap himself into a Bouncing Ball, increasing his Hybrid Defense by 30%. Enemies trying to use mobility skills to move across Khufra will be knocked airborne.\n\nEach time the Bouncing Ball hits the ground, it deals 50 (+ 3 (+0.02 Extra Physical Attack)% of his Max HP) Magic Damage to nearby enemies and slows them by 80% for 0.2s."
+				},
+				{
+					"cd": 50,
+					"icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_c789cf5a91de9659a3af64fa42f1c3bd.png",
+					"mana": 150,
+					"name": "Tyrant's Rage",
+					"tags": [],
+					"description": "Khufra pushes back all enemy targets around him toward his front (this skill can only be interrupted by Suppression), dealing 300 (+1 Total Physical Attack) Physical Damage and slowing them down for 1.25s. If the enemies are knocked against walls, extra Physical Damage equal to 150% of this skill's damage will be inflicted upon them, and they will be stunned, instead of slowed."
+				}
+			],
+			"lanes": [
+				{
+					"icon": "https://akmweb.youngjoygame.com/web/gms/image/a3dbb075b4d8186c29f02f7d47da236a.svg",
+					"title": "Roam"
+				}
+			],
+			"roles": [
+				{
+					"icon": "https://akmweb.youngjoygame.com/web/gms/image/60638c59536d9505c9c731af13f7fdfd.png",
+					"title": "tank"
+				}
+			],
+			"speciality": [
+				"Initiator",
+				"Crowd Control"
+			],
+			"tagline": "A ruthless conqueror who once ruled the Western Expanse has returned. Driven by love and hatred, he vows to reclaim everything he lost.",
+			"tale": "",
+			"relation": {
+				"weak_against": [
+					{
+						"heroes": [
+							{
+								"id": 117,
+								"name": "Fredrinn",
+								"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_dea170bfd5f26c41fb04e5edf72afedb.png"
+							},
+							{
+								"id": 104,
+								"name": "Gloo",
+								"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_c472fe0233e5ef84a3ac9ba4a229d09f.png"
+							}
+						],
+						"description": "Khufra is countered by resilient tank heroes, as his CC abilities pose no threat to these heroes. Heroes like Fredrinn and Gloo are good examples here."
+					}
+				],
+				"strong_against": [
+					{
+						"heroes": [
+							{
+								"id": 118,
+								"name": "Joy",
+								"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_d3a3a55c22000ae78732fed8cba2efef.png"
+							},
+							{
+								"id": 47,
+								"name": "Lancelot",
+								"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_dc4b821e49b904715172136017798da3.png"
+							}
+						],
+						"description": "Khufra's 2nd Skill can be used to interrupt movement abilities, making him strong against heroes who fight with movement abilities, such as Joy and Lancelot."
+					}
+				],
+				"compatible_with": [
+					{
+						"heroes": [
+							{
+								"id": 15,
+								"name": "Eudora",
+								"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_87b2a655b254c136dce8976e21935a80.png"
+							},
+							{
+								"id": 52,
+								"name": "Pharsa",
+								"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_10151d43910e62f7aa9ce08df481a20f.png"
+							}
+						],
+						"description": "Khufra works best with heroes with strong CC abilities that make it easier for his 1st Skill to hit, such as Eudora and Pharsa."
+					}
+				]
+			},
+			"source_link": null
+		},
+		"meta": {
+			"id": 78,
+			"name": "Khufra",
+			"url_name": "khufra",
+			"rank": "overall",
+			"pick_rate": 0.004642,
+			"ban_rate": 0.038333,
+			"win_rate": 0.566344,
+			"updatedAt": 1798236667576
+		}
+	},
+	{
+		"profile": {
+			"id": 20,
+			"name": "Lolita",
+			"url_name": "lolita",
+			"createdAt": 1710416511023,
+			"updatedAt": 1726805440128,
+			"images": {
+				"head": "https://akmweb.youngjoygame.com/web/gms/image/ce1c7af1a946f70585e40296ba85c9c0.jpg",
+				"head_big": "https://akmweb.youngjoygame.com/web/svnres/file/mlbb/homepage/100_1bc4973e512cf4958fe639e12391666e.jpg",
+				"painting": "",
+				"smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_55de18c865efe8e360b3b9ae463d76a2.png",
+				"squarehead": "",
+				"squarehead_big": ""
+			},
+			"difficulty": "50",
+			"skills": [
+				{
+					"cd": 0,
+					"icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_8c26e0d0018fb46934ec1e079ddbe695.png",
+					"mana": 0,
+					"name": "Noumenon Energy Core",
+					"tags": [],
+					"description": "Every 6s to 3s (scales with Noumenon Blast level), the Noumenon Energy Core grants Lolita a 20 (+0.025 Max HP) (+0.20 Total Magic Power) shield for 30s (up to 3 stacks).\n\nWhen Lolita casts an active skill, the Noumenon Energy Core grants her and nearby allied heroes 1 shield stack(s)."
+				},
+				{
+					"cd": 10,
+					"icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_e1554a16e239a56ab24a59ed06542a07.png",
+					"mana": 70,
+					"name": "Power Charge",
+					"tags": [],
+					"description": "Lolita dashes in the target direction. Her next Basic Attack within 4s causes her to dash toward the target, dealing 400 (+1 Total Physical Attack) Physical Damage and stunning them for 0.5s.\n\nThis skill deals 200% damage to minions."
+				},
+				{
+					"cd": 15,
+					"icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_c667899aa7f531fa5b199327be638d54.png",
+					"mana": 90,
+					"name": "Guardian's Reflection",
+					"tags": [],
+					"description": "Lolita raises her shield, reflecting incoming ranged Basic Attacks and Projectiles in the direction of the shield for 3s. The shield breaks after absorbing 1000 (+0.15 Max HP) damage.\n\nDamage and effects from the unique passives of attackers' equipment do not affect the shield and cannot be reflected. This skill can only be interrupted by high-level control effects."
+				},
+				{
+					"cd": 55,
+					"icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_139bfe9c5e5ab063c0988222a5a3c456.png",
+					"mana": 100,
+					"name": "Noumenon Blast",
+					"tags": [],
+					"description": "Passive: Each upgrade reduces the trigger interval of Noumenon Energy Core by 1s.\nActive: Lolita charges for up to 2s while slowing enemies in a fan-shaped area by 60%. When she finishes or stops charging, she slams her hammer into the ground, dealing up to 600 (+1 Total Physical Attack) Physical Damage to enemies in the area and stunning them for up to 2s (damage and stun duration scale with charge time).\n\nUse Again: Ends the charging early."
+				}
+			],
+			"lanes": [
+				{
+					"icon": "https://akmweb.youngjoygame.com/web/gms/image/a3dbb075b4d8186c29f02f7d47da236a.svg",
+					"title": "Roam"
+				}
+			],
+			"roles": [
+				{
+					"icon": "https://akmweb.youngjoygame.com/web/gms/image/1e4609b25a4cd63ee5a13015d4058159.png",
+					"title": "support"
+				},
+				{
+					"icon": "https://akmweb.youngjoygame.com/web/gms/image/60638c59536d9505c9c731af13f7fdfd.png",
+					"title": "tank"
+				}
+			],
+			"speciality": [
+				"Guard",
+				"Crowd Control"
+			],
+			"tagline": "Member of the Eruditio Rangers and protector of the Leviathan workshop.",
+			"tale": "",
+			"relation": {
+				"weak_against": [
+					{
+						"heroes": [
+							{
+								"id": 84,
+								"name": "Ling",
+								"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_017bade52b9fc94bbc12615de6d75c08.png"
+							},
+							{
+								"id": 103,
+								"name": "Paquito",
+								"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_5ab87805b9107b126a3bab64a8a199ad.png"
+							}
+						],
+						"description": "Lolita is countered by melee heroes with high burst damage like Ling and Paquito."
+					}
+				],
+				"strong_against": [
+					{
+						"heroes": [
+							{
+								"id": 71,
+								"name": "Kimmy",
+								"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_61295dfefd369004e5e4a7f4fc86647b.png"
+							},
+							{
+								"id": 33,
+								"name": "Cyclops",
+								"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_6b62c64ce43e682ee7660652d5b057e4.png"
+							}
+						],
+						"description": "Lolita's shield makes her strong against heroes who rely on projectiles and ranged skills, such as Kimmy and Cyclops."
+					}
+				],
+				"compatible_with": [
+					{
+						"heroes": [
+							{
+								"id": 60,
+								"name": "Hanabi",
+								"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_8a9c1966feb34e85d7bdcc1ed01ffb5d.png"
+							},
+							{
+								"id": 18,
+								"name": "Layla",
+								"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_b2b38e9406ea0de0b866db7674feea0f.png"
+							}
+						],
+						"description": "Due to her powerful defensive and CC abilities, Lolita is great at protecting Marksmen like Hanabi and Layla."
+					}
+				]
+			},
+			"source_link": "https://play.mobilelegends.com/lore/hero/Lolita"
+		},
+		"meta": {
+			"id": 20,
+			"name": "Lolita",
+			"url_name": "lolita",
+			"rank": "overall",
+			"pick_rate": 0.000733,
+			"ban_rate": 0.001625,
+			"win_rate": 0.554353,
+			"updatedAt": 1798236667576
+		}
+	},
+	{
+		"profile": {
+			"id": 19,
+			"name": "Minotaur",
+			"url_name": "minotaur",
+			"createdAt": 1710416511012,
+			"updatedAt": 1726805440128,
+			"images": {
+				"head": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/community/100_6104e5d77623c131a84b88575739713d.png",
+				"head_big": "https://akmweb.youngjoygame.com/web/svnres/file/mlbb/homepage/100_db4fda77f902f3dde09d247498da23cc.jpg",
+				"painting": "",
+				"smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_3b7cb3a2be4264d3927f3b5a5050117a.png",
+				"squarehead": "",
+				"squarehead_big": ""
+			},
+			"difficulty": "30",
+			"skills": [
+				{
+					"cd": 0,
+					"icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_4296561c81f79f3960c72c6d707a2f86.png",
+					"mana": 0,
+					"name": "Rage Incarnate",
+					"tags": [],
+					"description": "After casting a skill, Minotaur gains Motivation, recovering HP equal to 5 (+1*Hero Level)% of damage taken from enemy heroes for 3s.\n\nEnraged State: Increases Motivation's HP recovery to 200% of the damage taken."
+				},
+				{
+					"cd": 12,
+					"icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_a902b3f75e08b180503d02796804baae.png",
+					"mana": 0,
+					"name": "Despair Stomp",
+					"tags": [],
+					"description": "Minotaur jumps to the target location, dealing 325 (+0.6 Total Physical Attack) Physical Damage to enemies in the area and briefly knocking them airborne. Enemies hit are slowed by 40% for 2s, while Minotaur's Basic Attacks deal 25 (+0.05 Max HP) extra Physical Damage for the same duration.\n\nEnraged: Increases the AOE range and its damage by 25 (+0.05 Max HP) Physical Damage."
+				},
+				{
+					"cd": 10,
+					"icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_72ead6458b2fd5fa001d4cc594ee37a8.png",
+					"mana": 0,
+					"name": "Motivation Roar",
+					"tags": [],
+					"description": "Minotaur heals himself and the nearby ally with the lowest HP, recovering 220 (+0.6 Total Magic Power) HP for both. He also recovers an additional 8% of his Lost HP.\n\nEnraged State: Minotaur heals himself and all nearby allied heroes."
+				},
+				{
+					"cd": 60,
+					"icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_8b1d72b921c47c7dcb68a25c4289412a.png",
+					"mana": 0,
+					"name": "Minoan Fury",
+					"tags": [],
+					"description": "Minotaur enters Enraged state and smashes the ground 3 times. The first 2 strikes deal 180 (+0.85 Total Physical Attack) Physical Damage to nearby enemies and slow them by 60% for 2s, while the final strike deals 200 (+0.85 Total Physical Attack) True Damage and knocks enemies hit airborne for 0.8s. Minotaur is immune to control effects while casting this skill.\n\nThe Enraged state lasts 12s and enhances Minotaur's skills."
+				}
+			],
+			"lanes": [
+				{
+					"icon": "https://akmweb.youngjoygame.com/web/gms/image/a3dbb075b4d8186c29f02f7d47da236a.svg",
+					"title": "Roam"
+				}
+			],
+			"roles": [
+				{
+					"icon": "https://akmweb.youngjoygame.com/web/gms/image/60638c59536d9505c9c731af13f7fdfd.png",
+					"title": "tank"
+				},
+				{
+					"icon": "https://akmweb.youngjoygame.com/web/gms/image/1e4609b25a4cd63ee5a13015d4058159.png",
+					"title": "support"
+				}
+			],
+			"speciality": [
+				"Crowd Control",
+				""
+			],
+			"tagline": "Minoan prince determined to restore his homeland.",
+			"tale": "",
+			"relation": {
+				"weak_against": [
+					{
+						"heroes": [
+							{
+								"id": 18,
+								"name": "Layla",
+								"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_b2b38e9406ea0de0b866db7674feea0f.png"
+							},
+							{
+								"id": 53,
+								"name": "Lesley",
+								"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_08770893183018333f54a98e63c41ee3.png"
+							}
+						],
+						"description": "Minotaur is countered by long-range Marksmen like Layla and Lesley since his lack of speed makes him an easy target."
+					}
+				],
+				"strong_against": [
+					{
+						"heroes": [
+							{
+								"id": 103,
+								"name": "Paquito",
+								"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_5ab87805b9107b126a3bab64a8a199ad.png"
+							},
+							{
+								"id": 116,
+								"name": "Julian",
+								"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_5511ddc0ad2789b525f32ef572b017eb.png"
+							}
+						],
+						"description": "Minotaur is strong against heroes that rely on chaining skills or attacks, like Paquito and Julian because he can interrupt their combos with his CC."
+					}
+				],
+				"compatible_with": [
+					{
+						"heroes": [
+							{
+								"id": 79,
+								"name": "Granger",
+								"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_a7729262d5b4abdc34ae5181e964c235.png"
+							},
+							{
+								"id": 114,
+								"name": "Melissa",
+								"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_1fa7436301fea3f13fbcd4772051d22d.png"
+							}
+						],
+						"description": "Minotaur works best with burst damage Marksmen, such as Granger and Melissa, since his CC's give them more opportunities to deal damage."
+					}
+				]
+			},
+			"source_link": null
+		},
+		"meta": {
+			"id": 19,
+			"name": "Minotaur",
+			"url_name": "minotaur",
+			"rank": "overall",
+			"pick_rate": 0.008698,
+			"ban_rate": 0.07158,
+			"win_rate": 0.551441,
+			"updatedAt": 1798236667576
+		}
+	},
+	{
+		"profile": {
+			"id": 88,
+			"name": "Masha",
+			"url_name": "masha",
+			"createdAt": 1710416512257,
+			"updatedAt": 1789441685262,
+			"images": {
+				"head": "https://akmweb.youngjoygame.com/web/gms/image/e0f364feb04f22dcb60ee74bf760b4b1.jpg",
+				"head_big": "https://akmweb.youngjoygame.com/web/gms/image/c09dc406cf28410a2045eec82a60b617.jpg",
+				"painting": "",
+				"smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_12c8811faed55965b22e2a7333971c1e.png",
+				"squarehead": "",
+				"squarehead_big": ""
+			},
+			"difficulty": "30",
+			"skills": [
+				{
+					"cd": 0,
+					"icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_6542c500aa72062c01ec90a3228e83bf.png",
+					"mana": 0,
+					"name": "Primal Pact",
+					"tags": [],
+					"description": "Bear's Blessing: Masha has 3 HP bars, each inheriting 50% of her HP bonuses from Equipment and Talents. Each time an HP bar breaks, she removes control effects on herself and blocks one instance of damage. Dealing damage to enemy heroes builds Feral, which converts into HP after she leaves combat.\nPower of Wildness: When Masha's skills damage an enemy hero or a minion, a Wound appears on a random side of the target. Breaking a Wound with a skill or Basic Attack puts her into the Feral state.\nFeral State: For 3s, Masha gains 15% Movement Speed. Her next 2 Basic Attacks become fan-shaped claw strikes with 60% bonus Attack Speed, dealing extra Physical Damage equal to 3.5 (+0.01 Extra Physical Attack)% Max HP to enemies in the area (not against Turrets) and recovering 150 (+15*Hero Level) HP.\nBreaking another Wound during the Feral state refreshes the state's duration. Up to 6 claw strikes can be stored."
+				},
+				{
+					"cd": 8,
+					"icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_0d1830ffdf3eda7e34a33f879aea70d1.png",
+					"mana": 0,
+					"name": "Feral Swipe",
+					"tags": [],
+					"description": "Masha releases energy forward, dealing 200 (+0.8 Total Physical Attack) Physical Damage to enemies in its path."
+				},
+				{
+					"cd": 9,
+					"icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_b137533c0a7e40fb4759d2b68ffbc230.png",
+					"mana": 0,
+					"name": "Claw Strike",
+					"tags": [],
+					"description": "Masha dashes in the target direction, then deals 100 (+0.25 Total Physical Attack) Physical Damage and slows targets hit by 30% for 1.5s."
+				},
+				{
+					"cd": 42,
+					"icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_a973d17d6ff36a513b419a343a131997.png",
+					"mana": 0,
+					"name": "Savage Maul",
+					"tags": [],
+					"description": "Masha charges toward an enemy hero, dealing 200 (+1.2 Total Physical Attack) Physical Damage and stunning them for 0.5s while knocking back nearby enemies."
+				}
+			],
+			"lanes": [
+				{
+					"icon": "https://akmweb.youngjoygame.com/web/gms/image/6a246099f7eb83a8856306d8b4c84fc2.svg",
+					"title": "Exp Lane"
+				}
+			],
+			"roles": [
+				{
+					"icon": "https://akmweb.youngjoygame.com/web/gms/image/629e282165d4b63deceaf350426ea440.png",
+					"title": "fighter"
+				},
+				{
+					"icon": "https://akmweb.youngjoygame.com/web/gms/image/60638c59536d9505c9c731af13f7fdfd.png",
+					"title": "tank"
+				}
+			],
+			"speciality": [
+				"Push",
+				"Damage"
+			],
+			"tagline": "A lone mercenary who wields the power of the Bear Spirit to defend both Northern Vale and her Direbear tribe.",
+			"tale": "",
+			"relation": {
+				"weak_against": [
+					{
+						"heroes": [
+							{
+								"id": 17,
+								"name": "Fanny",
+								"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_3391df36d6dcc54dd1c417098e15ec59.png"
+							},
+							{
+								"id": 65,
+								"name": "Claude",
+								"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_e1097b9d3e1d5e9f14600d32e8b18acd.png"
+							}
+						],
+						"description": "Choose highly mobile heroes with multiple dashes, such as Fanny or Claude. Thwart her initiation, then focus her down before she goes Feral."
+					}
+				],
+				"strong_against": [
+					{
+						"heroes": [
+							{
+								"id": 15,
+								"name": "Eudora",
+								"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_87b2a655b254c136dce8976e21935a80.png"
+							},
+							{
+								"id": 75,
+								"name": "Kadita",
+								"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_99c0a77d0e01b06ad3f4351f8ef2869c.png"
+							}
+						],
+						"description": "Burst Mages like Eudora and Kadita are ideal prey for Masha. With three HP bars and CC removal plus damage negation when losing a bar, Masha has built-in anti-burst against them."
+					}
+				],
+				"compatible_with": [
+					{
+						"heroes": [
+							{
+								"id": 93,
+								"name": "Atlas",
+								"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_d974ac796678180ff8724b88e192898b.png"
+							},
+							{
+								"id": 19,
+								"name": "Minotaur",
+								"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_3ecd2c0843df7ec85044dafff6bf4553.png"
+							}
+						],
+						"description": "Masha also pairs well with CC heroes like Atlas and Minotaur. Once they pull the enemies together, she can tear them to shreds with her savage claws!"
+					}
+				]
+			},
+			"source_link": "https://play.mobilelegends.com/lore/hero/Masha"
+		},
+		"meta": {
+			"id": 88,
+			"name": "Masha",
+			"url_name": "masha",
+			"rank": "overall",
+			"pick_rate": 0.001951,
+			"ban_rate": 0.05468,
+			"win_rate": 0.542337,
+			"updatedAt": 1798236667576
+		}
+	},
+	{
+		"profile": {
+			"id": 111,
+			"name": "Edith",
+			"url_name": "edith",
+			"createdAt": 1710416512655,
+			"updatedAt": 1726805352355,
+			"images": {
+				"head": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/community/100_601469050705b388ede03c435ee5af41.png",
+				"head_big": "https://akmweb.youngjoygame.com/web/svnres/file/mlbb/homepage/100_0598a42d46dd271410f403b57eb02e2a.jpg",
+				"painting": "",
+				"smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_352f65059bc1180ae0fc066003d628e0.png",
+				"squarehead": "",
+				"squarehead_big": ""
+			},
+			"difficulty": "40",
+			"skills": [
+				{
+					"cd": 0,
+					"icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_2fea4f679f7fd59d6ee9062960fe8cb8.png",
+					"mana": 0,
+					"name": "Overload",
+					"tags": [],
+					"description": "After each skill cast, Edith and Phylax become Overloaded for 3s, during which all Basic Attacks will trigger chain lightning, dealing  (+0.2 Total Magic Power) (+ 3 (+0.2*Hero Level)% target's Max HP) extra Magic Damage to up to 4 enemies.\nChain lightning damage against minions is increased to 150%."
+				},
+				{
+					"cd": 8,
+					"icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_87a69f221b26b4ce2d0443e876ea8eba.png",
+					"mana": 0,
+					"name": "Earth Shatter",
+					"tags": [],
+					"description": "After a 0.75s delay, Edith controls Phylax to launch an earth-shattering blow in a designated direction, dealing 210 (+0.1 Max HP) Physical Damage to enemies hit (deals 120% damage to minions) and knocking them airborne for 0.8s.\nThis skill can only be interrupted by Suppression."
+				},
+				{
+					"cd": 10,
+					"icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_3f3bd7205e18b8af21c1e04ba5d8aafe.png",
+					"mana": 0,
+					"name": "Onward",
+					"tags": [],
+					"description": "Edith controls Phylax to charge in the target direction, dealing 90 (+0.03 Max HP) Physical Damage to enemies along the way.\n\nIf Phylax hits an enemy hero during the charge, it will stop immediately and throw them over its shoulder, dealing 108 (+0.05 Max HP) Physical Damage."
+				},
+				{
+					"cd": 40,
+					"icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_ef6910865a6be662572e4f8b43dc7a5a.png",
+					"mana": 0,
+					"name": "Primal Wrath",
+					"tags": [],
+					"description": "Passive: When inside Phylax, Edith accumulates Wrath by dealing skill damage to enemies and taking damage (calculated before damage reduction).\nActive: Edith ejects herself forward from Phylax, knocking back nearby enemies and taking flight for up to 8s (gaining 30 Movement Speed). During this time, she gains new skills and can perform ranged Basic Attacks, each dealing 130 (+0.25 Total Magic Power) Magic Damage. She also gains 350 (+0.05 Max HP) - 350 (+0.2 Max HP) extra shield, 50% - 150% extra Attack Speed, and 5% - 20% Hybrid Lifesteal based on accumulated Wrath, and converts each point of Extra Physical Defense and Extra Magic Defense into 3.5 Magic Power."
+				},
+				{
+					"cd": 0,
+					"icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_2fea4f679f7fd59d6ee9062960fe8cb8.png",
+					"mana": 0,
+					"name": "Overload",
+					"tags": [],
+					"description": "After each skill cast, Edith and Phylax become Overloaded for 3s, during which all Basic Attacks will trigger chain lightning, dealing  (+0.2 Total Magic Power) (+ 3 (+0.2*Hero Level)% target's Max HP) extra Magic Damage to up to 4 enemies.\nChain lightning damage against minions is increased to 150%."
+				},
+				{
+					"cd": 5,
+					"icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_0afd44b80c98596aaf29cafb3b3a8a1f.png",
+					"mana": 0,
+					"name": "Divine Retribution",
+					"tags": [],
+					"description": "Edith exacts Divine Retribution on a target area, dealing 170 (+0.4 Total Magic Power) Magic Damage to enemies hit and slowing them by 30%. She then continues to deal 68 (+0.16 Total Magic Power) Magic Damage to enemies in the area every 0.5s over the next 1.5s."
+				},
+				{
+					"cd": 10,
+					"icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_bc15a9e8821ea55e507269a984459154.png",
+					"mana": 0,
+					"name": "Lightning Bolt",
+					"tags": [],
+					"description": "Edith fires a Lightning Bolt in a designated direction, dealing 150 (+0.5 Total Magic Power) Magic Damage to the first enemy hero hit and immobilizing them for 0.8s."
+				},
+				{
+					"cd": 40,
+					"icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_ef6910865a6be662572e4f8b43dc7a5a.png",
+					"mana": 0,
+					"name": "Primal Wrath",
+					"tags": [],
+					"description": "Passive: When inside Phylax, Edith accumulates Wrath by dealing skill damage to enemies and taking damage (calculated before damage reduction).\nActive: Edith ejects herself forward from Phylax, knocking back nearby enemies and taking flight for up to 8s (gaining 30 Movement Speed). During this time, she gains new skills and can perform ranged Basic Attacks, each dealing 130 (+0.25 Total Magic Power) Magic Damage. She also gains 350 (+0.05 Max HP) - 350 (+0.2 Max HP) extra shield, 50% - 150% extra Attack Speed, and 5% - 20% Hybrid Lifesteal based on accumulated Wrath, and converts each point of Extra Physical Defense and Extra Magic Defense into 3.5 Magic Power."
+				}
+			],
+			"lanes": [
+				{
+					"icon": "https://akmweb.youngjoygame.com/web/gms/image/6a246099f7eb83a8856306d8b4c84fc2.svg",
+					"title": "Exp Lane"
+				}
+			],
+			"roles": [
+				{
+					"icon": "https://akmweb.youngjoygame.com/web/gms/image/60638c59536d9505c9c731af13f7fdfd.png",
+					"title": "tank"
+				},
+				{
+					"icon": "https://akmweb.youngjoygame.com/web/gms/image/025c69a764924f4bac526a2662f1a0b9.png",
+					"title": "Marksman"
+				}
+			],
+			"speciality": [
+				"Control",
+				"Burst"
+			],
+			"tagline": "A poor girl from a small fishing village, but in truth an ancient priestess of Primal Lightning with her memories sealed away.",
+			"tale": "",
+			"relation": {
+				"weak_against": [
+					{
+						"heroes": [
+							{
+								"id": 60,
+								"name": "Hanabi",
+								"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_8a9c1966feb34e85d7bdcc1ed01ffb5d.png"
+							},
+							{
+								"id": 89,
+								"name": "Wanwan",
+								"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_44bfa1dc44deb8d7620605faaa9ffae7.png"
+							}
+						],
+						"description": "Edith is countered by Marksmen that can negate CC like Hanabi and Wanwan, since she will have a hard time locking them down."
+					}
+				],
+				"strong_against": [
+					{
+						"heroes": [
+							{
+								"id": 16,
+								"name": "Zilong",
+								"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_9db57da4f0daef6d432676e4f19101ed.png"
+							},
+							{
+								"id": 108,
+								"name": "Aulus",
+								"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_1366d775809e52ee6526b5b58d93cdff.png"
+							}
+						],
+						"description": "Edith is strong against heroes that are not very agile and on the fragile side, such as Zilong and Aulus, because her skills deal enough burst damage to eliminate them after connecting with her 2nd Skill."
+					}
+				],
+				"compatible_with": [
+					{
+						"heroes": [
+							{
+								"id": 19,
+								"name": "Minotaur",
+								"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_3ecd2c0843df7ec85044dafff6bf4553.png"
+							},
+							{
+								"id": 93,
+								"name": "Atlas",
+								"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_d974ac796678180ff8724b88e192898b.png"
+							}
+						],
+						"description": "Edith works best with heroes like Minotaur and Atlas that can more reliably CC a target first, allowing her to follow up with her own CC."
+					}
+				]
+			},
+			"source_link": "https://play.mobilelegends.com/lore/hero/Edith"
+		},
+		"meta": {
+			"id": 111,
+			"name": "Edith",
+			"url_name": "edith",
+			"rank": "overall",
+			"pick_rate": 0.002559,
+			"ban_rate": 0.001473,
+			"win_rate": 0.535179,
+			"updatedAt": 1798236667576
+		}
+	},
+	{
+		"profile": {
+			"id": 92,
+			"name": "Carmilla",
+			"url_name": "carmilla",
+			"createdAt": 1710416512378,
+			"updatedAt": 1726805352355,
+			"images": {
+				"head": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/community/100_304b50e6df0a906fc47fade01ef6703a.png",
+				"head_big": "https://akmweb.youngjoygame.com/web/svnres/file/mlbb/homepage/100_08d58580aaeaab354c2d267d8746c42d.jpg",
+				"painting": "",
+				"smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_358d6ad9cff97fc3bfef8a2bd4acbadd.png",
+				"squarehead": "",
+				"squarehead_big": ""
+			},
+			"difficulty": "10",
+			"skills": [
+				{
+					"cd": 0,
+					"icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_0260af174d1081a18480eee6545f98a6.png",
+					"mana": 0,
+					"name": "Vampire Pact",
+					"tags": [],
+					"description": "Each time Carmilla deals damage to an enemy hero, she steals 6-13 Hybrid Defense (scales with level) from them. The stolen Hybrid Defense can stack up to 5 times and lasts 5s. However, Carmilla can only steal defense from the same enemy hero once every 3s."
+				},
+				{
+					"cd": 9,
+					"icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_51eb6dcde53d88c4994426b112c13fde.png",
+					"mana": 50,
+					"name": "Crimson Flower",
+					"tags": [],
+					"description": "Carmilla summons three Crimson Flowers that circle around her for 5s, dealing 85 (+0.3 Total Magic Power) Magic Damage each time they hit an enemy and slowing them by 6% for 0.8s (the slow effect stacks up to 30%).\n\nCarmilla recovers 45 (+0.21 Total Magic Power) HP each time a Crimson Flower deals damage (only recovers 30% of that amount when hitting minions)."
+				},
+				{
+					"cd": 11,
+					"icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_09ea2e1860eadfae10d82b2059fcef03.png",
+					"mana": 85,
+					"name": "Bloodbath",
+					"tags": [],
+					"description": "Carmilla accumulates Bloodbath Energy, gaining 70% Movement Speed that decays over 4.5s.\n\nUse Again: Carmilla unleashes the accumulated Bloodbath Energy on the target enemy hero or Creep, dealing 150 (+1.2 Total Magic Power) Magic Damage and stunning them for 0.6s. The damage and stun duration scale with the accumulation time (up to 100%)."
+				},
+				{
+					"cd": 60,
+					"icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_f6939ef4e88964687c16976197b94451.png",
+					"mana": 150,
+					"name": "Curse of Blood",
+					"tags": [],
+					"description": "Carmilla casts Curse of Blood on the target location, slowing enemies hit by 50%. After 0.8s, enemies still within the area will take 450 (+1.3 Total Magic Power) Magic Damage, and will be immobilized for 1s, slowed by 30% and linked for 5s.\n\nWhen a linked enemy takes damage or becomes controlled, all the other linked targets take 50% of the damage and become controlled for 100% of the duration. Enemies can move away from one another to break the link."
+				}
+			],
+			"lanes": [
+				{
+					"icon": "https://akmweb.youngjoygame.com/web/gms/image/a3dbb075b4d8186c29f02f7d47da236a.svg",
+					"title": "Roam"
+				}
+			],
+			"roles": [
+				{
+					"icon": "https://akmweb.youngjoygame.com/web/gms/image/1e4609b25a4cd63ee5a13015d4058159.png",
+					"title": "support"
+				},
+				{
+					"icon": "https://akmweb.youngjoygame.com/web/gms/image/60638c59536d9505c9c731af13f7fdfd.png",
+					"title": "tank"
+				}
+			],
+			"speciality": [
+				"Crowd Control",
+				"Damage"
+			],
+			"tagline": "A bride who died for love and was reborn as a Blood Demon. Now she embraces eternal night with her beloved.",
+			"tale": "",
+			"relation": {
+				"weak_against": [
+					{
+						"heroes": [
+							{
+								"id": 60,
+								"name": "Hanabi",
+								"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_8a9c1966feb34e85d7bdcc1ed01ffb5d.png"
+							},
+							{
+								"id": 89,
+								"name": "Wanwan",
+								"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_44bfa1dc44deb8d7620605faaa9ffae7.png"
+							}
+						],
+						"description": "Carmilla is countered by heroes that can ignore or remove her CC, such as Hanabi and Wanwan, since they can't be locked down by Carmilla's 2nd Skill or Ultimate."
+					}
+				],
+				"strong_against": [
+					{
+						"heroes": [
+							{
+								"id": 85,
+								"name": "Dyrroth",
+								"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_8ec13b59871b2862d773beac2d69fa3e.png"
+							},
+							{
+								"id": 37,
+								"name": "Lapu-Lapu",
+								"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_28036c4584c914c5aad4d2feeafb2452.png"
+							}
+						],
+						"description": "Carmilla counters melee Fighters with low durability, such as Dyrroth and Lapu-Lapu, because she can rapidly steal their Defenses with her 1st Skill and Passive while healing herself."
+					}
+				],
+				"compatible_with": [
+					{
+						"heroes": [
+							{
+								"id": 91,
+								"name": "Cecilion",
+								"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_045399c265021d47da6512e6de20b64f.png"
+							},
+							{
+								"id": 36,
+								"name": "Aurora",
+								"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_f9b2be0150361018bb98f941b9667c42.png"
+							}
+						],
+						"description": "Carmilla is best paired with sustained damage Mages with CC abilities like Cecilion and Aurora, as her Ultimate can greatly amplify their strengths."
+					}
+				]
+			},
+			"source_link": "https://play.mobilelegends.com/lore/hero/Carmilla"
+		},
+		"meta": {
+			"id": 92,
+			"name": "Carmilla",
+			"url_name": "carmilla",
+			"rank": "overall",
+			"pick_rate": 0.01231,
+			"ban_rate": 0.19583,
+			"win_rate": 0.53151,
+			"updatedAt": 1798236667576
+		}
+	},
+	{
+		"profile": {
+			"id": 70,
+			"name": "Belerick",
+			"url_name": "belerick",
+			"createdAt": 1710416511974,
+			"updatedAt": 1726805352355,
+			"images": {
+				"head": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/community/100_765f9c9b8fa35be202c07a3159c4e90b.png",
+				"head_big": "https://akmweb.youngjoygame.com/web/svnres/file/mlbb/homepage/100_64900b3344e166f05645ac5759207897.jpg",
+				"painting": "",
+				"smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_c9aa12fe3c58449075a5ac8b6d691a13.png",
+				"squarehead": "",
+				"squarehead_big": ""
+			},
+			"difficulty": "10",
+			"skills": [
+				{
+					"cd": 0,
+					"icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_570abe4ad1267c65f2c4f368a5f4add9.png",
+					"mana": 0,
+					"name": "Deadly Thorns",
+					"tags": [],
+					"description": "Whenever Belerick takes more than 50 damage, he has a 25% chance to shoot the nearest enemy unit, dealing 55 (+5*Hero Level) (+ 1.8% of his Max HP) Magic Damage (scales with level). This attack can be triggered once every 0.4s.\n\nHis HP obtained from equipment and emblems is increased by 30%."
+				},
+				{
+					"cd": 8,
+					"icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_5433e8607e73b325e705ad88ca513c98.png",
+					"mana": 60,
+					"name": "Ancient Seed",
+					"tags": [],
+					"description": "Belerick releases vines in a designated direction, dealing 200 (+0.5 Total Magic Power) Magic Damage to enemies along the path and slowing them by 25% for 1s.\nAncient Seeds left by the vines will erupt into thorns after 0.8s, dealing 200 (+0.5 Total Magic Power) Magic Damage to enemies on the path and taunting them for 1.2s.\nThis skill deals 180% damage against minions."
+				},
+				{
+					"cd": 14,
+					"icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_bd8021db8bc655e12a9de54aef597fb3.png",
+					"mana": 60,
+					"name": "Nature's Strike",
+					"tags": [],
+					"description": "Belerick gains 80% Movement Speed (decays over 2s) and enhances his next Basic Attack.\nThe enhanced Basic Attack deals 300 (+0.6 Total Magic Power) Magic Damage to the target, slowing them by 60% for 1.4s. Belerick recovers 240 (+ 10% Lost HP) HP on hit.\nEach trigger of Deadly Thorns reduces this skill's cooldown by 1s."
+				},
+				{
+					"cd": 50,
+					"icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_8b1501526a70c36f4c89d7ab971f9eb0.png",
+					"mana": 150,
+					"name": "Wrath of Dryad",
+					"tags": [],
+					"description": "Belerick conjures spreading vines around him, taunting all enemies hit for 1.5s. While taunted, they lose 30% Movement Speed and take 100 (+0.3 Total Magic Power) Magic Damage 4 times."
+				}
+			],
+			"lanes": [
+				{
+					"icon": "https://akmweb.youngjoygame.com/web/gms/image/a3dbb075b4d8186c29f02f7d47da236a.svg",
+					"title": "Roam"
+				}
+			],
+			"roles": [
+				{
+					"icon": "https://akmweb.youngjoygame.com/web/gms/image/60638c59536d9505c9c731af13f7fdfd.png",
+					"title": "tank"
+				}
+			],
+			"speciality": [
+				"Crowd Control",
+				"Regen"
+			],
+			"tagline": "A Nature Spirit created by the Ancient Ones, protecting all vulnerable life through repeated sacrifice and rebirth.",
+			"tale": "",
+			"relation": {
+				"weak_against": [
+					{
+						"heroes": [
+							{
+								"id": 57,
+								"name": "Valir",
+								"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_bf16690876761b80822df90eb3320d69.png"
+							},
+							{
+								"id": 115,
+								"name": "Xavier",
+								"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_df0a8dfc494f85ed9bbc4512cc1e5d3c.png"
+							}
+						],
+						"description": "Belerick is countered by heroes with long-range attacks like Valir and Xavier."
+					}
+				],
+				"strong_against": [
+					{
+						"heroes": [
+							{
+								"id": 47,
+								"name": "Lancelot",
+								"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_dc4b821e49b904715172136017798da3.png"
+							},
+							{
+								"id": 84,
+								"name": "Ling",
+								"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_017bade52b9fc94bbc12615de6d75c08.png"
+							}
+						],
+						"description": "Belerick excels at controlling enemies at close range, making him a great counter against squishy Assassins who need to get close to deal damage, like Lancelot and Ling."
+					}
+				],
+				"compatible_with": [
+					{
+						"heroes": [
+							{
+								"id": 107,
+								"name": "Natan",
+								"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_da02742f59013365923b216420bc4082.png"
+							},
+							{
+								"id": 1,
+								"name": "Miya",
+								"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_da894b37bfb5cadb32307f371f31918a.png"
+							}
+						],
+						"description": "Belerick works well with heroes who can dish out a lot of damage against enemies CC'd by his taunt, such as Miya and Natan."
+					}
+				]
+			},
+			"source_link": null
+		},
+		"meta": {
+			"id": 70,
+			"name": "Belerick",
+			"url_name": "belerick",
+			"rank": "overall",
+			"pick_rate": 0.016554,
+			"ban_rate": 0.480864,
+			"win_rate": 0.520014,
+			"updatedAt": 1798236667576
+		}
+	},
+	{
+		"profile": {
+			"id": 104,
+			"name": "Gloo",
+			"url_name": "gloo",
+			"createdAt": 1710416512556,
+			"updatedAt": 1763038069151,
+			"images": {
+				"head": "https://akmweb.youngjoygame.com/web/gms/image/fb9fbde149e6163b6d7889f407f4cfbb.jpg",
+				"head_big": "https://akmweb.youngjoygame.com/web/gms/image/7257d4ee30eff4d5bc5726027eee5f96.jpg",
+				"painting": "",
+				"smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_8b401d50920f2359060a9c7a3c833df1.png",
+				"squarehead": "",
+				"squarehead_big": ""
+			},
+			"difficulty": "60",
+			"skills": [
+				{
+					"cd": 0,
+					"icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_4d78367e0a6c4f3269f64ddfad7f96d7.png",
+					"mana": 0,
+					"name": "Stick, Stick",
+					"tags": [],
+					"description": "Gloo's skills apply a stack of Sticky to enemies on hit, slowing them by 4% for 6s (up to 5 stacks). Sticky continuously reveals the target's position while at max stacks.\n\nEach Sticky stack on an attacker reduces their damage dealt to Gloo by 3%."
+				},
+				{
+					"cd": 10,
+					"icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_79eeaa75b48d109dd048a18b06d97c2c.png",
+					"mana": 25,
+					"name": "Slam, Slam",
+					"tags": [],
+					"description": "Gloo reaches out and slams the ground, dealing 80 (+0.8 Total Magic Power) Magic Damage to enemies hit.\nA Goo is left at the end location, which explodes after 3s, dealing 230 (+0.11 Extra Max HP) Magic Damage to nearby enemies and immobilizing them for 0.6s.\nTouching the Goo detonates it immediately and resets this skill's cooldown. Gloo also recovers 2.5% Max HP if the explosion hits an enemy (doubled if it hits an enemy hero)."
+				},
+				{
+					"cd": 12,
+					"icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_975a075bf3dc864116d9fd55ce33aedc.png",
+					"mana": 80,
+					"name": "Spread, Spread",
+					"tags": [],
+					"description": "Gloo splits into Goos, dealing 100 (+0.8 Total Magic Power) Magic Damage to enemies in a fan-shaped area and immobilizing them for 0.5s. For the next 4s, Gloo gains 10% Movement Speed and deals 80 (+0.15 Total Magic Power) Magic Damage every 0.25s to enemies it touches.\nIf this skill hits a Goo, Gloo charges toward it, dragging enemies in its path along for a distance."
+				},
+				{
+					"cd": 0,
+					"icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_ecf4a30418f8d8ed16718892148a2bbd.png",
+					"mana": 0,
+					"name": "Grab, Grab",
+					"tags": [],
+					"description": "Unlocked when an enemy hero reaches max Sticky stacks. Gloo attaches itself to the target for up to 9s, recovering 20% Max HP.\n\nWhile attached, Gloo's Basic Attacks deal 30 (+0.5 Total Magic Power)  (+0.06 Extra Max HP) Magic Damage, and it transfers 60% of the damage it takes (excluding Turret damage) to the host. If the host dies while Gloo is attached, this skill's cooldown is reduced to 5s."
+				}
+			],
+			"lanes": [
+				{
+					"icon": "https://akmweb.youngjoygame.com/web/gms/image/a3dbb075b4d8186c29f02f7d47da236a.svg",
+					"title": "Roam"
+				},
+				{
+					"icon": "https://akmweb.youngjoygame.com/web/gms/image/6a246099f7eb83a8856306d8b4c84fc2.svg",
+					"title": "Exp Lane"
+				}
+			],
+			"roles": [
+				{
+					"icon": "https://akmweb.youngjoygame.com/web/gms/image/60638c59536d9505c9c731af13f7fdfd.png",
+					"title": "tank"
+				}
+			],
+			"speciality": [
+				"Regen",
+				"Control"
+			],
+			"tagline": "A magical amalgamation of cute, mischievous creatures that dwells deep in the Shadow Swamp.",
+			"tale": "",
+			"relation": {
+				"weak_against": [
+					{
+						"heroes": [
+							{
+								"id": 40,
+								"name": "Karrie",
+								"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_294576f2bd0dcbcc9041031969d0eb09.png"
+							},
+							{
+								"id": 53,
+								"name": "Lesley",
+								"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_08770893183018333f54a98e63c41ee3.png"
+							}
+						],
+						"description": "Gloo is countered by Marksman heroes with good mobility. It's difficult for Gloo to attach himself to them, and he can easily be killed if he tries. Such as Karrie and Lesley."
+					}
+				],
+				"strong_against": [
+					{
+						"heroes": [
+							{
+								"id": 91,
+								"name": "Cecilion",
+								"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_045399c265021d47da6512e6de20b64f.png"
+							},
+							{
+								"id": 61,
+								"name": "Chang'e",
+								"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_46cfe9c30e8a14f85b4d022496aca274.png"
+							}
+						],
+						"description": "Gloo is strong against Mage heroes without good CC. Because he can easily attach himself to them, and take them where he wants them to go. Such as Cecilion and Chang'e."
+					}
+				],
+				"compatible_with": [
+					{
+						"heroes": [
+							{
+								"id": 15,
+								"name": "Eudora",
+								"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_87b2a655b254c136dce8976e21935a80.png"
+							},
+							{
+								"id": 3,
+								"name": "Saber",
+								"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_6bbfac806f29d29f17fea9e98d2d2fee.png"
+							}
+						],
+						"description": "Gloo works best with high burst damage heroes, as they can quickly take down the enemy hero that he brings back with his Ultimate. Like Eudora and Saber."
+					}
+				]
+			},
+			"source_link": "https://play.mobilelegends.com/lore/hero/Gloo"
+		},
+		"meta": {
+			"id": 104,
+			"name": "Gloo",
+			"url_name": "gloo",
+			"rank": "overall",
+			"pick_rate": 0.005597,
+			"ban_rate": 0.220383,
+			"win_rate": 0.518319,
+			"updatedAt": 1798236667576
+		}
+	},
+	{
+		"profile": {
+			"id": 117,
+			"name": "Fredrinn",
+			"url_name": "fredrinn",
+			"createdAt": 1710416512735,
+			"updatedAt": 1726805352355,
+			"images": {
+				"head": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/community/100_9313e28c691fba3c2b2360cd9b93e8d8.png",
+				"head_big": "https://akmweb.youngjoygame.com/web/svnres/file/mlbb/homepage/100_bafe5308a1e6db91ba57e39c45874a92.jpg",
+				"painting": "",
+				"smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_3f574825bd9192094f047a4abc6d5d05.png",
+				"squarehead": "",
+				"squarehead_big": ""
+			},
+			"difficulty": "60",
+			"skills": [
+				{
+					"cd": 0,
+					"icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_ffe5821a5ea1c1bd39f0db4f2cef947d.png",
+					"mana": 0,
+					"name": "Crystalline Armor",
+					"tags": [],
+					"description": "Fredrinn gains 1 Combo Point that lasts 5s each time his skill hits a non-minion enemy, up to 4 Combo Points. His Ultimates cost different numbers of Combo Points.\n\nFredrinn stores 100% of the damage he receives as Crystal Energy, which decays after 5s at a rate of 10% Max HP per second.\nFredrinn can convert the stored Crystal Energy into HP by 20% of his damage dealt (10% for damage dealt to minions). Gaining a Combo Point resets the decaying timer."
+				},
+				{
+					"cd": 7,
+					"icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_4945b0e50c9f2fdad8814a8451861a86.png",
+					"mana": 0,
+					"name": "Piercing Strike",
+					"tags": [],
+					"description": "Fredrinn thrusts his sword in the target direction, dealing 125 (+0.07 Max HP) (+1.2 Extra Physical Attack) Physical Damage to enemies hit and slowing them by 30% for 2s. His next Basic Attack gains extra attack range and deals 85 (+1 Total Physical Attack) Physical Damage.\nThis skill deals 170% damage to non-hero enemies."
+				},
+				{
+					"cd": 7,
+					"icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_dcd1b03082da5a690ba7a45196d5ff13.png",
+					"mana": 0,
+					"name": "Brave Assault",
+					"tags": [],
+					"description": "Fredrinn dashes in the target direction, dealing 140 (+0.8 Extra Physical Attack) Physical Damage to the first non-minion enemy hit. His next Basic Attack knocks the target airborne for 0.3s."
+				},
+				{
+					"cd": 0,
+					"icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_1b377f78451ed0315312ed90835a01c9.png",
+					"mana": 0,
+					"name": "Energy Eruption",
+					"tags": [],
+					"description": "Fredrinn deals 210 (+1 Extra Physical Attack) Physical Damage to nearby enemies and taunts them for 1s. Hitting a non-minion enemy grants Fredrinn 25 Hybrid Defense for 3s and reduces the cooldowns of Piercing Strike and Brave Assault by 75%.\nThis skill costs 1 Combo Point."
+				},
+				{
+					"cd": 0,
+					"icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_775f49d622b6611bc97a10108ead401c.png",
+					"mana": 0,
+					"name": "Appraiser's Wrath",
+					"tags": [],
+					"description": "Fredrinn slams his sword in the target direction, dealing 600 plus 21% of his Crystal Energy as Physical Damage to enemies in a fan-shaped area after a short delay. Damage to enemies in the center is increased to 175% (max: 4,000).\nThis skill's damage against enemy heroes converts Crystal Energy into HP at double the rate.\nCosts 3 Combo Points.\nCan only be interrupted by Suppression."
+				}
+			],
+			"lanes": [
+				{
+					"icon": "https://akmweb.youngjoygame.com/web/gms/image/de611167c7310681135f0b4198137bfa.svg",
+					"title": "Jungle"
+				}
+			],
+			"roles": [
+				{
+					"icon": "https://akmweb.youngjoygame.com/web/gms/image/60638c59536d9505c9c731af13f7fdfd.png",
+					"title": "tank"
+				},
+				{
+					"icon": "https://akmweb.youngjoygame.com/web/gms/image/629e282165d4b63deceaf350426ea440.png",
+					"title": "fighter"
+				}
+			],
+			"speciality": [
+				"Damage",
+				"Chase"
+			],
+			"tagline": "A master treasure appraiser in Los Pecados accumulating wealth and searching for his lost friend.",
+			"tale": "",
+			"relation": {
+				"weak_against": [
+					{
+						"heroes": [
+							{
+								"id": 40,
+								"name": "Karrie",
+								"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_294576f2bd0dcbcc9041031969d0eb09.png"
+							},
+							{
+								"id": 53,
+								"name": "Lesley",
+								"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_08770893183018333f54a98e63c41ee3.png"
+							}
+						],
+						"description": "Fredrinn is countered by Marksman heroes who can deal True Damage, as they can take him down very easily. Heroes like Kerrie and Lesley are good examples here."
+					}
+				],
+				"strong_against": [
+					{
+						"heroes": [
+							{
+								"id": 66,
+								"name": "Vale",
+								"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_2a7a8d1531a1c4f8524880413535348d.png"
+							},
+							{
+								"id": 15,
+								"name": "Eudora",
+								"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_87b2a655b254c136dce8976e21935a80.png"
+							}
+						],
+						"description": "Fredrinn is strong against Mage heroes who rely on skill bursts, as it is difficult for them to one-shot him with their bursts. Instead, once Fredrinn has enough Combo Points, he can use his 2nd Ultimate to easily finish them off. Such as Vale and Eudora."
+					}
+				],
+				"compatible_with": [
+					{
+						"heroes": [
+							{
+								"id": 55,
+								"name": "Angela",
+								"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_c7e0183956b2c2fd6d3fa0b18fe46917.png"
+							},
+							{
+								"id": 112,
+								"name": "Floryn",
+								"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_5a57b91e4914cf071a3849e352e530a5.png"
+							}
+						],
+						"description": "Fredrinn works best with support heroes, who can further improve his survivability, like Angela and Floryn."
+					}
+				]
+			},
+			"source_link": "https://play.mobilelegends.com/lore/hero/Fredrinn"
+		},
+		"meta": {
+			"id": 117,
+			"name": "Fredrinn",
+			"url_name": "fredrinn",
+			"rank": "overall",
+			"pick_rate": 0.004846,
+			"ban_rate": 0.014566,
+			"win_rate": 0.514534,
+			"updatedAt": 1798236667576
+		}
+	},
+	{
+		"profile": {
+			"id": 59,
+			"name": "Uranus",
+			"url_name": "uranus",
+			"createdAt": 1710416511827,
+			"updatedAt": 1726805352355,
+			"images": {
+				"head": "https://akmweb.youngjoygame.com/web/gms/image/1d5bc1bb1cf6c64f1496db6f68a67591.png",
+				"head_big": "https://akmweb.youngjoygame.com/web/svnres/file/mlbb/homepage/100_1e52a042e596bd333ccab46d00bb8c72.jpg",
+				"painting": "",
+				"smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_04a36899ac866eecb1d3a9c436cfb1d9.png",
+				"squarehead": "",
+				"squarehead_big": ""
+			},
+			"difficulty": "20",
+			"skills": [
+				{
+					"cd": 0,
+					"icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_90324508ebba14fda61e55dfcf44b366.png",
+					"mana": 0,
+					"name": "Radiance",
+					"tags": [],
+					"description": "Each time Uranus is attacked, he gains 1 stack of Radiance, up to 20 stacks. Each stack lasts 10s and recovers 1.2-11.2 HP every 0.8s (increases with level).\n\nUranus's Basic Attacks deal  (+0.8 Total Physical Attack) Magic Damage, plus 4-8 Magic Damage per Radiance stack (increases with level)."
+				},
+				{
+					"cd": 4,
+					"icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_e6a35f29615510ea57f24f4bb68273ac.png",
+					"mana": 60,
+					"name": "Ionic Edge",
+					"tags": [],
+					"description": "Uranus releases 2 energy blades that orbit around him, dealing 140 (+0.6 Total Magic Power) (+ 6 * Radiance stacks) Magic Damage to enemies hit and slowing them by 30% for 2s.\n\nEach blade can only damage the same target once."
+				},
+				{
+					"cd": 10,
+					"icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_5a67db8e144ebcad419b61a347d0cfd2.png",
+					"mana": 80,
+					"name": "Transcendent Ward",
+					"tags": [],
+					"description": "Uranus charges to the target area, dealing 80 (+0.2 Total Magic Power) Magic Damage to enemies along the way. He deals 160 (+0.8 Total Magic Power) Magic Damage to enemies in the area and slows them by 25%. Uranus also generates a 300 (+2 Total Magic Power) energy shield for 4s.\nThe shield explodes at the end of its duration or when destroyed, dealing 300 (+1.5 Total Magic Power) Magic Damage to nearby enemies."
+				},
+				{
+					"cd": 42,
+					"icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_1f92cbcc716af295b0e8702936fb19b7.png",
+					"mana": 100,
+					"name": "Consecration",
+					"tags": [],
+					"description": "Uranus unleashes stored energy, removing slow effects and immediately recovering 200 HP. He also gains 60% Movement Speed for 8s (decays over time).\n\nUranus gains 5 stacks of Radiance and increases shields received and HP Regen by 20% for 8s."
+				}
+			],
+			"lanes": [
+				{
+					"icon": "https://akmweb.youngjoygame.com/web/gms/image/6a246099f7eb83a8856306d8b4c84fc2.svg",
+					"title": "Exp Lane"
+				}
+			],
+			"roles": [
+				{
+					"icon": "https://akmweb.youngjoygame.com/web/gms/image/60638c59536d9505c9c731af13f7fdfd.png",
+					"title": "tank"
+				}
+			],
+			"speciality": [
+				"Regen",
+				""
+			],
+			"tagline": "Guardian made from lightning and air, guards the Celestial Palace.",
+			"tale": "",
+			"relation": {
+				"weak_against": [
+					{
+						"heroes": [
+							{
+								"id": 18,
+								"name": "Layla",
+								"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_b2b38e9406ea0de0b866db7674feea0f.png"
+							},
+							{
+								"id": 53,
+								"name": "Lesley",
+								"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_08770893183018333f54a98e63c41ee3.png"
+							}
+						],
+						"description": "Uranus lacks Mobility and CC abilities which makes him an easy target for ranged heroes, such as Layla and Lesley."
+					}
+				],
+				"strong_against": [
+					{
+						"heroes": [
+							{
+								"id": 6,
+								"name": "Tigreal",
+								"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_8b30576754be1a4f8bebd09df8d6bec7.png"
+							},
+							{
+								"id": 10,
+								"name": "Franco",
+								"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_9bed3c0095335606e0ce616c6e5a8553.png"
+							}
+						],
+						"description": "Uranus has great sustainability, making him strong against heroes with low-damage abilities, such as Tigreal and Franco."
+					}
+				],
+				"compatible_with": [
+					{
+						"heroes": [
+							{
+								"id": 105,
+								"name": "Beatrix",
+								"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_4687eca874feec9017b448a0b9110d65.png"
+							},
+							{
+								"id": 60,
+								"name": "Hanabi",
+								"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_8a9c1966feb34e85d7bdcc1ed01ffb5d.png"
+							}
+						],
+						"description": "Uranus becomes much more powerful when working with high-damage heroes like Beatrix and Hanabi."
+					}
+				]
+			},
+			"source_link": null
+		},
+		"meta": {
+			"id": 59,
+			"name": "Uranus",
+			"url_name": "uranus",
+			"rank": "overall",
+			"pick_rate": 0.004663,
+			"ban_rate": 0.006936,
+			"win_rate": 0.51146,
+			"updatedAt": 1798236667576
+		}
+	}
+]

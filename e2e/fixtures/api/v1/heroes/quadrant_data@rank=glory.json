@@ -1,0 +1,2822 @@
+[
+	{
+		"name": "Edith",
+		"roles": [
+			{
+				"icon": "https://akmweb.youngjoygame.com/web/gms/image/60638c59536d9505c9c731af13f7fdfd.png",
+				"title": "tank"
+			},
+			{
+				"icon": "https://akmweb.youngjoygame.com/web/gms/image/025c69a764924f4bac526a2662f1a0b9.png",
+				"title": "Marksman"
+			}
+		],
+		"images": {
+			"head": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/community/100_601469050705b388ede03c435ee5af41.png",
+			"head_big": "https://akmweb.youngjoygame.com/web/svnres/file/mlbb/homepage/100_0598a42d46dd271410f403b57eb02e2a.jpg",
+			"painting": "",
+			"smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_352f65059bc1180ae0fc066003d628e0.png",
+			"squarehead": "",
+			"squarehead_big": ""
+		},
+		"winRate": 0.483618,
+		"pickRate": 0.002296,
+		"banRate": 0.000641
+	},
+	{
+		"name": "Karrie",
+		"roles": [
+			{
+				"icon": "https://akmweb.youngjoygame.com/web/gms/image/025c69a764924f4bac526a2662f1a0b9.png",
+				"title": "Marksman"
+			}
+		],
+		"images": {
+			"head": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/community/100_84c88bdbf1f76fb50eb2faf5e5062a8c.png",
+			"head_big": "https://akmweb.youngjoygame.com/web/svnres/file/mlbb/homepage/100_bd34b1ec70de7a32b724dd606cb56331.jpg",
+			"painting": "",
+			"smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_4a4cb5e4c5df81e1fea1b75ab3b774b7.png",
+			"squarehead": "",
+			"squarehead_big": ""
+		},
+		"winRate": 0.428614,
+		"pickRate": 0.004814,
+		"banRate": 0.005197
+	},
+	{
+		"name": "Benedetta",
+		"roles": [
+			{
+				"icon": "https://akmweb.youngjoygame.com/web/gms/image/d0b8b65a47fc43dc7bb2bac447072fd2.png",
+				"title": "assassin"
+			},
+			{
+				"icon": "https://akmweb.youngjoygame.com/web/gms/image/629e282165d4b63deceaf350426ea440.png",
+				"title": "fighter"
+			}
+		],
+		"images": {
+			"head": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/community/100_542baf36c1ea32bb1bf64c65451537c8.png",
+			"head_big": "https://akmweb.youngjoygame.com/web/svnres/file/mlbb/homepage/100_2153076135c5ea537f796c4352dd9800.jpg",
+			"painting": "",
+			"smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_eceefa7ba07f093d71a30852f0051b7a.png",
+			"squarehead": "",
+			"squarehead_big": ""
+		},
+		"winRate": 0.518625,
+		"pickRate": 0.007543,
+		"banRate": 0.0063
+	},
+	{
+		"name": "Karina",
+		"roles": [
+			{
+				"icon": "https://akmweb.youngjoygame.com/web/gms/image/d0b8b65a47fc43dc7bb2bac447072fd2.png",
+				"title": "assassin"
+			}
+		],
+		"images": {
+			"head": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/community/100_c5a10fb1fb590ae51d1c7118f3937c14.png",
+			"head_big": "https://akmweb.youngjoygame.com/web/svnres/file/mlbb/homepage/100_37b5cfef887a7afc63dfaf7b6dfd65c4.jpg",
+			"painting": "",
+			"smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_4685e0fb17e2fabaf9cb23f8db8fa262.png",
+			"squarehead": "",
+			"squarehead_big": ""
+		},
+		"winRate": 0.458623,
+		"pickRate": 0.005653,
+		"banRate": 0.050385
+	},
+	{
+		"name": "Hirara",
+		"roles": [
+			{
+				"icon": "https://akmweb.youngjoygame.com/web/gms/image/d0b8b65a47fc43dc7bb2bac447072fd2.png",
+				"title": "assassin"
+			}
+		],
+		"images": {
+			"head": "https://akmweb.youngjoygame.com/web/gms/image/425a83af97169190c173587764c42650.jpg",
+			"head_big": "https://akmweb.youngjoygame.com/web/gms/image/f156378413102969d6682fe940755d70.jpg",
+			"painting": "",
+			"smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_ec67aa6f87226cceb794b3786d14c902.png",
+			"squarehead": "",
+			"squarehead_big": ""
+		},
+		"winRate": 0.468006,
+		"pickRate": 0.014548,
+		"banRate": 0.694928
+	},
+	{
+		"name": "Natan",
+		"roles": [
+			{
+				"icon": "https://akmweb.youngjoygame.com/web/gms/image/025c69a764924f4bac526a2662f1a0b9.png",
+				"title": "Marksman"
+			}
+		],
+		"images": {
+			"head": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/community/100_237efea2b4aafa9b92874509cdb9ac77.png",
+			"head_big": "https://akmweb.youngjoygame.com/web/svnres/file/mlbb/homepage/100_bc73ea56e3e05b4f9ed8046b959e1290.jpg",
+			"painting": "",
+			"smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_6736ef8c230d82576c3710e9fc248e11.png",
+			"squarehead": "",
+			"squarehead_big": ""
+		},
+		"winRate": 0.462755,
+		"pickRate": 0.008049,
+		"banRate": 0.003603
+	},
+	{
+		"name": "Dyrroth",
+		"roles": [
+			{
+				"icon": "https://akmweb.youngjoygame.com/web/gms/image/629e282165d4b63deceaf350426ea440.png",
+				"title": "fighter"
+			}
+		],
+		"images": {
+			"head": "https://akmweb.youngjoygame.com/web/gms/image/716fa6fcc7d4b4a73827db62e0c8fcf1.jpg",
+			"head_big": "https://akmweb.youngjoygame.com/web/gms/image/636054ad39847fcc242d0b03feadffac.jpg",
+			"painting": "",
+			"smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_bf8dcb20923cee2407563e0fe88aa557.png",
+			"squarehead": "",
+			"squarehead_big": ""
+		},
+		"winRate": 0.467475,
+		"pickRate": 0.003901,
+		"banRate": 0.002
+	},
+	{
+		"name": "Hanabi",
+		"roles": [
+			{
+				"icon": "https://akmweb.youngjoygame.com/web/gms/image/025c69a764924f4bac526a2662f1a0b9.png",
+				"title": "Marksman"
+			}
+		],
+		"images": {
+			"head": "https://akmweb.youngjoygame.com/web/gms/image/bcf943a06ac3bc606f88d8575d9a7c61.jpg",
+			"head_big": "https://akmweb.youngjoygame.com/web/gms/image/0208ca2382d8cfdcd277ef5d532316f7.jpg",
+			"painting": "",
+			"smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_85d213390613bbc09220cf1d9f64c5c0.png",
+			"squarehead": "",
+			"squarehead_big": ""
+		},
+		"winRate": 0.455897,
+		"pickRate": 0.003515,
+		"banRate": 0.001556
+	},
+	{
+		"name": "Kalea",
+		"roles": [
+			{
+				"icon": "https://akmweb.youngjoygame.com/web/gms/image/1e4609b25a4cd63ee5a13015d4058159.png",
+				"title": "support"
+			},
+			{
+				"icon": "https://akmweb.youngjoygame.com/web/gms/image/629e282165d4b63deceaf350426ea440.png",
+				"title": "fighter"
+			}
+		],
+		"images": {
+			"head": "https://akmweb.youngjoygame.com/web/gms/image/f81399d64f2916499d853ca32c85902d.jpg",
+			"head_big": "https://akmweb.youngjoygame.com/web/gms/image/6bde4242228d5ea98b700c9cfc1e837d.jpg",
+			"painting": "",
+			"smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_9c5f2904026ba88b7aba8c9b2722f4ad.png",
+			"squarehead": "",
+			"squarehead_big": ""
+		},
+		"winRate": 0.573488,
+		"pickRate": 0.011881,
+		"banRate": 0.445644
+	},
+	{
+		"name": "Kadita",
+		"roles": [
+			{
+				"icon": "https://akmweb.youngjoygame.com/web/gms/image/1c6985dd0caec2028ccb6d1b8ca95e0f.png",
+				"title": "mage"
+			},
+			{
+				"icon": "https://akmweb.youngjoygame.com/web/gms/image/d0b8b65a47fc43dc7bb2bac447072fd2.png",
+				"title": "assassin"
+			}
+		],
+		"images": {
+			"head": "https://akmweb.youngjoygame.com/web/gms/image/bbebde1b760c7161a2130d951cabcc65.jpg",
+			"head_big": "https://akmweb.youngjoygame.com/web/gms/image/cf5e45b10f70e4237c2513d1ae80988e.jpg",
+			"painting": "",
+			"smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_323c7edad76a491ea805644aed3ab999.png",
+			"squarehead": "",
+			"squarehead_big": ""
+		},
+		"winRate": 0.516468,
+		"pickRate": 0.014822,
+		"banRate": 0.017024
+	},
+	{
+		"name": "Alpha",
+		"roles": [
+			{
+				"icon": "https://akmweb.youngjoygame.com/web/gms/image/629e282165d4b63deceaf350426ea440.png",
+				"title": "fighter"
+			}
+		],
+		"images": {
+			"head": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/community/100_eed2e33ec8c273b456e011b4732b42e8.png",
+			"head_big": "https://akmweb.youngjoygame.com/web/svnres/file/mlbb/homepage/100_0fd2c33fbf0235703b1c936059cf1b8e.jpg",
+			"painting": "",
+			"smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_d3993266ec8b303b02c845f2c75d5e6d.png",
+			"squarehead": "",
+			"squarehead_big": ""
+		},
+		"winRate": 0.367252,
+		"pickRate": 0.001225,
+		"banRate": 0.000264
+	},
+	{
+		"name": "Claude",
+		"roles": [
+			{
+				"icon": "https://akmweb.youngjoygame.com/web/gms/image/025c69a764924f4bac526a2662f1a0b9.png",
+				"title": "Marksman"
+			}
+		],
+		"images": {
+			"head": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/community/100_7ed528f154dd4f460c59361ab0ed7942.png",
+			"head_big": "https://akmweb.youngjoygame.com/web/svnres/file/mlbb/homepage/100_1edf19b0839ffd2bffb60b4ee4953239.jpg",
+			"painting": "",
+			"smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_808e898e89986b917e146a9b5dcbbb57.png",
+			"squarehead": "",
+			"squarehead_big": ""
+		},
+		"winRate": 0.457394,
+		"pickRate": 0.00662,
+		"banRate": 0.000321
+	},
+	{
+		"name": "Terizla",
+		"roles": [
+			{
+				"icon": "https://akmweb.youngjoygame.com/web/gms/image/629e282165d4b63deceaf350426ea440.png",
+				"title": "fighter"
+			},
+			{
+				"icon": "https://akmweb.youngjoygame.com/web/gms/image/60638c59536d9505c9c731af13f7fdfd.png",
+				"title": "tank"
+			}
+		],
+		"images": {
+			"head": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/community/100_a36e13e0037e386658e8f37886e3b4d3.png",
+			"head_big": "https://akmweb.youngjoygame.com/web/svnres/file/mlbb/homepage/100_2352b6ef3a86441e2a3880fa436df1de.jpg",
+			"painting": "",
+			"smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_fcfbde52476bad8c8e67951240de854c.png",
+			"squarehead": "",
+			"squarehead_big": ""
+		},
+		"winRate": 0.45435,
+		"pickRate": 0.001979,
+		"banRate": 0.000255
+	},
+	{
+		"name": "Balmond",
+		"roles": [
+			{
+				"icon": "https://akmweb.youngjoygame.com/web/gms/image/629e282165d4b63deceaf350426ea440.png",
+				"title": "fighter"
+			}
+		],
+		"images": {
+			"head": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/community/100_28de3ca255581db76a796afacea2b203.png",
+			"head_big": "https://akmweb.youngjoygame.com/web/svnres/file/mlbb/homepage/100_8f49801963afcd9b7c6fe6f59153ccc0.jpg",
+			"painting": "",
+			"smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_6c018674ea709972b4837ec90518e79e.png",
+			"squarehead": "",
+			"squarehead_big": ""
+		},
+		"winRate": 0.295958,
+		"pickRate": 0.000673,
+		"banRate": 0.000783
+	},
+	{
+		"name": "Fredrinn",
+		"roles": [
+			{
+				"icon": "https://akmweb.youngjoygame.com/web/gms/image/60638c59536d9505c9c731af13f7fdfd.png",
+				"title": "tank"
+			},
+			{
+				"icon": "https://akmweb.youngjoygame.com/web/gms/image/629e282165d4b63deceaf350426ea440.png",
+				"title": "fighter"
+			}
+		],
+		"images": {
+			"head": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/community/100_9313e28c691fba3c2b2360cd9b93e8d8.png",
+			"head_big": "https://akmweb.youngjoygame.com/web/svnres/file/mlbb/homepage/100_bafe5308a1e6db91ba57e39c45874a92.jpg",
+			"painting": "",
+			"smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_3f574825bd9192094f047a4abc6d5d05.png",
+			"squarehead": "",
+			"squarehead_big": ""
+		},
+		"winRate": 0.537262,
+		"pickRate": 0.012608,
+		"banRate": 0.039255
+	},
+	{
+		"name": "Valir",
+		"roles": [
+			{
+				"icon": "https://akmweb.youngjoygame.com/web/gms/image/1c6985dd0caec2028ccb6d1b8ca95e0f.png",
+				"title": "mage"
+			}
+		],
+		"images": {
+			"head": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/community/100_3bd3fc834e5885c2a28956766e10151c.png",
+			"head_big": "https://akmweb.youngjoygame.com/web/svnres/file/mlbb/homepage/100_7a285a7d75ceb5fecceec6b2608b232f.jpg",
+			"painting": "",
+			"smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_cd4c780c0ed639e2889c1131e56638ec.png",
+			"squarehead": "",
+			"squarehead_big": ""
+		},
+		"winRate": 0.494646,
+		"pickRate": 0.009033,
+		"banRate": 0.043999
+	},
+	{
+		"name": "Khaleed",
+		"roles": [
+			{
+				"icon": "https://akmweb.youngjoygame.com/web/gms/image/629e282165d4b63deceaf350426ea440.png",
+				"title": "fighter"
+			}
+		],
+		"images": {
+			"head": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/community/100_0a51c125997cb625e2c90c182e92bded.png",
+			"head_big": "https://akmweb.youngjoygame.com/web/svnres/file/mlbb/homepage/100_155712d0d854711a12f2754865acc17b.jpg",
+			"painting": "",
+			"smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_216ea76d9188164c58950885b3962ba1.png",
+			"squarehead": "",
+			"squarehead_big": ""
+		},
+		"winRate": 0.442688,
+		"pickRate": 0.001017,
+		"banRate": 0.00034
+	},
+	{
+		"name": "Silvanna",
+		"roles": [
+			{
+				"icon": "https://akmweb.youngjoygame.com/web/gms/image/629e282165d4b63deceaf350426ea440.png",
+				"title": "fighter"
+			}
+		],
+		"images": {
+			"head": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/community/100_4c91a50abb279d6926028252dde8cc72.png",
+			"head_big": "https://akmweb.youngjoygame.com/web/svnres/file/mlbb/homepage/100_a9de8642b6e62f44652c519f153620d2.jpg",
+			"painting": "",
+			"smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_fe98dd2e19bb6c29591763d1d11a3eb7.png",
+			"squarehead": "",
+			"squarehead_big": ""
+		},
+		"winRate": 0.462978,
+		"pickRate": 0.00177,
+		"banRate": 0.000594
+	},
+	{
+		"name": "Leomord",
+		"roles": [
+			{
+				"icon": "https://akmweb.youngjoygame.com/web/gms/image/629e282165d4b63deceaf350426ea440.png",
+				"title": "fighter"
+			}
+		],
+		"images": {
+			"head": "https://akmweb.youngjoygame.com/web/gms/image/dc25ce7fbbd35291871ed9c953f7f001.png",
+			"head_big": "https://akmweb.youngjoygame.com/web/svnres/file/mlbb/homepage/100_77c6d6b5b84b658c8f25e6f371658cbd.jpg",
+			"painting": "",
+			"smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_6c205605c520867a534e4e74588a7208.png",
+			"squarehead": "",
+			"squarehead_big": ""
+		},
+		"winRate": 0.471382,
+		"pickRate": 0.003087,
+		"banRate": 0.000792
+	},
+	{
+		"name": "Chip",
+		"roles": [
+			{
+				"icon": "https://akmweb.youngjoygame.com/web/gms/image/1e4609b25a4cd63ee5a13015d4058159.png",
+				"title": "support"
+			},
+			{
+				"icon": "https://akmweb.youngjoygame.com/web/gms/image/60638c59536d9505c9c731af13f7fdfd.png",
+				"title": "tank"
+			}
+		],
+		"images": {
+			"head": "https://akmweb.youngjoygame.com/web/gms/image/da414e182f118de13f1dedd94f483838.png",
+			"head_big": "https://akmweb.youngjoygame.com/web/svnres/file/mlbb/homepage/100_fb8b4e345db174545e967b7bcbd219f4.jpg",
+			"painting": "",
+			"smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_85e15c66733cab7d8d73f7f725f31f1e.png",
+			"squarehead": "",
+			"squarehead_big": ""
+		},
+		"winRate": 0.584945,
+		"pickRate": 0.001797,
+		"banRate": 0.028154
+	},
+	{
+		"name": "Beatrix",
+		"roles": [
+			{
+				"icon": "https://akmweb.youngjoygame.com/web/gms/image/025c69a764924f4bac526a2662f1a0b9.png",
+				"title": "Marksman"
+			}
+		],
+		"images": {
+			"head": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/community/100_37e6e9ec99719ac41b2c40c4fa0f7728.png",
+			"head_big": "https://akmweb.youngjoygame.com/web/svnres/file/mlbb/homepage/100_2f25a8ef9bbb2d52eaaea8d6eee85d22.jpg",
+			"painting": "",
+			"smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_c1acd7cbd828f0c5d291e48a0f7c018d.png",
+			"squarehead": "",
+			"squarehead_big": ""
+		},
+		"winRate": 0.525104,
+		"pickRate": 0.014815,
+		"banRate": 0.064608
+	},
+	{
+		"name": "Granger",
+		"roles": [
+			{
+				"icon": "https://akmweb.youngjoygame.com/web/gms/image/025c69a764924f4bac526a2662f1a0b9.png",
+				"title": "Marksman"
+			}
+		],
+		"images": {
+			"head": "https://akmweb.youngjoygame.com/web/gms/image/44abaeb8e1ded1c46bcad8ff2100e740.png",
+			"head_big": "https://akmweb.youngjoygame.com/web/gms/image/5d272478f2f89dcae9e6896cb19743ac.jpg",
+			"painting": "",
+			"smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_9ed57f48f91012fd110935258cd1ab61.png",
+			"squarehead": "",
+			"squarehead_big": ""
+		},
+		"winRate": 0.520569,
+		"pickRate": 0.025101,
+		"banRate": 0.144382
+	},
+	{
+		"name": "Nolan",
+		"roles": [
+			{
+				"icon": "https://akmweb.youngjoygame.com/web/gms/image/d0b8b65a47fc43dc7bb2bac447072fd2.png",
+				"title": "assassin"
+			}
+		],
+		"images": {
+			"head": "https://akmweb.youngjoygame.com/web/gms/image/cbbf269f46885175b8d3b5676daf24a6.png",
+			"head_big": "https://akmweb.youngjoygame.com/web/svnres/file/mlbb/homepage/100_cae4b6dafe9d345f84eee1c983333c0c.jpg",
+			"painting": "",
+			"smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_0495066df0d828c149e7fe89aa63078b.png",
+			"squarehead": "",
+			"squarehead_big": ""
+		},
+		"winRate": 0.475404,
+		"pickRate": 0.012452,
+		"banRate": 0.122576
+	},
+	{
+		"name": "Badang",
+		"roles": [
+			{
+				"icon": "https://akmweb.youngjoygame.com/web/gms/image/629e282165d4b63deceaf350426ea440.png",
+				"title": "fighter"
+			}
+		],
+		"images": {
+			"head": "https://akmweb.youngjoygame.com/web/gms/image/87240e3a64b48f6f56f039eab6fe47d8.jpg",
+			"head_big": "https://akmweb.youngjoygame.com/web/gms/image/9bac942507ad05f1437b825a9932ef9c.jpg",
+			"painting": "",
+			"smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_1ada4c5f948a71a06e6e97a7c41194ff.png",
+			"squarehead": "",
+			"squarehead_big": ""
+		},
+		"winRate": 0.454571,
+		"pickRate": 0.01105,
+		"banRate": 0.060373
+	},
+	{
+		"name": "Valentina",
+		"roles": [
+			{
+				"icon": "https://akmweb.youngjoygame.com/web/gms/image/1c6985dd0caec2028ccb6d1b8ca95e0f.png",
+				"title": "mage"
+			}
+		],
+		"images": {
+			"head": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/community/100_4e16b65a234f6c7918bb4530a686882b.png",
+			"head_big": "https://akmweb.youngjoygame.com/web/svnres/file/mlbb/homepage/100_cdd151e2293c14b2abc3c1c8e57d4392.jpg",
+			"painting": "",
+			"smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_7923ebf470d0e963e9978cb21eb25780.png",
+			"squarehead": "",
+			"squarehead_big": ""
+		},
+		"winRate": 0.490461,
+		"pickRate": 0.004624,
+		"banRate": 0.002264
+	},
+	{
+		"name": "X.Borg",
+		"roles": [
+			{
+				"icon": "https://akmweb.youngjoygame.com/web/gms/image/629e282165d4b63deceaf350426ea440.png",
+				"title": "fighter"
+			}
+		],
+		"images": {
+			"head": "https://akmweb.youngjoygame.com/web/gms/image/d717ccd7463699aab1c51c64a661555d.jpg",
+			"head_big": "https://akmweb.youngjoygame.com/web/gms/image/52e2334206e3b30354b129f86ada1ef5.jpg",
+			"painting": "",
+			"smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_cc433460d0b2053a3d3a18b46462bfb2.png",
+			"squarehead": "",
+			"squarehead_big": ""
+		},
+		"winRate": 0.451185,
+		"pickRate": 0.002195,
+		"banRate": 0.00116
+	},
+	{
+		"name": "Thamuz",
+		"roles": [
+			{
+				"icon": "https://akmweb.youngjoygame.com/web/gms/image/629e282165d4b63deceaf350426ea440.png",
+				"title": "fighter"
+			}
+		],
+		"images": {
+			"head": "https://akmweb.youngjoygame.com/web/gms/image/bf899fde0bc8dff7d267544926e109da.jpg",
+			"head_big": "https://akmweb.youngjoygame.com/web/gms/image/1699a938c6938947e534aa2874341d58.jpg",
+			"painting": "",
+			"smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_3e7e133556af2f5d82f49fa8624b6bd5.png",
+			"squarehead": "",
+			"squarehead_big": ""
+		},
+		"winRate": 0.453311,
+		"pickRate": 0.00364,
+		"banRate": 0.00265
+	},
+	{
+		"name": "Cyclops",
+		"roles": [
+			{
+				"icon": "https://akmweb.youngjoygame.com/web/gms/image/1c6985dd0caec2028ccb6d1b8ca95e0f.png",
+				"title": "mage"
+			}
+		],
+		"images": {
+			"head": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/community/100_fc97f5a70d8eeacbc455e88030dc80de.png",
+			"head_big": "https://akmweb.youngjoygame.com/web/svnres/file/mlbb/homepage/100_b506976dcb608de1f369ab8f6b3cb055.jpg",
+			"painting": "",
+			"smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_12abb75070625bf78e46edf2268afa72.png",
+			"squarehead": "",
+			"squarehead_big": ""
+		},
+		"winRate": 0.463474,
+		"pickRate": 0.002716,
+		"banRate": 0.000519
+	},
+	{
+		"name": "Vexana",
+		"roles": [
+			{
+				"icon": "https://akmweb.youngjoygame.com/web/gms/image/1c6985dd0caec2028ccb6d1b8ca95e0f.png",
+				"title": "mage"
+			}
+		],
+		"images": {
+			"head": "https://akmweb.youngjoygame.com/web/gms/image/8b683bc21e564058d6324d504d8f4e12.png",
+			"head_big": "https://akmweb.youngjoygame.com/web/svnres/file/mlbb/homepage/100_f1a01e297d30d147c16342efc357275e.jpg",
+			"painting": "",
+			"smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_39c9058219c59535e9ed07645c8d9dd3.png",
+			"squarehead": "",
+			"squarehead_big": ""
+		},
+		"winRate": 0.380892,
+		"pickRate": 0.002409,
+		"banRate": 0.000387
+	},
+	{
+		"name": "Obsidia",
+		"roles": [
+			{
+				"icon": "https://akmweb.youngjoygame.com/web/gms/image/025c69a764924f4bac526a2662f1a0b9.png",
+				"title": "Marksman"
+			}
+		],
+		"images": {
+			"head": "https://akmweb.youngjoygame.com/web/gms/image/ec1e6b75f6b975c30e30e40c2665d195.jpg",
+			"head_big": "https://akmweb.youngjoygame.com/web/gms/image/1dca7f088da27d5a12faf83f7c1f8269.jpg",
+			"painting": "",
+			"smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_92bcc9ad2c4c8165a888d34f086a4d28.png",
+			"squarehead": "",
+			"squarehead_big": ""
+		},
+		"winRate": 0.423376,
+		"pickRate": 0.014367,
+		"banRate": 0.12982
+	},
+	{
+		"name": "Helcurt",
+		"roles": [
+			{
+				"icon": "https://akmweb.youngjoygame.com/web/gms/image/d0b8b65a47fc43dc7bb2bac447072fd2.png",
+				"title": "assassin"
+			}
+		],
+		"images": {
+			"head": "https://akmweb.youngjoygame.com/web/gms/image/9228edc9654dd14f3f7a862e8aafd32d.jpg",
+			"head_big": "https://akmweb.youngjoygame.com/web/svnres/file/mlbb/homepage/100_7d54de9ffe40c05d51b4a27318ed5f6d.jpg",
+			"painting": "",
+			"smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_ffd27cd02c46f7075caedcd51de80d9a.png",
+			"squarehead": "",
+			"squarehead_big": ""
+		},
+		"winRate": 0.475542,
+		"pickRate": 0.002519,
+		"banRate": 0.005527
+	},
+	{
+		"name": "Sora",
+		"roles": [
+			{
+				"icon": "https://akmweb.youngjoygame.com/web/gms/image/629e282165d4b63deceaf350426ea440.png",
+				"title": "fighter"
+			},
+			{
+				"icon": "https://akmweb.youngjoygame.com/web/gms/image/d0b8b65a47fc43dc7bb2bac447072fd2.png",
+				"title": "assassin"
+			}
+		],
+		"images": {
+			"head": "https://akmweb.youngjoygame.com/web/gms/image/72a206fce9a1ec0063cb4d52053f47b9.jpg",
+			"head_big": "https://akmweb.youngjoygame.com/web/gms/image/d6348e65d8d0d4ca8b0738d691cef440.jpg",
+			"painting": "",
+			"smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_4749a1f7fe99cbedfc5ef23fc1287d6c.png",
+			"squarehead": "",
+			"squarehead_big": ""
+		},
+		"winRate": 0.488678,
+		"pickRate": 0.012972,
+		"banRate": 0.017468
+	},
+	{
+		"name": "Cici",
+		"roles": [
+			{
+				"icon": "https://akmweb.youngjoygame.com/web/gms/image/629e282165d4b63deceaf350426ea440.png",
+				"title": "fighter"
+			}
+		],
+		"images": {
+			"head": "https://akmweb.youngjoygame.com/web/gms/image/c9d494c6996a58eb498eb50508310c04.png",
+			"head_big": "https://akmweb.youngjoygame.com/web/svnres/file/mlbb/homepage/100_eb1705dc650b3980d57c638d02bfb470.jpg",
+			"painting": "",
+			"smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_4f970eb4b44b8c9fff2c511d8e856ff4.png",
+			"squarehead": "",
+			"squarehead_big": ""
+		},
+		"winRate": 0.460193,
+		"pickRate": 0.002772,
+		"banRate": 0.00066
+	},
+	{
+		"name": "Floryn",
+		"roles": [
+			{
+				"icon": "https://akmweb.youngjoygame.com/web/gms/image/1e4609b25a4cd63ee5a13015d4058159.png",
+				"title": "support"
+			}
+		],
+		"images": {
+			"head": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/community/100_2ea4c37787275d9058149da01ce44731.png",
+			"head_big": "https://akmweb.youngjoygame.com/web/svnres/file/mlbb/homepage/100_854338f3ad90cb9e14aec15c8b8a08c7.jpg",
+			"painting": "",
+			"smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_5168f0a54304b2f20f976a1ffa96e1dc.png",
+			"squarehead": "",
+			"squarehead_big": ""
+		},
+		"winRate": 0.544034,
+		"pickRate": 0.0181,
+		"banRate": 0.546357
+	},
+	{
+		"name": "Miya",
+		"roles": [
+			{
+				"icon": "https://akmweb.youngjoygame.com/web/gms/image/025c69a764924f4bac526a2662f1a0b9.png",
+				"title": "Marksman"
+			}
+		],
+		"images": {
+			"head": "https://akmweb.youngjoygame.com/web/gms/image/299d8aab8de508fff88c1f1e935017cb.jpg",
+			"head_big": "https://akmweb.youngjoygame.com/web/gms/image/6667b3e9109ca180e63c524471f29278.jpg",
+			"painting": "",
+			"smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_32c0d9d3a727a9052754296af6251435.png",
+			"squarehead": "",
+			"squarehead_big": ""
+		},
+		"winRate": 0.468599,
+		"pickRate": 0.005197,
+		"banRate": 0.002537
+	},
+	{
+		"name": "Angela",
+		"roles": [
+			{
+				"icon": "https://akmweb.youngjoygame.com/web/gms/image/1e4609b25a4cd63ee5a13015d4058159.png",
+				"title": "support"
+			}
+		],
+		"images": {
+			"head": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/community/100_ce5fdf101ad7cb80f20f234722664f87.png",
+			"head_big": "https://akmweb.youngjoygame.com/web/svnres/file/mlbb/homepage/100_187b8452435b469e8867e8fb2d387a5b.jpg",
+			"painting": "",
+			"smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_a815a3adad8df99481700c84abaf3c41.png",
+			"squarehead": "",
+			"squarehead_big": ""
+		},
+		"winRate": 0.439253,
+		"pickRate": 0.021516,
+		"banRate": 0.201087
+	},
+	{
+		"name": "Freya",
+		"roles": [
+			{
+				"icon": "https://akmweb.youngjoygame.com/web/gms/image/629e282165d4b63deceaf350426ea440.png",
+				"title": "fighter"
+			}
+		],
+		"images": {
+			"head": "https://akmweb.youngjoygame.com/web/gms/image/1ae9ac180ace59bc164b59093ef2e414.jpg",
+			"head_big": "https://akmweb.youngjoygame.com/web/gms/image/71d910744206adec64f7c5e97b0698c7.jpg",
+			"painting": "",
+			"smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_b95ffc5769380f10a409d864d4162433.png",
+			"squarehead": "",
+			"squarehead_big": ""
+		},
+		"winRate": 0.579989,
+		"pickRate": 0.015346,
+		"banRate": 0.505527
+	},
+	{
+		"name": "Vale",
+		"roles": [
+			{
+				"icon": "https://akmweb.youngjoygame.com/web/gms/image/1c6985dd0caec2028ccb6d1b8ca95e0f.png",
+				"title": "mage"
+			}
+		],
+		"images": {
+			"head": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/community/100_15e6ed1cab9b75f45700ea822d5d1945.png",
+			"head_big": "https://akmweb.youngjoygame.com/web/svnres/file/mlbb/homepage/100_25040275a37d04d6ed8930a64f9e20bd.jpg",
+			"painting": "",
+			"smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_344849c04f420fda542682b73c3f31d1.png",
+			"squarehead": "",
+			"squarehead_big": ""
+		},
+		"winRate": 0.46789,
+		"pickRate": 0.001212,
+		"banRate": 0.00016
+	},
+	{
+		"name": "Clint",
+		"roles": [
+			{
+				"icon": "https://akmweb.youngjoygame.com/web/gms/image/025c69a764924f4bac526a2662f1a0b9.png",
+				"title": "Marksman"
+			}
+		],
+		"images": {
+			"head": "https://akmweb.youngjoygame.com/web/gms/image/f05e671ec71ef3582c6eeb070c69467f.jpg",
+			"head_big": "https://akmweb.youngjoygame.com/web/gms/image/8d51bcb3c21b3c35a68629d66aa94f47.jpg",
+			"painting": "",
+			"smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_9a8a8fa3b5eed761a86d8f98740a4325.png",
+			"squarehead": "",
+			"squarehead_big": ""
+		},
+		"winRate": 0.489108,
+		"pickRate": 0.011996,
+		"banRate": 0.004282
+	},
+	{
+		"name": "Dori",
+		"roles": [
+			{
+				"icon": "https://akmweb.youngjoygame.com/web/gms/image/1c6985dd0caec2028ccb6d1b8ca95e0f.png",
+				"title": "mage"
+			}
+		],
+		"images": {
+			"head": "https://akmweb.youngjoygame.com/web/gms/image/0a1667c684bba5429766cdd9c7e537cb.jpg",
+			"head_big": "https://akmweb.youngjoygame.com/web/gms/image/5c00cd79a3f6e48bf10802e7b26ce1b8.jpg",
+			"painting": "",
+			"smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_3807ff51bbe5c55921c0f926447524f1.png",
+			"squarehead": "",
+			"squarehead_big": ""
+		},
+		"winRate": 0.5075,
+		"pickRate": 0.01457,
+		"banRate": 0.368426
+	},
+	{
+		"name": "Minsitthar",
+		"roles": [
+			{
+				"icon": "https://akmweb.youngjoygame.com/web/gms/image/629e282165d4b63deceaf350426ea440.png",
+				"title": "fighter"
+			}
+		],
+		"images": {
+			"head": "https://akmweb.youngjoygame.com/web/gms/image/ba291a006ee4426e416307d41b1b979c.png",
+			"head_big": "https://akmweb.youngjoygame.com/web/svnres/file/mlbb/homepage/100_5a18fa300eb0de4324601c116eab655c.jpg",
+			"painting": "",
+			"smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_dbfdfa2d0a3cc95cbc197d0a14d5ecd1.png",
+			"squarehead": "",
+			"squarehead_big": ""
+		},
+		"winRate": 0.48073,
+		"pickRate": 0.005198,
+		"banRate": 0.015298
+	},
+	{
+		"name": "Tigreal",
+		"roles": [
+			{
+				"icon": "https://akmweb.youngjoygame.com/web/gms/image/60638c59536d9505c9c731af13f7fdfd.png",
+				"title": "tank"
+			}
+		],
+		"images": {
+			"head": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/community/100_23660115389f8f5a6e7cee37cde10671.png",
+			"head_big": "https://akmweb.youngjoygame.com/web/svnres/file/mlbb/homepage/100_ec2ad5967a2d8a0ac5e2cef2a1e24411.jpg",
+			"painting": "",
+			"smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_4e0005dbfb1376beaccc54ef7aa39375.png",
+			"squarehead": "",
+			"squarehead_big": ""
+		},
+		"winRate": 0.43564,
+		"pickRate": 0.006017,
+		"banRate": 0.00681
+	},
+	{
+		"name": "Chang'e",
+		"roles": [
+			{
+				"icon": "https://akmweb.youngjoygame.com/web/gms/image/1c6985dd0caec2028ccb6d1b8ca95e0f.png",
+				"title": "mage"
+			}
+		],
+		"images": {
+			"head": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/community/100_61b8488a3bd420e27635feb15d51be70.png",
+			"head_big": "https://akmweb.youngjoygame.com/web/svnres/file/mlbb/homepage/100_bf3d5cdc1c0e33f5aab7732e153c7409.jpg",
+			"painting": "",
+			"smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_4a2db83b0fb92b826f039955d1b8b5df.png",
+			"squarehead": "",
+			"squarehead_big": ""
+		},
+		"winRate": 0.425741,
+		"pickRate": 0.001468,
+		"banRate": 0.000151
+	},
+	{
+		"name": "Zilong",
+		"roles": [
+			{
+				"icon": "https://akmweb.youngjoygame.com/web/gms/image/629e282165d4b63deceaf350426ea440.png",
+				"title": "fighter"
+			},
+			{
+				"icon": "https://akmweb.youngjoygame.com/web/gms/image/d0b8b65a47fc43dc7bb2bac447072fd2.png",
+				"title": "assassin"
+			}
+		],
+		"images": {
+			"head": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/community/100_af87bb386288a5edb9afa85c1b07da3d.png",
+			"head_big": "https://akmweb.youngjoygame.com/web/svnres/file/mlbb/homepage/100_90df181873c42df22049aa056662a934.jpg",
+			"painting": "",
+			"smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_6ed2ac1fc08f2b5118b579b188289ca1.png",
+			"squarehead": "",
+			"squarehead_big": ""
+		},
+		"winRate": 0.387753,
+		"pickRate": 0.002337,
+		"banRate": 0.003113
+	},
+	{
+		"name": "Yve",
+		"roles": [
+			{
+				"icon": "https://akmweb.youngjoygame.com/web/gms/image/1c6985dd0caec2028ccb6d1b8ca95e0f.png",
+				"title": "mage"
+			}
+		],
+		"images": {
+			"head": "https://akmweb.youngjoygame.com/web/gms/image/144295225471df7bc06424d457893215.jpg",
+			"head_big": "https://akmweb.youngjoygame.com/web/gms/image/0b6e910cb702dcbb68614c9bac4ba590.jpg",
+			"painting": "",
+			"smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_d8cc30b9d273a81bd838afc691852b6f.png",
+			"squarehead": "",
+			"squarehead_big": ""
+		},
+		"winRate": 0.545443,
+		"pickRate": 0.001798,
+		"banRate": 0.000245
+	},
+	{
+		"name": "Luo Yi",
+		"roles": [
+			{
+				"icon": "https://akmweb.youngjoygame.com/web/gms/image/1c6985dd0caec2028ccb6d1b8ca95e0f.png",
+				"title": "mage"
+			}
+		],
+		"images": {
+			"head": "https://akmweb.youngjoygame.com/web/gms/image/c62254ad3286303de2a9812f358a9cef.jpg",
+			"head_big": "https://akmweb.youngjoygame.com/web/gms/image/2317c1e430b6a2ff914b54f9f625bea7.jpg",
+			"painting": "",
+			"smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_d564187373b57b3aab116a985e2e27e2.png",
+			"squarehead": "",
+			"squarehead_big": ""
+		},
+		"winRate": 0.497427,
+		"pickRate": 0.000781,
+		"banRate": 0.000075
+	},
+	{
+		"name": "Paquito",
+		"roles": [
+			{
+				"icon": "https://akmweb.youngjoygame.com/web/gms/image/629e282165d4b63deceaf350426ea440.png",
+				"title": "fighter"
+			},
+			{
+				"icon": "https://akmweb.youngjoygame.com/web/gms/image/d0b8b65a47fc43dc7bb2bac447072fd2.png",
+				"title": "assassin"
+			}
+		],
+		"images": {
+			"head": "https://akmweb.youngjoygame.com/web/gms/image/3e5e0ce79068174c33574ba9933476f9.jpg",
+			"head_big": "https://akmweb.youngjoygame.com/web/gms/image/1be4eba1fa94d906a631125ab5fc9c7b.jpg",
+			"painting": "",
+			"smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_7d54ccba749ba18ec934631b49632d1f.png",
+			"squarehead": "",
+			"squarehead_big": ""
+		},
+		"winRate": 0.495349,
+		"pickRate": 0.013017,
+		"banRate": 0.02141
+	},
+	{
+		"name": "Esmeralda",
+		"roles": [
+			{
+				"icon": "https://akmweb.youngjoygame.com/web/gms/image/60638c59536d9505c9c731af13f7fdfd.png",
+				"title": "tank"
+			},
+			{
+				"icon": "https://akmweb.youngjoygame.com/web/gms/image/1c6985dd0caec2028ccb6d1b8ca95e0f.png",
+				"title": "mage"
+			}
+		],
+		"images": {
+			"head": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/community/100_f5330341dfacb2b1d89db5e075f57bfb.png",
+			"head_big": "https://akmweb.youngjoygame.com/web/svnres/file/mlbb/homepage/100_980e6419f7763a9dd26818312d73cc6d.jpg",
+			"painting": "",
+			"smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_f684768281faab70dea48d06fb72979e.png",
+			"squarehead": "",
+			"squarehead_big": ""
+		},
+		"winRate": 0.478594,
+		"pickRate": 0.00933,
+		"banRate": 0.018571
+	},
+	{
+		"name": "Lukas",
+		"roles": [
+			{
+				"icon": "https://akmweb.youngjoygame.com/web/gms/image/629e282165d4b63deceaf350426ea440.png",
+				"title": "fighter"
+			}
+		],
+		"images": {
+			"head": "https://akmweb.youngjoygame.com/web/gms/image/12a9a4f54f6f0e874a7ee51a84eda237.jpg",
+			"head_big": "https://akmweb.youngjoygame.com/web/gms/image/95b6f94a0e37fd02e069223493540e75.jpg",
+			"painting": "",
+			"smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_454c13b2de7b7d1a20fbf553c620510d.png",
+			"squarehead": "",
+			"squarehead_big": ""
+		},
+		"winRate": 0.51123,
+		"pickRate": 0.014837,
+		"banRate": 0.247812
+	},
+	{
+		"name": "Roger",
+		"roles": [
+			{
+				"icon": "https://akmweb.youngjoygame.com/web/gms/image/629e282165d4b63deceaf350426ea440.png",
+				"title": "fighter"
+			},
+			{
+				"icon": "https://akmweb.youngjoygame.com/web/gms/image/025c69a764924f4bac526a2662f1a0b9.png",
+				"title": "Marksman"
+			}
+		],
+		"images": {
+			"head": "https://akmweb.youngjoygame.com/web/gms/image/39851807e78d446989a59ada3877214d.jpg",
+			"head_big": "https://akmweb.youngjoygame.com/web/svnres/file/mlbb/homepage/100_ff92c4b5afb41060af1b951ba9f03edd.jpg",
+			"painting": "",
+			"smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_168335bcb95f73c6d653ec4971420923.png",
+			"squarehead": "",
+			"squarehead_big": ""
+		},
+		"winRate": 0.411449,
+		"pickRate": 0.000793,
+		"banRate": 0.00016
+	},
+	{
+		"name": "Moskov",
+		"roles": [
+			{
+				"icon": "https://akmweb.youngjoygame.com/web/gms/image/025c69a764924f4bac526a2662f1a0b9.png",
+				"title": "Marksman"
+			}
+		],
+		"images": {
+			"head": "https://akmweb.youngjoygame.com/web/gms/image/5c4587c25e681be1aecfda0cfbe44714.png",
+			"head_big": "https://akmweb.youngjoygame.com/web/svnres/file/mlbb/homepage/100_843f1c2c3a1b2d4da2fc2ec73cf47cfa.jpg",
+			"painting": "",
+			"smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_9cf1a5936ac506d5e1b911be097acfb7.png",
+			"squarehead": "",
+			"squarehead_big": ""
+		},
+		"winRate": 0.485295,
+		"pickRate": 0.010929,
+		"banRate": 0.001481
+	},
+	{
+		"name": "Ixia",
+		"roles": [
+			{
+				"icon": "https://akmweb.youngjoygame.com/web/gms/image/025c69a764924f4bac526a2662f1a0b9.png",
+				"title": "Marksman"
+			}
+		],
+		"images": {
+			"head": "https://akmweb.youngjoygame.com/web/gms/image/9ef19d373ea9fc1b8caa4398b5ca9927.png",
+			"head_big": "https://akmweb.youngjoygame.com/web/svnres/file/mlbb/homepage/100_48896a3cf0ee41c3d54c2b651ed926ea.jpg",
+			"painting": "",
+			"smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_c5f758bd1141327d36f2c77928268ab7.png",
+			"squarehead": "",
+			"squarehead_big": ""
+		},
+		"winRate": 0.523419,
+		"pickRate": 0.009003,
+		"banRate": 0.018732
+	},
+	{
+		"name": "Lolita",
+		"roles": [
+			{
+				"icon": "https://akmweb.youngjoygame.com/web/gms/image/1e4609b25a4cd63ee5a13015d4058159.png",
+				"title": "support"
+			},
+			{
+				"icon": "https://akmweb.youngjoygame.com/web/gms/image/60638c59536d9505c9c731af13f7fdfd.png",
+				"title": "tank"
+			}
+		],
+		"images": {
+			"head": "https://akmweb.youngjoygame.com/web/gms/image/ce1c7af1a946f70585e40296ba85c9c0.jpg",
+			"head_big": "https://akmweb.youngjoygame.com/web/svnres/file/mlbb/homepage/100_1bc4973e512cf4958fe639e12391666e.jpg",
+			"painting": "",
+			"smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_55de18c865efe8e360b3b9ae463d76a2.png",
+			"squarehead": "",
+			"squarehead_big": ""
+		},
+		"winRate": 0.501625,
+		"pickRate": 0.000801,
+		"banRate": 0.002962
+	},
+	{
+		"name": "Grock",
+		"roles": [
+			{
+				"icon": "https://akmweb.youngjoygame.com/web/gms/image/60638c59536d9505c9c731af13f7fdfd.png",
+				"title": "tank"
+			},
+			{
+				"icon": "https://akmweb.youngjoygame.com/web/gms/image/629e282165d4b63deceaf350426ea440.png",
+				"title": "fighter"
+			}
+		],
+		"images": {
+			"head": "https://akmweb.youngjoygame.com/web/gms/image/437571ec07ff85626d247e4e0ce0c051.jpg",
+			"head_big": "https://akmweb.youngjoygame.com/web/gms/image/c5df319054bcefec1d17c771b45b9e10.jpg",
+			"painting": "",
+			"smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_517b20f98bf1859bc57f5cc1b477b0e8.png",
+			"squarehead": "",
+			"squarehead_big": ""
+		},
+		"winRate": 0.45172,
+		"pickRate": 0.002146,
+		"banRate": 0.001405
+	},
+	{
+		"name": "Selena",
+		"roles": [
+			{
+				"icon": "https://akmweb.youngjoygame.com/web/gms/image/d0b8b65a47fc43dc7bb2bac447072fd2.png",
+				"title": "assassin"
+			},
+			{
+				"icon": "https://akmweb.youngjoygame.com/web/gms/image/1c6985dd0caec2028ccb6d1b8ca95e0f.png",
+				"title": "mage"
+			}
+		],
+		"images": {
+			"head": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/community/100_81d132f8c7b61f62a176388fa8751b3e.png",
+			"head_big": "https://akmweb.youngjoygame.com/web/svnres/file/mlbb/homepage/100_4ce7dbe0cbcbaf4c2fcc47bd96780b35.jpg",
+			"painting": "",
+			"smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_547ce6e3351ef7a46c02b51d0c4e452c.png",
+			"squarehead": "",
+			"squarehead_big": ""
+		},
+		"winRate": 0.520973,
+		"pickRate": 0.014344,
+		"banRate": 0.021627
+	},
+	{
+		"name": "Alice",
+		"roles": [
+			{
+				"icon": "https://akmweb.youngjoygame.com/web/gms/image/60638c59536d9505c9c731af13f7fdfd.png",
+				"title": "tank"
+			},
+			{
+				"icon": "https://akmweb.youngjoygame.com/web/gms/image/1c6985dd0caec2028ccb6d1b8ca95e0f.png",
+				"title": "mage"
+			}
+		],
+		"images": {
+			"head": "https://akmweb.youngjoygame.com/web/gms/image/86831c838a2bf2a1745811f7eb9496f1.jpg",
+			"head_big": "https://akmweb.youngjoygame.com/web/gms/image/66c9a33b830173a5fd93d9940429b491.jpg",
+			"painting": "",
+			"smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_ec3d5c825e893947a235ea9ea59fff77.png",
+			"squarehead": "",
+			"squarehead_big": ""
+		},
+		"winRate": 0.488061,
+		"pickRate": 0.010539,
+		"banRate": 0.032927
+	},
+	{
+		"name": "Lapu-Lapu",
+		"roles": [
+			{
+				"icon": "https://akmweb.youngjoygame.com/web/gms/image/629e282165d4b63deceaf350426ea440.png",
+				"title": "fighter"
+			}
+		],
+		"images": {
+			"head": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/community/100_4099998ef69c6e791386cd653e5db9f1.png",
+			"head_big": "https://akmweb.youngjoygame.com/web/svnres/file/mlbb/homepage/100_d407ccb622db392981d2fceff06d757c.jpg",
+			"painting": "",
+			"smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_b72b473b98494269cedbba84d4888409.png",
+			"squarehead": "",
+			"squarehead_big": ""
+		},
+		"winRate": 0.467414,
+		"pickRate": 0.008143,
+		"banRate": 0.001905
+	},
+	{
+		"name": "Estes",
+		"roles": [
+			{
+				"icon": "https://akmweb.youngjoygame.com/web/gms/image/1e4609b25a4cd63ee5a13015d4058159.png",
+				"title": "support"
+			}
+		],
+		"images": {
+			"head": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/community/100_0a256a99be4eb87ce385515666707d17.png",
+			"head_big": "https://akmweb.youngjoygame.com/web/svnres/file/mlbb/homepage/100_137acad8cd747ef9d0dec755158aff18.jpg",
+			"painting": "",
+			"smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_a3619b68f415405f0a1ad77be31eb64d.png",
+			"squarehead": "",
+			"squarehead_big": ""
+		},
+		"winRate": 0.511653,
+		"pickRate": 0.00756,
+		"banRate": 0.435326
+	},
+	{
+		"name": "Aldous",
+		"roles": [
+			{
+				"icon": "https://akmweb.youngjoygame.com/web/gms/image/629e282165d4b63deceaf350426ea440.png",
+				"title": "fighter"
+			}
+		],
+		"images": {
+			"head": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/community/100_a97e28d45655ed7d3ad0c45b05671d85.png",
+			"head_big": "https://akmweb.youngjoygame.com/web/svnres/file/mlbb/homepage/100_e4f7847a1b687a2e4f414e531cd66b1b.jpg",
+			"painting": "",
+			"smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_c2f6866ffc797395ee35f97a74bbea20.png",
+			"squarehead": "",
+			"squarehead_big": ""
+		},
+		"winRate": 0.536305,
+		"pickRate": 0.004521,
+		"banRate": 0.003009
+	},
+	{
+		"name": "Pharsa",
+		"roles": [
+			{
+				"icon": "https://akmweb.youngjoygame.com/web/gms/image/1c6985dd0caec2028ccb6d1b8ca95e0f.png",
+				"title": "mage"
+			}
+		],
+		"images": {
+			"head": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/community/100_abc3fab5356339f3f67da1ac73e37a61.png",
+			"head_big": "https://akmweb.youngjoygame.com/web/svnres/file/mlbb/homepage/100_353d39f8ae9ea1454e34ad8546db8417.jpg",
+			"painting": "",
+			"smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_cccf53dbeacc789288ebc1fb63fcf7dd.png",
+			"squarehead": "",
+			"squarehead_big": ""
+		},
+		"winRate": 0.495691,
+		"pickRate": 0.001811,
+		"banRate": 0.000226
+	},
+	{
+		"name": "Johnson",
+		"roles": [
+			{
+				"icon": "https://akmweb.youngjoygame.com/web/gms/image/60638c59536d9505c9c731af13f7fdfd.png",
+				"title": "tank"
+			},
+			{
+				"icon": "https://akmweb.youngjoygame.com/web/gms/image/1e4609b25a4cd63ee5a13015d4058159.png",
+				"title": "support"
+			}
+		],
+		"images": {
+			"head": "https://akmweb.youngjoygame.com/web/gms/image/6207fbd29715174199c9b0b221e33998.jpg",
+			"head_big": "https://akmweb.youngjoygame.com/web/svnres/file/mlbb/homepage/100_b40543fb2ad8f8ef198c66f0d9eadeef.jpg",
+			"painting": "",
+			"smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_9939e5cc09011a287a989b7d4b3aec4d.png",
+			"squarehead": "",
+			"squarehead_big": ""
+		},
+		"winRate": 0.534516,
+		"pickRate": 0.003786,
+		"banRate": 0.031417
+	},
+	{
+		"name": "Zetian",
+		"roles": [
+			{
+				"icon": "https://akmweb.youngjoygame.com/web/gms/image/1c6985dd0caec2028ccb6d1b8ca95e0f.png",
+				"title": "mage"
+			}
+		],
+		"images": {
+			"head": "https://akmweb.youngjoygame.com/web/gms/image/20a263b2adb23ad40cd955b9abf4bbb0.jpg",
+			"head_big": "https://akmweb.youngjoygame.com/web/gms/image/b617a6b4d9e2c22a5bc24d886e453399.jpg",
+			"painting": "",
+			"smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_22dc8b16ea98a735027c3141b74ef841.png",
+			"squarehead": "",
+			"squarehead_big": ""
+		},
+		"winRate": 0.439382,
+		"pickRate": 0.00967,
+		"banRate": 0.002867
+	},
+	{
+		"name": "Belerick",
+		"roles": [
+			{
+				"icon": "https://akmweb.youngjoygame.com/web/gms/image/60638c59536d9505c9c731af13f7fdfd.png",
+				"title": "tank"
+			}
+		],
+		"images": {
+			"head": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/community/100_765f9c9b8fa35be202c07a3159c4e90b.png",
+			"head_big": "https://akmweb.youngjoygame.com/web/svnres/file/mlbb/homepage/100_64900b3344e166f05645ac5759207897.jpg",
+			"painting": "",
+			"smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_c9aa12fe3c58449075a5ac8b6d691a13.png",
+			"squarehead": "",
+			"squarehead_big": ""
+		},
+		"winRate": 0.451205,
+		"pickRate": 0.014725,
+		"banRate": 0.301941
+	},
+	{
+		"name": "Julian",
+		"roles": [
+			{
+				"icon": "https://akmweb.youngjoygame.com/web/gms/image/d0b8b65a47fc43dc7bb2bac447072fd2.png",
+				"title": "assassin"
+			},
+			{
+				"icon": "https://akmweb.youngjoygame.com/web/gms/image/629e282165d4b63deceaf350426ea440.png",
+				"title": "fighter"
+			}
+		],
+		"images": {
+			"head": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/community/100_b32a51f43231f7fd1ff5b5851eea5937.png",
+			"head_big": "https://akmweb.youngjoygame.com/web/svnres/file/mlbb/homepage/100_5b493fa77cd6ea1a799577a69c86fbd2.jpg",
+			"painting": "",
+			"smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_44891c699fb1c00fc4a7fa59ea95b8b3.png",
+			"squarehead": "",
+			"squarehead_big": ""
+		},
+		"winRate": 0.4452,
+		"pickRate": 0.002851,
+		"banRate": 0.000481
+	},
+	{
+		"name": "Barats",
+		"roles": [
+			{
+				"icon": "https://akmweb.youngjoygame.com/web/gms/image/60638c59536d9505c9c731af13f7fdfd.png",
+				"title": "tank"
+			},
+			{
+				"icon": "https://akmweb.youngjoygame.com/web/gms/image/629e282165d4b63deceaf350426ea440.png",
+				"title": "fighter"
+			}
+		],
+		"images": {
+			"head": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/community/100_eb6f11e65a54a02f5f4abd4075a909ef.png",
+			"head_big": "https://akmweb.youngjoygame.com/web/svnres/file/mlbb/homepage/100_1b9fec44c21db9ecba0229ac227c7d51.jpg",
+			"painting": "",
+			"smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_2ff4a47ddc77ec9e4e5a522fd696d2c4.png",
+			"squarehead": "",
+			"squarehead_big": ""
+		},
+		"winRate": 0.491504,
+		"pickRate": 0.004983,
+		"banRate": 0.005489
+	},
+	{
+		"name": "Zhuxin",
+		"roles": [
+			{
+				"icon": "https://akmweb.youngjoygame.com/web/gms/image/1c6985dd0caec2028ccb6d1b8ca95e0f.png",
+				"title": "mage"
+			}
+		],
+		"images": {
+			"head": "https://akmweb.youngjoygame.com/web/gms/image/dc19d6cdeb31fe8889d51a0c184a069a.jpg",
+			"head_big": "https://akmweb.youngjoygame.com/web/svnres/file/mlbb/homepage_92/100_999ac33ac284f6dc38a5f5ae7a6921b8.jpg",
+			"painting": "",
+			"smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_13cfeec4bec7a27a09677e519f1ef9d2.png",
+			"squarehead": "",
+			"squarehead_big": ""
+		},
+		"winRate": 0.539839,
+		"pickRate": 0.007765,
+		"banRate": 0.013167
+	},
+	{
+		"name": "Guinevere",
+		"roles": [
+			{
+				"icon": "https://akmweb.youngjoygame.com/web/gms/image/629e282165d4b63deceaf350426ea440.png",
+				"title": "fighter"
+			}
+		],
+		"images": {
+			"head": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/community/100_fa3eb7ce3b07a4939cc2fc0720256928.png",
+			"head_big": "https://akmweb.youngjoygame.com/web/svnres/file/mlbb/homepage/100_5acbfb73c47c25d4689f93c3c950fc8f.jpg",
+			"painting": "",
+			"smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_a34258a6365097da09d9513b620bc14a.png",
+			"squarehead": "",
+			"squarehead_big": ""
+		},
+		"winRate": 0.512114,
+		"pickRate": 0.021905,
+		"banRate": 0.09961
+	},
+	{
+		"name": "Carmilla",
+		"roles": [
+			{
+				"icon": "https://akmweb.youngjoygame.com/web/gms/image/1e4609b25a4cd63ee5a13015d4058159.png",
+				"title": "support"
+			},
+			{
+				"icon": "https://akmweb.youngjoygame.com/web/gms/image/60638c59536d9505c9c731af13f7fdfd.png",
+				"title": "tank"
+			}
+		],
+		"images": {
+			"head": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/community/100_304b50e6df0a906fc47fade01ef6703a.png",
+			"head_big": "https://akmweb.youngjoygame.com/web/svnres/file/mlbb/homepage/100_08d58580aaeaab354c2d267d8746c42d.jpg",
+			"painting": "",
+			"smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_358d6ad9cff97fc3bfef8a2bd4acbadd.png",
+			"squarehead": "",
+			"squarehead_big": ""
+		},
+		"winRate": 0.479107,
+		"pickRate": 0.015463,
+		"banRate": 0.4155
+	},
+	{
+		"name": "Martis",
+		"roles": [
+			{
+				"icon": "https://akmweb.youngjoygame.com/web/gms/image/629e282165d4b63deceaf350426ea440.png",
+				"title": "fighter"
+			}
+		],
+		"images": {
+			"head": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/community/100_1277b67d1d03c5584a874d00b9a593b3.png",
+			"head_big": "https://akmweb.youngjoygame.com/web/svnres/file/mlbb/homepage/100_01b9995a75249c3155ca96e4713139a9.jpg",
+			"painting": "",
+			"smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_9691f86f84a553ea3982014738905f3f.png",
+			"squarehead": "",
+			"squarehead_big": ""
+		},
+		"winRate": 0.436449,
+		"pickRate": 0.002406,
+		"banRate": 0.000773
+	},
+	{
+		"name": "Ruby",
+		"roles": [
+			{
+				"icon": "https://akmweb.youngjoygame.com/web/gms/image/629e282165d4b63deceaf350426ea440.png",
+				"title": "fighter"
+			}
+		],
+		"images": {
+			"head": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/community/100_73beab0536050bba2b6c52489b5bd230.png",
+			"head_big": "https://akmweb.youngjoygame.com/web/svnres/file/mlbb/homepage/100_2cfc71331f6e2435394bfa44c322405c.jpg",
+			"painting": "",
+			"smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_5b9d38f9f2e7ca03f9f489de19656bc9.png",
+			"squarehead": "",
+			"squarehead_big": ""
+		},
+		"winRate": 0.492702,
+		"pickRate": 0.006335,
+		"banRate": 0.001726
+	},
+	{
+		"name": "Xavier",
+		"roles": [
+			{
+				"icon": "https://akmweb.youngjoygame.com/web/gms/image/1c6985dd0caec2028ccb6d1b8ca95e0f.png",
+				"title": "mage"
+			}
+		],
+		"images": {
+			"head": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/community/100_bee7c5e35d0a74231a84424fdbf15ed4.png",
+			"head_big": "https://akmweb.youngjoygame.com/web/svnres/file/mlbb/homepage/100_6ebaf2a24b6b6cf256c9bae408b0400e.jpg",
+			"painting": "",
+			"smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_50a5b0dd98ed2378d9f618e5ef0d47b2.png",
+			"squarehead": "",
+			"squarehead_big": ""
+		},
+		"winRate": 0.510973,
+		"pickRate": 0.037762,
+		"banRate": 0.10442
+	},
+	{
+		"name": "Uranus",
+		"roles": [
+			{
+				"icon": "https://akmweb.youngjoygame.com/web/gms/image/60638c59536d9505c9c731af13f7fdfd.png",
+				"title": "tank"
+			}
+		],
+		"images": {
+			"head": "https://akmweb.youngjoygame.com/web/gms/image/1d5bc1bb1cf6c64f1496db6f68a67591.png",
+			"head_big": "https://akmweb.youngjoygame.com/web/svnres/file/mlbb/homepage/100_1e52a042e596bd333ccab46d00bb8c72.jpg",
+			"painting": "",
+			"smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_04a36899ac866eecb1d3a9c436cfb1d9.png",
+			"squarehead": "",
+			"squarehead_big": ""
+		},
+		"winRate": 0.522618,
+		"pickRate": 0.006175,
+		"banRate": 0.007036
+	},
+	{
+		"name": "Lancelot",
+		"roles": [
+			{
+				"icon": "https://akmweb.youngjoygame.com/web/gms/image/d0b8b65a47fc43dc7bb2bac447072fd2.png",
+				"title": "assassin"
+			}
+		],
+		"images": {
+			"head": "https://akmweb.youngjoygame.com/web/gms/image/7399f07d7a41256f9422a3f02cc04884.png",
+			"head_big": "https://akmweb.youngjoygame.com/web/svnres/file/mlbb/homepage/100_015bacc4e1111e5e2b4a33b5e58ff106.jpg",
+			"painting": "",
+			"smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_aa4070a1eb5a53e1824bc9b2d9a47ed2.png",
+			"squarehead": "",
+			"squarehead_big": ""
+		},
+		"winRate": 0.445222,
+		"pickRate": 0.007128,
+		"banRate": 0.01362
+	},
+	{
+		"name": "Gord",
+		"roles": [
+			{
+				"icon": "https://akmweb.youngjoygame.com/web/gms/image/1c6985dd0caec2028ccb6d1b8ca95e0f.png",
+				"title": "mage"
+			}
+		],
+		"images": {
+			"head": "https://akmweb.youngjoygame.com/web/gms/image/33c6326c4a1fc7ed885be8840fda6bd7.jpg",
+			"head_big": "https://akmweb.youngjoygame.com/web/gms/image/fe7d492d0a71f96da12ff710d41a76cb.jpg",
+			"painting": "",
+			"smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_6ba16b4ca438152a629e7706cbd7453d.png",
+			"squarehead": "",
+			"squarehead_big": ""
+		},
+		"winRate": 0.492779,
+		"pickRate": 0.002718,
+		"banRate": 0.00016
+	},
+	{
+		"name": "Novaria",
+		"roles": [
+			{
+				"icon": "https://akmweb.youngjoygame.com/web/gms/image/1c6985dd0caec2028ccb6d1b8ca95e0f.png",
+				"title": "mage"
+			}
+		],
+		"images": {
+			"head": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/community/100_9cd9ab4ac00f6ab1847c7411a4799c50.png",
+			"head_big": "https://akmweb.youngjoygame.com/web/svnres/file/mlbb/homepage/100_b2599c8a6c681afdee9a06a92190a58d.jpg",
+			"painting": "",
+			"smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_12c811236741ae8e3fbdaa2d884b30a2.png",
+			"squarehead": "",
+			"squarehead_big": ""
+		},
+		"winRate": 0.470123,
+		"pickRate": 0.007682,
+		"banRate": 0.00233
+	},
+	{
+		"name": "Yin",
+		"roles": [
+			{
+				"icon": "https://akmweb.youngjoygame.com/web/gms/image/629e282165d4b63deceaf350426ea440.png",
+				"title": "fighter"
+			},
+			{
+				"icon": "https://akmweb.youngjoygame.com/web/gms/image/d0b8b65a47fc43dc7bb2bac447072fd2.png",
+				"title": "assassin"
+			}
+		],
+		"images": {
+			"head": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/community/100_3bcf17fb31f887ab2e823b66dc2df75f.png",
+			"head_big": "https://akmweb.youngjoygame.com/web/svnres/file/mlbb/homepage/100_5324c7bcbfd9932aca9b8d2e7b8e307a.jpg",
+			"painting": "",
+			"smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_95836476311e2026077d87eb2373a281.png",
+			"squarehead": "",
+			"squarehead_big": ""
+		},
+		"winRate": 0.472779,
+		"pickRate": 0.003823,
+		"banRate": 0.002764
+	},
+	{
+		"name": "Mathilda",
+		"roles": [
+			{
+				"icon": "https://akmweb.youngjoygame.com/web/gms/image/1e4609b25a4cd63ee5a13015d4058159.png",
+				"title": "support"
+			},
+			{
+				"icon": "https://akmweb.youngjoygame.com/web/gms/image/d0b8b65a47fc43dc7bb2bac447072fd2.png",
+				"title": "assassin"
+			}
+		],
+		"images": {
+			"head": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/community/100_dc0bc2dc472c4dbe1d480c45092af6b2.png",
+			"head_big": "https://akmweb.youngjoygame.com/web/svnres/file/mlbb/homepage/100_5d6eb0491da5709648beca54f906c0a3.jpg",
+			"painting": "",
+			"smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_c3d601a8f6a69409359083ba599f0bb6.png",
+			"squarehead": "",
+			"squarehead_big": ""
+		},
+		"winRate": 0.475164,
+		"pickRate": 0.005485,
+		"banRate": 0.021156
+	},
+	{
+		"name": "Aurora",
+		"roles": [
+			{
+				"icon": "https://akmweb.youngjoygame.com/web/gms/image/1c6985dd0caec2028ccb6d1b8ca95e0f.png",
+				"title": "mage"
+			}
+		],
+		"images": {
+			"head": "https://akmweb.youngjoygame.com/web/gms/image/ed2295c60bd772b89b7bdbbc2aee6095.png",
+			"head_big": "https://akmweb.youngjoygame.com/web/svnres/file/mlbb/homepage/100_58b97db6a5c286059057d42289612b16.jpg",
+			"painting": "",
+			"smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_1f3f900f917956e81d7764b9e5ffeb3d.png",
+			"squarehead": "",
+			"squarehead_big": ""
+		},
+		"winRate": 0.454822,
+		"pickRate": 0.002803,
+		"banRate": 0.000274
+	},
+	{
+		"name": "Aulus",
+		"roles": [
+			{
+				"icon": "https://akmweb.youngjoygame.com/web/gms/image/629e282165d4b63deceaf350426ea440.png",
+				"title": "fighter"
+			}
+		],
+		"images": {
+			"head": "https://akmweb.youngjoygame.com/web/gms/image/b48762283aac961dd0ef0792e021e1d4.jpg",
+			"head_big": "https://akmweb.youngjoygame.com/web/gms/image/df1df2053afbdda1167d647bbb8b3a81.jpg",
+			"painting": "",
+			"smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_4a632ceb1dfcb3aad58a6d02a46a1c9e.png",
+			"squarehead": "",
+			"squarehead_big": ""
+		},
+		"winRate": 0.535068,
+		"pickRate": 0.008828,
+		"banRate": 0.044575
+	},
+	{
+		"name": "Harley",
+		"roles": [
+			{
+				"icon": "https://akmweb.youngjoygame.com/web/gms/image/d0b8b65a47fc43dc7bb2bac447072fd2.png",
+				"title": "assassin"
+			},
+			{
+				"icon": "https://akmweb.youngjoygame.com/web/gms/image/1c6985dd0caec2028ccb6d1b8ca95e0f.png",
+				"title": "mage"
+			}
+		],
+		"images": {
+			"head": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/community/100_97ca33b01806c3fadfd3e64ba73c6d1f.png",
+			"head_big": "https://akmweb.youngjoygame.com/web/svnres/file/mlbb/homepage/100_7b867b2f05de71466a0e98ea6898eff2.jpg",
+			"painting": "",
+			"smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_47b324aec8bdcb49d318f6b019cf47f8.png",
+			"squarehead": "",
+			"squarehead_big": ""
+		},
+		"winRate": 0.484515,
+		"pickRate": 0.00294,
+		"banRate": 0.001094
+	},
+	{
+		"name": "Eudora",
+		"roles": [
+			{
+				"icon": "https://akmweb.youngjoygame.com/web/gms/image/1c6985dd0caec2028ccb6d1b8ca95e0f.png",
+				"title": "mage"
+			}
+		],
+		"images": {
+			"head": "https://akmweb.youngjoygame.com/web/gms/image/79b29476fd42bb3d3e048dc6bcfc7687.jpg",
+			"head_big": "https://akmweb.youngjoygame.com/web/gms/image/8db55c33fd2a5c84822a2a6c51e1fb18.jpg",
+			"painting": "",
+			"smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_1384ce93e5bdb142ea4e5e6b9f941ff1.png",
+			"squarehead": "",
+			"squarehead_big": ""
+		},
+		"winRate": 0.488166,
+		"pickRate": 0.008034,
+		"banRate": 0.038925
+	},
+	{
+		"name": "Khufra",
+		"roles": [
+			{
+				"icon": "https://akmweb.youngjoygame.com/web/gms/image/60638c59536d9505c9c731af13f7fdfd.png",
+				"title": "tank"
+			}
+		],
+		"images": {
+			"head": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/community/100_32c5294cfd0d1d51c8237d22e9c47a41.png",
+			"head_big": "https://akmweb.youngjoygame.com/web/svnres/file/mlbb/homepage/100_3ffc413118c62fc17f599cb35172ba9c.jpg",
+			"painting": "",
+			"smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_5e137ba2f4b8c5a6cd113926f8e8387b.png",
+			"squarehead": "",
+			"squarehead_big": ""
+		},
+		"winRate": 0.541755,
+		"pickRate": 0.013809,
+		"banRate": 0.1821
+	},
+	{
+		"name": "Masha",
+		"roles": [
+			{
+				"icon": "https://akmweb.youngjoygame.com/web/gms/image/629e282165d4b63deceaf350426ea440.png",
+				"title": "fighter"
+			},
+			{
+				"icon": "https://akmweb.youngjoygame.com/web/gms/image/60638c59536d9505c9c731af13f7fdfd.png",
+				"title": "tank"
+			}
+		],
+		"images": {
+			"head": "https://akmweb.youngjoygame.com/web/gms/image/e0f364feb04f22dcb60ee74bf760b4b1.jpg",
+			"head_big": "https://akmweb.youngjoygame.com/web/gms/image/c09dc406cf28410a2045eec82a60b617.jpg",
+			"painting": "",
+			"smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_12c8811faed55965b22e2a7333971c1e.png",
+			"squarehead": "",
+			"squarehead_big": ""
+		},
+		"winRate": 0.501112,
+		"pickRate": 0.004361,
+		"banRate": 0.104967
+	},
+	{
+		"name": "Phoveus",
+		"roles": [
+			{
+				"icon": "https://akmweb.youngjoygame.com/web/gms/image/629e282165d4b63deceaf350426ea440.png",
+				"title": "fighter"
+			}
+		],
+		"images": {
+			"head": "https://akmweb.youngjoygame.com/web/gms/image/24151f1e98ff418f095560a9aab0967f.jpg",
+			"head_big": "https://akmweb.youngjoygame.com/web/svnres/file/mlbb/homepage/100_b811616b91e45a75437a6d5b9f386bd3.jpg",
+			"painting": "",
+			"smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_6bfe8ca7e60623a5261eac20e2b39d34.png",
+			"squarehead": "",
+			"squarehead_big": ""
+		},
+		"winRate": 0.514374,
+		"pickRate": 0.004204,
+		"banRate": 0.008291
+	},
+	{
+		"name": "Lylia",
+		"roles": [
+			{
+				"icon": "https://akmweb.youngjoygame.com/web/gms/image/1c6985dd0caec2028ccb6d1b8ca95e0f.png",
+				"title": "mage"
+			}
+		],
+		"images": {
+			"head": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/community/100_470be3e1d7dbbe71ef5c37b7b8bd9918.png",
+			"head_big": "https://akmweb.youngjoygame.com/web/svnres/file/mlbb/homepage/100_8d16667b16673a1919c513fa46bbf2d0.jpg",
+			"painting": "",
+			"smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_5814b1901de2d5713e04b47e36d305e0.png",
+			"squarehead": "",
+			"squarehead_big": ""
+		},
+		"winRate": 0.447867,
+		"pickRate": 0.004069,
+		"banRate": 0.00066
+	},
+	{
+		"name": "Bane",
+		"roles": [
+			{
+				"icon": "https://akmweb.youngjoygame.com/web/gms/image/629e282165d4b63deceaf350426ea440.png",
+				"title": "fighter"
+			},
+			{
+				"icon": "https://akmweb.youngjoygame.com/web/gms/image/1c6985dd0caec2028ccb6d1b8ca95e0f.png",
+				"title": "mage"
+			}
+		],
+		"images": {
+			"head": "https://akmweb.youngjoygame.com/web/gms/image/ec9fd2ca0f85e66b324beaf7febfde63.png",
+			"head_big": "https://akmweb.youngjoygame.com/web/svnres/file/mlbb/homepage/100_7060e1c063474bb8ff9472d61f7ce4c3.jpg",
+			"painting": "",
+			"smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_846a816f7905f17c81cb35e7f3ff1c3e.png",
+			"squarehead": "",
+			"squarehead_big": ""
+		},
+		"winRate": 0.496535,
+		"pickRate": 0.00273,
+		"banRate": 0.001405
+	},
+	{
+		"name": "Kagura",
+		"roles": [
+			{
+				"icon": "https://akmweb.youngjoygame.com/web/gms/image/1c6985dd0caec2028ccb6d1b8ca95e0f.png",
+				"title": "mage"
+			}
+		],
+		"images": {
+			"head": "https://akmweb.youngjoygame.com/web/gms/image/f4b49a4cef7926adb059933d0158a967.png",
+			"head_big": "https://akmweb.youngjoygame.com/web/svnres/file/mlbb/homepage/100_64bda78279297278301e236555a15404.jpg",
+			"painting": "",
+			"smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_634196d9234babcc3072155d4fefaf0c.png",
+			"squarehead": "",
+			"squarehead_big": ""
+		},
+		"winRate": 0.534151,
+		"pickRate": 0.014959,
+		"banRate": 0.016798
+	},
+	{
+		"name": "Diggie",
+		"roles": [
+			{
+				"icon": "https://akmweb.youngjoygame.com/web/gms/image/1e4609b25a4cd63ee5a13015d4058159.png",
+				"title": "support"
+			}
+		],
+		"images": {
+			"head": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/community/100_0ae1a0cb0222ebc952fead5310cefad1.png",
+			"head_big": "https://akmweb.youngjoygame.com/web/svnres/file/mlbb/homepage/100_91b0167c49a789de46de29c3714da515.jpg",
+			"painting": "",
+			"smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_7a7a688cf1562a124f7183b2c2957608.png",
+			"squarehead": "",
+			"squarehead_big": ""
+		},
+		"winRate": 0.581783,
+		"pickRate": 0.004487,
+		"banRate": 0.58931
+	},
+	{
+		"name": "Kimmy",
+		"roles": [
+			{
+				"icon": "https://akmweb.youngjoygame.com/web/gms/image/025c69a764924f4bac526a2662f1a0b9.png",
+				"title": "Marksman"
+			},
+			{
+				"icon": "https://akmweb.youngjoygame.com/web/gms/image/1c6985dd0caec2028ccb6d1b8ca95e0f.png",
+				"title": "mage"
+			}
+		],
+		"images": {
+			"head": "https://akmweb.youngjoygame.com/web/gms/image/f920245e53c4e54ee445c03f6c26ed2f.jpg",
+			"head_big": "https://akmweb.youngjoygame.com/web/gms/image/f2851daf34080fb5406f8d602b9fa489.jpg",
+			"painting": "",
+			"smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_3fa938873a71f33898f26b19db654b7d.png",
+			"squarehead": "",
+			"squarehead_big": ""
+		},
+		"winRate": 0.476183,
+		"pickRate": 0.006057,
+		"banRate": 0.002499
+	},
+	{
+		"name": "Lesley",
+		"roles": [
+			{
+				"icon": "https://akmweb.youngjoygame.com/web/gms/image/025c69a764924f4bac526a2662f1a0b9.png",
+				"title": "Marksman"
+			},
+			{
+				"icon": "https://akmweb.youngjoygame.com/web/gms/image/d0b8b65a47fc43dc7bb2bac447072fd2.png",
+				"title": "assassin"
+			}
+		],
+		"images": {
+			"head": "https://akmweb.youngjoygame.com/web/gms/image/cdc8a6b743a8fe10cb8e1733aad94d72.png",
+			"head_big": "https://akmweb.youngjoygame.com/web/gms/image/1f0d645266d902f3f927ea7fc04c1bca.jpg",
+			"painting": "",
+			"smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_2bd608ac82a1af4783c5d0fff0c280dc.png",
+			"squarehead": "",
+			"squarehead_big": ""
+		},
+		"winRate": 0.476755,
+		"pickRate": 0.012322,
+		"banRate": 0.040236
+	},
+	{
+		"name": "Chou",
+		"roles": [
+			{
+				"icon": "https://akmweb.youngjoygame.com/web/gms/image/629e282165d4b63deceaf350426ea440.png",
+				"title": "fighter"
+			}
+		],
+		"images": {
+			"head": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/community/100_d0f3f3411e585c106a34f0e57c157c8c.png",
+			"head_big": "https://akmweb.youngjoygame.com/web/svnres/file/mlbb/homepage/100_011409dfe1a2cf4cf5f879ea07fb3a8e.jpg",
+			"painting": "",
+			"smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_850c4b51e3dbab3fd12a718917eaaf44.png",
+			"squarehead": "",
+			"squarehead_big": ""
+		},
+		"winRate": 0.446671,
+		"pickRate": 0.006834,
+		"banRate": 0.004688
+	},
+	{
+		"name": "Alucard",
+		"roles": [
+			{
+				"icon": "https://akmweb.youngjoygame.com/web/gms/image/629e282165d4b63deceaf350426ea440.png",
+				"title": "fighter"
+			},
+			{
+				"icon": "https://akmweb.youngjoygame.com/web/gms/image/d0b8b65a47fc43dc7bb2bac447072fd2.png",
+				"title": "assassin"
+			}
+		],
+		"images": {
+			"head": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/community/100_c20e48bd23fe5edca17dc4c05d561710.png",
+			"head_big": "https://akmweb.youngjoygame.com/web/svnres/file/mlbb/homepage/100_c9a8a8b1bb1fed4190f3168d44810ce3.jpg",
+			"painting": "",
+			"smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_df695a059c0f0a63fe922786098089cd.png",
+			"squarehead": "",
+			"squarehead_big": ""
+		},
+		"winRate": 0.472611,
+		"pickRate": 0.003515,
+		"banRate": 0.001537
+	},
+	{
+		"name": "Irithel",
+		"roles": [
+			{
+				"icon": "https://akmweb.youngjoygame.com/web/gms/image/025c69a764924f4bac526a2662f1a0b9.png",
+				"title": "Marksman"
+			}
+		],
+		"images": {
+			"head": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/community/100_451d088f01e4ea8660917cdedf4f2e21.png",
+			"head_big": "https://akmweb.youngjoygame.com/web/svnres/file/mlbb/homepage/100_f999fb58616e2d87c29dcb92177990f5.jpg",
+			"painting": "",
+			"smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_c2ee5c50de98f4a5a53b09c308cc99d9.png",
+			"squarehead": "",
+			"squarehead_big": ""
+		},
+		"winRate": 0.457974,
+		"pickRate": 0.003267,
+		"banRate": 0.000368
+	},
+	{
+		"name": "Baxia",
+		"roles": [
+			{
+				"icon": "https://akmweb.youngjoygame.com/web/gms/image/60638c59536d9505c9c731af13f7fdfd.png",
+				"title": "tank"
+			}
+		],
+		"images": {
+			"head": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/community/100_d99ab7d1585ef44c37cdb9ee7adc49e7.png",
+			"head_big": "https://akmweb.youngjoygame.com/web/svnres/file/mlbb/homepage/100_478a4875002331e56e73835a2697ad5d.jpg",
+			"painting": "",
+			"smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_ae43a252fda0fe996322ea8d27a6fe69.png",
+			"squarehead": "",
+			"squarehead_big": ""
+		},
+		"winRate": 0.495475,
+		"pickRate": 0.001934,
+		"banRate": 0.001453
+	},
+	{
+		"name": "Yu Zhong",
+		"roles": [
+			{
+				"icon": "https://akmweb.youngjoygame.com/web/gms/image/629e282165d4b63deceaf350426ea440.png",
+				"title": "fighter"
+			}
+		],
+		"images": {
+			"head": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/community/100_b68588be95bb5f37fdbe4ef5fc4ca110.png",
+			"head_big": "https://akmweb.youngjoygame.com/web/svnres/file/mlbb/homepage/100_97280cb443adc3bcb4ca9b36a0fada53.jpg",
+			"painting": "",
+			"smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_7d5ad4d511f5257137028f19e9ee973f.png",
+			"squarehead": "",
+			"squarehead_big": ""
+		},
+		"winRate": 0.493756,
+		"pickRate": 0.010245,
+		"banRate": 0.008762
+	},
+	{
+		"name": "Cecilion",
+		"roles": [
+			{
+				"icon": "https://akmweb.youngjoygame.com/web/gms/image/1c6985dd0caec2028ccb6d1b8ca95e0f.png",
+				"title": "mage"
+			}
+		],
+		"images": {
+			"head": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/community/100_f26fbce0ad1d2cc1c7183d95b794dd82.png",
+			"head_big": "https://akmweb.youngjoygame.com/web/svnres/file/mlbb/homepage/100_71d6b7fc8cfe8fd9b0c20ad3be1af4e8.jpg",
+			"painting": "",
+			"smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_af02ce891528cd3576858589d8d33d8d.png",
+			"squarehead": "",
+			"squarehead_big": ""
+		},
+		"winRate": 0.483904,
+		"pickRate": 0.005966,
+		"banRate": 0.000887
+	},
+	{
+		"name": "Lunox",
+		"roles": [
+			{
+				"icon": "https://akmweb.youngjoygame.com/web/gms/image/1c6985dd0caec2028ccb6d1b8ca95e0f.png",
+				"title": "mage"
+			}
+		],
+		"images": {
+			"head": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/community/100_159b92373e78e0bb090036e5d652cdd3.png",
+			"head_big": "https://akmweb.youngjoygame.com/web/svnres/file/mlbb/homepage/100_8cd47d47126be5496fecb45304368069.jpg",
+			"painting": "",
+			"smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_69d35cd0c549a9bdbcf9fbfddf3122a5.png",
+			"squarehead": "",
+			"squarehead_big": ""
+		},
+		"winRate": 0.525109,
+		"pickRate": 0.016672,
+		"banRate": 0.034483
+	},
+	{
+		"name": "Wanwan",
+		"roles": [
+			{
+				"icon": "https://akmweb.youngjoygame.com/web/gms/image/025c69a764924f4bac526a2662f1a0b9.png",
+				"title": "Marksman"
+			}
+		],
+		"images": {
+			"head": "https://akmweb.youngjoygame.com/web/gms/image/fd3f8ef8f0a6e9566fc553b90520de3f.png",
+			"head_big": "https://akmweb.youngjoygame.com/web/gms/image/9b163e2146ae6b0e84941032c3f10a41.png",
+			"painting": "",
+			"smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_c042bfb106853182a8c38ae5386ceb77.png",
+			"squarehead": "",
+			"squarehead_big": ""
+		},
+		"winRate": 0.440316,
+		"pickRate": 0.001795,
+		"banRate": 0.001066
+	},
+	{
+		"name": "Hanzo",
+		"roles": [
+			{
+				"icon": "https://akmweb.youngjoygame.com/web/gms/image/d0b8b65a47fc43dc7bb2bac447072fd2.png",
+				"title": "assassin"
+			}
+		],
+		"images": {
+			"head": "https://akmweb.youngjoygame.com/web/gms/image/dc8ef571d8894657aa343d2aa6f12855.jpg",
+			"head_big": "https://akmweb.youngjoygame.com/web/gms/image/4e77b4cc8c101bbd62f548ed10ea1ed4.jpg",
+			"painting": "",
+			"smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_746725e15c7577be6bb92b2665adf447.png",
+			"squarehead": "",
+			"squarehead_big": ""
+		},
+		"winRate": 0.444613,
+		"pickRate": 0.002654,
+		"banRate": 0.003829
+	},
+	{
+		"name": "Suyou",
+		"roles": [
+			{
+				"icon": "https://akmweb.youngjoygame.com/web/gms/image/d0b8b65a47fc43dc7bb2bac447072fd2.png",
+				"title": "assassin"
+			},
+			{
+				"icon": "https://akmweb.youngjoygame.com/web/gms/image/629e282165d4b63deceaf350426ea440.png",
+				"title": "fighter"
+			}
+		],
+		"images": {
+			"head": "https://akmweb.youngjoygame.com/web/gms/image/1cce8eefc4b4c738e8aafafff6bafc84.png",
+			"head_big": "https://akmweb.youngjoygame.com/web/gms/image/13912f0dbc96b6cf53a00e80ff731dab.jpg",
+			"painting": "",
+			"smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_422ffc7849e8bb01629d2423054ed410.png",
+			"squarehead": "",
+			"squarehead_big": ""
+		},
+		"winRate": 0.500718,
+		"pickRate": 0.022076,
+		"banRate": 0.036539
+	},
+	{
+		"name": "Melissa",
+		"roles": [
+			{
+				"icon": "https://akmweb.youngjoygame.com/web/gms/image/025c69a764924f4bac526a2662f1a0b9.png",
+				"title": "Marksman"
+			}
+		],
+		"images": {
+			"head": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/community/100_f643d7af54fb40a9bbd036ed29af1898.png",
+			"head_big": "https://akmweb.youngjoygame.com/web/svnres/file/mlbb/homepage/100_5c2a434757066a779c8adec5af05a8d1.jpg",
+			"painting": "",
+			"smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_8044c8e2e966533e8978b20f4ecb5cd9.png",
+			"squarehead": "",
+			"squarehead_big": ""
+		},
+		"winRate": 0.560937,
+		"pickRate": 0.006914,
+		"banRate": 0.006895
+	},
+	{
+		"name": "Franco",
+		"roles": [
+			{
+				"icon": "https://akmweb.youngjoygame.com/web/gms/image/60638c59536d9505c9c731af13f7fdfd.png",
+				"title": "tank"
+			}
+		],
+		"images": {
+			"head": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/community/100_64e00f9a9ce834e493c13f1e52e15f62.png",
+			"head_big": "https://akmweb.youngjoygame.com/web/svnres/file/mlbb/homepage/100_ad018d324520174ab87b3a1098507fb6.jpg",
+			"painting": "",
+			"smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_d21e5731e8bf993a9b3271767a3b3b97.png",
+			"squarehead": "",
+			"squarehead_big": ""
+		},
+		"winRate": 0.366775,
+		"pickRate": 0.002843,
+		"banRate": 0.006857
+	},
+	{
+		"name": "Popol and Kupa",
+		"roles": [
+			{
+				"icon": "https://akmweb.youngjoygame.com/web/gms/image/025c69a764924f4bac526a2662f1a0b9.png",
+				"title": "Marksman"
+			}
+		],
+		"images": {
+			"head": "https://akmweb.youngjoygame.com/web/gms/image/01e474e3cd7782dd32b303a10813fcfd.jpg",
+			"head_big": "https://akmweb.youngjoygame.com/web/gms/image/8f22c54eae8e1692e3fbd1996f4150fb.jpg",
+			"painting": "",
+			"smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_5f5c808673e8ed117a5c5325dcc32537.png",
+			"squarehead": "",
+			"squarehead_big": ""
+		},
+		"winRate": 0.542647,
+		"pickRate": 0.003791,
+		"banRate": 0.002565
+	},
+	{
+		"name": "Marcel",
+		"roles": [
+			{
+				"icon": "https://akmweb.youngjoygame.com/web/gms/image/1e4609b25a4cd63ee5a13015d4058159.png",
+				"title": "support"
+			}
+		],
+		"images": {
+			"head": "https://akmweb.youngjoygame.com/web/gms/image/e7aa2ab69d15fc168b2d60b0e5ed0a1e.jpg",
+			"head_big": "https://akmweb.youngjoygame.com/web/gms/image/3542718f699058d42801d88ec9b8fb8b.jpg",
+			"painting": "",
+			"smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_dd980a8816698f1503cdb76201d17dd0.png",
+			"squarehead": "",
+			"squarehead_big": ""
+		},
+		"winRate": 0.488267,
+		"pickRate": 0.004153,
+		"banRate": 0.830274
+	},
+	{
+		"name": "Brody",
+		"roles": [
+			{
+				"icon": "https://akmweb.youngjoygame.com/web/gms/image/025c69a764924f4bac526a2662f1a0b9.png",
+				"title": "Marksman"
+			}
+		],
+		"images": {
+			"head": "https://akmweb.youngjoygame.com/web/gms/image/290e866a90f83c1183f9a010bbfd3347.jpg",
+			"head_big": "https://akmweb.youngjoygame.com/web/gms/image/2540bf91969577e919995bb30e9e255c.jpg",
+			"painting": "",
+			"smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_f9cb88efae5d35e6317828bcdb7154d6.png",
+			"squarehead": "",
+			"squarehead_big": ""
+		},
+		"winRate": 0.487646,
+		"pickRate": 0.008309,
+		"banRate": 0.002584
+	},
+	{
+		"name": "Gatotkaca",
+		"roles": [
+			{
+				"icon": "https://akmweb.youngjoygame.com/web/gms/image/60638c59536d9505c9c731af13f7fdfd.png",
+				"title": "tank"
+			},
+			{
+				"icon": "https://akmweb.youngjoygame.com/web/gms/image/629e282165d4b63deceaf350426ea440.png",
+				"title": "fighter"
+			}
+		],
+		"images": {
+			"head": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/community/100_254e963426d9fc39ddd3ca05c99edd3e.png",
+			"head_big": "https://akmweb.youngjoygame.com/web/svnres/file/mlbb/homepage/100_a9a9551515638bb9b6128eef1ee916bd.jpg",
+			"painting": "",
+			"smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_e3ccd096c9c4649519d736073acca91a.png",
+			"squarehead": "",
+			"squarehead_big": ""
+		},
+		"winRate": 0.491948,
+		"pickRate": 0.001263,
+		"banRate": 0.000472
+	},
+	{
+		"name": "Arlott",
+		"roles": [
+			{
+				"icon": "https://akmweb.youngjoygame.com/web/gms/image/629e282165d4b63deceaf350426ea440.png",
+				"title": "fighter"
+			},
+			{
+				"icon": "https://akmweb.youngjoygame.com/web/gms/image/d0b8b65a47fc43dc7bb2bac447072fd2.png",
+				"title": "assassin"
+			}
+		],
+		"images": {
+			"head": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/community/100_6d9ab303b128e1b47191b7b697964f59.png",
+			"head_big": "https://akmweb.youngjoygame.com/web/svnres/file/mlbb/homepage/100_d29e8f9f2d129f18a944da0a8e9044c2.jpg",
+			"painting": "",
+			"smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_01450fec4397f8780ce0d11ab652c73d.png",
+			"squarehead": "",
+			"squarehead_big": ""
+		},
+		"winRate": 0.514851,
+		"pickRate": 0.009245,
+		"banRate": 0.012186
+	},
+	{
+		"name": "Aamon",
+		"roles": [
+			{
+				"icon": "https://akmweb.youngjoygame.com/web/gms/image/d0b8b65a47fc43dc7bb2bac447072fd2.png",
+				"title": "assassin"
+			}
+		],
+		"images": {
+			"head": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/community/100_14279bd7c375cdde9d64ea5cf947750d.png",
+			"head_big": "https://akmweb.youngjoygame.com/web/svnres/file/mlbb/homepage/100_26b1c0ec95ad9e98f81b07d6838a8652.jpg",
+			"painting": "",
+			"smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_c9e4d330229c88b1e78ef88ce9db4223.png",
+			"squarehead": "",
+			"squarehead_big": ""
+		},
+		"winRate": 0.554348,
+		"pickRate": 0.005725,
+		"banRate": 0.004669
+	},
+	{
+		"name": "Faramis",
+		"roles": [
+			{
+				"icon": "https://akmweb.youngjoygame.com/web/gms/image/1e4609b25a4cd63ee5a13015d4058159.png",
+				"title": "support"
+			},
+			{
+				"icon": "https://akmweb.youngjoygame.com/web/gms/image/1c6985dd0caec2028ccb6d1b8ca95e0f.png",
+				"title": "mage"
+			}
+		],
+		"images": {
+			"head": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/community/100_7c615f5f64784ed39f8862a41d9cd3fb.png",
+			"head_big": "https://akmweb.youngjoygame.com/web/svnres/file/mlbb/homepage/100_a171d8e12dd5eda201750e794dd5e313.jpg",
+			"painting": "",
+			"smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_4bed236fc260d9924b030e576793a26b.png",
+			"squarehead": "",
+			"squarehead_big": ""
+		},
+		"winRate": 0.492042,
+		"pickRate": 0.001055,
+		"banRate": 0.001358
+	},
+	{
+		"name": "Ling",
+		"roles": [
+			{
+				"icon": "https://akmweb.youngjoygame.com/web/gms/image/d0b8b65a47fc43dc7bb2bac447072fd2.png",
+				"title": "assassin"
+			}
+		],
+		"images": {
+			"head": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/community/100_af4312bae7aa443129b46a17b4dce3a6.png",
+			"head_big": "https://akmweb.youngjoygame.com/web/svnres/file/mlbb/homepage/100_f76a7dfe805afa316e5ec44295b75772.jpg",
+			"painting": "",
+			"smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_4405561c38db556d9cdc6a57b8642e66.png",
+			"squarehead": "",
+			"squarehead_big": ""
+		},
+		"winRate": 0.492761,
+		"pickRate": 0.00954,
+		"banRate": 0.006348
+	},
+	{
+		"name": "Sun",
+		"roles": [
+			{
+				"icon": "https://akmweb.youngjoygame.com/web/gms/image/629e282165d4b63deceaf350426ea440.png",
+				"title": "fighter"
+			}
+		],
+		"images": {
+			"head": "https://akmweb.youngjoygame.com/web/gms/image/9b8b253c24f0cca3b9a31edf90006524.jpg",
+			"head_big": "https://akmweb.youngjoygame.com/web/svnres/file/mlbb/homepage/100_5dd440a371270f458071305b9bf107b5.jpg",
+			"painting": "",
+			"smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_eb0864090b1d5307dfeba628de0d294a.png",
+			"squarehead": "",
+			"squarehead_big": ""
+		},
+		"winRate": 0.405487,
+		"pickRate": 0.006698,
+		"banRate": 0.177167
+	},
+	{
+		"name": "Zhask",
+		"roles": [
+			{
+				"icon": "https://akmweb.youngjoygame.com/web/gms/image/1c6985dd0caec2028ccb6d1b8ca95e0f.png",
+				"title": "mage"
+			}
+		],
+		"images": {
+			"head": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/community/100_1103416827aeecda2c9c8852d83f07af.png",
+			"head_big": "https://akmweb.youngjoygame.com/web/svnres/file/mlbb/homepage/100_6e99f11105dc89bff1932cd4b3809c12.jpg",
+			"painting": "",
+			"smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_7e69b480400b37dd75614f0c8d033c37.png",
+			"squarehead": "",
+			"squarehead_big": ""
+		},
+		"winRate": 0.492143,
+		"pickRate": 0.001234,
+		"banRate": 0.000226
+	},
+	{
+		"name": "Hylos",
+		"roles": [
+			{
+				"icon": "https://akmweb.youngjoygame.com/web/gms/image/60638c59536d9505c9c731af13f7fdfd.png",
+				"title": "tank"
+			}
+		],
+		"images": {
+			"head": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/community/100_f6c06bb0d5187806f76c9f87f0227761.png",
+			"head_big": "https://akmweb.youngjoygame.com/web/svnres/file/mlbb/homepage/100_bcc177e4f62634fca493732e4058c626.jpg",
+			"painting": "",
+			"smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_22d8716de16d99253671c2f9e59d9ef3.png",
+			"squarehead": "",
+			"squarehead_big": ""
+		},
+		"winRate": 0.473479,
+		"pickRate": 0.001271,
+		"banRate": 0.000377
+	},
+	{
+		"name": "Kaja",
+		"roles": [
+			{
+				"icon": "https://akmweb.youngjoygame.com/web/gms/image/1e4609b25a4cd63ee5a13015d4058159.png",
+				"title": "support"
+			}
+		],
+		"images": {
+			"head": "https://akmweb.youngjoygame.com/web/gms/image/d5baf8eef3ca4381a929451dc2b68207.jpg",
+			"head_big": "https://akmweb.youngjoygame.com/web/gms/image/c45fd271b45fe26a7f2b34a9dfe77b29.jpg",
+			"painting": "",
+			"smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_bd2dce5f2da92dd0fa3a4bb8b45f685e.png",
+			"squarehead": "",
+			"squarehead_big": ""
+		},
+		"winRate": 0.474872,
+		"pickRate": 0.00873,
+		"banRate": 0.235739
+	},
+	{
+		"name": "Gusion",
+		"roles": [
+			{
+				"icon": "https://akmweb.youngjoygame.com/web/gms/image/d0b8b65a47fc43dc7bb2bac447072fd2.png",
+				"title": "assassin"
+			}
+		],
+		"images": {
+			"head": "https://akmweb.youngjoygame.com/web/gms/image/5cab7491b277fb1d80b710f5750ad7a1.png",
+			"head_big": "https://akmweb.youngjoygame.com/web/gms/image/a888de3fe448be8f29b50a62d0193aaf.jpg",
+			"painting": "",
+			"smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_82dbd20a7d0f274520895007898199e0.png",
+			"squarehead": "",
+			"squarehead_big": ""
+		},
+		"winRate": 0.505704,
+		"pickRate": 0.009288,
+		"banRate": 0.007602
+	},
+	{
+		"name": "Jawhead",
+		"roles": [
+			{
+				"icon": "https://akmweb.youngjoygame.com/web/gms/image/629e282165d4b63deceaf350426ea440.png",
+				"title": "fighter"
+			}
+		],
+		"images": {
+			"head": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/community/100_dc3372a1768c8b9f142564de21f13daf.png",
+			"head_big": "https://akmweb.youngjoygame.com/web/svnres/file/mlbb/homepage/100_a48e93159c30c31e05dcd6cf7f53c07c.jpg",
+			"painting": "",
+			"smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_4448132d3f9d89dc706883d148e50884.png",
+			"squarehead": "",
+			"squarehead_big": ""
+		},
+		"winRate": 0.462421,
+		"pickRate": 0.001753,
+		"banRate": 0.0005
+	},
+	{
+		"name": "Natalia",
+		"roles": [
+			{
+				"icon": "https://akmweb.youngjoygame.com/web/gms/image/d0b8b65a47fc43dc7bb2bac447072fd2.png",
+				"title": "assassin"
+			}
+		],
+		"images": {
+			"head": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/community/100_167abfbefedc99d6be616bb97f3f0b1f.png",
+			"head_big": "https://akmweb.youngjoygame.com/web/svnres/file/mlbb/homepage/100_79e90c124d786bbfdae31f3a28827e7d.jpg",
+			"painting": "",
+			"smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_ee09a1367736f8a46641f07f5d1d6618.png",
+			"squarehead": "",
+			"squarehead_big": ""
+		},
+		"winRate": 0.534356,
+		"pickRate": 0.002468,
+		"banRate": 0.010894
+	},
+	{
+		"name": "Rafaela",
+		"roles": [
+			{
+				"icon": "https://akmweb.youngjoygame.com/web/gms/image/1e4609b25a4cd63ee5a13015d4058159.png",
+				"title": "support"
+			}
+		],
+		"images": {
+			"head": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/community/100_cff725e14a043421803080af07949c0e.png",
+			"head_big": "https://akmweb.youngjoygame.com/web/svnres/file/mlbb/homepage/100_491618ae5cb3d561f5f02fbb3d82a83d.jpg",
+			"painting": "",
+			"smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_f22e22659e8b1acfb665aec8eaffabd7.png",
+			"squarehead": "",
+			"squarehead_big": ""
+		},
+		"winRate": 0.538762,
+		"pickRate": 0.014534,
+		"banRate": 0.092149
+	},
+	{
+		"name": "Hilda",
+		"roles": [
+			{
+				"icon": "https://akmweb.youngjoygame.com/web/gms/image/629e282165d4b63deceaf350426ea440.png",
+				"title": "fighter"
+			},
+			{
+				"icon": "https://akmweb.youngjoygame.com/web/gms/image/60638c59536d9505c9c731af13f7fdfd.png",
+				"title": "tank"
+			}
+		],
+		"images": {
+			"head": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/community/100_cdf5a0543dc8582be3b3be49971755c9.png",
+			"head_big": "https://akmweb.youngjoygame.com/web/svnres/file/mlbb/homepage/100_35f2e88037398136c01b314deb573eb0.jpg",
+			"painting": "",
+			"smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_ee3a714054edf41ae09dd0c33faf07de.png",
+			"squarehead": "",
+			"squarehead_big": ""
+		},
+		"winRate": 0.398769,
+		"pickRate": 0.00073,
+		"banRate": 0.001519
+	},
+	{
+		"name": "Harith",
+		"roles": [
+			{
+				"icon": "https://akmweb.youngjoygame.com/web/gms/image/1c6985dd0caec2028ccb6d1b8ca95e0f.png",
+				"title": "mage"
+			}
+		],
+		"images": {
+			"head": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/community/100_a856206bf001925a432bfceaac62263c.png",
+			"head_big": "https://akmweb.youngjoygame.com/web/svnres/file/mlbb/homepage/100_c1dcef05408b7c644298bab812517de3.jpg",
+			"painting": "",
+			"smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_0f81a3d82eb05c2c062fc6ea8b3d6578.png",
+			"squarehead": "",
+			"squarehead_big": ""
+		},
+		"winRate": 0.539621,
+		"pickRate": 0.004253,
+		"banRate": 0.001151
+	},
+	{
+		"name": "Fanny",
+		"roles": [
+			{
+				"icon": "https://akmweb.youngjoygame.com/web/gms/image/d0b8b65a47fc43dc7bb2bac447072fd2.png",
+				"title": "assassin"
+			}
+		],
+		"images": {
+			"head": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/community/100_ae8ca46da01da69619a6c03dc7069921.png",
+			"head_big": "https://akmweb.youngjoygame.com/web/svnres/file/mlbb/homepage/100_74fabc6c0d5db065fbb836b6879f36ca.jpg",
+			"painting": "",
+			"smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_8ea3a95fa3c726ed0338c0fdd21ad991.png",
+			"squarehead": "",
+			"squarehead_big": ""
+		},
+		"winRate": 0.534377,
+		"pickRate": 0.01,
+		"banRate": 0.069173
+	},
+	{
+		"name": "Yi Sun-shin",
+		"roles": [
+			{
+				"icon": "https://akmweb.youngjoygame.com/web/gms/image/d0b8b65a47fc43dc7bb2bac447072fd2.png",
+				"title": "assassin"
+			},
+			{
+				"icon": "https://akmweb.youngjoygame.com/web/gms/image/025c69a764924f4bac526a2662f1a0b9.png",
+				"title": "Marksman"
+			}
+		],
+		"images": {
+			"head": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/community/100_2c58c685825527c0643de5e0af8e0c2a.png",
+			"head_big": "https://akmweb.youngjoygame.com/web/svnres/file/mlbb/homepage/100_42a497ad29f61bdc1cea4bc6a9e1e163.jpg",
+			"painting": "",
+			"smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_3fe7fdb5f2aedef505f3728c28572e2e.png",
+			"squarehead": "",
+			"squarehead_big": ""
+		},
+		"winRate": 0.507554,
+		"pickRate": 0.016546,
+		"banRate": 0.022184
+	},
+	{
+		"name": "Joy",
+		"roles": [
+			{
+				"icon": "https://akmweb.youngjoygame.com/web/gms/image/d0b8b65a47fc43dc7bb2bac447072fd2.png",
+				"title": "assassin"
+			}
+		],
+		"images": {
+			"head": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/community/100_afa07253caa5217b4131a715713bba9e.png",
+			"head_big": "https://akmweb.youngjoygame.com/web/svnres/file/mlbb/homepage/100_f647bf6dbb80b4b2b2310ab5af88773d.jpg",
+			"painting": "",
+			"smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_6b5570b0e557e36501b4228fcdfcf164.png",
+			"squarehead": "",
+			"squarehead_big": ""
+		},
+		"winRate": 0.491973,
+		"pickRate": 0.006379,
+		"banRate": 0.01145
+	},
+	{
+		"name": "Minotaur",
+		"roles": [
+			{
+				"icon": "https://akmweb.youngjoygame.com/web/gms/image/60638c59536d9505c9c731af13f7fdfd.png",
+				"title": "tank"
+			},
+			{
+				"icon": "https://akmweb.youngjoygame.com/web/gms/image/1e4609b25a4cd63ee5a13015d4058159.png",
+				"title": "support"
+			}
+		],
+		"images": {
+			"head": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/community/100_6104e5d77623c131a84b88575739713d.png",
+			"head_big": "https://akmweb.youngjoygame.com/web/svnres/file/mlbb/homepage/100_db4fda77f902f3dde09d247498da23cc.jpg",
+			"painting": "",
+			"smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_3b7cb3a2be4264d3927f3b5a5050117a.png",
+			"squarehead": "",
+			"squarehead_big": ""
+		},
+		"winRate": 0.546182,
+		"pickRate": 0.016439,
+		"banRate": 0.256272
+	},
+	{
+		"name": "Odette",
+		"roles": [
+			{
+				"icon": "https://akmweb.youngjoygame.com/web/gms/image/1c6985dd0caec2028ccb6d1b8ca95e0f.png",
+				"title": "mage"
+			}
+		],
+		"images": {
+			"head": "https://akmweb.youngjoygame.com/web/gms/image/84bb0394443db64729b26898974740bc.png",
+			"head_big": "https://akmweb.youngjoygame.com/web/svnres/file/mlbb/homepage/100_7448f16293a6be9311f82d581e78749a.jpg",
+			"painting": "",
+			"smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_6fd1d8e4d436d1de3102a7880cd61cbd.png",
+			"squarehead": "",
+			"squarehead_big": ""
+		},
+		"winRate": 0.552575,
+		"pickRate": 0.005792,
+		"banRate": 0.002641
+	},
+	{
+		"name": "Argus",
+		"roles": [
+			{
+				"icon": "https://akmweb.youngjoygame.com/web/gms/image/629e282165d4b63deceaf350426ea440.png",
+				"title": "fighter"
+			}
+		],
+		"images": {
+			"head": "https://akmweb.youngjoygame.com/web/gms/image/0b5293fd74807e7df7639eeba4126d52.png",
+			"head_big": "https://akmweb.youngjoygame.com/web/svnres/file/mlbb/homepage/100_802afa50ffd43d553c3b924d111249c1.jpg",
+			"painting": "",
+			"smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_ee4f9ddb2f82ef0dfc99bb72e0a8f557.png",
+			"squarehead": "",
+			"squarehead_big": ""
+		},
+		"winRate": 0.56213,
+		"pickRate": 0.011384,
+		"banRate": 0.145335
+	},
+	{
+		"name": "Layla",
+		"roles": [
+			{
+				"icon": "https://akmweb.youngjoygame.com/web/gms/image/025c69a764924f4bac526a2662f1a0b9.png",
+				"title": "Marksman"
+			}
+		],
+		"images": {
+			"head": "https://akmweb.youngjoygame.com/web/gms/image/f222c954b85dce735916d61fc355668a.jpg",
+			"head_big": "https://akmweb.youngjoygame.com/web/svnres/file/mlbb/homepage/100_0db5131842bec1fdbdf5f8533ebada2c.jpg",
+			"painting": "",
+			"smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_6efe9abc2047f59d45fa1c88fb1261b7.png",
+			"squarehead": "",
+			"squarehead_big": ""
+		},
+		"winRate": 0.419828,
+		"pickRate": 0.00182,
+		"banRate": 0.003433
+	},
+	{
+		"name": "Gloo",
+		"roles": [
+			{
+				"icon": "https://akmweb.youngjoygame.com/web/gms/image/60638c59536d9505c9c731af13f7fdfd.png",
+				"title": "tank"
+			}
+		],
+		"images": {
+			"head": "https://akmweb.youngjoygame.com/web/gms/image/fb9fbde149e6163b6d7889f407f4cfbb.jpg",
+			"head_big": "https://akmweb.youngjoygame.com/web/gms/image/7257d4ee30eff4d5bc5726027eee5f96.jpg",
+			"painting": "",
+			"smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_8b401d50920f2359060a9c7a3c833df1.png",
+			"squarehead": "",
+			"squarehead_big": ""
+		},
+		"winRate": 0.492972,
+		"pickRate": 0.006394,
+		"banRate": 0.04632
+	},
+	{
+		"name": "Atlas",
+		"roles": [
+			{
+				"icon": "https://akmweb.youngjoygame.com/web/gms/image/60638c59536d9505c9c731af13f7fdfd.png",
+				"title": "tank"
+			}
+		],
+		"images": {
+			"head": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/community/100_4008429d9b3916968024691deeeddd8c.png",
+			"head_big": "https://akmweb.youngjoygame.com/web/svnres/file/mlbb/homepage/100_9a217534db9b67c6db2c45d57a0d640c.jpg",
+			"painting": "",
+			"smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_0dc01e8286bc92e5be3a3503dd47229c.png",
+			"squarehead": "",
+			"squarehead_big": ""
+		},
+		"winRate": 0.533005,
+		"pickRate": 0.007886,
+		"banRate": 0.060203
+	},
+	{
+		"name": "Bruno",
+		"roles": [
+			{
+				"icon": "https://akmweb.youngjoygame.com/web/gms/image/025c69a764924f4bac526a2662f1a0b9.png",
+				"title": "Marksman"
+			}
+		],
+		"images": {
+			"head": "https://akmweb.youngjoygame.com/web/gms/image/126add04a4acef50fbee3f39ff8c4759.jpg",
+			"head_big": "https://akmweb.youngjoygame.com/web/gms/image/79a7f9ab5cb76f4ff5b3cc453de3624f.jpg",
+			"painting": "",
+			"smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_3259934dcb13b5a4ba25b25a3eb86f54.png",
+			"squarehead": "",
+			"squarehead_big": ""
+		},
+		"winRate": 0.565312,
+		"pickRate": 0.029038,
+		"banRate": 0.212197
+	},
+	{
+		"name": "Hayabusa",
+		"roles": [
+			{
+				"icon": "https://akmweb.youngjoygame.com/web/gms/image/d0b8b65a47fc43dc7bb2bac447072fd2.png",
+				"title": "assassin"
+			}
+		],
+		"images": {
+			"head": "https://akmweb.youngjoygame.com/web/gms/image/fa4a5039fcabbfe232be96f533d1318e.png",
+			"head_big": "https://akmweb.youngjoygame.com/web/svnres/file/mlbb/homepage/100_82560b092a98bcb328def807a2a48cfe.jpg",
+			"painting": "",
+			"smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_63cb1f44bf906b71767a000e38d8ab14.png",
+			"squarehead": "",
+			"squarehead_big": ""
+		},
+		"winRate": 0.44543,
+		"pickRate": 0.003706,
+		"banRate": 0.001075
+	},
+	{
+		"name": "Akai",
+		"roles": [
+			{
+				"icon": "https://akmweb.youngjoygame.com/web/gms/image/60638c59536d9505c9c731af13f7fdfd.png",
+				"title": "tank"
+			}
+		],
+		"images": {
+			"head": "https://akmweb.youngjoygame.com/web/gms/image/1fee18007166e2e449239587545c2c10.png",
+			"head_big": "https://akmweb.youngjoygame.com/web/svnres/file/mlbb/homepage/100_2fab842e4c04d903b1b46c3c4a1d02ad.jpg",
+			"painting": "",
+			"smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_809a19d0ffb6cd1b33d0f6d5715f8952.png",
+			"squarehead": "",
+			"squarehead_big": ""
+		},
+		"winRate": 0.461759,
+		"pickRate": 0.001729,
+		"banRate": 0.00249
+	},
+	{
+		"name": "Nana",
+		"roles": [
+			{
+				"icon": "https://akmweb.youngjoygame.com/web/gms/image/1c6985dd0caec2028ccb6d1b8ca95e0f.png",
+				"title": "mage"
+			}
+		],
+		"images": {
+			"head": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/community/100_02df4eda75eb45735a76eb4bbe39138c.png",
+			"head_big": "https://akmweb.youngjoygame.com/web/svnres/file/mlbb/homepage/100_4258783f9b44a4ad1c67c0b8781051fa.jpg",
+			"painting": "",
+			"smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_ce58cae711d0907a722de0e65fbb85b7.png",
+			"squarehead": "",
+			"squarehead_big": ""
+		},
+		"winRate": 0.367138,
+		"pickRate": 0.001639,
+		"banRate": 0.001302
+	},
+	{
+		"name": "Saber",
+		"roles": [
+			{
+				"icon": "https://akmweb.youngjoygame.com/web/gms/image/d0b8b65a47fc43dc7bb2bac447072fd2.png",
+				"title": "assassin"
+			}
+		],
+		"images": {
+			"head": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/community/100_9642be6622ac24480431681f09ad7380.png",
+			"head_big": "https://akmweb.youngjoygame.com/web/svnres/file/mlbb/homepage/100_15e49c7cc5398ca2d903a485145c0702.jpg",
+			"painting": "",
+			"smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_b5980d535886303ad116fba3463c76ce.png",
+			"squarehead": "",
+			"squarehead_big": ""
+		},
+		"winRate": 0.56468,
+		"pickRate": 0.010458,
+		"banRate": 0.164067
+	}
+]

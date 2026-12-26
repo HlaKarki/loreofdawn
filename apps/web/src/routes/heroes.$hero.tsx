@@ -76,9 +76,7 @@ export const Route = createFileRoute("/heroes/$hero")({
 				{ name: "twitter:description", content: description },
 				...(heroImage ? [{ name: "twitter:image", content: heroImage }] : []),
 			],
-			links: [
-				{ rel: "canonical", href: `https://loreofdawn.com/heroes/${profile.url_name}` },
-			],
+			links: [{ rel: "canonical", href: `https://loreofdawn.com/heroes/${profile.url_name}` }],
 		};
 	},
 	pendingComponent: Loading,

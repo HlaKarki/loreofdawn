@@ -19,11 +19,5 @@
 			"@/*": ["./src/*"]
 		}
 	},
-	"include": [
-      "src/**/*",
-      "../worker/worker-configuration.d.ts"
-    ],
-	"references": [
-		{ "path": "../../packages/utils" }
-	]
+	"include": ["src/**/*", "../worker/worker-configuration.d.ts"]
 }

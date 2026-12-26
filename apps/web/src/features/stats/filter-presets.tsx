@@ -120,10 +120,7 @@ export function FilterPresets({ currentFilters, onLoadPreset }: FilterPresetsPro
 									key={preset.id}
 									className="flex items-center gap-2 px-2 py-1.5 hover:bg-accent rounded-sm"
 								>
-									<button
-										onClick={() => onLoadPreset(preset)}
-										className="flex-1 text-left text-sm"
-									>
+									<button onClick={() => onLoadPreset(preset)} className="flex-1 text-left text-sm">
 										<div className="font-medium">{preset.name}</div>
 										<div className="text-xs text-muted-foreground">
 											{new Date(preset.createdAt).toLocaleDateString()}
@@ -165,8 +162,7 @@ export function FilterPresets({ currentFilters, onLoadPreset }: FilterPresetsPro
 					<DialogHeader>
 						<DialogTitle>Save Filter Preset</DialogTitle>
 						<DialogDescription>
-							Give your current filter configuration a name to save it for quick access
-							later.
+							Give your current filter configuration a name to save it for quick access later.
 						</DialogDescription>
 					</DialogHeader>
 					<div className="grid gap-4 py-4">
@@ -196,9 +192,7 @@ export function FilterPresets({ currentFilters, onLoadPreset }: FilterPresetsPro
 										{filter.type.replace("_", " ")}: {filter.label}
 									</li>
 								))}
-								{currentFilters.globalFilter && (
-									<li>Search: "{currentFilters.globalFilter}"</li>
-								)}
+								{currentFilters.globalFilter && <li>Search: "{currentFilters.globalFilter}"</li>}
 							</ul>
 						</div>
 					</div>

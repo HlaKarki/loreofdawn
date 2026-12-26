@@ -34,7 +34,9 @@ const ogImage = "https://loreofdawn.com/og-image.png";
 
 const fetchMeta = (rank: string) =>
 	Promise.all([
-		fetch(makeUrl(topThreeQuery(rank))).then((r) => r.json() as Promise<ConsolidatedHeroOptional[]>),
+		fetch(makeUrl(topThreeQuery(rank))).then(
+			(r) => r.json() as Promise<ConsolidatedHeroOptional[]>,
+		),
 		fetch(makeUrl(statsByRoleQuery(rank))).then((r) => r.json() as Promise<StatsByRolesResponse>),
 		fetch(makeUrl(hiddenGemQuery(rank))).then(
 			(r) => r.json() as Promise<ConsolidatedHeroOptional[]>,

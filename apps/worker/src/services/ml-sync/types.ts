@@ -29,7 +29,9 @@ export class MlApiError extends Error {
 		public readonly status: number,
 		public readonly apiCode?: number,
 	) {
-		super(`ML API ${endpoint} failed: http ${status}${apiCode !== undefined ? `, code ${apiCode}` : ""}`);
+		super(
+			`ML API ${endpoint} failed: http ${status}${apiCode !== undefined ? `, code ${apiCode}` : ""}`,
+		);
 		this.name = "MlApiError";
 	}
 }

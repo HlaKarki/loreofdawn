@@ -1,0 +1,12 @@
+[
+	{
+		"id": 111,
+		"name": "Edith",
+		"url_name": "edith",
+		"rank": "glory",
+		"pick_rate": 0.002296,
+		"ban_rate": 0.000641,
+		"win_rate": 0.483618,
+		"updatedAt": 1798236667576
+	}
+]

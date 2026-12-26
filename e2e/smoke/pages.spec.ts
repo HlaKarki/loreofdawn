@@ -1,0 +1,298 @@
+import type { Page, TestInfo } from "@playwright/test";
+import { fileURLToPath } from "node:url";
+import { TABLE_CONFIG } from "../../apps/web/src/features/stats/table-styles";
+import { exactly, fixture, monthDay, percent, slugName, today } from "./fixtures";
+import { expect, test } from "./test";
+
+type Hero = {
+	profile: { name: string; url_name: string };
+	meta: { ban_rate: number; win_rate: number; pick_rate: number };
+};
+type HeroDetail = {
+	meta: { win_rate: number };
+	profile: {
+		skills: { name: string }[];
+		relation: { strong_against: { heroes: { name: string }[] }[] };
+	};
+	matchups: { most_compatible: { name: string }[] };
+	graph: { trend_start: string; trend_end: string };
+};
+type Wiki = {
+	hero: string;
+	urlName: string;
+	metadata: { wordCount: number; epicnessScore: number };
+};
+type WikiDetail = {
+	metadata: { openingLine: string; relationships: { allies: string[] } };
+	sections: { profile: { markdown: string } };
+};
+type RoleStats = { data: { role: string; averageWinRate: number; heroCount: string }[] };
+type QuadrantPoint = { winRate: number | null; pickRate: number | null };
+
+const topBanned = (heroes: Hero[]): string =>
+	[...heroes].sort((a, b) => b.meta.ban_rate - a.meta.ban_rate)[0].profile.name;
+
+const open = async (page: Page, path: string) => {
+	const response = await page.goto(path);
+	expect(response?.status()).toBe(200);
+};
+
+const screenshot = async (page: Page, name: string, info: TestInfo) => {
+	await page.waitForLoadState("networkidle");
+	await page.screenshot({
+		path: fileURLToPath(
+			new URL(`../screenshots/${name}-${info.project.name}.png`, import.meta.url),
+		),
+		fullPage: true,
+		animations: "disabled",
+	});
+};
+
+const sectionWith = (page: Page, level: number, name: string) =>
+	page.locator("section").filter({ has: page.getByRole("heading", { level, name }) });
+
+const card = (page: Page, title: string) =>
+	page.locator('[data-slot="card"]').filter({ has: page.getByText(title, { exact: true }) });
+
+const statValue = (page: Page, label: string) =>
+	page.getByText(label, { exact: true }).first().locator("xpath=../following-sibling::div[1]");
+
+test("home shows meta stats and finds a hero", async ({ page, expectApiRoutes }, info) => {
+	expectApiRoutes(
+		"/v1/heroes?include=meta&limit=100",
+		"/v1/heroes?include=meta&limit=200&rank=glory",
+		"/v1/heroes/meta?name=all&rank=glory",
+	);
+	const heroes = fixture<Hero[]>("/v1/heroes", { limit: "100", include: "meta" });
+	const glory = fixture<Hero[]>("/v1/heroes", { limit: "200", include: "meta", rank: "glory" });
+	const heroOfTheDay = heroes[today() % heroes.length];
+
+	await open(page, "/");
+	await expect(page.getByText(`Explore ${heroes.length}+ heroes`)).toBeVisible();
+	await expect(page.getByRole("link", { name: /Most Banned/ })).toContainText(topBanned(glory), {
+		ignoreCase: true,
+	});
+
+	const featured = page
+		.locator("section")
+		.filter({ has: page.getByText("Hero of the Day", { exact: true }) })
+		.last();
+	await expect(
+		featured.getByRole("heading", { level: 2, name: exactly(heroOfTheDay.profile.name) }),
+	).toBeVisible();
+	await expect(featured).toContainText(percent(heroOfTheDay.meta.win_rate));
+	await expect(featured.getByRole("link", { name: "View Hero" })).toHaveAttribute(
+		"href",
+		`/heroes/${heroOfTheDay.profile.url_name}`,
+	);
+
+	const quickAccess = sectionWith(page, 2, "Explore");
+	await expect(quickAccess).toContainText(`${heroes.length}+ heroes`);
+	await expect(quickAccess.getByRole("link")).toHaveCount(4);
+	for (const [title, href] of [
+		["Hero Lores", "/lores"],
+		["Hero Directory", "/heroes"],
+		["Statistics", "/stats"],
+		["Meta Report", "/meta"],
+	]) {
+		await expect(
+			quickAccess
+				.getByRole("link")
+				.filter({ has: page.getByRole("heading", { level: 3, name: title }) }),
+		).toHaveAttribute("href", href);
+	}
+
+	const search = page.getByPlaceholder("Search heroes by name...");
+	await search.click();
+	await search.pressSequentially("Edith");
+	await expect(page.getByRole("dialog").getByRole("button", { name: /Edith/ })).toBeVisible();
+	await screenshot(page, "home", info);
+});
+
+test("heroes lists every hero", async ({ page, expectApiRoutes }, info) => {
+	expectApiRoutes("/v1/heroes?include=meta&limit=200");
+	const heroes = fixture<Hero[]>("/v1/heroes", { limit: "200", include: "meta" });
+
+	await open(page, "/heroes");
+	await expect(page.getByText(`Showing ${heroes.length} of ${heroes.length} heroes`)).toBeVisible();
+	await expect(page.getByRole("heading", { name: "Edith", exact: true })).toBeVisible();
+	await screenshot(page, "heroes", info);
+});
+
+test("hero detail shows every section", async ({ page, expectApiRoutes }, info) => {
+	expectApiRoutes("/v1/heroes/edith/overall");
+	const hero = fixture<HeroDetail>("/v1/heroes/edith/overall");
+
+	await open(page, "/heroes/edith");
+	await expect(page.getByRole("heading", { level: 1, name: exactly("Edith") })).toBeVisible();
+	await expect(
+		page.getByText("Win Rate", { exact: true }).first().locator("xpath=following-sibling::div[1]"),
+	).toHaveText(percent(hero.meta.win_rate));
+	await expect(
+		card(page, "Skills")
+			.getByRole("heading", { name: exactly(hero.profile.skills[0].name) })
+			.first(),
+	).toBeVisible();
+	await expect(
+		card(page, "Strong Against").getByRole("img", {
+			name: exactly(hero.profile.relation.strong_against[0].heroes[0].name),
+		}),
+	).toBeVisible();
+	await expect(
+		card(page, "Best Teammates").getByText(exactly(hero.matchups.most_compatible[0].name)),
+	).toBeVisible();
+
+	const graph = page
+		.locator("div.select-none")
+		.filter({ has: page.getByRole("heading", { name: "Win Rate over time" }) });
+	await expect(graph).toContainText(monthDay(hero.graph.trend_start));
+	await expect(graph).toContainText(monthDay(hero.graph.trend_end));
+	await expect(graph.locator(".recharts-area-curve")).toBeVisible();
+	await screenshot(page, "hero-edith", info);
+});
+
+test("lores lists stories and searches them", async ({ page, expectApiRoutes }, info) => {
+	expectApiRoutes("/v1/wikis");
+	const wikis = fixture<Wiki[]>("/v1/wikis");
+	const longest = [...wikis].sort((a, b) => b.metadata.wordCount - a.metadata.wordCount)[0];
+	const loreOfTheDay = wikis[today() % wikis.length];
+	const epic = wikis
+		.filter((wiki) => wiki.urlName !== loreOfTheDay.urlName)
+		.sort((a, b) => b.metadata.epicnessScore - a.metadata.epicnessScore)
+		.slice(0, 3);
+
+	await open(page, "/lores");
+	await expect(
+		sectionWith(page, 2, "Lore of the Day").getByRole("heading", {
+			level: 2,
+			name: slugName(loreOfTheDay.hero),
+		}),
+	).toBeVisible();
+	for (const wiki of epic) {
+		await expect(
+			sectionWith(page, 2, "Epic Stories").getByRole("heading", {
+				level: 3,
+				name: slugName(wiki.hero),
+			}),
+		).toBeVisible();
+	}
+	await expect(page.getByText(`Showing 12 of ${wikis.length} lores`)).toBeVisible();
+	await expect(
+		sectionWith(page, 2, "All Lores").getByRole("heading", {
+			level: 3,
+			name: slugName(longest.hero),
+		}),
+	).toBeVisible();
+	await screenshot(page, "lores", info);
+
+	const search = page.getByRole("textbox", { name: "Search lore" });
+	await search.click();
+	await search.pressSequentially("Edith");
+	await expect(page.getByRole("heading", { name: "Search Results" })).toBeVisible();
+	await expect(page.getByRole("heading", { level: 3, name: exactly("Edith") })).toBeVisible();
+});
+
+test("lore detail shows every section", async ({ page, expectApiRoutes }, info) => {
+	expectApiRoutes("/v1/heroes/assets/edith", "/v1/wikis/edith");
+	const wiki = fixture<WikiDetail>("/v1/wikis/edith");
+	const profileStart = wiki.sections.profile.markdown.split(",")[0];
+
+	await open(page, "/lores/edith");
+	await expect(page.getByRole("heading", { level: 1, name: exactly("Edith") })).toBeVisible();
+	await expect(sectionWith(page, 2, "Profile")).toContainText(profileStart);
+	await expect(sectionWith(page, 2, "Backstory")).toContainText(wiki.metadata.openingLine);
+	await expect(
+		sectionWith(page, 2, "Relationships & Connections")
+			.getByRole("link", { name: slugName(wiki.metadata.relationships.allies[0]) })
+			.first(),
+	).toBeVisible();
+	await screenshot(page, "lore-edith", info);
+});
+
+test("meta shows every section", async ({ page, expectApiRoutes }, info) => {
+	expectApiRoutes(
+		"/v1/community/posts?type=hot",
+		"/v1/heroes?filter.max_ban_rate=0.08&filter.max_pick_rate=0.05&filter.min_ban_rate=0.01&filter.min_win_rate=0.52&include=meta&limit=3&rank=glory&sort=-win_rate,pick_rate",
+		"/v1/heroes?include=meta&limit=3&rank=glory&sort=-ban_rate,-win_rate,-pick_rate",
+		"/v1/heroes/quadrant_data?rank=glory",
+		"/v1/heroes/stats_by_role?rank=glory",
+	);
+	const picks = fixture<Hero[]>("/v1/heroes", {
+		limit: "3",
+		sort: "-ban_rate,-win_rate,-pick_rate",
+		include: "meta",
+		rank: "glory",
+	});
+	const gems = fixture<Hero[]>("/v1/heroes", {
+		limit: "3",
+		sort: "-win_rate,pick_rate",
+		"filter.min_ban_rate": "0.01",
+		"filter.max_ban_rate": "0.08",
+		"filter.max_pick_rate": "0.05",
+		"filter.min_win_rate": "0.52",
+		include: "meta",
+		rank: "glory",
+	});
+	const roles = fixture<RoleStats>("/v1/heroes/stats_by_role", { rank: "glory" }).data;
+	const topRole = [...roles].sort((a, b) => b.averageWinRate - a.averageWinRate)[0];
+	const heroCount = roles.reduce((sum, role) => sum + Number(role.heroCount), 0);
+	const points = fixture<QuadrantPoint[]>("/v1/heroes/quadrant_data", { rank: "glory" }).filter(
+		(point) => point.winRate !== null && point.pickRate !== null,
+	);
+
+	await open(page, "/meta");
+	await expect(statValue(page, "Meta King")).toHaveText(picks[0].profile.name);
+	await expect(statValue(page, "Hidden Gem")).toHaveText(gems[0].profile.name);
+	await expect(statValue(page, "Dominant Role")).toHaveText(`${topRole.role}s`, {
+		ignoreCase: true,
+	});
+
+	for (const [title, heroes] of [
+		["Meta Picks", picks],
+		["Hidden Gems", gems],
+	] as const) {
+		await expect(
+			page
+				.locator("div.mb-12")
+				.filter({ has: page.getByRole("heading", { level: 2, name: title }) })
+				.getByRole("heading", { level: 2, name: exactly(heroes[0].profile.name) }),
+		).toBeVisible();
+	}
+
+	await expect(page.getByRole("heading", { name: "Role Performance" })).toBeVisible();
+	await expect(page.getByText(`${heroCount} heroes across ${roles.length} roles`)).toBeVisible();
+	for (const role of roles) {
+		await expect(page.getByText(`${role.heroCount} heroes in pool`).first()).toBeVisible();
+	}
+
+	await expect(page.getByRole("heading", { name: "Performance Matrix" })).toBeVisible();
+	await expect(page.locator(".recharts-scatter-symbol")).toHaveCount(points.length);
+	await screenshot(page, "meta", info);
+});
+
+test("stats ranks heroes by ban rate", async ({ page, expectApiRoutes }, info) => {
+	expectApiRoutes("/v1/heroes/table?rank=glory");
+	const rows = fixture<Hero[]>("/v1/heroes/table", { rank: "glory" });
+	const { balancedHeroes, metaKings, forgottenHeroes } = TABLE_CONFIG.overview;
+	const counts = {
+		"Total Heroes": rows.length,
+		Balanced: rows.filter(
+			({ meta }) => meta.win_rate >= balancedHeroes.min && meta.win_rate <= balancedHeroes.max,
+		).length,
+		"Meta Kings": rows.filter(({ meta }) => meta.ban_rate > metaKings.min).length,
+		Forgotten: rows.filter(({ meta }) => meta.pick_rate < forgottenHeroes.max).length,
+	};
+
+	await open(page, "/stats");
+	await expect(page.getByRole("heading", { level: 1, name: /Hero\s+Statistics/ })).toBeVisible();
+	for (const [label, count] of Object.entries(counts)) {
+		await expect(statValue(page, label)).toHaveText(String(count));
+	}
+	await expect(
+		page
+			.getByRole("table")
+			.getByText(exactly(topBanned(rows)))
+			.first(),
+	).toBeVisible();
+	await screenshot(page, "stats", info);
+});

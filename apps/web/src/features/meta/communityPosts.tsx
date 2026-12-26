@@ -71,7 +71,9 @@ export const CommunityPosts = ({ data }: { data: RedditPostType[] }) => {
 								<div className="flex gap-3 sm:gap-4">
 									<div className="flex flex-col items-center justify-start gap-1 min-w-[40px] sm:min-w-[48px]">
 										<ArrowUpIcon className="w-4 h-4 sm:w-5 sm:h-5 text-muted-foreground" />
-										<span className="text-xs sm:text-sm font-semibold">{formatScore(post.score)}</span>
+										<span className="text-xs sm:text-sm font-semibold">
+											{formatScore(post.score)}
+										</span>
 									</div>
 
 									<div className="flex-1 min-w-0">

@@ -36,7 +36,7 @@ const BASE_TIER_CONFIG: Record<userTableTier, Omit<TierConfig, "stripe_price_id"
 
 export function getTierConfig(
 	tier: userTableTier,
-	priceIds?: { master?: string; mythical?: string }
+	priceIds?: { master?: string; mythical?: string },
 ): TierConfig {
 	const baseConfig = BASE_TIER_CONFIG[tier];
 
@@ -55,7 +55,7 @@ export function getTierConfig(
 
 export function getTierFromPriceId(
 	priceId: string,
-	priceIds: { master: string; mythical: string }
+	priceIds: { master: string; mythical: string },
 ): userTableTier | null {
 	if (priceId === priceIds.master) {
 		return "master";

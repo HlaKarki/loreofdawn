@@ -7,7 +7,7 @@
 		"dev": "vite dev --port 1201",
 		"build": "vite build",
 		"preview": "vite preview",
-		"check-types": "tsc --noEmit",
+		"check-types": "wrangler types && tsc --noEmit",
 		"deploy": "bun run build && wrangler deploy",
 		"cf-typegen": "wrangler types"
 	},

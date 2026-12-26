@@ -174,7 +174,9 @@ export function HeroSearch() {
 												)}
 											</div>
 											<div className="flex items-center gap-3 text-xs text-muted-foreground">
-												<span className={isHighWinRate ? "text-emerald-600 dark:text-emerald-400" : ""}>
+												<span
+													className={isHighWinRate ? "text-emerald-600 dark:text-emerald-400" : ""}
+												>
 													{winRate.toFixed(1)}% WR
 												</span>
 												<span>{(hero.pick_rate * 100).toFixed(1)}% PR</span>
