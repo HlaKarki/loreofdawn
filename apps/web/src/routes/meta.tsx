@@ -8,7 +8,7 @@ import { TopThree } from "@/features/meta/topThree";
 import { RankSelector } from "@/features/stats/rank-selector";
 import { makeUrl } from "@/lib/utils.api";
 
-export type StatsByRolesResponse = {
+type StatsByRolesResponse = {
 	rank: string;
 	lastUpdated: number;
 	data: StatsByRolesType[];
