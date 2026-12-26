@@ -1,6 +1,7 @@
 node_modules
 .turbo
 .env*
+!e2e/site/.env.e2e
 /.idea/
 .vscode
 
@@ -11,6 +12,12 @@ wrangler.local.jsonc
 worker-configuration.d.ts
 
 dist
+dist-e2e
 .claude
+
+# Smoke suite output
+e2e/screenshots
+e2e/test-results
+e2e/playwright-report
 
 .DS_Store
