@@ -5,14 +5,9 @@ export function cn(...inputs: ClassValue[]) {
 	return twMerge(clsx(inputs));
 }
 
-type TidyOptions = {
-	/** words to keep lowercase unless first/last */
-	minorWords?: Set<string>;
-	forceUpper?: Set<string>;
-	locale?: string;
-};
+const LOCALE = "en-US";
 
-const DEFAULT_MINOR = new Set([
+const MINOR_WORDS = new Set([
 	"a",
 	"an",
 	"the",
@@ -38,55 +33,33 @@ const DEFAULT_MINOR = new Set([
 	"from",
 ]);
 
-export function tidyLabel(s: string, opts: TidyOptions = {}): string {
-	const locale = opts.locale ?? "en-US";
-	const minor = opts.minorWords ?? DEFAULT_MINOR;
-	const forceUpper = opts.forceUpper ?? new Set<string>(["API", "MLBB", "AI", "ID"]);
+const UPPER_WORDS = ["API", "MLBB", "AI", "ID"];
 
+const capitalize = (w: string) =>
+	w.charAt(0).toLocaleUpperCase(LOCALE) + w.slice(1).toLocaleLowerCase(LOCALE);
+
+const capitalizeParts = (w: string) =>
+	w.split("'").map(capitalize).join("'").split("-").map(capitalize).join("-");
+
+export function tidyLabel(s: string): string {
 	const text = s.replace(/_/g, " ").replace(/\s+/g, " ").trim();
 	if (!text) return "";
 
 	const words = text.split(" ");
 
-	const cap = (w: string) => {
-		return w
-			.split("'")
-			.map((chunk, i) =>
-				chunk
-					? chunk.charAt(0).toLocaleUpperCase(locale) + chunk.slice(1).toLocaleLowerCase(locale)
-					: i === 0
-						? ""
-						: "",
-			)
-			.join("'")
-			.split("-")
-			.map((h) =>
-				h ? h.charAt(0).toLocaleUpperCase(locale) + h.slice(1).toLocaleLowerCase(locale) : "",
-			)
-			.join("-");
-	};
-
-	const isAcronymish = (w: string) => /^[A-Z0-9]{2,}$/.test(w);
-	const canon = (w: string) => w.toLocaleLowerCase(locale);
-
 	return words
 		.map((raw, idx) => {
-			const first = idx === 0;
-			const last = idx === words.length - 1;
+			const lowered = raw.toLocaleLowerCase(LOCALE);
 
-			for (const fu of forceUpper) {
-				if (canon(raw) === fu.toLocaleLowerCase(locale)) return fu;
-			}
+			const upper = UPPER_WORDS.find((word) => word.toLocaleLowerCase(LOCALE) === lowered);
+			if (upper) return upper;
 
-			if (isAcronymish(raw)) return raw.toUpperCase();
+			if (/^[A-Z0-9]{2,}$/.test(raw)) return raw;
 
-			const lowered = canon(raw);
+			const isInner = idx > 0 && idx < words.length - 1;
+			if (isInner && MINOR_WORDS.has(lowered)) return lowered;
 
-			if (!first && !last && minor.has(lowered)) {
-				return lowered;
-			}
-
-			return cap(raw);
+			return capitalizeParts(raw);
 		})
 		.join(" ");
 }
