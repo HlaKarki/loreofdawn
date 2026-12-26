@@ -8,7 +8,13 @@ import { requireSyncToken } from "@/middleware/syncToken";
 import { foldName } from "@/services/ml-sync/ml-transform";
 
 const cv = "v1.0.1";
+
 const HERO_LIST_KEY = "heroes:list:all";
+export const heroKey = (name: string, rank: string) =>
+	buildCacheKey`hero:${foldName(name)}:${rank}`;
+export const heroAssetsKey = (name: string) => buildCacheKey`hero:assets:${foldName(name)}`;
+export const heroMetaKey = (name: string, rank: string) =>
+	buildCacheKey`${cv}:heroes:meta:${foldName(name)}:${rank}`;
 
 export const heroesRouter = new Hono<Env>();
 
@@ -64,14 +70,15 @@ heroesRouter.get("/list", async (c) => {
 });
 
 heroesRouter.get("/meta", async (c) => {
-	const name = foldName(c.req.query("name") ?? "");
+	const query = c.req.query("name");
+	const name = query && foldName(query);
 	const rank = c.req.query("rank")?.trim().toLowerCase() || "overall";
 
 	if (!name) {
 		return c.json({ error: "name is required" }, 400);
 	}
 
-	const cacheKey = buildCacheKey`${cv}:heroes:meta:${name}:${rank}`;
+	const cacheKey = heroMetaKey(name, rank);
 	const db = createDb(c.env.HYPERDRIVE.connectionString);
 
 	const data = await cacheKvLayer.tryFetch(
@@ -89,7 +96,7 @@ heroesRouter.get("/meta", async (c) => {
 
 heroesRouter.get("/assets/:name", async (c) => {
 	const name = foldName(c.req.param("name"));
-	const cacheKey = buildCacheKey`hero:assets:${name}`;
+	const cacheKey = heroAssetsKey(name);
 	const db = createDb(c.env.HYPERDRIVE.connectionString);
 
 	return cacheKvLayer.respond(c, cacheKey, async () => {
@@ -101,7 +108,7 @@ heroesRouter.get("/assets/:name", async (c) => {
 heroesRouter.get("/:name/:rank", async (c) => {
 	const name = foldName(c.req.param("name"));
 	const rank = c.req.param("rank").toLowerCase();
-	const cacheKey = buildCacheKey`hero:${name}:${rank}`;
+	const cacheKey = heroKey(name, rank);
 
 	const db = createDb(c.env.HYPERDRIVE.connectionString);
 
@@ -151,22 +158,21 @@ heroesRouter.delete("/:name", requireSyncToken, async (c) => {
 
 		for (const hero of heroes) {
 			console.log(`deleting cache for ${hero.display_name}`);
-			const heroName = foldName(hero.display_name);
 
 			for (const rank of ranks) {
-				await cacheKvLayer.delete(buildCacheKey`hero:${heroName}:${rank}`, c);
+				await cacheKvLayer.delete(heroKey(hero.display_name, rank), c);
 			}
 
-			await cacheKvLayer.delete(buildCacheKey`hero:assets:${heroName}`, c);
+			await cacheKvLayer.delete(heroAssetsKey(hero.display_name), c);
 		}
 
 		await cacheKvLayer.delete(HERO_LIST_KEY, c);
 	} else {
 		for (const rank of ranks) {
-			await cacheKvLayer.delete(buildCacheKey`hero:${name}:${rank}`, c);
+			await cacheKvLayer.delete(heroKey(name, rank), c);
 		}
 
-		await cacheKvLayer.delete(buildCacheKey`hero:assets:${name}`, c);
+		await cacheKvLayer.delete(heroAssetsKey(name), c);
 	}
 
 	return c.json({ success: true, message: `Cache deleted for ${name}` });
