@@ -5,6 +5,7 @@
 	"scripts": {
 		"deploy": "wrangler deploy",
 		"dev": "wrangler dev",
+		"check-types": "wrangler types && tsc --noEmit",
 		"cf-typegen": "wrangler types"
 	},
 	"dependencies": {

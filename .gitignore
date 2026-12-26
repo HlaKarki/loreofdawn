@@ -14,5 +14,3 @@ dist
 .claude
 
 .DS_Store
-
-!apps/web/worker-configuration.d.ts
