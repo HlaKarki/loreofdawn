@@ -136,8 +136,10 @@ test("the sitemap lists every hero", async ({ request, expectApiRoutes }) => {
 
 	const response = await request.get("/sitemap.xml");
 	expect(response.status()).toBe(200);
-	const urls = (await response.text()).match(/<loc>[^<]*\/heroes\/[^<]+<\/loc>/g);
-	expect(urls).toHaveLength(heroes.length);
+	const xml = await response.text();
+	expect(xml.match(/<loc>[^<]*\/heroes\/[^<]+<\/loc>/g)).toHaveLength(heroes.length);
+	expect(xml).toContain("<loc>https://loreofdawn.com/heroes/chang&apos;e</loc>");
+	expect(xml).toContain("<loc>https://loreofdawn.com/lores/chang&apos;e</loc>");
 });
 
 test("the manifest icons exist at their declared sizes", async ({ request, expectApiRoutes }) => {

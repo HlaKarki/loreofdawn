@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { escapeXml } from "@/lib/escape-xml";
 import { ALL_HEROES_LIMIT, makeUrl } from "@/lib/utils.api";
 
 const BASE_URL = "https://loreofdawn.com";
@@ -27,10 +28,10 @@ const toXml = (entries: SitemapEntry[]) =>
 ${entries
 	.map(
 		(entry) => `<url>
-<loc>${entry.url}</loc>
-<lastmod>${entry.lastModified}</lastmod>
-<changefreq>${entry.changeFrequency}</changefreq>
-<priority>${entry.priority}</priority>
+<loc>${escapeXml(entry.url)}</loc>
+<lastmod>${escapeXml(entry.lastModified)}</lastmod>
+<changefreq>${escapeXml(entry.changeFrequency)}</changefreq>
+<priority>${escapeXml(String(entry.priority))}</priority>
 </url>`,
 	)
 	.join("\n")}
