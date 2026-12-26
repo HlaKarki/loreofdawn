@@ -11,7 +11,11 @@ const MAX_VALUE = 100;
 const { values } = parseArgs({ options: { a: { type: "string" }, b: { type: "string" } } });
 const { a, b } = values;
 if (!a || !b) {
-	console.error("Usage: bun run api:parity --a <baseUrl> --b <baseUrl>");	process.exit(2);
+	console.error("Usage: bun run api:parity --a <baseUrl> --b <baseUrl>");
+	console.error(
+		"Base B needs its own empty KV namespace. The API reads its KV cache before it computes, so a shared namespace returns A's payload from B.",
+	);
+	process.exit(2);
 }
 
 const labels = new Set(API_ROUTES.map(routeLabel));
