@@ -1,0 +1,49 @@
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import worker from "../src/index";
+import { createApi, createContext } from "./helpers/api";
+import { network } from "./helpers/network";
+import { HEROES } from "./helpers/seed";
+
+// Only the hero list asks for `fields`, so every other stage gets no records and writes no rows.
+beforeEach(() => {
+	network.use(async (request) => {
+		if (!request.url.startsWith("https://ml.test/first/")) return null;
+		const { fields } = (await request.json()) as { fields?: string[] };
+		const records = fields
+			? HEROES.map((hero) => ({ data: { hero: { data: { heroid: hero.id, name: hero.name } } } }))
+			: [];
+		return Response.json({ code: 0, message: "", data: { records } });
+	});
+});
+
+afterEach(() => vi.restoreAllMocks());
+
+async function runCron() {
+	const api = createApi();
+	const event = { cron: "0 */3 * * *", scheduledTime: Date.now(), noRetry() {} };
+	await worker.scheduled(event, api.env, createContext());
+	return api;
+}
+
+describe("the scheduled handler", () => {
+	it("runs the sync, logs its summary and writes no KV keys", async () => {
+		const log = vi.spyOn(console, "log");
+
+		const { kv } = await runCron();
+
+		expect(network.calls).toHaveLength(10);
+		expect(log).toHaveBeenCalledWith(
+			expect.stringMatching(/^\[ml-sync\] ok in \d+ms$/),
+			expect.stringContaining('{"name":"heroList","rows":6}'),
+		);
+		expect(kv.puts).toEqual([]);
+	});
+
+	it("leaves nothing that a display name request would be answered with", async () => {
+		const { get } = await runCron();
+
+		const { body } = await get("/v1/heroes/Edith/overall");
+
+		expect(Object.keys(body as object).sort()).toEqual(["graph", "matchups", "meta", "profile"]);
+	});
+});

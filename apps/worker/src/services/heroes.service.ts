@@ -12,16 +12,13 @@ import {
 import { and, eq, ilike, or, sql, desc, asc } from "drizzle-orm";
 import { HTTPException } from "hono/http-exception";
 import { PostgresJsDatabase } from "drizzle-orm/postgres-js";
-import { Bindings } from "@/types";
 import { containsText, matchesName } from "@/services/name-match";
 
 export class HeroService {
 	private db: PostgresJsDatabase;
-	private KV: Bindings["KV"];
 
-	constructor(db: PostgresJsDatabase, KV: Bindings["KV"]) {
+	constructor(db: PostgresJsDatabase) {
 		this.db = db;
-		this.KV = KV;
 	}
 
 	async getHeroList() {
@@ -257,43 +254,6 @@ export class HeroService {
 		return {
 			data: stats,
 		};
-	}
-
-	async seedHeroCache(heroName: string, rank: string): Promise<void> {
-		const normalizedName = heroName.trim().toLowerCase().replaceAll("_", " ");
-
-		const result = await this.db
-			.select()
-			.from(heroProfileTable)
-			.innerJoin(
-				heroMetaDataTable,
-				and(ilike(heroProfileTable.name, heroMetaDataTable.name), eq(heroMetaDataTable.rank, rank)),
-			)
-			.leftJoin(
-				heroMatchupTable,
-				and(ilike(heroProfileTable.name, heroMatchupTable.name), eq(heroMatchupTable.rank, rank)),
-			)
-			.leftJoin(
-				heroGraphDataTable,
-				and(
-					ilike(heroProfileTable.name, heroGraphDataTable.name),
-					ilike(heroGraphDataTable.rank, rank),
-				),
-			)
-			.where(ilike(heroProfileTable.name, normalizedName))
-			.limit(1);
-
-		if (result[0]) {
-			const data = {
-				...result[0].hero_profiles,
-				...result[0].hero_matchups,
-				...result[0].hero_metas,
-				...result[0].hero_graphs,
-			};
-
-			const cacheKey = `hero:${heroName}:${rank}`;
-			await this.KV.put(cacheKey, JSON.stringify(data), { expirationTtl: 3600 });
-		}
 	}
 
 	async getHeroAssets(name: string): Promise<{

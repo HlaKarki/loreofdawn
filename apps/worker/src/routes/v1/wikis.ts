@@ -56,7 +56,7 @@ wikisRouter.delete("/:name", requireSyncToken, async (c) => {
 	const db = createDb(c.env.HYPERDRIVE.connectionString);
 
 	if (name === "all") {
-		const heroService = new HeroService(db, c.env.KV);
+		const heroService = new HeroService(db);
 		const heroes = await heroService.getHeroList();
 
 		for (const hero of heroes) {

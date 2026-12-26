@@ -53,7 +53,7 @@ export const askQuestionsHandler = async (c: Context<Env>) => {
 	const readonlyDb = createDb(c.env.HYPERDRIVE_READONLY.connectionString);
 
 	const creditService = new CreditService(db);
-	const heroService = new HeroService(db, c.env.KV);
+	const heroService = new HeroService(db);
 
 	const ip = c.req.header("CF-Connecting-IP") || "unknown";
 	const input = validation.data;

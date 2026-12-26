@@ -3,7 +3,6 @@ import { cors } from "hono/cors";
 import { logger } from "hono/logger";
 import { apiRouter } from "@/routes";
 import { errorHandler } from "@/middleware/error";
-import { HeroService } from "@/services/heroes.service";
 import type { Env, Bindings } from "@/types";
 import { createDb } from "@/db";
 import { runMlSync } from "@/services/ml-sync/run";
@@ -43,28 +42,6 @@ const scheduled: ExportedHandlerScheduledHandler<Bindings> = async (_event, env,
 		`[ml-sync] ${summary.ok ? "ok" : "FAILED"} in ${summary.durationMs}ms`,
 		JSON.stringify(summary.stages),
 	);
-
-	console.log("Starting KV seed job...");
-	const heroService = new HeroService(db, env.KV);
-	const heroes_list = await heroService.getHeroList();
-
-	const ranks = ["overall", "glory"];
-	let seeded = 0;
-	let failed = 0;
-
-	for (const hero of heroes_list) {
-		for (const rank of ranks) {
-			try {
-				await heroService.seedHeroCache(hero.display_name, rank);
-				seeded++;
-			} catch (error) {
-				console.error(`Failed to seed ${hero.display_name}:${rank}`, error);
-				failed++;
-			}
-		}
-	}
-
-	console.log(`KV seed complete: ${seeded} seeded, ${failed} failed`);
 };
 
 export default {

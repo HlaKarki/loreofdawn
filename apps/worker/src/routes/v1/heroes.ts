@@ -37,7 +37,7 @@ heroesRouter.get("/", async (c) => {
 	const db = createDb(c.env.HYPERDRIVE.connectionString);
 
 	return cacheKvLayer.respond(c, shaKey, async () => {
-		const heroService = new HeroService(db, c.env.KV);
+		const heroService = new HeroService(db);
 		return heroService.queryHeroes({
 			name,
 			roles,
@@ -58,7 +58,7 @@ heroesRouter.get("/", async (c) => {
 heroesRouter.get("/list", async (c) => {
 	const db = createDb(c.env.HYPERDRIVE.connectionString);
 	return cacheKvLayer.respond(c, HERO_LIST_KEY, async () => {
-		const heroService = new HeroService(db, c.env.KV);
+		const heroService = new HeroService(db);
 		return heroService.getHeroList();
 	});
 });
@@ -78,7 +78,7 @@ heroesRouter.get("/meta", async (c) => {
 		c,
 		cacheKey,
 		async () => {
-			const heroService = new HeroService(db, c.env.KV);
+			const heroService = new HeroService(db);
 			return await heroService.getMetaProfile(name, rank);
 		},
 		{ ttlSeconds: 60 * 15 },
@@ -93,7 +93,7 @@ heroesRouter.get("/assets/:name", async (c) => {
 	const db = createDb(c.env.HYPERDRIVE.connectionString);
 
 	return cacheKvLayer.respond(c, cacheKey, async () => {
-		const heroService = new HeroService(db, c.env.KV);
+		const heroService = new HeroService(db);
 		return heroService.getHeroAssets(name);
 	});
 });
@@ -106,7 +106,7 @@ heroesRouter.get("/:name/:rank", async (c) => {
 	const db = createDb(c.env.HYPERDRIVE.connectionString);
 
 	return cacheKvLayer.respond(c, cacheKey, async () => {
-		const heroService = new HeroService(db, c.env.KV);
+		const heroService = new HeroService(db);
 		return await heroService.getHeroProfile(name, rank);
 	});
 });
@@ -118,7 +118,7 @@ heroesRouter.get("/stats_by_role", async (c) => {
 	const db = createDb(c.env.HYPERDRIVE.connectionString);
 
 	const payload = await cacheKvLayer.tryFetch(c, cacheKey, async () => {
-		const heroService = new HeroService(db, c.env.KV);
+		const heroService = new HeroService(db);
 		return await heroService.getStatsByRoles(resolvedRank);
 	});
 
@@ -129,7 +129,7 @@ heroesRouter.get("/quadrant_data", async (c) => {
 	const { rank } = c.req.query();
 
 	const db = createDb(c.env.HYPERDRIVE.connectionString);
-	const heroService = new HeroService(db, c.env.KV);
+	const heroService = new HeroService(db);
 	const payload = await heroService.getQuadrantData(rank);
 
 	return c.json(payload);
@@ -147,7 +147,7 @@ heroesRouter.delete("/:name", requireSyncToken, async (c) => {
 	const db = createDb(c.env.HYPERDRIVE.connectionString);
 
 	if (name === "all") {
-		const heroService = new HeroService(db, c.env.KV);
+		const heroService = new HeroService(db);
 		const heroes = await heroService.getHeroList();
 
 		for (const hero of heroes) {
@@ -182,7 +182,7 @@ heroesRouter.get("/table", async (c) => {
 		c,
 		cacheKey,
 		async () => {
-			const heroService = new HeroService(db, c.env.KV);
+			const heroService = new HeroService(db);
 			return await heroService.getTableData(rank);
 		},
 		{ ttlSeconds: 60 * 30 },
