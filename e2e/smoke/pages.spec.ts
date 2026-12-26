@@ -296,3 +296,22 @@ test("stats ranks heroes by ban rate", async ({ page, expectApiRoutes }, info) =
 	).toBeVisible();
 	await screenshot(page, "stats", info);
 });
+
+test("stats restores the rank picked on an earlier visit", async ({ page, expectApiRoutes }) => {
+	expectApiRoutes("/v1/heroes/table?rank=glory", "/v1/heroes/table?rank=overall");
+	const leader = topBanned(fixture<Hero[]>("/v1/heroes/table", { rank: "overall" }));
+	const selector = page.getByRole("combobox").filter({ hasText: /^(Overall|Glory)$/ });
+	const firstRow = page.getByRole("table").locator("tbody tr").first();
+
+	await open(page, "/stats");
+	await page.waitForLoadState("networkidle");
+	await selector.click();
+	await page.getByRole("option", { name: "Overall" }).click();
+	await expect(page).toHaveURL(/\/stats\?rank=overall$/);
+	await expect(firstRow).toContainText(leader, { ignoreCase: true });
+
+	await open(page, "/stats");
+	await expect(selector).toHaveText("Overall");
+	await expect(page).toHaveURL(/\/stats\?rank=overall$/);
+	await expect(firstRow).toContainText(leader, { ignoreCase: true });
+});
