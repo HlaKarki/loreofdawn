@@ -8,7 +8,6 @@ import { requireSyncToken } from "@/middleware/syncToken";
 import { foldName } from "@/services/ml-sync/ml-transform";
 
 const cv = "v1.0.1";
-// Lore detail owns every `wiki:` key, so the hero list has to stay outside that prefix.
 const HERO_LIST_KEY = "heroes:list:all";
 
 export const heroesRouter = new Hono<Env>();

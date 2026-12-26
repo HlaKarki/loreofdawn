@@ -4,7 +4,6 @@ import { createApi, SYNC_TOKEN } from "./helpers/api";
 import { withDatabase } from "./helpers/database";
 import { HEROES, listRow, loreRow } from "./helpers/seed";
 
-// Lore detail caches under `wiki:{name}`, so this name catches a hero list key under that prefix.
 const LORE = loreRow(9, "list:all");
 const HERO_LIST = expect.arrayContaining(HEROES.map(listRow));
 
