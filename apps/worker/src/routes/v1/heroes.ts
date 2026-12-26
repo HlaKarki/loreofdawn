@@ -43,7 +43,7 @@ heroesRouter.get("/", async (c) => {
 			roles,
 			limit: limitNum,
 			sort,
-			rank: rank ?? "overall",
+			rank: rank?.toLowerCase() ?? "overall",
 			include: includeFields,
 			minBanRate: minBanRate ? parseFloat(minBanRate) : undefined,
 			minWinRate: minWinRate ? parseFloat(minWinRate) : undefined,
@@ -100,7 +100,7 @@ heroesRouter.get("/assets/:name", async (c) => {
 
 heroesRouter.get("/:name/:rank", async (c) => {
 	const name = c.req.param("name");
-	const rank = c.req.param("rank");
+	const rank = c.req.param("rank").toLowerCase();
 	const cacheKey = buildCacheKey`hero:${name}:${rank}`;
 
 	const db = createDb(c.env.HYPERDRIVE.connectionString);
@@ -112,8 +112,7 @@ heroesRouter.get("/:name/:rank", async (c) => {
 });
 
 heroesRouter.get("/stats_by_role", async (c) => {
-	const { rank } = c.req.query();
-	const resolvedRank = rank ?? "overall";
+	const resolvedRank = c.req.query("rank")?.toLowerCase() ?? "overall";
 	const cacheKey = buildCacheKey`heroes:stats_by_role:${resolvedRank}`;
 	const db = createDb(c.env.HYPERDRIVE.connectionString);
 
@@ -126,7 +125,7 @@ heroesRouter.get("/stats_by_role", async (c) => {
 });
 
 heroesRouter.get("/quadrant_data", async (c) => {
-	const { rank } = c.req.query();
+	const rank = c.req.query("rank")?.toLowerCase();
 
 	const db = createDb(c.env.HYPERDRIVE.connectionString);
 	const heroService = new HeroService(db);

@@ -211,7 +211,7 @@ export class HeroService {
 				heroGraphDataTable,
 				and(
 					ilike(heroProfileTable.name, heroGraphDataTable.name),
-					ilike(heroGraphDataTable.rank, rank),
+					eq(heroGraphDataTable.rank, rank),
 				),
 			)
 			.where(matchesName(heroProfileTable.url_name, name))
@@ -302,7 +302,7 @@ export class HeroService {
 				return await this.db
 					.select()
 					.from(heroMetaDataTable)
-					.where(ilike(heroMetaDataTable.rank, rank))
+					.where(eq(heroMetaDataTable.rank, rank))
 					.orderBy(asc(heroMetaDataTable.id), asc(heroMetaDataTable.rank));
 			default:
 				return await this.db
@@ -323,10 +323,7 @@ export class HeroService {
 			.from(heroProfileTable)
 			.innerJoin(
 				heroMetaDataTable,
-				and(
-					ilike(heroProfileTable.name, heroMetaDataTable.name),
-					ilike(heroMetaDataTable.rank, rank),
-				),
+				and(ilike(heroProfileTable.name, heroMetaDataTable.name), eq(heroMetaDataTable.rank, rank)),
 			)
 			.orderBy(asc(heroProfileTable.id), asc(heroMetaDataTable.rank));
 	}
