@@ -1,6 +1,7 @@
 import { createDb } from "@/db";
 import { Bindings } from "@/types";
 import { wikisTable } from "@repo/database";
+import { asc } from "drizzle-orm";
 import { HTTPException } from "hono/http-exception";
 import { matchesName } from "@/services/name-match";
 
@@ -35,7 +36,8 @@ export class WikiService {
 				metadata: wikisTable.metadata,
 				lastUpdated: wikisTable.lastUpdated,
 			})
-			.from(wikisTable);
+			.from(wikisTable)
+			.orderBy(asc(wikisTable.hero));
 
 		return wikis;
 	}

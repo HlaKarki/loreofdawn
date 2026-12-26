@@ -292,7 +292,8 @@ export class HeroService {
 			.innerJoin(
 				heroMetaDataTable,
 				and(ilike(heroProfileTable.name, heroMetaDataTable.name), eq(heroMetaDataTable.rank, rank)),
-			);
+			)
+			.orderBy(asc(heroProfileTable.id));
 	}
 
 	async getMetaProfile(name: string, rank: string): Promise<MlMetaSummary[]> {
@@ -301,7 +302,8 @@ export class HeroService {
 				return await this.db
 					.select()
 					.from(heroMetaDataTable)
-					.where(ilike(heroMetaDataTable.rank, rank));
+					.where(ilike(heroMetaDataTable.rank, rank))
+					.orderBy(asc(heroMetaDataTable.id), asc(heroMetaDataTable.rank));
 			default:
 				return await this.db
 					.select()
@@ -325,6 +327,7 @@ export class HeroService {
 					ilike(heroProfileTable.name, heroMetaDataTable.name),
 					ilike(heroMetaDataTable.rank, rank),
 				),
-			);
+			)
+			.orderBy(asc(heroProfileTable.id), asc(heroMetaDataTable.rank));
 	}
 }
