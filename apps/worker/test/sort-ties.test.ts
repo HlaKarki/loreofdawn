@@ -1,8 +1,8 @@
-import { heroMetaDataTable } from "@repo/database";
+import { heroMetaDataTable, heroProfileTable } from "@repo/database";
 import { beforeAll, describe, expect, it } from "vitest";
 import { createApi } from "./helpers/api";
 import { withDatabase } from "./helpers/database";
-import { HEROES } from "./helpers/seed";
+import { heroByUrlName, HEROES, profileRow } from "./helpers/seed";
 
 const ids = HEROES.map((hero) => hero.id).sort((a, b) => a - b);
 
@@ -27,5 +27,25 @@ describe("heroes that tie on the sort", () => {
 		const { body } = await get(`/v1/heroes?sort=${sort}`);
 
 		expect((body as { profile: { id: number } }[]).map((row) => row.profile.id)).toEqual(ids);
+	});
+});
+
+// Inserted last with a lower id, so insertion order disagrees with id order.
+const TWIN = { ...profileRow(heroByUrlName("edith")), id: 7, url_name: "edith_two" };
+
+describe("heroes that share a name", () => {
+	beforeAll(async () => {
+		await withDatabase((db) => db.insert(heroProfileTable).values(TWIN));
+	});
+
+	it.each(["", "?sort=name", "?sort=-name"])("are ordered by hero id for %j", async (query) => {
+		const { get } = createApi();
+
+		const { body } = await get(`/v1/heroes${query}`);
+
+		const twins = (body as { profile: { id: number; name: string } }[])
+			.map((row) => row.profile)
+			.filter((profile) => profile.name === TWIN.name);
+		expect(twins.map((profile) => profile.id)).toEqual([TWIN.id, heroByUrlName("edith").id]);
 	});
 });
