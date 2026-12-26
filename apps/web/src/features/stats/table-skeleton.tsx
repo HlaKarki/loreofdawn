@@ -8,7 +8,10 @@ import {
 	TableRow,
 } from "@/components/ui/table";
 
-export function TableSkeleton({ rows = 20, columns = 8 }: { rows?: number; columns?: number }) {
+const ROWS = 20;
+const COLUMNS = 8;
+
+export function TableSkeleton() {
 	return (
 		<div className="space-y-4">
 			<div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
@@ -23,7 +26,7 @@ export function TableSkeleton({ rows = 20, columns = 8 }: { rows?: number; colum
 				<Table>
 					<TableHeader>
 						<TableRow className="hover:bg-transparent">
-							{Array.from({ length: columns }).map((_, i) => (
+							{Array.from({ length: COLUMNS }).map((_, i) => (
 								<TableHead key={i} className="bg-muted/50 px-4 py-3">
 									<Skeleton className="h-4 w-20" />
 								</TableHead>
@@ -31,12 +34,12 @@ export function TableSkeleton({ rows = 20, columns = 8 }: { rows?: number; colum
 						</TableRow>
 					</TableHeader>
 					<TableBody>
-						{Array.from({ length: rows }).map((_, rowIndex) => (
+						{Array.from({ length: ROWS }).map((_, rowIndex) => (
 							<TableRow
 								key={rowIndex}
 								className={rowIndex % 2 === 0 ? "bg-transparent" : "bg-muted/5"}
 							>
-								{Array.from({ length: columns }).map((_, colIndex) => (
+								{Array.from({ length: COLUMNS }).map((_, colIndex) => (
 									<TableCell key={colIndex} className="px-4 py-3">
 										<Skeleton className="h-4 w-full" />
 									</TableCell>
