@@ -1,5 +1,5 @@
 import { bigint, index, pgTable, integer, serial, text } from "drizzle-orm/pg-core";
-import { userTableTier, subscriptionStatus } from "../types/users.types";
+import type { userTableTier, subscriptionStatus } from "../types/users.types";
 
 export const usersTable = pgTable(
 	"users",
