@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { buildCacheKey } from "../src/middleware/cache";
 import { createApi } from "./helpers/api";
 import { HEROES, listRow } from "./helpers/seed";
 
@@ -28,5 +29,9 @@ describe("request values in cache keys", () => {
 		await get("/v1/heroes/meta?name=a&rank=b%3Ac");
 
 		expect(new Set(kv.puts.map((put) => put.key)).size).toBe(2);
+	});
+
+	it("keeps a colon apart from the literal text of its escape", () => {
+		expect(buildCacheKey`hero:${"a:b"}`).not.toBe(buildCacheKey`hero:${"a%3Ab"}`);
 	});
 });
