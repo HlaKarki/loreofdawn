@@ -17,7 +17,7 @@ function describeError(error: unknown): string {
 	if (!(error instanceof Error)) return String(error);
 	const cause = error.cause instanceof Error ? error.cause.message : undefined;
 	const head = error.message.split("\n")[0].slice(0, 200);
-	return cause ? `${head} — cause: ${cause}` : head;
+	return cause ? `${head}, cause: ${cause}` : head;
 }
 const RANK_LABEL = { 9: "glory", 101: "overall" } as const;
 
