@@ -28,12 +28,12 @@ afterAll(() => {
 describe("fixture server", () => {
 	it("logs the label of every fixture it serves", async () => {
 		await get("/v1/wikis");
-		await get("/v1/heroes?limit=200&include=meta");
+		await get("/v1/heroes?limit=500&include=meta");
 		await get("/v1/wikis");
 		await get("/v1/nothing");
 		expect(await list("/__served")).toEqual([
 			"/v1/wikis",
-			"/v1/heroes?include=meta&limit=200",
+			"/v1/heroes?include=meta&limit=500",
 			"/v1/wikis",
 		]);
 	});

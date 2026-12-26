@@ -18,7 +18,6 @@ describe("API_ROUTES", () => {
 			"/v1/heroes/stats_by_role?rank=glory",
 			"/v1/heroes/table?rank=glory",
 			"/v1/heroes?filter.max_ban_rate=0.08&filter.max_pick_rate=0.05&filter.min_ban_rate=0.01&filter.min_win_rate=0.52&include=meta&limit=3&rank=glory&sort=-win_rate,pick_rate",
-			"/v1/heroes?include=meta&limit=200&rank=glory",
 			"/v1/heroes?include=meta&limit=3&rank=glory&sort=-ban_rate,-win_rate,-pick_rate",
 			"/v1/heroes?include=meta&limit=500&rank=glory",
 		]);

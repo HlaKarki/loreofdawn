@@ -70,12 +70,12 @@ const statValue = (page: Page, label: string) =>
 
 test("home shows meta stats and finds a hero", async ({ page, expectApiRoutes }, info) => {
 	expectApiRoutes(
-		"/v1/heroes?include=meta&limit=100",
-		"/v1/heroes?include=meta&limit=200&rank=glory",
+		"/v1/heroes?include=meta&limit=500",
+		"/v1/heroes?include=meta&limit=500&rank=glory",
 		"/v1/heroes/meta?name=all&rank=glory",
 	);
-	const heroes = fixture<Hero[]>("/v1/heroes", { limit: "100", include: "meta" });
-	const glory = fixture<Hero[]>("/v1/heroes", { limit: "200", include: "meta", rank: "glory" });
+	const heroes = fixture<Hero[]>("/v1/heroes", { limit: "500", include: "meta" });
+	const glory = fixture<Hero[]>("/v1/heroes", { limit: "500", include: "meta", rank: "glory" });
 	const heroOfTheDay = heroes[today() % heroes.length];
 
 	await open(page, "/");
@@ -121,13 +121,23 @@ test("home shows meta stats and finds a hero", async ({ page, expectApiRoutes },
 });
 
 test("heroes lists every hero", async ({ page, expectApiRoutes }, info) => {
-	expectApiRoutes("/v1/heroes?include=meta&limit=200");
-	const heroes = fixture<Hero[]>("/v1/heroes", { limit: "200", include: "meta" });
+	expectApiRoutes("/v1/heroes?include=meta&limit=500");
+	const heroes = fixture<Hero[]>("/v1/heroes", { limit: "500", include: "meta" });
 
 	await open(page, "/heroes");
 	await expect(page.getByText(`Showing ${heroes.length} of ${heroes.length} heroes`)).toBeVisible();
 	await expect(page.getByRole("heading", { name: "Edith", exact: true })).toBeVisible();
 	await screenshot(page, "heroes", info);
+});
+
+test("the sitemap lists every hero", async ({ request, expectApiRoutes }) => {
+	expectApiRoutes("/v1/heroes?limit=500", "/v1/wikis");
+	const heroes = fixture<Hero[]>("/v1/heroes", { limit: "500" });
+
+	const response = await request.get("/sitemap.xml");
+	expect(response.status()).toBe(200);
+	const urls = (await response.text()).match(/<loc>[^<]*\/heroes\/[^<]+<\/loc>/g);
+	expect(urls).toHaveLength(heroes.length);
 });
 
 test("hero detail shows every section", async ({ page, expectApiRoutes }, info) => {

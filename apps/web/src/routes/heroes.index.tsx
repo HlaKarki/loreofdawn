@@ -4,7 +4,7 @@ import type { ConsolidatedHeroOptional } from "@repo/database";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { makeUrl } from "@/lib/utils.api";
+import { ALL_HEROES_LIMIT, makeUrl } from "@/lib/utils.api";
 import { tidyLabel } from "@/lib/utils";
 import { resolveImageSrc } from "@/lib/images";
 import { Search, SlidersHorizontal, ArrowUpDown, Loader2 } from "lucide-react";
@@ -42,7 +42,7 @@ function HeroesPage() {
 	useEffect(() => {
 		async function fetchHeroes() {
 			try {
-				const response = await fetch(makeUrl("/v1/heroes?limit=200&include=meta"));
+				const response = await fetch(makeUrl(`/v1/heroes?limit=${ALL_HEROES_LIMIT}&include=meta`));
 				if (response.ok) {
 					const data: ConsolidatedHeroOptional[] = await response.json();
 					setHeroes(data);

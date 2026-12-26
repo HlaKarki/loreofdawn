@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { makeUrl } from "@/lib/utils.api";
+import { ALL_HEROES_LIMIT, makeUrl } from "@/lib/utils.api";
 
 const BASE_URL = "https://loreofdawn.com";
 
@@ -50,7 +50,7 @@ async function buildSitemap() {
 
 	let heroPages: SitemapEntry[] = [];
 	try {
-		const heroResponse = await fetch(makeUrl("/v1/heroes?limit=200"));
+		const heroResponse = await fetch(makeUrl(`/v1/heroes?limit=${ALL_HEROES_LIMIT}`));
 		if (heroResponse.ok) {
 			const heroes = (await heroResponse.json()) as HeroBasic[];
 			heroPages = heroes.map((hero) => ({

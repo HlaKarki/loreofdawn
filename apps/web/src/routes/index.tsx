@@ -6,9 +6,9 @@ import { HeroOfTheDay } from "@/features/landing/hero-of-the-day";
 import { HeroSearch } from "@/features/landing/heroSearch";
 import { QuickAccessCards } from "@/features/landing/quick-access-cards";
 import { QuickStats } from "@/features/landing/quick-stats";
-import { makeUrl } from "@/lib/utils.api";
+import { ALL_HEROES_LIMIT, makeUrl } from "@/lib/utils.api";
 
-const heroOfTheDayQuery = `/v1/heroes?limit=100&include=meta`;
+const heroOfTheDayQuery = `/v1/heroes?limit=${ALL_HEROES_LIMIT}&include=meta`;
 
 const pickHeroOfTheDay = (heroes: ConsolidatedHeroOptional[]) => {
 	if (!heroes.length) return null;

@@ -11,7 +11,6 @@ const RANKS = ["overall", "glory"] as const;
 const LORES = ["edith", "chang'e"] as const;
 
 const heroQueries = (rank: string): ApiRoute[] => [
-	{ path: "/v1/heroes", query: { limit: "200", include: "meta", rank } },
 	{ path: "/v1/heroes", query: { limit: "500", include: "meta", rank } },
 	{
 		path: "/v1/heroes",
@@ -35,9 +34,6 @@ const heroQueries = (rank: string): ApiRoute[] => [
 export const API_ROUTES: readonly ApiRoute[] = [
 	{ path: "/", ignoreKeys: ["timestamp"] },
 	{ path: "/v1/heroes/list" },
-	{ path: "/v1/heroes", query: { limit: "200" } },
-	{ path: "/v1/heroes", query: { limit: "100", include: "meta" } },
-	{ path: "/v1/heroes", query: { limit: "200", include: "meta" } },
 	{ path: "/v1/heroes", query: { limit: "500" } },
 	{ path: "/v1/heroes", query: { limit: "500", include: "meta" } },
 	{ path: "/v1/heroes", query: { name: "edith", include: "matchups,graph" } },
