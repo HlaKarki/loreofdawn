@@ -12,6 +12,7 @@
 		"build": "turbo build",
 		"check-types": "turbo check-types && tsc -p e2e",
 		"test": "vitest run",
+		"e2e": "playwright test -c e2e/playwright.config.ts",
 		"e2e:capture": "bun e2e/capture.ts",
 		"api:parity": "bun e2e/parity.ts",
 		"dev:web": "turbo -F web dev",
