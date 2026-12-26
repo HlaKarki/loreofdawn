@@ -8,6 +8,7 @@ export type subscriptionStatus =
 	| "incomplete_expired"
 	| "trialing"
 	| "unpaid"
+	| "paused"
 	| null;
 
 export type userSchemaType = {
