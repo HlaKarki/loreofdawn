@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-import { fetchUser } from "./fetch-user";
+import { fetchUser, shouldRetryUserFetch } from "./fetch-user";
 
 const URL_ME = "https://api.example.test/v1/users/me";
 
@@ -32,5 +32,39 @@ describe("fetchUser", () => {
 		expect(fetch).toHaveBeenCalledWith(URL_ME, {
 			headers: { Authorization: "Bearer token" },
 		});
+	});
+});
+
+describe("shouldRetryUserFetch", () => {
+	afterEach(() => {
+		vi.unstubAllGlobals();
+	});
+
+	const failureFor = async (status: number): Promise<Error> => {
+		respond(status, { error: "Request failed" });
+		return fetchUser(URL_ME, "token").then(
+			() => {
+				throw new Error("expected the request to fail");
+			},
+			(error: Error) => error,
+		);
+	};
+
+	it.each([401, 404])("gives up at once on a %i", async (status) => {
+		expect(shouldRetryUserFetch(0, await failureFor(status))).toBe(false);
+	});
+
+	it.each([
+		["a 500", () => failureFor(500)],
+		["a network error", async () => new TypeError("Failed to fetch")],
+	])("retries %s three times", async (_name, failure) => {
+		const error = await failure();
+
+		expect([0, 1, 2, 3].map((count) => shouldRetryUserFetch(count, error))).toEqual([
+			true,
+			true,
+			true,
+			false,
+		]);
 	});
 });

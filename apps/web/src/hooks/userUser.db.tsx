@@ -1,6 +1,6 @@
 import { useAuth } from "@clerk/tanstack-react-start";
 import { useQuery } from "@tanstack/react-query";
-import { fetchUser } from "@/lib/fetch-user";
+import { fetchUser, shouldRetryUserFetch } from "@/lib/fetch-user";
 import { makeUrl } from "@/lib/utils.api";
 
 export const QUERY_KEY_useUserDb = "user-auth-useUserdb";
@@ -15,6 +15,7 @@ export const useUserDb = () => {
 			const token = await getToken();
 			return fetchUser(url, token);
 		},
+		retry: shouldRetryUserFetch,
 		staleTime: 15 * 60 * 1000,
 	});
 
