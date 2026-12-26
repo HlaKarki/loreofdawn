@@ -19,6 +19,16 @@ describe("diffJson", () => {
 		expect(diffJson({ tagline: null }, {})).toEqual([{ path: "$.tagline", a: null, b: MISSING }]);
 	});
 
+	it("reports a key that only the second side has", () => {
+		expect(diffJson({}, { tagline: null })).toEqual([{ path: "$.tagline", a: MISSING, b: null }]);
+	});
+
+	it("tells a number from the same digits in a string", () => {
+		expect(diffJson({ heroCount: 1 }, { heroCount: "1" })).toEqual([
+			{ path: "$.heroCount", a: 1, b: "1" },
+		]);
+	});
+
 	it("reports extra array items", () => {
 		expect(diffJson([1], [1, 2])).toEqual([{ path: "$[1]", a: MISSING, b: 2 }]);
 	});

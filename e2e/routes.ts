@@ -6,9 +6,9 @@ export type ApiRoute = {
 };
 
 // These are `url_name` values, which is the form the site puts in API paths.
-export const HEROES = ["edith", "chang'e", "yi_sun-shin", "x.borg", "popol_and_kupa"] as const;
-export const RANKS = ["overall", "glory"] as const;
-export const LORES = ["edith", "chang'e"] as const;
+const HEROES = ["edith", "chang'e", "yi_sun-shin", "x.borg", "popol_and_kupa"] as const;
+const RANKS = ["overall", "glory"] as const;
+const LORES = ["edith", "chang'e"] as const;
 
 const heroQueries = (rank: string): ApiRoute[] => [
 	{ path: "/v1/heroes", query: { limit: "200", include: "meta", rank } },
