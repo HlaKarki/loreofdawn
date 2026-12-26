@@ -1,0 +1,22 @@
+{
+	"images": {
+		"head": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/community/100_61b8488a3bd420e27635feb15d51be70.png",
+		"head_big": "https://akmweb.youngjoygame.com/web/svnres/file/mlbb/homepage/100_bf3d5cdc1c0e33f5aab7732e153c7409.jpg",
+		"painting": "",
+		"smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_4a2db83b0fb92b826f039955d1b8b5df.png",
+		"squarehead": "",
+		"squarehead_big": ""
+	},
+	"lanes": [
+		{
+			"icon": "https://akmweb.youngjoygame.com/web/gms/image/facab1eacb218d767b5acb80304bfafd.svg",
+			"title": "Mid Lane"
+		}
+	],
+	"roles": [
+		{
+			"icon": "https://akmweb.youngjoygame.com/web/gms/image/1c6985dd0caec2028ccb6d1b8ca95e0f.png",
+			"title": "mage"
+		}
+	]
+}

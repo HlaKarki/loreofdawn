@@ -1,0 +1,704 @@
+{
+	"profile": {
+		"id": 30,
+		"name": "Yi Sun-shin",
+		"url_name": "yi_sun-shin",
+		"createdAt": 1710416511192,
+		"updatedAt": 1726805352355,
+		"images": {
+			"head": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/community/100_2c58c685825527c0643de5e0af8e0c2a.png",
+			"head_big": "https://akmweb.youngjoygame.com/web/svnres/file/mlbb/homepage/100_42a497ad29f61bdc1cea4bc6a9e1e163.jpg",
+			"painting": "",
+			"smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_3fe7fdb5f2aedef505f3728c28572e2e.png",
+			"squarehead": "",
+			"squarehead_big": ""
+		},
+		"difficulty": "60",
+		"skills": [
+			{
+				"cd": 0,
+				"icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_708b471cf829d9ffb5d892a79b17d710.png",
+				"mana": 0,
+				"name": "Heavenly Vow",
+				"tags": [],
+				"description": "Yi Sun-shin attacks with his longbow or glaive based on his distance from the target.\n\nWeapon Mastery: After each weapon switch, the next 2 Basic Attacks gain extra Attack Speed, dealing 70% and 55% Crit Damage respectively. Yi Sun-shin also gains 15% Movement Speed for 1s."
+			},
+			{
+				"cd": 12,
+				"icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_abd7c311019ffb1e4210092e448a445e.png",
+				"mana": 50,
+				"name": "Traceless",
+				"tags": [],
+				"description": "Yi Sun-shin dashes forward and slashes with his glaive, dealing 150 (+0.4 Total Physical Attack) Physical Damage to enemies and gaining Control Immunity for 0.4s.\nEach Weapon Mastery triggered reduces the cooldown of Traceless by 1s."
+			},
+			{
+				"cd": 11,
+				"icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_cbefbe66ac78ac29ec20d14a057c30a5.png",
+				"mana": 60,
+				"name": "Blood Floods",
+				"tags": [],
+				"description": "Tap: Yi Sun-shin slashes swiftly with his glaive, dealing 240 (+0.8 Total Physical Attack) Physical Damage to enemies.\n\nHold: Yi Sun-shin shoots a powerful arrow forward, dealing 240 (+0.8 Total Physical Attack) Physical Damage to the target (damage scales with hold time, up to 200%).\nCasting this skill immediately triggers Weapon Mastery."
+			},
+			{
+				"cd": 60,
+				"icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_fa5511e292c6b516b1b258b13ab0f883.png",
+				"mana": 150,
+				"name": "Mountain Shocker",
+				"tags": [],
+				"description": "Yi Sun-shin summons a turtle ship and grants vision of the entire map for 2s. The turtle ship lasts for up to 10s, during which he gains 70% burst Movement Speed that decays to 20% over 2s.\n\nUse Again: Yi Sun-shin commands the turtle ship to ram into the target area, dealing 160 (+0.5 Total Physical Attack) Physical Damage to enemies at the center and stunning them for 0.8s. Meanwhile, his naval fleet launches 3 waves of cannon attacks over a larger area. Each wave deals 160 (+0.5 Total Physical Attack) Physical Damage and slows enemies by 30% for 0.66s.\nCasting this skill immediately triggers Weapon Mastery."
+			}
+		],
+		"lanes": [
+			{
+				"icon": "https://akmweb.youngjoygame.com/web/gms/image/de611167c7310681135f0b4198137bfa.svg",
+				"title": "Jungle"
+			}
+		],
+		"roles": [
+			{
+				"icon": "https://akmweb.youngjoygame.com/web/gms/image/d0b8b65a47fc43dc7bb2bac447072fd2.png",
+				"title": "assassin"
+			},
+			{
+				"icon": "https://akmweb.youngjoygame.com/web/gms/image/025c69a764924f4bac526a2662f1a0b9.png",
+				"title": "Marksman"
+			}
+		],
+		"speciality": [
+			"Finisher",
+			"Chase"
+		],
+		"tagline": "A general clad in dragon armor who guards the coastal waters.",
+		"tale": "",
+		"relation": {
+			"weak_against": [
+				{
+					"heroes": [
+						{
+							"id": 10,
+							"name": "Franco",
+							"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_9bed3c0095335606e0ce616c6e5a8553.png"
+						},
+						{
+							"id": 62,
+							"name": "Kaja",
+							"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_d558bb881e18a070eaeda1e1fdc248a8.png"
+						}
+					],
+					"description": "Yi Sun-shin is countered by heroes with CC skills, such as Franco and Kaja who can lock him down and stop him from freely swapping weapons."
+				}
+			],
+			"strong_against": [
+				{
+					"heroes": [
+						{
+							"id": 59,
+							"name": "Uranus",
+							"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_2e15a0a506aaecd9b3de40a8cc9f7ec7.png"
+						},
+						{
+							"id": 82,
+							"name": "Terizla",
+							"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_c4bb270c28c7be663f57e993b0d6d3d8.png"
+						}
+					],
+					"description": "Yi Sun-shin counters heroes that lack CC like Uranus and Terizla who are at the mercy of his ability to jump in and out of melee range using his 2 weapons."
+				}
+			],
+			"compatible_with": [
+				{
+					"heroes": [
+						{
+							"id": 28,
+							"name": "Alpha",
+							"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_86c9f91f530727db6498f920d19180d1.png"
+						},
+						{
+							"id": 98,
+							"name": "Khaleed",
+							"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_540a6a9d343842674ce002082366ec9d.png"
+						}
+					],
+					"description": "Yi Sun-shin works best with Fighters who can initiate, such as Alpha and Khaleed, so he can follow up and unleash his full damage after they have CC'd the enemy."
+				}
+			]
+		},
+		"source_link": "https://play.mobilelegends.com/lore/hero/Yi_Sunshin"
+	},
+	"matchups": {
+		"id": 30,
+		"name": "Yi Sun-shin",
+		"url_name": "yi_sun-shin",
+		"rank": "overall",
+		"most_compatible": [
+			{
+				"id": 112,
+				"name": "Floryn",
+				"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_5a57b91e4914cf071a3849e352e530a5.png",
+				"index": 1,
+				"win_rate": 0.564015,
+				"pick_rate": 0.010077,
+				"min_win_rate6": 0.866667,
+				"min_win_rate20": 0.464205,
+				"min_win_rate6_8": 0.745232,
+				"min_win_rate8_10": 0.784416,
+				"increase_win_rate": 0.022919,
+				"min_win_rate10_12": 0.697283,
+				"min_win_rate12_14": 0.609314,
+				"min_win_rate14_16": 0.561287,
+				"min_win_rate16_18": 0.519207,
+				"min_win_rate18_20": 0.494354
+			},
+			{
+				"id": 22,
+				"name": "Freya",
+				"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_b9c34c88762ca8e66ccd4d84071bf0bc.png",
+				"index": 2,
+				"win_rate": 0.494203,
+				"pick_rate": 0.009145,
+				"min_win_rate6": 0.892857,
+				"min_win_rate20": 0.484418,
+				"min_win_rate6_8": 0.697622,
+				"min_win_rate8_10": 0.721668,
+				"increase_win_rate": 0.013563,
+				"min_win_rate10_12": 0.59985,
+				"min_win_rate12_14": 0.516949,
+				"min_win_rate14_16": 0.474092,
+				"min_win_rate16_18": 0.471293,
+				"min_win_rate18_20": 0.461348
+			},
+			{
+				"id": 73,
+				"name": "Harith",
+				"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_d228a823b477fdf6c458c829c2e62bcf.png",
+				"index": 3,
+				"win_rate": 0.496819,
+				"pick_rate": 0.001476,
+				"min_win_rate6": 1,
+				"min_win_rate20": 0.466277,
+				"min_win_rate6_8": 0.65098,
+				"min_win_rate8_10": 0.666224,
+				"increase_win_rate": 0.009217,
+				"min_win_rate10_12": 0.600218,
+				"min_win_rate12_14": 0.524672,
+				"min_win_rate14_16": 0.489264,
+				"min_win_rate16_18": 0.467105,
+				"min_win_rate18_20": 0.466357
+			},
+			{
+				"id": 118,
+				"name": "Joy",
+				"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_d3a3a55c22000ae78732fed8cba2efef.png",
+				"index": 4,
+				"win_rate": 0.511621,
+				"pick_rate": 0.002891,
+				"min_win_rate6": 1,
+				"min_win_rate20": 0.533131,
+				"min_win_rate6_8": 0.661417,
+				"min_win_rate8_10": 0.625821,
+				"increase_win_rate": 0.007653,
+				"min_win_rate10_12": 0.567116,
+				"min_win_rate12_14": 0.51285,
+				"min_win_rate14_16": 0.518608,
+				"min_win_rate16_18": 0.501842,
+				"min_win_rate18_20": 0.501163
+			},
+			{
+				"id": 53,
+				"name": "Lesley",
+				"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_08770893183018333f54a98e63c41ee3.png",
+				"index": 5,
+				"win_rate": 0.485335,
+				"pick_rate": 0.021456,
+				"min_win_rate6": 0.235294,
+				"min_win_rate20": 0.537013,
+				"min_win_rate6_8": 0.56937,
+				"min_win_rate8_10": 0.502908,
+				"increase_win_rate": 0.007601,
+				"min_win_rate10_12": 0.496746,
+				"min_win_rate12_14": 0.483849,
+				"min_win_rate14_16": 0.483814,
+				"min_win_rate16_18": 0.496819,
+				"min_win_rate18_20": 0.522252
+			}
+		],
+		"least_compatible": [
+			{
+				"id": 69,
+				"name": "Hanzo",
+				"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_d2d28d2fcb060726fa27553920ca1a33.png",
+				"index": 1,
+				"win_rate": 0.4965,
+				"pick_rate": 0.003217,
+				"min_win_rate6": 0,
+				"min_win_rate20": 0.485807,
+				"min_win_rate6_8": 0.178218,
+				"min_win_rate8_10": 0.215686,
+				"increase_win_rate": -0.11842,
+				"min_win_rate10_12": 0.255515,
+				"min_win_rate12_14": 0.355127,
+				"min_win_rate14_16": 0.384371,
+				"min_win_rate16_18": 0.427131,
+				"min_win_rate18_20": 0.48184
+			},
+			{
+				"id": 21,
+				"name": "Hayabusa",
+				"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_9cc074562291a02644a0ddae28eeaa42.png",
+				"index": 2,
+				"win_rate": 0.483444,
+				"pick_rate": 0.007366,
+				"min_win_rate6": 0.2,
+				"min_win_rate20": 0.467984,
+				"min_win_rate6_8": 0.408451,
+				"min_win_rate8_10": 0.348315,
+				"increase_win_rate": -0.09869,
+				"min_win_rate10_12": 0.364609,
+				"min_win_rate12_14": 0.363525,
+				"min_win_rate14_16": 0.370478,
+				"min_win_rate16_18": 0.401202,
+				"min_win_rate18_20": 0.40613
+			},
+			{
+				"id": 122,
+				"name": "Nolan",
+				"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_9012ee9f73fbb4db4e1953e5fb5172e1.png",
+				"index": 3,
+				"win_rate": 0.470507,
+				"pick_rate": 0.014301,
+				"min_win_rate6": 1,
+				"min_win_rate20": 0.443927,
+				"min_win_rate6_8": 0.464912,
+				"min_win_rate8_10": 0.449541,
+				"increase_win_rate": -0.090845,
+				"min_win_rate10_12": 0.379933,
+				"min_win_rate12_14": 0.360986,
+				"min_win_rate14_16": 0.350806,
+				"min_win_rate16_18": 0.387244,
+				"min_win_rate18_20": 0.413893
+			},
+			{
+				"id": 3,
+				"name": "Saber",
+				"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_6bbfac806f29d29f17fea9e98d2d2fee.png",
+				"index": 4,
+				"win_rate": 0.500399,
+				"pick_rate": 0.01227,
+				"min_win_rate6": 0.272727,
+				"min_win_rate20": 0.494059,
+				"min_win_rate6_8": 0.378033,
+				"min_win_rate8_10": 0.375693,
+				"increase_win_rate": -0.081825,
+				"min_win_rate10_12": 0.380745,
+				"min_win_rate12_14": 0.386012,
+				"min_win_rate14_16": 0.40604,
+				"min_win_rate16_18": 0.436015,
+				"min_win_rate18_20": 0.470549
+			},
+			{
+				"id": 47,
+				"name": "Lancelot",
+				"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_dc4b821e49b904715172136017798da3.png",
+				"index": 5,
+				"win_rate": 0.471103,
+				"pick_rate": 0.009415,
+				"min_win_rate6": 0,
+				"min_win_rate20": 0.485116,
+				"min_win_rate6_8": 0.318681,
+				"min_win_rate8_10": 0.392713,
+				"increase_win_rate": -0.080938,
+				"min_win_rate10_12": 0.351018,
+				"min_win_rate12_14": 0.365505,
+				"min_win_rate14_16": 0.367016,
+				"min_win_rate16_18": 0.407242,
+				"min_win_rate18_20": 0.446663
+			}
+		],
+		"best_counter": [
+			{
+				"id": 20,
+				"name": "Lolita",
+				"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_474cea36a4bfdc7bf7d94530853a99b2.png",
+				"index": 1,
+				"win_rate": 0.557191,
+				"pick_rate": 0.000707,
+				"min_win_rate6": 1,
+				"min_win_rate20": 0.460626,
+				"min_win_rate6_8": 0.592784,
+				"min_win_rate8_10": 0.480088,
+				"increase_win_rate": -0.020625,
+				"min_win_rate10_12": 0.452592,
+				"min_win_rate12_14": 0.411139,
+				"min_win_rate14_16": 0.409903,
+				"min_win_rate16_18": 0.423269,
+				"min_win_rate18_20": 0.426211
+			},
+			{
+				"id": 59,
+				"name": "Uranus",
+				"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_2e15a0a506aaecd9b3de40a8cc9f7ec7.png",
+				"index": 2,
+				"win_rate": 0.514479,
+				"pick_rate": 0.004139,
+				"min_win_rate6": 0.714286,
+				"min_win_rate20": 0.517231,
+				"min_win_rate6_8": 0.508559,
+				"min_win_rate8_10": 0.470253,
+				"increase_win_rate": -0.01842,
+				"min_win_rate10_12": 0.449365,
+				"min_win_rate12_14": 0.455616,
+				"min_win_rate14_16": 0.46608,
+				"min_win_rate16_18": 0.492979,
+				"min_win_rate18_20": 0.50352
+			},
+			{
+				"id": 8,
+				"name": "Karina",
+				"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_f49394186dc0e55d545da8377be83280.png",
+				"index": 3,
+				"win_rate": 0.483466,
+				"pick_rate": 0.009833,
+				"min_win_rate6": 0.666667,
+				"min_win_rate20": 0.452532,
+				"min_win_rate6_8": 0.625,
+				"min_win_rate8_10": 0.726852,
+				"increase_win_rate": -0.017604,
+				"min_win_rate10_12": 0.633763,
+				"min_win_rate12_14": 0.518849,
+				"min_win_rate14_16": 0.469891,
+				"min_win_rate16_18": 0.447894,
+				"min_win_rate18_20": 0.444305
+			},
+			{
+				"id": 115,
+				"name": "Xavier",
+				"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_df0a8dfc494f85ed9bbc4512cc1e5d3c.png",
+				"index": 4,
+				"win_rate": 0.53206,
+				"pick_rate": 0.019479,
+				"min_win_rate6": 0.142857,
+				"min_win_rate20": 0.482077,
+				"min_win_rate6_8": 0.439174,
+				"min_win_rate8_10": 0.43438,
+				"increase_win_rate": -0.014607,
+				"min_win_rate10_12": 0.449057,
+				"min_win_rate12_14": 0.454846,
+				"min_win_rate14_16": 0.458393,
+				"min_win_rate16_18": 0.470217,
+				"min_win_rate18_20": 0.460126
+			},
+			{
+				"id": 21,
+				"name": "Hayabusa",
+				"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_9cc074562291a02644a0ddae28eeaa42.png",
+				"index": 5,
+				"win_rate": 0.483444,
+				"pick_rate": 0.007366,
+				"min_win_rate6": 0.888889,
+				"min_win_rate20": 0.499529,
+				"min_win_rate6_8": 0.548576,
+				"min_win_rate8_10": 0.575446,
+				"increase_win_rate": -0.013956,
+				"min_win_rate10_12": 0.541819,
+				"min_win_rate12_14": 0.510486,
+				"min_win_rate14_16": 0.50484,
+				"min_win_rate16_18": 0.498298,
+				"min_win_rate18_20": 0.493772
+			}
+		],
+		"worst_counter": [
+			{
+				"id": 72,
+				"name": "Thamuz",
+				"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_b5ad55e408b68acf6a86e7ff76f5f569.png",
+				"index": 1,
+				"win_rate": 0.479528,
+				"pick_rate": 0.009286,
+				"min_win_rate6": 0.32,
+				"min_win_rate20": 0.49441,
+				"min_win_rate6_8": 0.740255,
+				"min_win_rate8_10": 0.708915,
+				"increase_win_rate": 0.017423,
+				"min_win_rate10_12": 0.629982,
+				"min_win_rate12_14": 0.561532,
+				"min_win_rate14_16": 0.524743,
+				"min_win_rate16_18": 0.499125,
+				"min_win_rate18_20": 0.495008
+			},
+			{
+				"id": 14,
+				"name": "Rafaela",
+				"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_68277dce415742c4a98883151c693a07.png",
+				"index": 2,
+				"win_rate": 0.554746,
+				"pick_rate": 0.006358,
+				"min_win_rate6": 0.923077,
+				"min_win_rate20": 0.473422,
+				"min_win_rate6_8": 0.621638,
+				"min_win_rate8_10": 0.572738,
+				"increase_win_rate": 0.016747,
+				"min_win_rate10_12": 0.49994,
+				"min_win_rate12_14": 0.460378,
+				"min_win_rate14_16": 0.444709,
+				"min_win_rate16_18": 0.456275,
+				"min_win_rate18_20": 0.452632
+			},
+			{
+				"id": 5,
+				"name": "Nana",
+				"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_ee1e0d80d87bb614a0c552ef028f85ce.png",
+				"index": 3,
+				"win_rate": 0.464571,
+				"pick_rate": 0.013997,
+				"min_win_rate6": 0.846154,
+				"min_win_rate20": 0.516771,
+				"min_win_rate6_8": 0.653248,
+				"min_win_rate8_10": 0.669997,
+				"increase_win_rate": 0.016693,
+				"min_win_rate10_12": 0.631929,
+				"min_win_rate12_14": 0.574011,
+				"min_win_rate14_16": 0.548436,
+				"min_win_rate16_18": 0.535659,
+				"min_win_rate18_20": 0.528472
+			},
+			{
+				"id": 113,
+				"name": "Yin",
+				"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_ee1c12c84f49514a30e405fb5c617796.png",
+				"index": 4,
+				"win_rate": 0.48257,
+				"pick_rate": 0.006987,
+				"min_win_rate6": 0.857143,
+				"min_win_rate20": 0.496855,
+				"min_win_rate6_8": 0.613027,
+				"min_win_rate8_10": 0.67382,
+				"increase_win_rate": 0.016219,
+				"min_win_rate10_12": 0.606885,
+				"min_win_rate12_14": 0.556472,
+				"min_win_rate14_16": 0.531039,
+				"min_win_rate16_18": 0.511255,
+				"min_win_rate18_20": 0.505559
+			},
+			{
+				"id": 114,
+				"name": "Melissa",
+				"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_1fa7436301fea3f13fbcd4772051d22d.png",
+				"index": 5,
+				"win_rate": 0.536582,
+				"pick_rate": 0.005803,
+				"min_win_rate6": 0.75,
+				"min_win_rate20": 0.468147,
+				"min_win_rate6_8": 0.667238,
+				"min_win_rate8_10": 0.642083,
+				"increase_win_rate": 0.015441,
+				"min_win_rate10_12": 0.556738,
+				"min_win_rate12_14": 0.497071,
+				"min_win_rate14_16": 0.45426,
+				"min_win_rate16_18": 0.444389,
+				"min_win_rate18_20": 0.449751
+			}
+		],
+		"updatedAt": 1798229468509
+	},
+	"meta": {
+		"id": 30,
+		"name": "Yi Sun-shin",
+		"url_name": "yi_sun-shin",
+		"rank": "overall",
+		"pick_rate": 0.011473,
+		"ban_rate": 0.020076,
+		"win_rate": 0.506643,
+		"updatedAt": 1798236667576
+	},
+	"graph": {
+		"id": 30,
+		"name": "Yi Sun-shin",
+		"url_name": "yi_sun-shin",
+		"rank": "overall",
+		"trend_start": "2026-11-25",
+		"trend_end": "2026-12-24",
+		"points": [
+			{
+				"date": "2026-11-25",
+				"ban_rate": 0.017422,
+				"win_rate": 0.495352,
+				"pick_rate": 0.009944
+			},
+			{
+				"date": "2026-11-26",
+				"ban_rate": 0.017416,
+				"win_rate": 0.495582,
+				"pick_rate": 0.009973
+			},
+			{
+				"date": "2026-11-27",
+				"ban_rate": 0.017389,
+				"win_rate": 0.495815,
+				"pick_rate": 0.010003
+			},
+			{
+				"date": "2026-11-28",
+				"ban_rate": 0.017389,
+				"win_rate": 0.496125,
+				"pick_rate": 0.01003
+			},
+			{
+				"date": "2026-11-29",
+				"ban_rate": 0.017364,
+				"win_rate": 0.496518,
+				"pick_rate": 0.010059
+			},
+			{
+				"date": "2026-11-30",
+				"ban_rate": 0.017386,
+				"win_rate": 0.496792,
+				"pick_rate": 0.010106
+			},
+			{
+				"date": "2026-12-01",
+				"ban_rate": 0.0174,
+				"win_rate": 0.497074,
+				"pick_rate": 0.010138
+			},
+			{
+				"date": "2026-12-02",
+				"ban_rate": 0.017417,
+				"win_rate": 0.497368,
+				"pick_rate": 0.010175
+			},
+			{
+				"date": "2026-12-03",
+				"ban_rate": 0.01744,
+				"win_rate": 0.497744,
+				"pick_rate": 0.010216
+			},
+			{
+				"date": "2026-12-04",
+				"ban_rate": 0.017458,
+				"win_rate": 0.498149,
+				"pick_rate": 0.010258
+			},
+			{
+				"date": "2026-12-05",
+				"ban_rate": 0.017468,
+				"win_rate": 0.498671,
+				"pick_rate": 0.0103
+			},
+			{
+				"date": "2026-12-06",
+				"ban_rate": 0.017465,
+				"win_rate": 0.499302,
+				"pick_rate": 0.010354
+			},
+			{
+				"date": "2026-12-07",
+				"ban_rate": 0.017494,
+				"win_rate": 0.499859,
+				"pick_rate": 0.010413
+			},
+			{
+				"date": "2026-12-08",
+				"ban_rate": 0.017519,
+				"win_rate": 0.500497,
+				"pick_rate": 0.010467
+			},
+			{
+				"date": "2026-12-09",
+				"ban_rate": 0.017535,
+				"win_rate": 0.501223,
+				"pick_rate": 0.010513
+			},
+			{
+				"date": "2026-12-10",
+				"ban_rate": 0.017528,
+				"win_rate": 0.502045,
+				"pick_rate": 0.010555
+			},
+			{
+				"date": "2026-12-11",
+				"ban_rate": 0.017534,
+				"win_rate": 0.50297,
+				"pick_rate": 0.010591
+			},
+			{
+				"date": "2026-12-12",
+				"ban_rate": 0.017525,
+				"win_rate": 0.504068,
+				"pick_rate": 0.010635
+			},
+			{
+				"date": "2026-12-13",
+				"ban_rate": 0.017497,
+				"win_rate": 0.505302,
+				"pick_rate": 0.010698
+			},
+			{
+				"date": "2026-12-14",
+				"ban_rate": 0.017498,
+				"win_rate": 0.506562,
+				"pick_rate": 0.010777
+			},
+			{
+				"date": "2026-12-15",
+				"ban_rate": 0.017475,
+				"win_rate": 0.507916,
+				"pick_rate": 0.010867
+			},
+			{
+				"date": "2026-12-16",
+				"ban_rate": 0.017436,
+				"win_rate": 0.509154,
+				"pick_rate": 0.010967
+			},
+			{
+				"date": "2026-12-17",
+				"ban_rate": 0.018327,
+				"win_rate": 0.508557,
+				"pick_rate": 0.011124
+			},
+			{
+				"date": "2026-12-18",
+				"ban_rate": 0.018327,
+				"win_rate": 0.507977,
+				"pick_rate": 0.011233
+			},
+			{
+				"date": "2026-12-19",
+				"ban_rate": 0.018663,
+				"win_rate": 0.507756,
+				"pick_rate": 0.01125
+			},
+			{
+				"date": "2026-12-20",
+				"ban_rate": 0.018912,
+				"win_rate": 0.507548,
+				"pick_rate": 0.011241
+			},
+			{
+				"date": "2026-12-21",
+				"ban_rate": 0.019149,
+				"win_rate": 0.507649,
+				"pick_rate": 0.011249
+			},
+			{
+				"date": "2026-12-22",
+				"ban_rate": 0.019358,
+				"win_rate": 0.507539,
+				"pick_rate": 0.01126
+			},
+			{
+				"date": "2026-12-23",
+				"ban_rate": 0.019651,
+				"win_rate": 0.507073,
+				"pick_rate": 0.011344
+			},
+			{
+				"date": "2026-12-24",
+				"ban_rate": 0.020076,
+				"win_rate": 0.506643,
+				"pick_rate": 0.011473
+			}
+		],
+		"updatedAt": 1798225867739
+	}
+}

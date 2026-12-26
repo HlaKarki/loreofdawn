@@ -1,0 +1,22 @@
+{
+	"images": {
+		"head": "https://akmweb.youngjoygame.com/web/gms/image/d717ccd7463699aab1c51c64a661555d.jpg",
+		"head_big": "https://akmweb.youngjoygame.com/web/gms/image/52e2334206e3b30354b129f86ada1ef5.jpg",
+		"painting": "",
+		"smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_cc433460d0b2053a3d3a18b46462bfb2.png",
+		"squarehead": "",
+		"squarehead_big": ""
+	},
+	"lanes": [
+		{
+			"icon": "https://akmweb.youngjoygame.com/web/gms/image/6a246099f7eb83a8856306d8b4c84fc2.svg",
+			"title": "Exp Lane"
+		}
+	],
+	"roles": [
+		{
+			"icon": "https://akmweb.youngjoygame.com/web/gms/image/629e282165d4b63deceaf350426ea440.png",
+			"title": "fighter"
+		}
+	]
+}

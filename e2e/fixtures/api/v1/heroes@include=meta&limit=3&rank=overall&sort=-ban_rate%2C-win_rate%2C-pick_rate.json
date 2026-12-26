@@ -1,0 +1,437 @@
+[
+	{
+		"profile": {
+			"id": 133,
+			"name": "Hirara",
+			"url_name": "hirara",
+			"createdAt": 1780652874789,
+			"updatedAt": 1781256202596,
+			"images": {
+				"head": "https://akmweb.youngjoygame.com/web/gms/image/425a83af97169190c173587764c42650.jpg",
+				"head_big": "https://akmweb.youngjoygame.com/web/gms/image/f156378413102969d6682fe940755d70.jpg",
+				"painting": "",
+				"smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_ec67aa6f87226cceb794b3786d14c902.png",
+				"squarehead": "",
+				"squarehead_big": ""
+			},
+			"difficulty": "60",
+			"skills": [
+				{
+					"cd": 0,
+					"icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_74e20c7264424b929004b167afc6434a.png",
+					"mana": 0,
+					"name": "Twin Fans: Ukifune",
+					"tags": [],
+					"description": "Hirara has only two skills, representing her two weapons: Meisen-e and Kaerazu. Drag one skill onto the other to cast a combo skill.\n\nHirara has 2 Crimson / Death Energy. Casting a combo skill consumes 1 Crimson / Death Energy. Energy recovery time is the same as the cooldown of Meisen-e. Consuming Energy interrupts the recovery process.\n\nHirara only deals 30 (+4*Hero Level)% damage to minions."
+				},
+				{
+					"cd": 10,
+					"icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_99636d844c2726e297f28095cd9e7971.png",
+					"mana": 0,
+					"name": "Meisen-e",
+					"tags": [],
+					"description": "Hirara rides the waves using Meisen-e, performing up to two joystick dashes (the first dash goes in her facing direction). She deals 150 (+0.5 Extra Physical Attack) Physical Damage to enemies hit."
+				},
+				{
+					"cd": 5,
+					"icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_52631f6f1c8db6860d9cd121b5ede9f7.png",
+					"mana": 0,
+					"name": "Kaerazu",
+					"tags": [],
+					"description": "Hirara uses Kaerazu to unleash the Crimson Maple, dealing 165 (+0.42 Extra Physical Attack) Physical Damage to enemies in a fan-shaped area.\n\nAfter a short delay, she deals damage again at the target location, dealing 2 times the initial Crimson Maple damage."
+				},
+				{
+					"cd": 0,
+					"icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_74e20c7264424b929004b167afc6434a.png",
+					"mana": 0,
+					"name": "Twin Fans: Ukifune",
+					"tags": [],
+					"description": "Hirara has only two skills, representing her two weapons: Meisen-e and Kaerazu. Drag one skill onto the other to cast a combo skill.\n\nHirara has 2 Crimson / Death Energy. Casting a combo skill consumes 1 Crimson / Death Energy. Energy recovery time is the same as the cooldown of Meisen-e. Consuming Energy interrupts the recovery process.\n\nHirara only deals 30 (+4*Hero Level)% damage to minions."
+				},
+				{
+					"cd": 0,
+					"icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_eb2f1b8aac5bad1a9cafdf8e939ab978.png",
+					"mana": 0,
+					"name": "Falling Maple",
+					"tags": [],
+					"description": "Hirara enhances Kaerazu with the power of Meisen-e to cast a combo skill.\nShe becomes untargetable and immobilized for up to 1s.\nAfter 0.6s, she deals 3 times Crimson Maple damage, and can then cast the second joystick dash of Meisen-e to end these states early."
+				},
+				{
+					"cd": 0,
+					"icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_4ed7855bf9901054e5fcbfcc13ad8830.png",
+					"mana": 0,
+					"name": "Infernal Torrent",
+					"tags": [],
+					"description": "Hirara enhances Meisen-e with the power of Kaerazu to cast a combo skill.\nAfter casting the first joystick dash of Meisen-e, she spins, dealing 2.5 times the Crimson Maple damage and immobilizing enemies for 0.8s."
+				}
+			],
+			"lanes": [
+				{
+					"icon": "https://akmweb.youngjoygame.com/web/gms/image/de611167c7310681135f0b4198137bfa.svg",
+					"title": "Jungle"
+				}
+			],
+			"roles": [
+				{
+					"icon": "https://akmweb.youngjoygame.com/web/gms/image/d0b8b65a47fc43dc7bb2bac447072fd2.png",
+					"title": "assassin"
+				}
+			],
+			"speciality": [
+				"Chase",
+				"Finisher"
+			],
+			"tagline": "A geisha ninja from the Scarlet Shadow, armed with dual fans and adorned in crimson maple and the meisen. In her twisted mind, death is the ultimate salvation.",
+			"tale": "",
+			"relation": {
+				"weak_against": [
+					{
+						"heroes": [
+							{
+								"id": 3,
+								"name": "Saber",
+								"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_6bbfac806f29d29f17fea9e98d2d2fee.png"
+							},
+							{
+								"id": 24,
+								"name": "Natalia",
+								"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_fbb5065b6ff174d1a20ccf5b7f523514.png"
+							}
+						],
+						"description": "However, while Hirara is quick and nimble, she is also quite fragile. Against burst Assassins with targeted abilities, such as Saber and Natalia, it can be difficult to predict their attacks and use her 2nd + 1st Combo Skill in time. If she gets caught, she'll be taken down instantly."
+					}
+				],
+				"strong_against": [
+					{
+						"heroes": [
+							{
+								"id": 52,
+								"name": "Pharsa",
+								"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_10151d43910e62f7aa9ce08df481a20f.png"
+							},
+							{
+								"id": 121,
+								"name": "Ixia",
+								"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_f070d82521ecd2e14d4ef3f25880830a.png"
+							},
+							{
+								"id": 113,
+								"name": "Yin",
+								"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_ee1c12c84f49514a30e405fb5c617796.png"
+							},
+							{
+								"id": 56,
+								"name": "Gusion",
+								"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_c6cd232de60da5372a7101a203e56554.png"
+							}
+						],
+						"description": "Hirara's high mobility allows her to dive the enemy backline with ease, making her an excellent counter to squishy heroes who lack self-protection, like Ixia and Pharsa.The untargetable effect from Hirara's 2nd + 1st Combo Skill is great against delayed skills that deal high damage, giving her a big advantage when facing heroes like Yin and Gusion."
+					}
+				],
+				"compatible_with": [
+					{
+						"heroes": [
+							{
+								"id": 55,
+								"name": "Angela",
+								"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_c7e0183956b2c2fd6d3fa0b18fe46917.png"
+							},
+							{
+								"id": 19,
+								"name": "Minotaur",
+								"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_3ecd2c0843df7ec85044dafff6bf4553.png"
+							}
+						],
+						"description": "Hirara has high damage output in the early-to-mid game, but the delay in her skills makes landing them less consistent. Hirara works especially well with strong early-game heroes with CC, such as Angela and Minotaur, allowing her to build an early advantage more easily."
+					}
+				]
+			},
+			"source_link": null
+		},
+		"meta": {
+			"id": 133,
+			"name": "Hirara",
+			"url_name": "hirara",
+			"rank": "overall",
+			"pick_rate": 0.007242,
+			"ban_rate": 0.618826,
+			"win_rate": 0.525541,
+			"updatedAt": 1798236667576
+		}
+	},
+	{
+		"profile": {
+			"id": 70,
+			"name": "Belerick",
+			"url_name": "belerick",
+			"createdAt": 1710416511974,
+			"updatedAt": 1726805352355,
+			"images": {
+				"head": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/community/100_765f9c9b8fa35be202c07a3159c4e90b.png",
+				"head_big": "https://akmweb.youngjoygame.com/web/svnres/file/mlbb/homepage/100_64900b3344e166f05645ac5759207897.jpg",
+				"painting": "",
+				"smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_c9aa12fe3c58449075a5ac8b6d691a13.png",
+				"squarehead": "",
+				"squarehead_big": ""
+			},
+			"difficulty": "10",
+			"skills": [
+				{
+					"cd": 0,
+					"icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_570abe4ad1267c65f2c4f368a5f4add9.png",
+					"mana": 0,
+					"name": "Deadly Thorns",
+					"tags": [],
+					"description": "Whenever Belerick takes more than 50 damage, he has a 25% chance to shoot the nearest enemy unit, dealing 55 (+5*Hero Level) (+ 1.8% of his Max HP) Magic Damage (scales with level). This attack can be triggered once every 0.4s.\n\nHis HP obtained from equipment and emblems is increased by 30%."
+				},
+				{
+					"cd": 8,
+					"icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_5433e8607e73b325e705ad88ca513c98.png",
+					"mana": 60,
+					"name": "Ancient Seed",
+					"tags": [],
+					"description": "Belerick releases vines in a designated direction, dealing 200 (+0.5 Total Magic Power) Magic Damage to enemies along the path and slowing them by 25% for 1s.\nAncient Seeds left by the vines will erupt into thorns after 0.8s, dealing 200 (+0.5 Total Magic Power) Magic Damage to enemies on the path and taunting them for 1.2s.\nThis skill deals 180% damage against minions."
+				},
+				{
+					"cd": 14,
+					"icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_bd8021db8bc655e12a9de54aef597fb3.png",
+					"mana": 60,
+					"name": "Nature's Strike",
+					"tags": [],
+					"description": "Belerick gains 80% Movement Speed (decays over 2s) and enhances his next Basic Attack.\nThe enhanced Basic Attack deals 300 (+0.6 Total Magic Power) Magic Damage to the target, slowing them by 60% for 1.4s. Belerick recovers 240 (+ 10% Lost HP) HP on hit.\nEach trigger of Deadly Thorns reduces this skill's cooldown by 1s."
+				},
+				{
+					"cd": 50,
+					"icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_8b1501526a70c36f4c89d7ab971f9eb0.png",
+					"mana": 150,
+					"name": "Wrath of Dryad",
+					"tags": [],
+					"description": "Belerick conjures spreading vines around him, taunting all enemies hit for 1.5s. While taunted, they lose 30% Movement Speed and take 100 (+0.3 Total Magic Power) Magic Damage 4 times."
+				}
+			],
+			"lanes": [
+				{
+					"icon": "https://akmweb.youngjoygame.com/web/gms/image/a3dbb075b4d8186c29f02f7d47da236a.svg",
+					"title": "Roam"
+				}
+			],
+			"roles": [
+				{
+					"icon": "https://akmweb.youngjoygame.com/web/gms/image/60638c59536d9505c9c731af13f7fdfd.png",
+					"title": "tank"
+				}
+			],
+			"speciality": [
+				"Crowd Control",
+				"Regen"
+			],
+			"tagline": "A Nature Spirit created by the Ancient Ones, protecting all vulnerable life through repeated sacrifice and rebirth.",
+			"tale": "",
+			"relation": {
+				"weak_against": [
+					{
+						"heroes": [
+							{
+								"id": 57,
+								"name": "Valir",
+								"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_bf16690876761b80822df90eb3320d69.png"
+							},
+							{
+								"id": 115,
+								"name": "Xavier",
+								"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_df0a8dfc494f85ed9bbc4512cc1e5d3c.png"
+							}
+						],
+						"description": "Belerick is countered by heroes with long-range attacks like Valir and Xavier."
+					}
+				],
+				"strong_against": [
+					{
+						"heroes": [
+							{
+								"id": 47,
+								"name": "Lancelot",
+								"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_dc4b821e49b904715172136017798da3.png"
+							},
+							{
+								"id": 84,
+								"name": "Ling",
+								"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_017bade52b9fc94bbc12615de6d75c08.png"
+							}
+						],
+						"description": "Belerick excels at controlling enemies at close range, making him a great counter against squishy Assassins who need to get close to deal damage, like Lancelot and Ling."
+					}
+				],
+				"compatible_with": [
+					{
+						"heroes": [
+							{
+								"id": 107,
+								"name": "Natan",
+								"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_da02742f59013365923b216420bc4082.png"
+							},
+							{
+								"id": 1,
+								"name": "Miya",
+								"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_da894b37bfb5cadb32307f371f31918a.png"
+							}
+						],
+						"description": "Belerick works well with heroes who can dish out a lot of damage against enemies CC'd by his taunt, such as Miya and Natan."
+					}
+				]
+			},
+			"source_link": null
+		},
+		"meta": {
+			"id": 70,
+			"name": "Belerick",
+			"url_name": "belerick",
+			"rank": "overall",
+			"pick_rate": 0.016554,
+			"ban_rate": 0.480864,
+			"win_rate": 0.520014,
+			"updatedAt": 1798236667576
+		}
+	},
+	{
+		"profile": {
+			"id": 27,
+			"name": "Sun",
+			"url_name": "sun",
+			"createdAt": 1710416511141,
+			"updatedAt": 1726805352355,
+			"images": {
+				"head": "https://akmweb.youngjoygame.com/web/gms/image/9b8b253c24f0cca3b9a31edf90006524.jpg",
+				"head_big": "https://akmweb.youngjoygame.com/web/svnres/file/mlbb/homepage/100_5dd440a371270f458071305b9bf107b5.jpg",
+				"painting": "",
+				"smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_eb0864090b1d5307dfeba628de0d294a.png",
+				"squarehead": "",
+				"squarehead_big": ""
+			},
+			"difficulty": "50",
+			"skills": [
+				{
+					"cd": 0,
+					"icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_6d93eddf722334375d384ee8965f95f7.png",
+					"mana": 0,
+					"name": "Simian God",
+					"tags": [],
+					"description": "Enemies hit by Sun or his Doppelganger have their Physical Defense reduced by 5% per stack (up to 6 stacks).\nEach time the Doppelganger's attack hits, Sun recovers 75 (+ 15% Doppelganger's Physical Attack) HP.\nBasic Attacks from Sun and his Doppelganger deal 65 extra damage to creeps."
+				},
+				{
+					"cd": 6,
+					"icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_0d813a2495b9950a4a57fb9e750212ba.png",
+					"mana": 70,
+					"name": "Endless Variety",
+					"tags": [],
+					"description": "Sun hurls his Golden Staff in the target direction, dealing 280 (+0.4 Total Physical Attack) Physical Damage to enemies in its path.\nUpon hitting an enemy hero or creep, or upon reaching maximum range, the Golden Staff transforms into a Doppelganger that pursues enemies. The Doppelganger inherits Sun's attributes, deals 35% of Sun's damage, and takes 180% damage for 5s.\nThis skill shares its level and cooldown with Swift Exchange."
+				},
+				{
+					"cd": 6,
+					"icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_7afa1977abd09809a0cfacccfd2f5cfd.png",
+					"mana": 70,
+					"name": "Swift Exchange",
+					"tags": [],
+					"description": "Sun hurls his Golden Staff in the target direction, dealing 280 (+0.4 Total Physical Attack) Physical Damage to enemies in its path.\nHe leaves a Doppelganger at his location to confuse enemies. It inherits his attributes, deals 35% of his damage, and takes 180% of the damage normally taken by Sun. It lasts 5s.\nSun becomes concealed and travels along the Golden Staff's path, reappearing at its final location."
+				},
+				{
+					"cd": 5,
+					"icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_871502bcbd804479198c0374db30dd5a.png",
+					"mana": 40,
+					"name": "Instantaneous Move",
+					"tags": [],
+					"description": "Sun commands his Doppelganger(s) to attack the target enemy with him, dealing 270 (+0.6 Total Physical Attack) Physical Damage and slowing the target and enemies behind them by 25%. The slow can stack and lasts 1.5s.\n\nThis counts as Basic Attack damage and can trigger Attack Effects, but cannot Crit."
+				},
+				{
+					"cd": 32,
+					"icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_18d2d2e16311dff12a1a8518fc823e4d.png",
+					"mana": 0,
+					"name": "Clone Techniques",
+					"tags": [],
+					"description": "Sun summons a Doppelganger that inherits his attributes, deals 50% damage, and takes 120% damage for 8s."
+				}
+			],
+			"lanes": [
+				{
+					"icon": "https://akmweb.youngjoygame.com/web/gms/image/6a246099f7eb83a8856306d8b4c84fc2.svg",
+					"title": "Exp Lane"
+				},
+				{
+					"icon": "https://akmweb.youngjoygame.com/web/gms/image/de611167c7310681135f0b4198137bfa.svg",
+					"title": "Jungle"
+				}
+			],
+			"roles": [
+				{
+					"icon": "https://akmweb.youngjoygame.com/web/gms/image/629e282165d4b63deceaf350426ea440.png",
+					"title": "fighter"
+				}
+			],
+			"speciality": [
+				"Push",
+				"Damage"
+			],
+			"tagline": "An ancient monkey born of stone who awoke from ages of oblivion, eventually finding enlightenment and receiving his name.",
+			"tale": "",
+			"relation": {
+				"weak_against": [
+					{
+						"heroes": [
+							{
+								"id": 29,
+								"name": "Ruby",
+								"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_4b96c75b136290576d849309722d4d20.png"
+							}
+						],
+						"description": "Fighter heroes with Lifesteal can counter Sun, however. For example, heroes like Ruby can steal a lot of HP by hitting Sun and his Dopplegangers."
+					}
+				],
+				"strong_against": [
+					{
+						"heroes": [
+							{
+								"id": 10,
+								"name": "Franco",
+								"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_9bed3c0095335606e0ce616c6e5a8553.png"
+							},
+							{
+								"id": 41,
+								"name": "Gatotkaca",
+								"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_96f9dbbc096e0f0a28f9b9e587d06a9c.png"
+							}
+						],
+						"description": "Sun can deal great sustained damage and has armor-busting capabilities, making him a good counter to tanks with low damage output, such as Franco and Gatotkaca."
+					}
+				],
+				"compatible_with": [
+					{
+						"heroes": [
+							{
+								"id": 70,
+								"name": "Belerick",
+								"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_5f2a9eca0bafd4ed8dc39a93c771b3af.png"
+							},
+							{
+								"id": 6,
+								"name": "Tigreal",
+								"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_8b30576754be1a4f8bebd09df8d6bec7.png"
+							}
+						],
+						"description": "Pair Sun with tanks who have strong CC abilities such as Belerick or Tigreal to create opportunities for Sun to deal damage."
+					}
+				]
+			},
+			"source_link": null
+		},
+		"meta": {
+			"id": 27,
+			"name": "Sun",
+			"url_name": "sun",
+			"rank": "overall",
+			"pick_rate": 0.015635,
+			"ban_rate": 0.437151,
+			"win_rate": 0.519165,
+			"updatedAt": 1798236667576
+		}
+	}
+]

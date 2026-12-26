@@ -1,0 +1,443 @@
+[
+	{
+		"profile": {
+			"id": 124,
+			"name": "Chip",
+			"url_name": "chip",
+			"createdAt": 1712759476951,
+			"updatedAt": 1754907674739,
+			"images": {
+				"head": "https://akmweb.youngjoygame.com/web/gms/image/da414e182f118de13f1dedd94f483838.png",
+				"head_big": "https://akmweb.youngjoygame.com/web/svnres/file/mlbb/homepage/100_fb8b4e345db174545e967b7bcbd219f4.jpg",
+				"painting": "",
+				"smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_85e15c66733cab7d8d73f7f725f31f1e.png",
+				"squarehead": "",
+				"squarehead_big": ""
+			},
+			"difficulty": "50",
+			"skills": [
+				{
+					"cd": 0,
+					"icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_87767306b09462d012792603a99a862c.png",
+					"mana": 0,
+					"name": "Snack Time!",
+					"tags": [],
+					"description": "While out of combat, Chip takes a bite of potato chips every 2s. After 4 bites, he finishes a bag and recovers HP equal to 300 (+ 45% of his lost HP).\n\nAfter finishing a bag, Chip cannot eat again for 5s. (His bite count is retained if he enters combat before finishing the bag.)"
+				},
+				{
+					"cd": 5,
+					"icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_c987058022e063daaea8fc776031d91b.png",
+					"mana": 40,
+					"name": "Crash Course",
+					"tags": [],
+					"description": "Chip rams his hovercraft into the ground, dealing Magic Damage equal to 100 plus 4% of the target's Max HP and applying Chip's Mark on enemy units hit. Chip gains a 300 (+0.6 Total Magic Power) Shield upon hitting an enemy hero, which increases by 40% for each additional enemy hero hit. Chip's next Basic Attack will become ranged and also hit all nearby enemies with Chip's Mark, detonating the mark to deal 150 (+0.3 Total Magic Power) Magic Damage and stun each target for 0.6s."
+				},
+				{
+					"cd": 13,
+					"icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_d13538864552a2e6091a969c80c08b5d.png",
+					"mana": 75,
+					"name": "Overtime",
+					"tags": [],
+					"description": "Chip rushes for 2s, gaining up to 65% extra Movement Speed, after which he maintains the max speed for 2s.\n\nChip's next Basic Attack will cause him to charge at the enemy, dealing 200 (+0.3 Total Magic Power) Magic Damage and knocking them back slightly."
+				},
+				{
+					"cd": 70,
+					"icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_9ac68239747eb8bf2f056394e35d8712.png",
+					"mana": 110,
+					"name": "Shortcut",
+					"tags": [],
+					"description": "Chip drops the Main Portal on an enemy hero, dealing 200 (+0.6 Total Magic Power) Magic Damage and briefly slowing them by 25%. The Main Portal deals 2 times the damage and immobilizes them for 1s after a delay. Meanwhile, he creates Connecting Portals near allied heroes 10 units away and behind the allied Base. The Main Portal and Connecting Portals last up to 15s.\nConnecting Portal: Heroes (on both teams) can teleport from Connecting Portals to the Main Portal, and allied heroes gain Burst Movement Speed for 1.5s and a 500 shield.\nMain Portal: The Main Portal inherits 70% of Chip's attributes. Heroes can stand on the Main Portal for 2s to return to the Connecting Portal they came from. Casting skills or launching Basic Attacks will reset the stand time."
+				},
+				{
+					"cd": 0,
+					"icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_33723975930c8cfa06f2dcdab4964fb7.png",
+					"mana": 0,
+					"name": "Why Walk?",
+					"tags": [],
+					"description": "Chip has 4 fixed Beacons on the map when the battle starts. Use this skill to teleport to any other Beacon. (This skill cannot be used in combat.)"
+				}
+			],
+			"lanes": [
+				{
+					"icon": "https://akmweb.youngjoygame.com/web/gms/image/a3dbb075b4d8186c29f02f7d47da236a.svg",
+					"title": "Roam"
+				}
+			],
+			"roles": [
+				{
+					"icon": "https://akmweb.youngjoygame.com/web/gms/image/1e4609b25a4cd63ee5a13015d4058159.png",
+					"title": "support"
+				},
+				{
+					"icon": "https://akmweb.youngjoygame.com/web/gms/image/60638c59536d9505c9c731af13f7fdfd.png",
+					"title": "tank"
+				}
+			],
+			"speciality": [
+				"Support",
+				"Crowd Control"
+			],
+			"tagline": "A carefree, genetically enhanced fox that wields advanced portal technology.",
+			"tale": "",
+			"relation": {
+				"weak_against": [
+					{
+						"heroes": [
+							{
+								"id": 99,
+								"name": "Barats",
+								"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_6495be044c2d28106e200f6918391d54.png"
+							},
+							{
+								"id": 6,
+								"name": "Tigreal",
+								"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_8b30576754be1a4f8bebd09df8d6bec7.png"
+							}
+						],
+						"description": "Since enemies can also use Chip's Connecting Portals, certain heroes with strong teamfighting abilities, like Barats and Tigreal, can use them to their advantage."
+					}
+				],
+				"strong_against": [
+					{
+						"heroes": [
+							{
+								"id": 38,
+								"name": "Vexana",
+								"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_743edd1702084c4ed247908d698bca77.png"
+							},
+							{
+								"id": 18,
+								"name": "Layla",
+								"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_b2b38e9406ea0de0b866db7674feea0f.png"
+							},
+							{
+								"id": 121,
+								"name": "Ixia",
+								"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_f070d82521ecd2e14d4ef3f25880830a.png"
+							}
+						],
+						"description": "Chip possesses strong initiation and CC abilities, making him a great counter against heroes with low mobility or those who are relatively squishy, such as Vexana, Layla, and Ixia."
+					}
+				],
+				"compatible_with": [
+					{
+						"heroes": [
+							{
+								"id": 28,
+								"name": "Alpha",
+								"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_86c9f91f530727db6498f920d19180d1.png"
+							},
+							{
+								"id": 60,
+								"name": "Hanabi",
+								"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_8a9c1966feb34e85d7bdcc1ed01ffb5d.png"
+							},
+							{
+								"id": 75,
+								"name": "Kadita",
+								"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_99c0a77d0e01b06ad3f4351f8ef2869c.png"
+							}
+						],
+						"description": "Chip's Ultimate allows his team to group up from anywhere, so he works well with heroes who can't cross the map quickly but excel in teamfights, such as Alpha, Hanabi, and Kadita."
+					}
+				]
+			},
+			"source_link": "https://play.mobilelegends.com/lore/hero/Chip"
+		},
+		"meta": {
+			"id": 124,
+			"name": "Chip",
+			"url_name": "chip",
+			"rank": "glory",
+			"pick_rate": 0.001797,
+			"ban_rate": 0.028154,
+			"win_rate": 0.584945,
+			"updatedAt": 1798236667576
+		}
+	},
+	{
+		"profile": {
+			"id": 125,
+			"name": "Zhuxin",
+			"url_name": "zhuxin",
+			"createdAt": 1718708062603,
+			"updatedAt": 1754907661479,
+			"images": {
+				"head": "https://akmweb.youngjoygame.com/web/gms/image/dc19d6cdeb31fe8889d51a0c184a069a.jpg",
+				"head_big": "https://akmweb.youngjoygame.com/web/svnres/file/mlbb/homepage_92/100_999ac33ac284f6dc38a5f5ae7a6921b8.jpg",
+				"painting": "",
+				"smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_13cfeec4bec7a27a09677e519f1ef9d2.png",
+				"squarehead": "",
+				"squarehead_big": ""
+			},
+			"difficulty": "40",
+			"skills": [
+				{
+					"cd": 0,
+					"icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_43020fccd51aa7420c2c8b76a2cdb4fe.png",
+					"mana": 0,
+					"name": "Crimson Butterflies",
+					"tags": [],
+					"description": "Each time Zhuxin hits a target while channeling Lantern Flare, the Mana spent is converted into Crimson Butterflies that follow her Spirit Lantern (up to 15).\nWhen she stops channeling Lantern Flare, the Crimson Butterflies gradually disappear, each restoring 5% of her Max Mana.\n\nZhuxin has high base Max Mana, but it does not increase with level."
+				},
+				{
+					"cd": 12,
+					"icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_155343c85c52dfccbf7697d353e115bd.png",
+					"mana": 100,
+					"name": "Fluttering Grace",
+					"tags": [],
+					"description": "Zhuxin deals 150 (+0.3 Total Magic Power) Magic Damage to all enemies in a fan-shaped area and applies 1 stack(s) of Soul Snare. Zhuxin also slows all enemy heroes hit by 20% and gains 20% of extra Movement Speed herself for 1.5s."
+				},
+				{
+					"cd": 0,
+					"icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_0eb6ec4236fd89a8ea6041edf0868569.png",
+					"mana": 0,
+					"name": "Lantern Flare",
+					"tags": [],
+					"description": "Hold: Hold the skill button to move the Spirit Lantern. It deals 35 (+0.3 Total Magic Power) Magic Damage to all enemies in range every 0.33s (Magic Bonus increases to 60% against minions) and applies Soul Snare to enemy heroes hit. When an enemy hero reaches 10 stacks of Soul Snare, the Crimson Butterflies capture them, pulling them airborne for 1s.\n\nRelease: Throw all captured enemies to the target location, dealing 200 (+1.5 Total Magic Power) (+ 10% captured target's Max HP) Magic Damage to all enemies in the area. If an enemy is hit multiple times, subsequent damage decays by 80%.\n\nAfter a target is captured, Soul Snare cannot stack on them again for 4s. During this time, this skill deals 15% extra damage to that target."
+				},
+				{
+					"cd": 60,
+					"icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_a6ca23dff19dee8f2f26740ce29b47a9.png",
+					"mana": 200,
+					"name": "Crimson Beacon",
+					"tags": [],
+					"description": "Zhuxin blinks to the target location, gaining a 400 (+1 Total Magic Power) shield and creating a field for 6s. The field deals 30 (+0.1 Total Magic Power) Magic Damage and applies 1 stack of Soul Snare to nearby enemies every 0.5s."
+				}
+			],
+			"lanes": [
+				{
+					"icon": "https://akmweb.youngjoygame.com/web/gms/image/facab1eacb218d767b5acb80304bfafd.svg",
+					"title": "Mid Lane"
+				}
+			],
+			"roles": [
+				{
+					"icon": "https://akmweb.youngjoygame.com/web/gms/image/1c6985dd0caec2028ccb6d1b8ca95e0f.png",
+					"title": "mage"
+				}
+			],
+			"speciality": [
+				"Damage",
+				"Crowd Control"
+			],
+			"tagline": "A mysterious young woman who guides the ember butterflies using her Lantern of Spirits.",
+			"tale": "",
+			"relation": {
+				"weak_against": [
+					{
+						"heroes": [
+							{
+								"id": 3,
+								"name": "Saber",
+								"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_6bbfac806f29d29f17fea9e98d2d2fee.png"
+							},
+							{
+								"id": 17,
+								"name": "Fanny",
+								"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_3391df36d6dcc54dd1c417098e15ec59.png"
+							}
+						],
+						"description": "Like most Mages, Zhuxin is countered by heroes with high mobility and burst, such as Fanny and Saber, who can quickly take her down."
+					}
+				],
+				"strong_against": [
+					{
+						"heroes": [
+							{
+								"id": 33,
+								"name": "Cyclops",
+								"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_6b62c64ce43e682ee7660652d5b057e4.png"
+							},
+							{
+								"id": 94,
+								"name": "Popol and Kupa",
+								"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_f37281ad588cf152cfafdd662f7edc9b.png"
+							}
+						],
+						"description": "Zhuxin is a good counter to enemies with less range and low mobility, such as Popol and Kupa and Cyclops, where she has a big advantage."
+					}
+				],
+				"compatible_with": [
+					{
+						"heroes": [
+							{
+								"id": 123,
+								"name": "Cici",
+								"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_60e3e11da30f404c77fff9e22d3bdc72.png"
+							},
+							{
+								"id": 71,
+								"name": "Kimmy",
+								"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_61295dfefd369004e5e4a7f4fc86647b.png"
+							},
+							{
+								"id": 70,
+								"name": "Belerick",
+								"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_5f2a9eca0bafd4ed8dc39a93c771b3af.png"
+							}
+						],
+						"description": "Zhuxin can provide great damage and CC, but she can't realize her potential until later in the game, so heroes with CC can help Zhuxin get through the early period. Zhuxin also works well with sustained damage heroes like Belerick, Kimmy, and Cici to dish out a surprising amount of damage."
+					}
+				]
+			},
+			"source_link": "https://play.mobilelegends.com/lore/hero/Zhuxin"
+		},
+		"meta": {
+			"id": 125,
+			"name": "Zhuxin",
+			"url_name": "zhuxin",
+			"rank": "glory",
+			"pick_rate": 0.007765,
+			"ban_rate": 0.013167,
+			"win_rate": 0.539839,
+			"updatedAt": 1798236667576
+		}
+	},
+	{
+		"profile": {
+			"id": 117,
+			"name": "Fredrinn",
+			"url_name": "fredrinn",
+			"createdAt": 1710416512735,
+			"updatedAt": 1726805352355,
+			"images": {
+				"head": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/community/100_9313e28c691fba3c2b2360cd9b93e8d8.png",
+				"head_big": "https://akmweb.youngjoygame.com/web/svnres/file/mlbb/homepage/100_bafe5308a1e6db91ba57e39c45874a92.jpg",
+				"painting": "",
+				"smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_3f574825bd9192094f047a4abc6d5d05.png",
+				"squarehead": "",
+				"squarehead_big": ""
+			},
+			"difficulty": "60",
+			"skills": [
+				{
+					"cd": 0,
+					"icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_ffe5821a5ea1c1bd39f0db4f2cef947d.png",
+					"mana": 0,
+					"name": "Crystalline Armor",
+					"tags": [],
+					"description": "Fredrinn gains 1 Combo Point that lasts 5s each time his skill hits a non-minion enemy, up to 4 Combo Points. His Ultimates cost different numbers of Combo Points.\n\nFredrinn stores 100% of the damage he receives as Crystal Energy, which decays after 5s at a rate of 10% Max HP per second.\nFredrinn can convert the stored Crystal Energy into HP by 20% of his damage dealt (10% for damage dealt to minions). Gaining a Combo Point resets the decaying timer."
+				},
+				{
+					"cd": 7,
+					"icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_4945b0e50c9f2fdad8814a8451861a86.png",
+					"mana": 0,
+					"name": "Piercing Strike",
+					"tags": [],
+					"description": "Fredrinn thrusts his sword in the target direction, dealing 125 (+0.07 Max HP) (+1.2 Extra Physical Attack) Physical Damage to enemies hit and slowing them by 30% for 2s. His next Basic Attack gains extra attack range and deals 85 (+1 Total Physical Attack) Physical Damage.\nThis skill deals 170% damage to non-hero enemies."
+				},
+				{
+					"cd": 7,
+					"icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_dcd1b03082da5a690ba7a45196d5ff13.png",
+					"mana": 0,
+					"name": "Brave Assault",
+					"tags": [],
+					"description": "Fredrinn dashes in the target direction, dealing 140 (+0.8 Extra Physical Attack) Physical Damage to the first non-minion enemy hit. His next Basic Attack knocks the target airborne for 0.3s."
+				},
+				{
+					"cd": 0,
+					"icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_1b377f78451ed0315312ed90835a01c9.png",
+					"mana": 0,
+					"name": "Energy Eruption",
+					"tags": [],
+					"description": "Fredrinn deals 210 (+1 Extra Physical Attack) Physical Damage to nearby enemies and taunts them for 1s. Hitting a non-minion enemy grants Fredrinn 25 Hybrid Defense for 3s and reduces the cooldowns of Piercing Strike and Brave Assault by 75%.\nThis skill costs 1 Combo Point."
+				},
+				{
+					"cd": 0,
+					"icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_775f49d622b6611bc97a10108ead401c.png",
+					"mana": 0,
+					"name": "Appraiser's Wrath",
+					"tags": [],
+					"description": "Fredrinn slams his sword in the target direction, dealing 600 plus 21% of his Crystal Energy as Physical Damage to enemies in a fan-shaped area after a short delay. Damage to enemies in the center is increased to 175% (max: 4,000).\nThis skill's damage against enemy heroes converts Crystal Energy into HP at double the rate.\nCosts 3 Combo Points.\nCan only be interrupted by Suppression."
+				}
+			],
+			"lanes": [
+				{
+					"icon": "https://akmweb.youngjoygame.com/web/gms/image/de611167c7310681135f0b4198137bfa.svg",
+					"title": "Jungle"
+				}
+			],
+			"roles": [
+				{
+					"icon": "https://akmweb.youngjoygame.com/web/gms/image/60638c59536d9505c9c731af13f7fdfd.png",
+					"title": "tank"
+				},
+				{
+					"icon": "https://akmweb.youngjoygame.com/web/gms/image/629e282165d4b63deceaf350426ea440.png",
+					"title": "fighter"
+				}
+			],
+			"speciality": [
+				"Damage",
+				"Chase"
+			],
+			"tagline": "A master treasure appraiser in Los Pecados accumulating wealth and searching for his lost friend.",
+			"tale": "",
+			"relation": {
+				"weak_against": [
+					{
+						"heroes": [
+							{
+								"id": 40,
+								"name": "Karrie",
+								"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_294576f2bd0dcbcc9041031969d0eb09.png"
+							},
+							{
+								"id": 53,
+								"name": "Lesley",
+								"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_08770893183018333f54a98e63c41ee3.png"
+							}
+						],
+						"description": "Fredrinn is countered by Marksman heroes who can deal True Damage, as they can take him down very easily. Heroes like Kerrie and Lesley are good examples here."
+					}
+				],
+				"strong_against": [
+					{
+						"heroes": [
+							{
+								"id": 66,
+								"name": "Vale",
+								"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_2a7a8d1531a1c4f8524880413535348d.png"
+							},
+							{
+								"id": 15,
+								"name": "Eudora",
+								"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_87b2a655b254c136dce8976e21935a80.png"
+							}
+						],
+						"description": "Fredrinn is strong against Mage heroes who rely on skill bursts, as it is difficult for them to one-shot him with their bursts. Instead, once Fredrinn has enough Combo Points, he can use his 2nd Ultimate to easily finish them off. Such as Vale and Eudora."
+					}
+				],
+				"compatible_with": [
+					{
+						"heroes": [
+							{
+								"id": 55,
+								"name": "Angela",
+								"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_c7e0183956b2c2fd6d3fa0b18fe46917.png"
+							},
+							{
+								"id": 112,
+								"name": "Floryn",
+								"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_5a57b91e4914cf071a3849e352e530a5.png"
+							}
+						],
+						"description": "Fredrinn works best with support heroes, who can further improve his survivability, like Angela and Floryn."
+					}
+				]
+			},
+			"source_link": "https://play.mobilelegends.com/lore/hero/Fredrinn"
+		},
+		"meta": {
+			"id": 117,
+			"name": "Fredrinn",
+			"url_name": "fredrinn",
+			"rank": "glory",
+			"pick_rate": 0.012608,
+			"ban_rate": 0.039255,
+			"win_rate": 0.537262,
+			"updatedAt": 1798236667576
+		}
+	}
+]

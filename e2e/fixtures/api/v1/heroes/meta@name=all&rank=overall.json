@@ -1,0 +1,1342 @@
+[
+	{
+		"id": 130,
+		"name": "Obsidia",
+		"url_name": "obsidia",
+		"rank": "overall",
+		"pick_rate": 0.018407,
+		"ban_rate": 0.397274,
+		"win_rate": 0.50997,
+		"updatedAt": 1798236667576
+	},
+	{
+		"id": 129,
+		"name": "Zetian",
+		"url_name": "zetian",
+		"rank": "overall",
+		"pick_rate": 0.014203,
+		"ban_rate": 0.025965,
+		"win_rate": 0.509019,
+		"updatedAt": 1798236667576
+	},
+	{
+		"id": 128,
+		"name": "Kalea",
+		"url_name": "kalea",
+		"rank": "overall",
+		"pick_rate": 0.005188,
+		"ban_rate": 0.071414,
+		"win_rate": 0.503222,
+		"updatedAt": 1798236667576
+	},
+	{
+		"id": 127,
+		"name": "Lukas",
+		"url_name": "lukas",
+		"rank": "overall",
+		"pick_rate": 0.007897,
+		"ban_rate": 0.144422,
+		"win_rate": 0.523384,
+		"updatedAt": 1798236667576
+	},
+	{
+		"id": 126,
+		"name": "Suyou",
+		"url_name": "suyou",
+		"rank": "overall",
+		"pick_rate": 0.014792,
+		"ban_rate": 0.034613,
+		"win_rate": 0.512027,
+		"updatedAt": 1798236667576
+	},
+	{
+		"id": 27,
+		"name": "Sun",
+		"url_name": "sun",
+		"rank": "overall",
+		"pick_rate": 0.015635,
+		"ban_rate": 0.437151,
+		"win_rate": 0.519165,
+		"updatedAt": 1798236667576
+	},
+	{
+		"id": 2,
+		"name": "Balmond",
+		"url_name": "balmond",
+		"rank": "overall",
+		"pick_rate": 0.005377,
+		"ban_rate": 0.003138,
+		"win_rate": 0.43965,
+		"updatedAt": 1798236667576
+	},
+	{
+		"id": 84,
+		"name": "Ling",
+		"url_name": "ling",
+		"rank": "overall",
+		"pick_rate": 0.007119,
+		"ban_rate": 0.007258,
+		"win_rate": 0.538476,
+		"updatedAt": 1798236667576
+	},
+	{
+		"id": 35,
+		"name": "Hilda",
+		"url_name": "hilda",
+		"rank": "overall",
+		"pick_rate": 0.005883,
+		"ban_rate": 0.103956,
+		"win_rate": 0.497835,
+		"updatedAt": 1798236667576
+	},
+	{
+		"id": 60,
+		"name": "Hanabi",
+		"url_name": "hanabi",
+		"rank": "overall",
+		"pick_rate": 0.024016,
+		"ban_rate": 0.028018,
+		"win_rate": 0.518811,
+		"updatedAt": 1798236667576
+	},
+	{
+		"id": 103,
+		"name": "Paquito",
+		"url_name": "paquito",
+		"rank": "overall",
+		"pick_rate": 0.010272,
+		"ban_rate": 0.048296,
+		"win_rate": 0.506525,
+		"updatedAt": 1798236667576
+	},
+	{
+		"id": 38,
+		"name": "Vexana",
+		"url_name": "vexana",
+		"rank": "overall",
+		"pick_rate": 0.012186,
+		"ban_rate": 0.006427,
+		"win_rate": 0.487549,
+		"updatedAt": 1798236667576
+	},
+	{
+		"id": 33,
+		"name": "Cyclops",
+		"url_name": "cyclops",
+		"rank": "overall",
+		"pick_rate": 0.006248,
+		"ban_rate": 0.003033,
+		"win_rate": 0.516623,
+		"updatedAt": 1798236667576
+	},
+	{
+		"id": 134,
+		"name": "Dori",
+		"url_name": "dori",
+		"rank": "overall",
+		"pick_rate": 0.00731,
+		"ban_rate": 0.281462,
+		"win_rate": 0.484095,
+		"updatedAt": 1798236667576
+	},
+	{
+		"id": 131,
+		"name": "Sora",
+		"url_name": "sora",
+		"rank": "overall",
+		"pick_rate": 0.007418,
+		"ban_rate": 0.044329,
+		"win_rate": 0.497453,
+		"updatedAt": 1798236667576
+	},
+	{
+		"id": 29,
+		"name": "Ruby",
+		"url_name": "ruby",
+		"rank": "overall",
+		"pick_rate": 0.004056,
+		"ban_rate": 0.004402,
+		"win_rate": 0.507376,
+		"updatedAt": 1798236667576
+	},
+	{
+		"id": 61,
+		"name": "Chang'e",
+		"url_name": "chang'e",
+		"rank": "overall",
+		"pick_rate": 0.005245,
+		"ban_rate": 0.001929,
+		"win_rate": 0.476599,
+		"updatedAt": 1798236667576
+	},
+	{
+		"id": 9,
+		"name": "Akai",
+		"url_name": "akai",
+		"rank": "overall",
+		"pick_rate": 0.002927,
+		"ban_rate": 0.006799,
+		"win_rate": 0.501016,
+		"updatedAt": 1798236667576
+	},
+	{
+		"id": 59,
+		"name": "Uranus",
+		"url_name": "uranus",
+		"rank": "overall",
+		"pick_rate": 0.004663,
+		"ban_rate": 0.006936,
+		"win_rate": 0.51146,
+		"updatedAt": 1798236667576
+	},
+	{
+		"id": 90,
+		"name": "Silvanna",
+		"url_name": "silvanna",
+		"rank": "overall",
+		"pick_rate": 0.008963,
+		"ban_rate": 0.014669,
+		"win_rate": 0.523906,
+		"updatedAt": 1798236667576
+	},
+	{
+		"id": 97,
+		"name": "Benedetta",
+		"url_name": "benedetta",
+		"rank": "overall",
+		"pick_rate": 0.004388,
+		"ban_rate": 0.004616,
+		"win_rate": 0.522345,
+		"updatedAt": 1798236667576
+	},
+	{
+		"id": 7,
+		"name": "Alucard",
+		"url_name": "alucard",
+		"rank": "overall",
+		"pick_rate": 0.004363,
+		"ban_rate": 0.002403,
+		"win_rate": 0.495111,
+		"updatedAt": 1798236667576
+	},
+	{
+		"id": 107,
+		"name": "Natan",
+		"url_name": "natan",
+		"rank": "overall",
+		"pick_rate": 0.006088,
+		"ban_rate": 0.00478,
+		"win_rate": 0.530388,
+		"updatedAt": 1798236667576
+	},
+	{
+		"id": 70,
+		"name": "Belerick",
+		"url_name": "belerick",
+		"rank": "overall",
+		"pick_rate": 0.016554,
+		"ban_rate": 0.480864,
+		"win_rate": 0.520014,
+		"updatedAt": 1798236667576
+	},
+	{
+		"id": 20,
+		"name": "Lolita",
+		"url_name": "lolita",
+		"rank": "overall",
+		"pick_rate": 0.000733,
+		"ban_rate": 0.001625,
+		"win_rate": 0.554353,
+		"updatedAt": 1798236667576
+	},
+	{
+		"id": 86,
+		"name": "Lylia",
+		"url_name": "lylia",
+		"rank": "overall",
+		"pick_rate": 0.004837,
+		"ban_rate": 0.002917,
+		"win_rate": 0.48739,
+		"updatedAt": 1798236667576
+	},
+	{
+		"id": 105,
+		"name": "Beatrix",
+		"url_name": "beatrix",
+		"rank": "overall",
+		"pick_rate": 0.006309,
+		"ban_rate": 0.004746,
+		"win_rate": 0.502044,
+		"updatedAt": 1798236667576
+	},
+	{
+		"id": 39,
+		"name": "Roger",
+		"url_name": "roger",
+		"rank": "overall",
+		"pick_rate": 0.002137,
+		"ban_rate": 0.000646,
+		"win_rate": 0.502707,
+		"updatedAt": 1798236667576
+	},
+	{
+		"id": 48,
+		"name": "Diggie",
+		"url_name": "diggie",
+		"rank": "overall",
+		"pick_rate": 0.001879,
+		"ban_rate": 0.054597,
+		"win_rate": 0.562283,
+		"updatedAt": 1798236667576
+	},
+	{
+		"id": 108,
+		"name": "Aulus",
+		"url_name": "aulus",
+		"rank": "overall",
+		"pick_rate": 0.003631,
+		"ban_rate": 0.020782,
+		"win_rate": 0.532022,
+		"updatedAt": 1798236667576
+	},
+	{
+		"id": 31,
+		"name": "Moskov",
+		"url_name": "moskov",
+		"rank": "overall",
+		"pick_rate": 0.008301,
+		"ban_rate": 0.002326,
+		"win_rate": 0.505504,
+		"updatedAt": 1798236667576
+	},
+	{
+		"id": 116,
+		"name": "Julian",
+		"url_name": "julian",
+		"rank": "overall",
+		"pick_rate": 0.006161,
+		"ban_rate": 0.005625,
+		"win_rate": 0.487646,
+		"updatedAt": 1798236667576
+	},
+	{
+		"id": 52,
+		"name": "Pharsa",
+		"url_name": "pharsa",
+		"rank": "overall",
+		"pick_rate": 0.002595,
+		"ban_rate": 0.001192,
+		"win_rate": 0.468151,
+		"updatedAt": 1798236667576
+	},
+	{
+		"id": 112,
+		"name": "Floryn",
+		"url_name": "floryn",
+		"rank": "overall",
+		"pick_rate": 0.009321,
+		"ban_rate": 0.146326,
+		"win_rate": 0.563664,
+		"updatedAt": 1798236667576
+	},
+	{
+		"id": 113,
+		"name": "Yin",
+		"url_name": "yin",
+		"rank": "overall",
+		"pick_rate": 0.007274,
+		"ban_rate": 0.018098,
+		"win_rate": 0.484265,
+		"updatedAt": 1798236667576
+	},
+	{
+		"id": 15,
+		"name": "Eudora",
+		"url_name": "eudora",
+		"rank": "overall",
+		"pick_rate": 0.016919,
+		"ban_rate": 0.245183,
+		"win_rate": 0.498537,
+		"updatedAt": 1798236667576
+	},
+	{
+		"id": 19,
+		"name": "Minotaur",
+		"url_name": "minotaur",
+		"rank": "overall",
+		"pick_rate": 0.008698,
+		"ban_rate": 0.07158,
+		"win_rate": 0.551441,
+		"updatedAt": 1798236667576
+	},
+	{
+		"id": 62,
+		"name": "Kaja",
+		"url_name": "kaja",
+		"rank": "overall",
+		"pick_rate": 0.006768,
+		"ban_rate": 0.131752,
+		"win_rate": 0.522322,
+		"updatedAt": 1798236667576
+	},
+	{
+		"id": 54,
+		"name": "Jawhead",
+		"url_name": "jawhead",
+		"rank": "overall",
+		"pick_rate": 0.005029,
+		"ban_rate": 0.005521,
+		"win_rate": 0.497429,
+		"updatedAt": 1798236667576
+	},
+	{
+		"id": 133,
+		"name": "Hirara",
+		"url_name": "hirara",
+		"rank": "overall",
+		"pick_rate": 0.007242,
+		"ban_rate": 0.618826,
+		"win_rate": 0.525541,
+		"updatedAt": 1798236667576
+	},
+	{
+		"id": 132,
+		"name": "Marcel",
+		"url_name": "marcel",
+		"rank": "overall",
+		"pick_rate": 0.002684,
+		"ban_rate": 0.40543,
+		"win_rate": 0.561941,
+		"updatedAt": 1798236667576
+	},
+	{
+		"id": 11,
+		"name": "Bane",
+		"url_name": "bane",
+		"rank": "overall",
+		"pick_rate": 0.003375,
+		"ban_rate": 0.002496,
+		"win_rate": 0.530211,
+		"updatedAt": 1798236667576
+	},
+	{
+		"id": 80,
+		"name": "Guinevere",
+		"url_name": "guinevere",
+		"rank": "overall",
+		"pick_rate": 0.013431,
+		"ban_rate": 0.052373,
+		"win_rate": 0.533647,
+		"updatedAt": 1798236667576
+	},
+	{
+		"id": 37,
+		"name": "Lapu-Lapu",
+		"url_name": "lapu-lapu",
+		"rank": "overall",
+		"pick_rate": 0.004883,
+		"ban_rate": 0.004054,
+		"win_rate": 0.502774,
+		"updatedAt": 1798236667576
+	},
+	{
+		"id": 53,
+		"name": "Lesley",
+		"url_name": "lesley",
+		"rank": "overall",
+		"pick_rate": 0.021784,
+		"ban_rate": 0.08638,
+		"win_rate": 0.486803,
+		"updatedAt": 1798236667576
+	},
+	{
+		"id": 106,
+		"name": "Phoveus",
+		"url_name": "phoveus",
+		"rank": "overall",
+		"pick_rate": 0.003246,
+		"ban_rate": 0.010447,
+		"win_rate": 0.502505,
+		"updatedAt": 1798236667576
+	},
+	{
+		"id": 34,
+		"name": "Estes",
+		"url_name": "estes",
+		"rank": "overall",
+		"pick_rate": 0.005912,
+		"ban_rate": 0.433289,
+		"win_rate": 0.520873,
+		"updatedAt": 1798236667576
+	},
+	{
+		"id": 122,
+		"name": "Nolan",
+		"url_name": "nolan",
+		"rank": "overall",
+		"pick_rate": 0.013615,
+		"ban_rate": 0.256273,
+		"win_rate": 0.468349,
+		"updatedAt": 1798236667576
+	},
+	{
+		"id": 46,
+		"name": "Odette",
+		"url_name": "odette",
+		"rank": "overall",
+		"pick_rate": 0.005165,
+		"ban_rate": 0.001898,
+		"win_rate": 0.489749,
+		"updatedAt": 1798236667576
+	},
+	{
+		"id": 13,
+		"name": "Clint",
+		"url_name": "clint",
+		"rank": "overall",
+		"pick_rate": 0.007018,
+		"ban_rate": 0.005148,
+		"win_rate": 0.504636,
+		"updatedAt": 1798236667576
+	},
+	{
+		"id": 26,
+		"name": "Chou",
+		"url_name": "chou",
+		"rank": "overall",
+		"pick_rate": 0.010666,
+		"ban_rate": 0.031921,
+		"win_rate": 0.451407,
+		"updatedAt": 1798236667576
+	},
+	{
+		"id": 98,
+		"name": "Khaleed",
+		"url_name": "khaleed",
+		"rank": "overall",
+		"pick_rate": 0.001129,
+		"ban_rate": 0.001066,
+		"win_rate": 0.510869,
+		"updatedAt": 1798236667576
+	},
+	{
+		"id": 69,
+		"name": "Hanzo",
+		"url_name": "hanzo",
+		"rank": "overall",
+		"pick_rate": 0.003288,
+		"ban_rate": 0.028086,
+		"win_rate": 0.498028,
+		"updatedAt": 1798236667576
+	},
+	{
+		"id": 55,
+		"name": "Angela",
+		"url_name": "angela",
+		"rank": "overall",
+		"pick_rate": 0.017183,
+		"ban_rate": 0.126546,
+		"win_rate": 0.503088,
+		"updatedAt": 1798236667576
+	},
+	{
+		"id": 8,
+		"name": "Karina",
+		"url_name": "karina",
+		"rank": "overall",
+		"pick_rate": 0.009241,
+		"ban_rate": 0.087908,
+		"win_rate": 0.485606,
+		"updatedAt": 1798236667576
+	},
+	{
+		"id": 32,
+		"name": "Johnson",
+		"url_name": "johnson",
+		"rank": "overall",
+		"pick_rate": 0.008203,
+		"ban_rate": 0.017116,
+		"win_rate": 0.48886,
+		"updatedAt": 1798236667576
+	},
+	{
+		"id": 50,
+		"name": "Zhask",
+		"url_name": "zhask",
+		"rank": "overall",
+		"pick_rate": 0.003113,
+		"ban_rate": 0.002875,
+		"win_rate": 0.519673,
+		"updatedAt": 1798236667576
+	},
+	{
+		"id": 40,
+		"name": "Karrie",
+		"url_name": "karrie",
+		"rank": "overall",
+		"pick_rate": 0.00782,
+		"ban_rate": 0.010339,
+		"win_rate": 0.507006,
+		"updatedAt": 1798236667576
+	},
+	{
+		"id": 3,
+		"name": "Saber",
+		"url_name": "saber",
+		"rank": "overall",
+		"pick_rate": 0.012659,
+		"ban_rate": 0.327901,
+		"win_rate": 0.503078,
+		"updatedAt": 1798236667576
+	},
+	{
+		"id": 75,
+		"name": "Kadita",
+		"url_name": "kadita",
+		"rank": "overall",
+		"pick_rate": 0.009256,
+		"ban_rate": 0.016304,
+		"win_rate": 0.514706,
+		"updatedAt": 1798236667576
+	},
+	{
+		"id": 123,
+		"name": "Cici",
+		"url_name": "cici",
+		"rank": "overall",
+		"pick_rate": 0.004333,
+		"ban_rate": 0.007664,
+		"win_rate": 0.481317,
+		"updatedAt": 1798236667576
+	},
+	{
+		"id": 36,
+		"name": "Aurora",
+		"url_name": "aurora",
+		"rank": "overall",
+		"pick_rate": 0.007342,
+		"ban_rate": 0.003499,
+		"win_rate": 0.483148,
+		"updatedAt": 1798236667576
+	},
+	{
+		"id": 124,
+		"name": "Chip",
+		"url_name": "chip",
+		"rank": "overall",
+		"pick_rate": 0.00042,
+		"ban_rate": 0.002704,
+		"win_rate": 0.476965,
+		"updatedAt": 1798236667576
+	},
+	{
+		"id": 17,
+		"name": "Fanny",
+		"url_name": "fanny",
+		"rank": "overall",
+		"pick_rate": 0.006139,
+		"ban_rate": 0.01997,
+		"win_rate": 0.43865,
+		"updatedAt": 1798236667576
+	},
+	{
+		"id": 68,
+		"name": "Lunox",
+		"url_name": "lunox",
+		"rank": "overall",
+		"pick_rate": 0.006695,
+		"ban_rate": 0.01608,
+		"win_rate": 0.518664,
+		"updatedAt": 1798236667576
+	},
+	{
+		"id": 117,
+		"name": "Fredrinn",
+		"url_name": "fredrinn",
+		"rank": "overall",
+		"pick_rate": 0.004846,
+		"ban_rate": 0.014566,
+		"win_rate": 0.514534,
+		"updatedAt": 1798236667576
+	},
+	{
+		"id": 12,
+		"name": "Bruno",
+		"url_name": "bruno",
+		"rank": "overall",
+		"pick_rate": 0.009728,
+		"ban_rate": 0.025709,
+		"win_rate": 0.562157,
+		"updatedAt": 1798236667576
+	},
+	{
+		"id": 109,
+		"name": "Aamon",
+		"url_name": "aamon",
+		"rank": "overall",
+		"pick_rate": 0.00691,
+		"ban_rate": 0.021325,
+		"win_rate": 0.486588,
+		"updatedAt": 1798236667576
+	},
+	{
+		"id": 89,
+		"name": "Wanwan",
+		"url_name": "wanwan",
+		"rank": "overall",
+		"pick_rate": 0.002814,
+		"ban_rate": 0.004659,
+		"win_rate": 0.50295,
+		"updatedAt": 1798236667576
+	},
+	{
+		"id": 49,
+		"name": "Hylos",
+		"url_name": "hylos",
+		"rank": "overall",
+		"pick_rate": 0.002428,
+		"ban_rate": 0.00163,
+		"win_rate": 0.494754,
+		"updatedAt": 1798236667576
+	},
+	{
+		"id": 22,
+		"name": "Freya",
+		"url_name": "freya",
+		"rank": "overall",
+		"pick_rate": 0.008483,
+		"ban_rate": 0.091148,
+		"win_rate": 0.494773,
+		"updatedAt": 1798236667576
+	},
+	{
+		"id": 4,
+		"name": "Alice",
+		"url_name": "alice",
+		"rank": "overall",
+		"pick_rate": 0.007421,
+		"ban_rate": 0.125408,
+		"win_rate": 0.506447,
+		"updatedAt": 1798236667576
+	},
+	{
+		"id": 65,
+		"name": "Claude",
+		"url_name": "claude",
+		"rank": "overall",
+		"pick_rate": 0.006937,
+		"ban_rate": 0.00177,
+		"win_rate": 0.490866,
+		"updatedAt": 1798236667576
+	},
+	{
+		"id": 41,
+		"name": "Gatotkaca",
+		"url_name": "gatotkaca",
+		"rank": "overall",
+		"pick_rate": 0.004826,
+		"ban_rate": 0.002533,
+		"win_rate": 0.441007,
+		"updatedAt": 1798236667576
+	},
+	{
+		"id": 93,
+		"name": "Atlas",
+		"url_name": "atlas",
+		"rank": "overall",
+		"pick_rate": 0.006348,
+		"ban_rate": 0.034016,
+		"win_rate": 0.510359,
+		"updatedAt": 1798236667576
+	},
+	{
+		"id": 82,
+		"name": "Terizla",
+		"url_name": "terizla",
+		"rank": "overall",
+		"pick_rate": 0.003686,
+		"ban_rate": 0.002022,
+		"win_rate": 0.508288,
+		"updatedAt": 1798236667576
+	},
+	{
+		"id": 104,
+		"name": "Gloo",
+		"url_name": "gloo",
+		"rank": "overall",
+		"pick_rate": 0.005597,
+		"ban_rate": 0.220383,
+		"win_rate": 0.518319,
+		"updatedAt": 1798236667576
+	},
+	{
+		"id": 66,
+		"name": "Vale",
+		"url_name": "vale",
+		"rank": "overall",
+		"pick_rate": 0.004503,
+		"ban_rate": 0.001429,
+		"win_rate": 0.498189,
+		"updatedAt": 1798236667576
+	},
+	{
+		"id": 30,
+		"name": "Yi Sun-shin",
+		"url_name": "yi_sun-shin",
+		"rank": "overall",
+		"pick_rate": 0.011473,
+		"ban_rate": 0.020076,
+		"win_rate": 0.506643,
+		"updatedAt": 1798236667576
+	},
+	{
+		"id": 114,
+		"name": "Melissa",
+		"url_name": "melissa",
+		"rank": "overall",
+		"pick_rate": 0.005449,
+		"ban_rate": 0.008132,
+		"win_rate": 0.533353,
+		"updatedAt": 1798236667576
+	},
+	{
+		"id": 77,
+		"name": "Badang",
+		"url_name": "badang",
+		"rank": "overall",
+		"pick_rate": 0.01309,
+		"ban_rate": 0.038471,
+		"win_rate": 0.503197,
+		"updatedAt": 1798236667576
+	},
+	{
+		"id": 14,
+		"name": "Rafaela",
+		"url_name": "rafaela",
+		"rank": "overall",
+		"pick_rate": 0.0062,
+		"ban_rate": 0.04441,
+		"win_rate": 0.556892,
+		"updatedAt": 1798236667576
+	},
+	{
+		"id": 67,
+		"name": "Leomord",
+		"url_name": "leomord",
+		"rank": "overall",
+		"pick_rate": 0.002076,
+		"ban_rate": 0.003783,
+		"win_rate": 0.503748,
+		"updatedAt": 1798236667576
+	},
+	{
+		"id": 121,
+		"name": "Ixia",
+		"url_name": "ixia",
+		"rank": "overall",
+		"pick_rate": 0.007806,
+		"ban_rate": 0.006425,
+		"win_rate": 0.491048,
+		"updatedAt": 1798236667576
+	},
+	{
+		"id": 24,
+		"name": "Natalia",
+		"url_name": "natalia",
+		"rank": "overall",
+		"pick_rate": 0.003319,
+		"ban_rate": 0.019311,
+		"win_rate": 0.511077,
+		"updatedAt": 1798236667576
+	},
+	{
+		"id": 96,
+		"name": "Luo Yi",
+		"url_name": "luo_yi",
+		"rank": "overall",
+		"pick_rate": 0.001211,
+		"ban_rate": 0.000476,
+		"win_rate": 0.475416,
+		"updatedAt": 1798236667576
+	},
+	{
+		"id": 91,
+		"name": "Cecilion",
+		"url_name": "cecilion",
+		"rank": "overall",
+		"pick_rate": 0.005196,
+		"ban_rate": 0.001095,
+		"win_rate": 0.49858,
+		"updatedAt": 1798236667576
+	},
+	{
+		"id": 56,
+		"name": "Gusion",
+		"url_name": "gusion",
+		"rank": "overall",
+		"pick_rate": 0.011606,
+		"ban_rate": 0.025172,
+		"win_rate": 0.486701,
+		"updatedAt": 1798236667576
+	},
+	{
+		"id": 88,
+		"name": "Masha",
+		"url_name": "masha",
+		"rank": "overall",
+		"pick_rate": 0.001951,
+		"ban_rate": 0.05468,
+		"win_rate": 0.542337,
+		"updatedAt": 1798236667576
+	},
+	{
+		"id": 115,
+		"name": "Xavier",
+		"url_name": "xavier",
+		"rank": "overall",
+		"pick_rate": 0.020397,
+		"ban_rate": 0.034827,
+		"win_rate": 0.523762,
+		"updatedAt": 1798236667576
+	},
+	{
+		"id": 5,
+		"name": "Nana",
+		"url_name": "nana",
+		"rank": "overall",
+		"pick_rate": 0.013949,
+		"ban_rate": 0.022239,
+		"win_rate": 0.464738,
+		"updatedAt": 1798236667576
+	},
+	{
+		"id": 16,
+		"name": "Zilong",
+		"url_name": "zilong",
+		"rank": "overall",
+		"pick_rate": 0.015882,
+		"ban_rate": 0.014196,
+		"win_rate": 0.475048,
+		"updatedAt": 1798236667576
+	},
+	{
+		"id": 79,
+		"name": "Granger",
+		"url_name": "granger",
+		"rank": "overall",
+		"pick_rate": 0.013751,
+		"ban_rate": 0.017053,
+		"win_rate": 0.43036,
+		"updatedAt": 1798236667576
+	},
+	{
+		"id": 47,
+		"name": "Lancelot",
+		"url_name": "lancelot",
+		"rank": "overall",
+		"pick_rate": 0.008999,
+		"ban_rate": 0.014161,
+		"win_rate": 0.467884,
+		"updatedAt": 1798236667576
+	},
+	{
+		"id": 25,
+		"name": "Kagura",
+		"url_name": "kagura",
+		"rank": "overall",
+		"pick_rate": 0.006077,
+		"ban_rate": 0.008068,
+		"win_rate": 0.518187,
+		"updatedAt": 1798236667576
+	},
+	{
+		"id": 78,
+		"name": "Khufra",
+		"url_name": "khufra",
+		"rank": "overall",
+		"pick_rate": 0.004642,
+		"ban_rate": 0.038333,
+		"win_rate": 0.566344,
+		"updatedAt": 1798236667576
+	},
+	{
+		"id": 100,
+		"name": "Brody",
+		"url_name": "brody",
+		"rank": "overall",
+		"pick_rate": 0.00698,
+		"ban_rate": 0.008288,
+		"win_rate": 0.50514,
+		"updatedAt": 1798236667576
+	},
+	{
+		"id": 43,
+		"name": "Irithel",
+		"url_name": "irithel",
+		"rank": "overall",
+		"pick_rate": 0.004118,
+		"ban_rate": 0.002161,
+		"win_rate": 0.526535,
+		"updatedAt": 1798236667576
+	},
+	{
+		"id": 42,
+		"name": "Harley",
+		"url_name": "harley",
+		"rank": "overall",
+		"pick_rate": 0.007684,
+		"ban_rate": 0.017511,
+		"win_rate": 0.475481,
+		"updatedAt": 1798236667576
+	},
+	{
+		"id": 111,
+		"name": "Edith",
+		"url_name": "edith",
+		"rank": "overall",
+		"pick_rate": 0.002559,
+		"ban_rate": 0.001473,
+		"win_rate": 0.535179,
+		"updatedAt": 1798236667576
+	},
+	{
+		"id": 125,
+		"name": "Zhuxin",
+		"url_name": "zhuxin",
+		"rank": "overall",
+		"pick_rate": 0.001395,
+		"ban_rate": 0.002238,
+		"win_rate": 0.502545,
+		"updatedAt": 1798236667576
+	},
+	{
+		"id": 118,
+		"name": "Joy",
+		"url_name": "joy",
+		"rank": "overall",
+		"pick_rate": 0.002706,
+		"ban_rate": 0.009202,
+		"win_rate": 0.509005,
+		"updatedAt": 1798236667576
+	},
+	{
+		"id": 18,
+		"name": "Layla",
+		"url_name": "layla",
+		"rank": "overall",
+		"pick_rate": 0.011892,
+		"ban_rate": 0.008965,
+		"win_rate": 0.483449,
+		"updatedAt": 1798236667576
+	},
+	{
+		"id": 99,
+		"name": "Barats",
+		"url_name": "barats",
+		"rank": "overall",
+		"pick_rate": 0.003064,
+		"ban_rate": 0.005548,
+		"win_rate": 0.499834,
+		"updatedAt": 1798236667576
+	},
+	{
+		"id": 87,
+		"name": "Baxia",
+		"url_name": "baxia",
+		"rank": "overall",
+		"pick_rate": 0.000884,
+		"ban_rate": 0.001327,
+		"win_rate": 0.468466,
+		"updatedAt": 1798236667576
+	},
+	{
+		"id": 10,
+		"name": "Franco",
+		"url_name": "franco",
+		"rank": "overall",
+		"pick_rate": 0.012102,
+		"ban_rate": 0.034568,
+		"win_rate": 0.436854,
+		"updatedAt": 1798236667576
+	},
+	{
+		"id": 51,
+		"name": "Helcurt",
+		"url_name": "helcurt",
+		"rank": "overall",
+		"pick_rate": 0.006537,
+		"ban_rate": 0.037555,
+		"win_rate": 0.466985,
+		"updatedAt": 1798236667576
+	},
+	{
+		"id": 85,
+		"name": "Dyrroth",
+		"url_name": "dyrroth",
+		"rank": "overall",
+		"pick_rate": 0.014518,
+		"ban_rate": 0.011888,
+		"win_rate": 0.465966,
+		"updatedAt": 1798236667576
+	},
+	{
+		"id": 58,
+		"name": "Martis",
+		"url_name": "martis",
+		"rank": "overall",
+		"pick_rate": 0.006374,
+		"ban_rate": 0.004117,
+		"win_rate": 0.468784,
+		"updatedAt": 1798236667576
+	},
+	{
+		"id": 95,
+		"name": "Yu Zhong",
+		"url_name": "yu_zhong",
+		"rank": "overall",
+		"pick_rate": 0.006798,
+		"ban_rate": 0.009376,
+		"win_rate": 0.494084,
+		"updatedAt": 1798236667576
+	},
+	{
+		"id": 63,
+		"name": "Selena",
+		"url_name": "selena",
+		"rank": "overall",
+		"pick_rate": 0.010403,
+		"ban_rate": 0.017965,
+		"win_rate": 0.503309,
+		"updatedAt": 1798236667576
+	},
+	{
+		"id": 110,
+		"name": "Valentina",
+		"url_name": "valentina",
+		"rank": "overall",
+		"pick_rate": 0.001647,
+		"ban_rate": 0.000999,
+		"win_rate": 0.443068,
+		"updatedAt": 1798236667576
+	},
+	{
+		"id": 76,
+		"name": "Faramis",
+		"url_name": "faramis",
+		"rank": "overall",
+		"pick_rate": 0.000702,
+		"ban_rate": 0.002602,
+		"win_rate": 0.503274,
+		"updatedAt": 1798236667576
+	},
+	{
+		"id": 73,
+		"name": "Harith",
+		"url_name": "harith",
+		"rank": "overall",
+		"pick_rate": 0.001405,
+		"ban_rate": 0.00053,
+		"win_rate": 0.489947,
+		"updatedAt": 1798236667576
+	},
+	{
+		"id": 83,
+		"name": "X.Borg",
+		"url_name": "x.borg",
+		"rank": "overall",
+		"pick_rate": 0.005072,
+		"ban_rate": 0.012905,
+		"win_rate": 0.503312,
+		"updatedAt": 1798236667576
+	},
+	{
+		"id": 74,
+		"name": "Minsitthar",
+		"url_name": "minsitthar",
+		"rank": "overall",
+		"pick_rate": 0.006507,
+		"ban_rate": 0.032402,
+		"win_rate": 0.536344,
+		"updatedAt": 1798236667576
+	},
+	{
+		"id": 28,
+		"name": "Alpha",
+		"url_name": "alpha",
+		"rank": "overall",
+		"pick_rate": 0.011123,
+		"ban_rate": 0.005026,
+		"win_rate": 0.472405,
+		"updatedAt": 1798236667576
+	},
+	{
+		"id": 57,
+		"name": "Valir",
+		"url_name": "valir",
+		"rank": "overall",
+		"pick_rate": 0.012158,
+		"ban_rate": 0.049813,
+		"win_rate": 0.53495,
+		"updatedAt": 1798236667576
+	},
+	{
+		"id": 21,
+		"name": "Hayabusa",
+		"url_name": "hayabusa",
+		"rank": "overall",
+		"pick_rate": 0.007795,
+		"ban_rate": 0.012504,
+		"win_rate": 0.48332,
+		"updatedAt": 1798236667576
+	},
+	{
+		"id": 64,
+		"name": "Aldous",
+		"url_name": "aldous",
+		"rank": "overall",
+		"pick_rate": 0.006111,
+		"ban_rate": 0.009221,
+		"win_rate": 0.529989,
+		"updatedAt": 1798236667576
+	},
+	{
+		"id": 1,
+		"name": "Miya",
+		"url_name": "miya",
+		"rank": "overall",
+		"pick_rate": 0.020891,
+		"ban_rate": 0.023502,
+		"win_rate": 0.485156,
+		"updatedAt": 1798236667576
+	},
+	{
+		"id": 71,
+		"name": "Kimmy",
+		"url_name": "kimmy",
+		"rank": "overall",
+		"pick_rate": 0.005919,
+		"ban_rate": 0.003438,
+		"win_rate": 0.477664,
+		"updatedAt": 1798236667576
+	},
+	{
+		"id": 45,
+		"name": "Argus",
+		"url_name": "argus",
+		"rank": "overall",
+		"pick_rate": 0.007129,
+		"ban_rate": 0.031039,
+		"win_rate": 0.57892,
+		"updatedAt": 1798236667576
+	},
+	{
+		"id": 101,
+		"name": "Yve",
+		"url_name": "yve",
+		"rank": "overall",
+		"pick_rate": 0.000439,
+		"ban_rate": 0.000368,
+		"win_rate": 0.523987,
+		"updatedAt": 1798236667576
+	},
+	{
+		"id": 23,
+		"name": "Gord",
+		"url_name": "gord",
+		"rank": "overall",
+		"pick_rate": 0.005139,
+		"ban_rate": 0.003612,
+		"win_rate": 0.520158,
+		"updatedAt": 1798236667576
+	},
+	{
+		"id": 120,
+		"name": "Arlott",
+		"url_name": "arlott",
+		"rank": "overall",
+		"pick_rate": 0.005197,
+		"ban_rate": 0.008422,
+		"win_rate": 0.486029,
+		"updatedAt": 1798236667576
+	},
+	{
+		"id": 119,
+		"name": "Novaria",
+		"url_name": "novaria",
+		"rank": "overall",
+		"pick_rate": 0.011996,
+		"ban_rate": 0.021892,
+		"win_rate": 0.495325,
+		"updatedAt": 1798236667576
+	},
+	{
+		"id": 92,
+		"name": "Carmilla",
+		"url_name": "carmilla",
+		"rank": "overall",
+		"pick_rate": 0.01231,
+		"ban_rate": 0.19583,
+		"win_rate": 0.53151,
+		"updatedAt": 1798236667576
+	},
+	{
+		"id": 102,
+		"name": "Mathilda",
+		"url_name": "mathilda",
+		"rank": "overall",
+		"pick_rate": 0.002019,
+		"ban_rate": 0.007423,
+		"win_rate": 0.475155,
+		"updatedAt": 1798236667576
+	},
+	{
+		"id": 72,
+		"name": "Thamuz",
+		"url_name": "thamuz",
+		"rank": "overall",
+		"pick_rate": 0.008864,
+		"ban_rate": 0.017046,
+		"win_rate": 0.478651,
+		"updatedAt": 1798236667576
+	},
+	{
+		"id": 44,
+		"name": "Grock",
+		"url_name": "grock",
+		"rank": "overall",
+		"pick_rate": 0.003358,
+		"ban_rate": 0.005571,
+		"win_rate": 0.467005,
+		"updatedAt": 1798236667576
+	},
+	{
+		"id": 94,
+		"name": "Popol and Kupa",
+		"url_name": "popol_and_kupa",
+		"rank": "overall",
+		"pick_rate": 0.004199,
+		"ban_rate": 0.00438,
+		"win_rate": 0.552385,
+		"updatedAt": 1798236667576
+	},
+	{
+		"id": 6,
+		"name": "Tigreal",
+		"url_name": "tigreal",
+		"rank": "overall",
+		"pick_rate": 0.020153,
+		"ban_rate": 0.057004,
+		"win_rate": 0.445821,
+		"updatedAt": 1798236667576
+	},
+	{
+		"id": 81,
+		"name": "Esmeralda",
+		"url_name": "esmeralda",
+		"rank": "overall",
+		"pick_rate": 0.008619,
+		"ban_rate": 0.02487,
+		"win_rate": 0.486558,
+		"updatedAt": 1798236667576
+	}
+]

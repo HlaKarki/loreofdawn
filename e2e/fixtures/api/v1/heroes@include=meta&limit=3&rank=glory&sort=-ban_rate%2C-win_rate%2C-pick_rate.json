@@ -1,0 +1,430 @@
+[
+	{
+		"profile": {
+			"id": 132,
+			"name": "Marcel",
+			"url_name": "marcel",
+			"createdAt": 1773113922757,
+			"updatedAt": 1773211989186,
+			"images": {
+				"head": "https://akmweb.youngjoygame.com/web/gms/image/e7aa2ab69d15fc168b2d60b0e5ed0a1e.jpg",
+				"head_big": "https://akmweb.youngjoygame.com/web/gms/image/3542718f699058d42801d88ec9b8fb8b.jpg",
+				"painting": "",
+				"smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_dd980a8816698f1503cdb76201d17dd0.png",
+				"squarehead": "",
+				"squarehead_big": ""
+			},
+			"difficulty": "30",
+			"skills": [
+				{
+					"cd": 0,
+					"icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_7548012a0f8fcbf32ac9b635406cc6e4.png",
+					"mana": 0,
+					"name": "Platinum Snap",
+					"tags": [],
+					"description": "Marcel's split soul, Clemar, enters the camera to freeze the moment. His Basic Attacks deal 50 (+0.4 Total Physical Attack)(+0.4 Total Magic Defense)(+0.4 Total Physical Defense) Physical Damage. His Extra Max HP is converted into 1.5% Hybrid Defense.\n\nClemar automatically snaps photos of enemy heroes near Marcel, causing a brief Frozen Moment and dealing 20 (+ 5% of Max HP) True Damage (triggers Attack Effects). It also grants a shield of the same value to Marcel and a nearby allied hero. Cooldown: 12s per target."
+				},
+				{
+					"cd": 15,
+					"icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_8cc948ee89d2fd1a4c581fb14c5dec23.png",
+					"mana": 40,
+					"name": "Framed Moment",
+					"tags": [],
+					"description": "Clemar focuses on an area around Marcel, slowing enemy heroes within by 60%.\nAfter 2.5s, he completes the shot, dealing 300 (+0.5 Total Physical Attack)(+1.2 Total Magic Defense)(+1.2 Total Physical Defense) Physical Damage to enemies within."
+				},
+				{
+					"cd": 15,
+					"icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_f5fc45ee46ef9230c3bdf1229076b28f.png",
+					"mana": 70,
+					"name": "Tracking Shot",
+					"tags": [],
+					"description": "Artist inspiration time! Marcel enters the Tracking Haste state for 3s, gaining 15% Movement Speed. This bonus increases to 75% when moving toward an enemy hero.\n\nUse Again: Marcel dashes in the target direction, leaving a framing phantom behind while the Framed Moment area remains at the original location."
+				},
+				{
+					"cd": 90,
+					"icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_21b96ee6970aa33e77fca022e56ad216.png",
+					"mana": 150,
+					"name": "Golden Hour",
+					"tags": [],
+					"description": "Marcel and Clemar perform a joint shoot. After a short delay, Clemar takes a wide-angle shot of the target area for 2s. During this time, Marcel enters the Tracking Haste state while inside the area. All other units in the area are put into a Frozen Moment and are immune to all effects except from Marcel. All projectiles are also frozen and will continue after a delay (targeted projectiles will deal 50% damage).\n\nGolden Hour resets the cooldown of Platinum Snap for each enemy hero.\nAllied heroes with the Platinum Snap shield can move freely within the area."
+				}
+			],
+			"lanes": [
+				{
+					"icon": "https://akmweb.youngjoygame.com/web/gms/image/a3dbb075b4d8186c29f02f7d47da236a.svg",
+					"title": "Roam"
+				}
+			],
+			"roles": [
+				{
+					"icon": "https://akmweb.youngjoygame.com/web/gms/image/1e4609b25a4cd63ee5a13015d4058159.png",
+					"title": "support"
+				}
+			],
+			"speciality": [
+				"Crowd Control",
+				"Support"
+			],
+			"tagline": "Hailing from House Paxley, he is an elegant, mysterious, and bizarre artist whose split soul has fused with his camera.",
+			"tale": "",
+			"relation": {
+				"weak_against": [
+					{
+						"heroes": [
+							{
+								"id": 84,
+								"name": "Ling",
+								"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_017bade52b9fc94bbc12615de6d75c08.png"
+							},
+							{
+								"id": 83,
+								"name": "X.Borg",
+								"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_efe9c7ed8d8f84f1bb0f88a3e08de5fc.png"
+							}
+						],
+						"description": "Heroes who possess Invincibility or Untargetable effects that can bypass Marcel's CC, like Ling and X.Borg, will reduce his impact on the battlefield."
+					}
+				],
+				"strong_against": [
+					{
+						"heroes": [
+							{
+								"id": 18,
+								"name": "Layla",
+								"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_b2b38e9406ea0de0b866db7674feea0f.png"
+							},
+							{
+								"id": 38,
+								"name": "Vexana",
+								"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_743edd1702084c4ed247908d698bca77.png"
+							}
+						],
+						"description": "Marcel is more effective against low-mobility heroes, such as Layla and Vexana, as they are easily caught by his Ultimate, allowing him and his allies to secure easy kills."
+					}
+				],
+				"compatible_with": [
+					{
+						"heroes": [
+							{
+								"id": 60,
+								"name": "Hanabi",
+								"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_8a9c1966feb34e85d7bdcc1ed01ffb5d.png"
+							},
+							{
+								"id": 121,
+								"name": "Ixia",
+								"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_f070d82521ecd2e14d4ef3f25880830a.png"
+							}
+						],
+						"description": "Because of Marcel's excellent AOE CC, he pairs well with allies with high AOE damage, like Hanabi and Ixia, to maximize their damage potential."
+					}
+				]
+			},
+			"source_link": null
+		},
+		"meta": {
+			"id": 132,
+			"name": "Marcel",
+			"url_name": "marcel",
+			"rank": "glory",
+			"pick_rate": 0.004153,
+			"ban_rate": 0.830274,
+			"win_rate": 0.488267,
+			"updatedAt": 1798236667576
+		}
+	},
+	{
+		"profile": {
+			"id": 133,
+			"name": "Hirara",
+			"url_name": "hirara",
+			"createdAt": 1780652874789,
+			"updatedAt": 1781256202596,
+			"images": {
+				"head": "https://akmweb.youngjoygame.com/web/gms/image/425a83af97169190c173587764c42650.jpg",
+				"head_big": "https://akmweb.youngjoygame.com/web/gms/image/f156378413102969d6682fe940755d70.jpg",
+				"painting": "",
+				"smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_ec67aa6f87226cceb794b3786d14c902.png",
+				"squarehead": "",
+				"squarehead_big": ""
+			},
+			"difficulty": "60",
+			"skills": [
+				{
+					"cd": 0,
+					"icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_74e20c7264424b929004b167afc6434a.png",
+					"mana": 0,
+					"name": "Twin Fans: Ukifune",
+					"tags": [],
+					"description": "Hirara has only two skills, representing her two weapons: Meisen-e and Kaerazu. Drag one skill onto the other to cast a combo skill.\n\nHirara has 2 Crimson / Death Energy. Casting a combo skill consumes 1 Crimson / Death Energy. Energy recovery time is the same as the cooldown of Meisen-e. Consuming Energy interrupts the recovery process.\n\nHirara only deals 30 (+4*Hero Level)% damage to minions."
+				},
+				{
+					"cd": 10,
+					"icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_99636d844c2726e297f28095cd9e7971.png",
+					"mana": 0,
+					"name": "Meisen-e",
+					"tags": [],
+					"description": "Hirara rides the waves using Meisen-e, performing up to two joystick dashes (the first dash goes in her facing direction). She deals 150 (+0.5 Extra Physical Attack) Physical Damage to enemies hit."
+				},
+				{
+					"cd": 5,
+					"icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_52631f6f1c8db6860d9cd121b5ede9f7.png",
+					"mana": 0,
+					"name": "Kaerazu",
+					"tags": [],
+					"description": "Hirara uses Kaerazu to unleash the Crimson Maple, dealing 165 (+0.42 Extra Physical Attack) Physical Damage to enemies in a fan-shaped area.\n\nAfter a short delay, she deals damage again at the target location, dealing 2 times the initial Crimson Maple damage."
+				},
+				{
+					"cd": 0,
+					"icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_74e20c7264424b929004b167afc6434a.png",
+					"mana": 0,
+					"name": "Twin Fans: Ukifune",
+					"tags": [],
+					"description": "Hirara has only two skills, representing her two weapons: Meisen-e and Kaerazu. Drag one skill onto the other to cast a combo skill.\n\nHirara has 2 Crimson / Death Energy. Casting a combo skill consumes 1 Crimson / Death Energy. Energy recovery time is the same as the cooldown of Meisen-e. Consuming Energy interrupts the recovery process.\n\nHirara only deals 30 (+4*Hero Level)% damage to minions."
+				},
+				{
+					"cd": 0,
+					"icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_eb2f1b8aac5bad1a9cafdf8e939ab978.png",
+					"mana": 0,
+					"name": "Falling Maple",
+					"tags": [],
+					"description": "Hirara enhances Kaerazu with the power of Meisen-e to cast a combo skill.\nShe becomes untargetable and immobilized for up to 1s.\nAfter 0.6s, she deals 3 times Crimson Maple damage, and can then cast the second joystick dash of Meisen-e to end these states early."
+				},
+				{
+					"cd": 0,
+					"icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_4ed7855bf9901054e5fcbfcc13ad8830.png",
+					"mana": 0,
+					"name": "Infernal Torrent",
+					"tags": [],
+					"description": "Hirara enhances Meisen-e with the power of Kaerazu to cast a combo skill.\nAfter casting the first joystick dash of Meisen-e, she spins, dealing 2.5 times the Crimson Maple damage and immobilizing enemies for 0.8s."
+				}
+			],
+			"lanes": [
+				{
+					"icon": "https://akmweb.youngjoygame.com/web/gms/image/de611167c7310681135f0b4198137bfa.svg",
+					"title": "Jungle"
+				}
+			],
+			"roles": [
+				{
+					"icon": "https://akmweb.youngjoygame.com/web/gms/image/d0b8b65a47fc43dc7bb2bac447072fd2.png",
+					"title": "assassin"
+				}
+			],
+			"speciality": [
+				"Chase",
+				"Finisher"
+			],
+			"tagline": "A geisha ninja from the Scarlet Shadow, armed with dual fans and adorned in crimson maple and the meisen. In her twisted mind, death is the ultimate salvation.",
+			"tale": "",
+			"relation": {
+				"weak_against": [
+					{
+						"heroes": [
+							{
+								"id": 3,
+								"name": "Saber",
+								"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_6bbfac806f29d29f17fea9e98d2d2fee.png"
+							},
+							{
+								"id": 24,
+								"name": "Natalia",
+								"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_fbb5065b6ff174d1a20ccf5b7f523514.png"
+							}
+						],
+						"description": "However, while Hirara is quick and nimble, she is also quite fragile. Against burst Assassins with targeted abilities, such as Saber and Natalia, it can be difficult to predict their attacks and use her 2nd + 1st Combo Skill in time. If she gets caught, she'll be taken down instantly."
+					}
+				],
+				"strong_against": [
+					{
+						"heroes": [
+							{
+								"id": 52,
+								"name": "Pharsa",
+								"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_10151d43910e62f7aa9ce08df481a20f.png"
+							},
+							{
+								"id": 121,
+								"name": "Ixia",
+								"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_f070d82521ecd2e14d4ef3f25880830a.png"
+							},
+							{
+								"id": 113,
+								"name": "Yin",
+								"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_ee1c12c84f49514a30e405fb5c617796.png"
+							},
+							{
+								"id": 56,
+								"name": "Gusion",
+								"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_c6cd232de60da5372a7101a203e56554.png"
+							}
+						],
+						"description": "Hirara's high mobility allows her to dive the enemy backline with ease, making her an excellent counter to squishy heroes who lack self-protection, like Ixia and Pharsa.The untargetable effect from Hirara's 2nd + 1st Combo Skill is great against delayed skills that deal high damage, giving her a big advantage when facing heroes like Yin and Gusion."
+					}
+				],
+				"compatible_with": [
+					{
+						"heroes": [
+							{
+								"id": 55,
+								"name": "Angela",
+								"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_c7e0183956b2c2fd6d3fa0b18fe46917.png"
+							},
+							{
+								"id": 19,
+								"name": "Minotaur",
+								"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_3ecd2c0843df7ec85044dafff6bf4553.png"
+							}
+						],
+						"description": "Hirara has high damage output in the early-to-mid game, but the delay in her skills makes landing them less consistent. Hirara works especially well with strong early-game heroes with CC, such as Angela and Minotaur, allowing her to build an early advantage more easily."
+					}
+				]
+			},
+			"source_link": null
+		},
+		"meta": {
+			"id": 133,
+			"name": "Hirara",
+			"url_name": "hirara",
+			"rank": "glory",
+			"pick_rate": 0.014548,
+			"ban_rate": 0.694928,
+			"win_rate": 0.468006,
+			"updatedAt": 1798236667576
+		}
+	},
+	{
+		"profile": {
+			"id": 48,
+			"name": "Diggie",
+			"url_name": "diggie",
+			"createdAt": 1710416511654,
+			"updatedAt": 1726805352355,
+			"images": {
+				"head": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/community/100_0ae1a0cb0222ebc952fead5310cefad1.png",
+				"head_big": "https://akmweb.youngjoygame.com/web/svnres/file/mlbb/homepage/100_91b0167c49a789de46de29c3714da515.jpg",
+				"painting": "",
+				"smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_7a7a688cf1562a124f7183b2c2957608.png",
+				"squarehead": "",
+				"squarehead_big": ""
+			},
+			"difficulty": "30",
+			"skills": [
+				{
+					"cd": 0,
+					"icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_c925354be703b164f4cb1e334f7f0999.png",
+					"mana": 0,
+					"name": "Young Again",
+					"tags": [],
+					"description": "Upon death, Diggie reverses time and returns to egg form, allowing him to move and use a new set of skills. He is untargetable in egg form and revives at his current location."
+				},
+				{
+					"cd": 8,
+					"icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_c86c657882cc6e1d60d78de99684630b.png",
+					"mana": 70,
+					"name": "Auto Alarm Bomb",
+					"tags": [],
+					"description": "Diggie flings an owl alarm to the target location. It chases the first nearby enemy it detects and explodes on contact, dealing 350 (+1 Total Magic Power) Magic Damage to enemies hit and slowing them by 30%. If no enemies are nearby, it remains in place for 25s.\nEach enemy hero hit by an explosion grants Diggie 2 stacks of Dangerous Sparks. Each stack increases this skill's damage by 1%, up to 60 stacks. He loses half the stacks upon death. While in egg form, hitting an enemy hero with a skill grants 1 stack(s).\nUp to 5 owl alarms can exist at once."
+				},
+				{
+					"cd": 15,
+					"icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_89a503e45d0aa3d3118f3bf9860f7793.png",
+					"mana": 90,
+					"name": "Reverse Time",
+					"tags": [],
+					"description": "Diggie marks the target enemy hero for 4s. When the mark expires, the target is pulled back to where they were marked, taking 150 (+1 Total Magic Power) Magic Damage and being slowed by 80% for 0.8s.\n\nIf the target moves out of the circle, they are pulled back early and take the damage immediately."
+				},
+				{
+					"cd": 76,
+					"icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_51ad0888fa262bf92b3cadf75b7d371c.png",
+					"mana": 130,
+					"name": "Time Journey",
+					"tags": [],
+					"description": "Diggie removes all debuffs on nearby allied heroes (including himself) and grants them a 650 (+3 Total Magic Power) shield and Control Immunity for 2s. He also gains 50% Movement Speed for 0.5s."
+				}
+			],
+			"lanes": [
+				{
+					"icon": "https://akmweb.youngjoygame.com/web/gms/image/a3dbb075b4d8186c29f02f7d47da236a.svg",
+					"title": "Roam"
+				}
+			],
+			"roles": [
+				{
+					"icon": "https://akmweb.youngjoygame.com/web/gms/image/1e4609b25a4cd63ee5a13015d4058159.png",
+					"title": "support"
+				}
+			],
+			"speciality": [
+				"Guard",
+				"Poke"
+			],
+			"tagline": "An owl scholar of Eruditio who can control time.",
+			"tale": "",
+			"relation": {
+				"weak_against": [
+					{
+						"heroes": [
+							{
+								"id": 84,
+								"name": "Ling",
+								"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_017bade52b9fc94bbc12615de6d75c08.png"
+							},
+							{
+								"id": 109,
+								"name": "Aamon",
+								"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_b3a7602fe7ffd1e54bf8ea79ceadfa72.png"
+							}
+						],
+						"description": "Diggie is countered by agile and bursty Assassins like Ling and Aamon because his own lack of defense makes him an easy target."
+					}
+				],
+				"strong_against": [
+					{
+						"heroes": [
+							{
+								"id": 93,
+								"name": "Atlas",
+								"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_d974ac796678180ff8724b88e192898b.png"
+							},
+							{
+								"id": 20,
+								"name": "Lolita",
+								"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_474cea36a4bfdc7bf7d94530853a99b2.png"
+							}
+						],
+						"description": "Diggie counters close range, CC focused heroes like Atlas and Lolita since he can pull them away and remove their CCs with his Ultimate."
+					}
+				],
+				"compatible_with": [
+					{
+						"heroes": [
+							{
+								"id": 18,
+								"name": "Layla",
+								"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_b2b38e9406ea0de0b866db7674feea0f.png"
+							},
+							{
+								"id": 1,
+								"name": "Miya",
+								"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_da894b37bfb5cadb32307f371f31918a.png"
+							}
+						],
+						"description": "Diggie works best with Marksmen that lack mobility or survivability like Layla and Miya because his skills can protect them very well."
+					}
+				]
+			},
+			"source_link": null
+		},
+		"meta": {
+			"id": 48,
+			"name": "Diggie",
+			"url_name": "diggie",
+			"rank": "glory",
+			"pick_rate": 0.004487,
+			"ban_rate": 0.58931,
+			"win_rate": 0.581783,
+			"updatedAt": 1798236667576
+		}
+	}
+]

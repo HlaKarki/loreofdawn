@@ -1,0 +1,26 @@
+{
+	"images": {
+		"head": "https://akmweb.youngjoygame.com/web/gms/image/01e474e3cd7782dd32b303a10813fcfd.jpg",
+		"head_big": "https://akmweb.youngjoygame.com/web/gms/image/8f22c54eae8e1692e3fbd1996f4150fb.jpg",
+		"painting": "",
+		"smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_5f5c808673e8ed117a5c5325dcc32537.png",
+		"squarehead": "",
+		"squarehead_big": ""
+	},
+	"lanes": [
+		{
+			"icon": "https://akmweb.youngjoygame.com/web/gms/image/de611167c7310681135f0b4198137bfa.svg",
+			"title": "Jungle"
+		},
+		{
+			"icon": "https://akmweb.youngjoygame.com/web/gms/image/91f817c656908a83c2e24eecb3b70986.svg",
+			"title": "Gold Lane"
+		}
+	],
+	"roles": [
+		{
+			"icon": "https://akmweb.youngjoygame.com/web/gms/image/025c69a764924f4bac526a2662f1a0b9.png",
+			"title": "Marksman"
+		}
+	]
+}

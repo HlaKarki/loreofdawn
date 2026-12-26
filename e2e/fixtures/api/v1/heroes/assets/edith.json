@@ -1,0 +1,26 @@
+{
+	"images": {
+		"head": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/community/100_601469050705b388ede03c435ee5af41.png",
+		"head_big": "https://akmweb.youngjoygame.com/web/svnres/file/mlbb/homepage/100_0598a42d46dd271410f403b57eb02e2a.jpg",
+		"painting": "",
+		"smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_352f65059bc1180ae0fc066003d628e0.png",
+		"squarehead": "",
+		"squarehead_big": ""
+	},
+	"lanes": [
+		{
+			"icon": "https://akmweb.youngjoygame.com/web/gms/image/6a246099f7eb83a8856306d8b4c84fc2.svg",
+			"title": "Exp Lane"
+		}
+	],
+	"roles": [
+		{
+			"icon": "https://akmweb.youngjoygame.com/web/gms/image/60638c59536d9505c9c731af13f7fdfd.png",
+			"title": "tank"
+		},
+		{
+			"icon": "https://akmweb.youngjoygame.com/web/gms/image/025c69a764924f4bac526a2662f1a0b9.png",
+			"title": "Marksman"
+		}
+	]
+}

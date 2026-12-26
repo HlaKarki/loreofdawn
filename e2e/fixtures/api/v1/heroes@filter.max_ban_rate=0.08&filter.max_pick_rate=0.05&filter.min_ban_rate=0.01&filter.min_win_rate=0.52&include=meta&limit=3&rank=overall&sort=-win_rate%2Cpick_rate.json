@@ -1,0 +1,404 @@
+[
+	{
+		"profile": {
+			"id": 45,
+			"name": "Argus",
+			"url_name": "argus",
+			"createdAt": 1710416511608,
+			"updatedAt": 1726805352355,
+			"images": {
+				"head": "https://akmweb.youngjoygame.com/web/gms/image/0b5293fd74807e7df7639eeba4126d52.png",
+				"head_big": "https://akmweb.youngjoygame.com/web/svnres/file/mlbb/homepage/100_802afa50ffd43d553c3b924d111249c1.jpg",
+				"painting": "",
+				"smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_ee4f9ddb2f82ef0dfc99bb72e0a8f557.png",
+				"squarehead": "",
+				"squarehead_big": ""
+			},
+			"difficulty": "60",
+			"skills": [
+				{
+					"cd": 0,
+					"icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_f8a28cd195d4ec474f361daee0d0de6c.png",
+					"mana": 0,
+					"name": "Warmonger",
+					"tags": [],
+					"description": "Malice Energy grants Argus an initial crit chance of 30%. His critical hits trigger an additional Demonic Slash instead of dealing normal crit damage. Each slash ignores 30% of the target's Physical Defense, deals 90 (+0.25 Total Physical Attack) Physical Damage to the target, and recovers 140 HP for Argus.\n\nDemonic Slash cannot crit, but benefits from effects triggered by critical hits."
+				},
+				{
+					"cd": 12,
+					"icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_b90caeb8b5854f2585f4c9af760e026a.png",
+					"mana": 0,
+					"name": "Demonic Grip",
+					"tags": [],
+					"description": "First Cast: Argus extends a demonic hand in the target direction, dealing 125 (+0.6 Extra Physical Attack) Physical Damage to the first enemy hero or creep hit and stunning them for 0.7s. Argus and the target are pulled toward each other, and the target is slowed by 40% for 2s. If no enemy is hit, Argus is pulled to the hand's endpoint instead.\n\nUse Again: Argus dashes forward and performs a wide slash, dealing 175 (+1 Extra Physical Attack) Physical Damage to enemies in the area."
+				},
+				{
+					"cd": 8,
+					"icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_79110528884ec6365c2e9395dc1bc11b.png",
+					"mana": 0,
+					"name": "Meteoric Sword",
+					"tags": [],
+					"description": "After a short charge, Argus thrusts his Meteoric Sword in the target direction, dealing 130 (+0.8 Total Physical Attack) Physical Damage to the target.\nIf this hits an enemy hero, Argus stuns them for 0.3s and gains 30% Attack Speed for 3s. Meteoric Sword's damage also gains a 40% boost to Crit Chance and Crit Damage.\n\nMeteoric Sword counts as a Basic Attack and can trigger Attack Effects. Attack Speed shortens the charge time."
+				},
+				{
+					"cd": 45,
+					"icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_41fe2a5e02169da266ce942372ad1e91.png",
+					"mana": 0,
+					"name": "Eternal Evil",
+					"tags": [],
+					"description": "Argus removes all control effects, gains Death Immunity for 4s, and deals 300 (+1.8 Extra Physical Attack) Physical Damage to nearby enemies. This damage increases as Argus's Current Max HP decreases, reaching 150% when it falls below 30%. When Death Immunity ends, Argus recovers HP equal to all damage dealt to enemy heroes during its duration.\n\nPassive: If Argus takes fatal damage while Eternal Evil is not on cooldown, he removes all control effects and automatically enters Death Immunity without triggering AOE Damage."
+				}
+			],
+			"lanes": [
+				{
+					"icon": "https://akmweb.youngjoygame.com/web/gms/image/6a246099f7eb83a8856306d8b4c84fc2.svg",
+					"title": "Exp Lane"
+				}
+			],
+			"roles": [
+				{
+					"icon": "https://akmweb.youngjoygame.com/web/gms/image/629e282165d4b63deceaf350426ea440.png",
+					"title": "fighter"
+				}
+			],
+			"speciality": [
+				"Charge",
+				"Burst"
+			],
+			"tagline": "A fallen Dark Angel consumed by the curse of a demonic sword.",
+			"tale": "",
+			"relation": {
+				"weak_against": [
+					{
+						"heroes": [
+							{
+								"id": 41,
+								"name": "Gatotkaca",
+								"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_96f9dbbc096e0f0a28f9b9e587d06a9c.png"
+							},
+							{
+								"id": 6,
+								"name": "Tigreal",
+								"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_8b30576754be1a4f8bebd09df8d6bec7.png"
+							}
+						],
+						"description": "Argus is countered by Tanks with high Physical Defense, like Gatotkaca and Tigreal, because a lot of his damage comes from Basic Attacks."
+					}
+				],
+				"strong_against": [
+					{
+						"heroes": [
+							{
+								"id": 23,
+								"name": "Gord",
+								"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_9513f5e10ec33f76747732eaf2082259.png"
+							},
+							{
+								"id": 36,
+								"name": "Aurora",
+								"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_f9b2be0150361018bb98f941b9667c42.png"
+							}
+						],
+						"description": "Argus counters heroes with poor mobility who cannot escape his attacks once he closes in, such as Gord and Aurora."
+					}
+				],
+				"compatible_with": [
+					{
+						"heroes": [
+							{
+								"id": 55,
+								"name": "Angela",
+								"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_c7e0183956b2c2fd6d3fa0b18fe46917.png"
+							},
+							{
+								"id": 14,
+								"name": "Rafaela",
+								"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_68277dce415742c4a98883151c693a07.png"
+							}
+						],
+						"description": "Argus works well with utility Supports like Angela and Rafaela who can provide extra Movement Speed and CC to allow Argus to stick to his targets and dish out maximum damage."
+					}
+				]
+			},
+			"source_link": null
+		},
+		"meta": {
+			"id": 45,
+			"name": "Argus",
+			"url_name": "argus",
+			"rank": "overall",
+			"pick_rate": 0.007129,
+			"ban_rate": 0.031039,
+			"win_rate": 0.57892,
+			"updatedAt": 1798236667576
+		}
+	},
+	{
+		"profile": {
+			"id": 78,
+			"name": "Khufra",
+			"url_name": "khufra",
+			"createdAt": 1710416512095,
+			"updatedAt": 1726805352355,
+			"images": {
+				"head": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/community/100_32c5294cfd0d1d51c8237d22e9c47a41.png",
+				"head_big": "https://akmweb.youngjoygame.com/web/svnres/file/mlbb/homepage/100_3ffc413118c62fc17f599cb35172ba9c.jpg",
+				"painting": "",
+				"smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_5e137ba2f4b8c5a6cd113926f8e8387b.png",
+				"squarehead": "",
+				"squarehead_big": ""
+			},
+			"difficulty": "60",
+			"skills": [
+				{
+					"cd": 0,
+					"icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_d94c4dc00e5a3b21b0f57614ea52969d.png",
+					"mana": 0,
+					"name": "Spell Curse",
+					"tags": [],
+					"description": "Khufra activates the Spell Curse left by Esmeralda every 8s, enhancing his next Basic Attack. The enhanced Basic Attack gains extra attack range and deals 100 (+1.2 Total Physical Attack) (+ 6% target's Max HP) Magic Damage. He also slows the target by 30% for 1.5s and recovers 8% of his Max HP on hit.\n\nEach time Khufra applies a control effect to an enemy hero with his skill, the cooldown of Spell Curse is reduced by 4s."
+				},
+				{
+					"cd": 15,
+					"icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_e0c4482b792fad7b1613c25e35c87c84.png",
+					"mana": 80,
+					"name": "Tyrant's Revenge",
+					"tags": [],
+					"description": "Khufra pulls the bandages on his arms to launch himself in the specified direction, dealing 50 (+ 7 (+0.015 Extra Physical Attack)% of his Max HP) Physical Damage to all enemies on the path. When blinking to the furthest distance or encountering the first enemy hero, Khufra will immediately stop, dealing 50 (+ 7 (+0.015 Extra Physical Attack)% of his Max HP) Physical Damage to nearby enemies and knocking them airborne for up to 1s."
+				},
+				{
+					"cd": 10,
+					"icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_fce03edaa914b7eb06de1f158250c7bb.png",
+					"mana": 70,
+					"name": "Bouncing Ball",
+					"tags": [],
+					"description": "Khufra uses bandages to wrap himself into a Bouncing Ball, increasing his Hybrid Defense by 30%. Enemies trying to use mobility skills to move across Khufra will be knocked airborne.\n\nEach time the Bouncing Ball hits the ground, it deals 50 (+ 3 (+0.02 Extra Physical Attack)% of his Max HP) Magic Damage to nearby enemies and slows them by 80% for 0.2s."
+				},
+				{
+					"cd": 50,
+					"icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_c789cf5a91de9659a3af64fa42f1c3bd.png",
+					"mana": 150,
+					"name": "Tyrant's Rage",
+					"tags": [],
+					"description": "Khufra pushes back all enemy targets around him toward his front (this skill can only be interrupted by Suppression), dealing 300 (+1 Total Physical Attack) Physical Damage and slowing them down for 1.25s. If the enemies are knocked against walls, extra Physical Damage equal to 150% of this skill's damage will be inflicted upon them, and they will be stunned, instead of slowed."
+				}
+			],
+			"lanes": [
+				{
+					"icon": "https://akmweb.youngjoygame.com/web/gms/image/a3dbb075b4d8186c29f02f7d47da236a.svg",
+					"title": "Roam"
+				}
+			],
+			"roles": [
+				{
+					"icon": "https://akmweb.youngjoygame.com/web/gms/image/60638c59536d9505c9c731af13f7fdfd.png",
+					"title": "tank"
+				}
+			],
+			"speciality": [
+				"Initiator",
+				"Crowd Control"
+			],
+			"tagline": "A ruthless conqueror who once ruled the Western Expanse has returned. Driven by love and hatred, he vows to reclaim everything he lost.",
+			"tale": "",
+			"relation": {
+				"weak_against": [
+					{
+						"heroes": [
+							{
+								"id": 117,
+								"name": "Fredrinn",
+								"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_dea170bfd5f26c41fb04e5edf72afedb.png"
+							},
+							{
+								"id": 104,
+								"name": "Gloo",
+								"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_c472fe0233e5ef84a3ac9ba4a229d09f.png"
+							}
+						],
+						"description": "Khufra is countered by resilient tank heroes, as his CC abilities pose no threat to these heroes. Heroes like Fredrinn and Gloo are good examples here."
+					}
+				],
+				"strong_against": [
+					{
+						"heroes": [
+							{
+								"id": 118,
+								"name": "Joy",
+								"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_d3a3a55c22000ae78732fed8cba2efef.png"
+							},
+							{
+								"id": 47,
+								"name": "Lancelot",
+								"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_dc4b821e49b904715172136017798da3.png"
+							}
+						],
+						"description": "Khufra's 2nd Skill can be used to interrupt movement abilities, making him strong against heroes who fight with movement abilities, such as Joy and Lancelot."
+					}
+				],
+				"compatible_with": [
+					{
+						"heroes": [
+							{
+								"id": 15,
+								"name": "Eudora",
+								"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_87b2a655b254c136dce8976e21935a80.png"
+							},
+							{
+								"id": 52,
+								"name": "Pharsa",
+								"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_10151d43910e62f7aa9ce08df481a20f.png"
+							}
+						],
+						"description": "Khufra works best with heroes with strong CC abilities that make it easier for his 1st Skill to hit, such as Eudora and Pharsa."
+					}
+				]
+			},
+			"source_link": null
+		},
+		"meta": {
+			"id": 78,
+			"name": "Khufra",
+			"url_name": "khufra",
+			"rank": "overall",
+			"pick_rate": 0.004642,
+			"ban_rate": 0.038333,
+			"win_rate": 0.566344,
+			"updatedAt": 1798236667576
+		}
+	},
+	{
+		"profile": {
+			"id": 48,
+			"name": "Diggie",
+			"url_name": "diggie",
+			"createdAt": 1710416511654,
+			"updatedAt": 1726805352355,
+			"images": {
+				"head": "https://akmweb.youngjoygame.com/web/svnres/img/mlbb/community/100_0ae1a0cb0222ebc952fead5310cefad1.png",
+				"head_big": "https://akmweb.youngjoygame.com/web/svnres/file/mlbb/homepage/100_91b0167c49a789de46de29c3714da515.jpg",
+				"painting": "",
+				"smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_7a7a688cf1562a124f7183b2c2957608.png",
+				"squarehead": "",
+				"squarehead_big": ""
+			},
+			"difficulty": "30",
+			"skills": [
+				{
+					"cd": 0,
+					"icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_c925354be703b164f4cb1e334f7f0999.png",
+					"mana": 0,
+					"name": "Young Again",
+					"tags": [],
+					"description": "Upon death, Diggie reverses time and returns to egg form, allowing him to move and use a new set of skills. He is untargetable in egg form and revives at his current location."
+				},
+				{
+					"cd": 8,
+					"icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_c86c657882cc6e1d60d78de99684630b.png",
+					"mana": 70,
+					"name": "Auto Alarm Bomb",
+					"tags": [],
+					"description": "Diggie flings an owl alarm to the target location. It chases the first nearby enemy it detects and explodes on contact, dealing 350 (+1 Total Magic Power) Magic Damage to enemies hit and slowing them by 30%. If no enemies are nearby, it remains in place for 25s.\nEach enemy hero hit by an explosion grants Diggie 2 stacks of Dangerous Sparks. Each stack increases this skill's damage by 1%, up to 60 stacks. He loses half the stacks upon death. While in egg form, hitting an enemy hero with a skill grants 1 stack(s).\nUp to 5 owl alarms can exist at once."
+				},
+				{
+					"cd": 15,
+					"icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_89a503e45d0aa3d3118f3bf9860f7793.png",
+					"mana": 90,
+					"name": "Reverse Time",
+					"tags": [],
+					"description": "Diggie marks the target enemy hero for 4s. When the mark expires, the target is pulled back to where they were marked, taking 150 (+1 Total Magic Power) Magic Damage and being slowed by 80% for 0.8s.\n\nIf the target moves out of the circle, they are pulled back early and take the damage immediately."
+				},
+				{
+					"cd": 76,
+					"icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_51ad0888fa262bf92b3cadf75b7d371c.png",
+					"mana": 130,
+					"name": "Time Journey",
+					"tags": [],
+					"description": "Diggie removes all debuffs on nearby allied heroes (including himself) and grants them a 650 (+3 Total Magic Power) shield and Control Immunity for 2s. He also gains 50% Movement Speed for 0.5s."
+				}
+			],
+			"lanes": [
+				{
+					"icon": "https://akmweb.youngjoygame.com/web/gms/image/a3dbb075b4d8186c29f02f7d47da236a.svg",
+					"title": "Roam"
+				}
+			],
+			"roles": [
+				{
+					"icon": "https://akmweb.youngjoygame.com/web/gms/image/1e4609b25a4cd63ee5a13015d4058159.png",
+					"title": "support"
+				}
+			],
+			"speciality": [
+				"Guard",
+				"Poke"
+			],
+			"tagline": "An owl scholar of Eruditio who can control time.",
+			"tale": "",
+			"relation": {
+				"weak_against": [
+					{
+						"heroes": [
+							{
+								"id": 84,
+								"name": "Ling",
+								"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_017bade52b9fc94bbc12615de6d75c08.png"
+							},
+							{
+								"id": 109,
+								"name": "Aamon",
+								"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_b3a7602fe7ffd1e54bf8ea79ceadfa72.png"
+							}
+						],
+						"description": "Diggie is countered by agile and bursty Assassins like Ling and Aamon because his own lack of defense makes him an easy target."
+					}
+				],
+				"strong_against": [
+					{
+						"heroes": [
+							{
+								"id": 93,
+								"name": "Atlas",
+								"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_d974ac796678180ff8724b88e192898b.png"
+							},
+							{
+								"id": 20,
+								"name": "Lolita",
+								"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_474cea36a4bfdc7bf7d94530853a99b2.png"
+							}
+						],
+						"description": "Diggie counters close range, CC focused heroes like Atlas and Lolita since he can pull them away and remove their CCs with his Ultimate."
+					}
+				],
+				"compatible_with": [
+					{
+						"heroes": [
+							{
+								"id": 18,
+								"name": "Layla",
+								"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_b2b38e9406ea0de0b866db7674feea0f.png"
+							},
+							{
+								"id": 1,
+								"name": "Miya",
+								"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_da894b37bfb5cadb32307f371f31918a.png"
+							}
+						],
+						"description": "Diggie works best with Marksmen that lack mobility or survivability like Layla and Miya because his skills can protect them very well."
+					}
+				]
+			},
+			"source_link": null
+		},
+		"meta": {
+			"id": 48,
+			"name": "Diggie",
+			"url_name": "diggie",
+			"rank": "overall",
+			"pick_rate": 0.001879,
+			"ban_rate": 0.054597,
+			"win_rate": 0.562283,
+			"updatedAt": 1798236667576
+		}
+	}
+]
