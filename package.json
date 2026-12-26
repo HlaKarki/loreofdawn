@@ -10,7 +10,10 @@
 		"check": "oxlint",
 		"dev": "turbo dev",
 		"build": "turbo build",
-		"check-types": "turbo check-types",
+		"check-types": "turbo check-types && tsc -p e2e",
+		"test": "vitest run",
+		"e2e:capture": "bun e2e/capture.ts",
+		"api:parity": "bun e2e/parity.ts",
 		"dev:web": "turbo -F web dev",
 		"dev:worker": "turbo -F worker dev",
 		"app": "turbo dev -F web -F worker",
@@ -20,9 +23,13 @@
 		"format:check": "prettier . --check"
 	},
 	"devDependencies": {
+		"@playwright/test": "^1.66.1",
+		"@types/node": "^24",
 		"oxlint": "^1.12.0",
 		"prettier": "^3.6.2",
-		"turbo": "^2.5.4"
+		"turbo": "^2.5.4",
+		"typescript": "^5.9.3",
+		"vitest": "^5.1.2"
 	},
 	"packageManager": "bun@1.4.0"
 }
