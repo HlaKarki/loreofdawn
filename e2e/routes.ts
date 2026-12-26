@@ -12,6 +12,7 @@ const LORES = ["edith", "chang'e"] as const;
 
 const heroQueries = (rank: string): ApiRoute[] => [
 	{ path: "/v1/heroes", query: { limit: "200", include: "meta", rank } },
+	{ path: "/v1/heroes", query: { limit: "500", include: "meta", rank } },
 	{
 		path: "/v1/heroes",
 		query: { limit: "3", sort: "-ban_rate,-win_rate,-pick_rate", include: "meta", rank },
@@ -37,6 +38,8 @@ export const API_ROUTES: readonly ApiRoute[] = [
 	{ path: "/v1/heroes", query: { limit: "200" } },
 	{ path: "/v1/heroes", query: { limit: "100", include: "meta" } },
 	{ path: "/v1/heroes", query: { limit: "200", include: "meta" } },
+	{ path: "/v1/heroes", query: { limit: "500" } },
+	{ path: "/v1/heroes", query: { limit: "500", include: "meta" } },
 	{ path: "/v1/heroes", query: { name: "edith", include: "matchups,graph" } },
 	{ path: "/v1/heroes", query: { "filter.roles": "tank", sort: "-win_rate", include: "meta" } },
 	...RANKS.flatMap((rank) => [
