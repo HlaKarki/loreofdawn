@@ -1,6 +1,6 @@
 import { Hono } from "hono";
 import { HeroService } from "@/services/heroes.service";
-import { cacheKvLayer } from "@/middleware/cache";
+import { buildCacheKey, cacheKvLayer } from "@/middleware/cache";
 import type { Env } from "@/types";
 import { createDb } from "@/db";
 import { heroRolesEnum } from "@repo/database";
@@ -71,7 +71,7 @@ heroesRouter.get("/meta", async (c) => {
 		return c.json({ error: "name is required" }, 400);
 	}
 
-	const cacheKey = `${cv}:heroes:meta:${name}:${rank}`;
+	const cacheKey = buildCacheKey`${cv}:heroes:meta:${name}:${rank}`;
 	const db = createDb(c.env.HYPERDRIVE.connectionString);
 
 	const data = await cacheKvLayer.tryFetch(
@@ -89,7 +89,7 @@ heroesRouter.get("/meta", async (c) => {
 
 heroesRouter.get("/assets/:name", async (c) => {
 	const name = c.req.param("name");
-	const cacheKey = `hero:assets:${name}`;
+	const cacheKey = buildCacheKey`hero:assets:${name}`;
 	const db = createDb(c.env.HYPERDRIVE.connectionString);
 
 	return cacheKvLayer.respond(c, cacheKey, async () => {
@@ -101,7 +101,7 @@ heroesRouter.get("/assets/:name", async (c) => {
 heroesRouter.get("/:name/:rank", async (c) => {
 	const name = c.req.param("name");
 	const rank = c.req.param("rank");
-	const cacheKey = `hero:${name}:${rank}`;
+	const cacheKey = buildCacheKey`hero:${name}:${rank}`;
 
 	const db = createDb(c.env.HYPERDRIVE.connectionString);
 
@@ -114,7 +114,7 @@ heroesRouter.get("/:name/:rank", async (c) => {
 heroesRouter.get("/stats_by_role", async (c) => {
 	const { rank } = c.req.query();
 	const resolvedRank = rank ?? "overall";
-	const cacheKey = `heroes:stats_by_role:${resolvedRank}`;
+	const cacheKey = buildCacheKey`heroes:stats_by_role:${resolvedRank}`;
 	const db = createDb(c.env.HYPERDRIVE.connectionString);
 
 	const payload = await cacheKvLayer.tryFetch(c, cacheKey, async () => {
@@ -175,7 +175,7 @@ heroesRouter.delete("/:name", requireSyncToken, async (c) => {
 
 heroesRouter.get("/table", async (c) => {
 	const rank = c.req.query("rank")?.trim().toLowerCase() || "overall";
-	const cacheKey = `${cv}:heroes:table:${rank}`;
+	const cacheKey = buildCacheKey`${cv}:heroes:table:${rank}`;
 
 	const db = createDb(c.env.HYPERDRIVE.connectionString);
 	const payload = await cacheKvLayer.tryFetch(

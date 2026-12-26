@@ -1,6 +1,6 @@
 import { Hono } from "hono";
 import { WikiService } from "@/services/wikis.service";
-import { cacheKvLayer } from "@/middleware/cache";
+import { buildCacheKey, cacheKvLayer } from "@/middleware/cache";
 import type { Env } from "@/types";
 import { HeroService } from "@/services/heroes.service";
 import { createDb } from "@/db";
@@ -31,7 +31,7 @@ wikisRouter.get("/:name", async (c) => {
 		return c.json({ error: "Hero name is required" }, 400);
 	}
 
-	const cacheKey = `wiki:${name}`;
+	const cacheKey = buildCacheKey`wiki:${name}`;
 
 	return cacheKvLayer.respond(
 		c,

@@ -1,6 +1,6 @@
 import { Hono } from "hono";
 import type { Env } from "@/types";
-import { cacheKvLayer } from "@/middleware/cache";
+import { buildCacheKey, cacheKvLayer } from "@/middleware/cache";
 import { RedditPostType } from "@repo/utils";
 
 export const communityRouter = new Hono<Env>();
@@ -60,7 +60,7 @@ communityRouter.get("/posts", async (c) => {
 		return c.json({ posts: [] });
 	}
 
-	const cacheKey = `${cV}:community:posts:${type.toLowerCase()}`;
+	const cacheKey = buildCacheKey`${cV}:community:posts:${type.toLowerCase()}`;
 
 	return (
 		(await cacheKvLayer.respond(

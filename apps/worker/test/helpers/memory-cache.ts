@@ -1,16 +1,19 @@
 type Stored = { body: ArrayBuffer; status: number; headers: [string, string][] };
 
+// workerd reads the key as a URL, so dot segments resolve and a fragment never counts.
+const normalize = (url: string) => Object.assign(new URL(url), { hash: "" }).href;
+
 class MemoryCache {
 	private readonly entries = new Map<string, Stored>();
 
 	async match(url: string) {
-		const stored = this.entries.get(url);
+		const stored = this.entries.get(normalize(url));
 		if (!stored) return undefined;
 		return new Response(stored.body.slice(0), stored);
 	}
 
 	async put(url: string, response: Response) {
-		this.entries.set(url, {
+		this.entries.set(normalize(url), {
 			body: await response.arrayBuffer(),
 			status: response.status,
 			headers: [...response.headers],
@@ -18,7 +21,7 @@ class MemoryCache {
 	}
 
 	async delete(url: string) {
-		return this.entries.delete(url);
+		return this.entries.delete(normalize(url));
 	}
 }
 
