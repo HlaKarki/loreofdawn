@@ -2,7 +2,6 @@ import { createFileRoute } from "@tanstack/react-router";
 
 const robots = `User-Agent: *
 Allow: /
-Disallow: /api/
 
 Sitemap: https://loreofdawn.com/sitemap.xml
 `;
