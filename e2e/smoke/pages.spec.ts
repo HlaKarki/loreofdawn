@@ -243,6 +243,12 @@ test("lore detail shows every section", async ({ page, expectApiRoutes }, info) 
 			.getByRole("link", { name: slugName(wiki.metadata.relationships.allies[0]) })
 			.first(),
 	).toBeVisible();
+
+	const scripts = await page.locator('script[type="application/ld+json"]').allTextContents();
+	expect(scripts.map((script) => (JSON.parse(script) as { "@type": string })["@type"])).toContain(
+		"Article",
+	);
+	for (const script of scripts) expect(script).not.toMatch(/[<>&]/);
 	await screenshot(page, "lore-edith", info);
 });
 
