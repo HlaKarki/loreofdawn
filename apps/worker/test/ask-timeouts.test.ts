@@ -35,13 +35,18 @@ afterEach(() => vi.restoreAllMocks());
 // Takes the connection and never speaks, which is what a database that hangs looks like.
 async function silentDatabase() {
 	const sockets: Socket[] = [];
-	const server = createServer((socket) => sockets.push(socket));
+	const server = createServer((socket) => {
+		// A socket nobody reads never reports that the client hung up, so drain it.
+		socket.resume();
+		sockets.push(socket);
+	});
 	await new Promise<void>((resolve) => server.listen(0, "127.0.0.1", resolve));
 	const url = new URL(asReadonlyUser(databaseUrl));
 	url.port = String((server.address() as AddressInfo).port);
 	return {
 		url: url.toString(),
 		connections: () => sockets.length,
+		hangUps: () => sockets.filter((socket) => socket.readableEnded).length,
 		close: () => {
 			for (const socket of sockets) socket.destroy();
 			return new Promise((resolve) => server.close(resolve));
@@ -69,14 +74,18 @@ describe("a SQL query with no answer", () => {
 		});
 	});
 
-	it("gives up on a database that takes the connection and never answers", async () => {
+	it("gives up on a database that takes the connection and never answers, and hangs up", async () => {
 		const silent = await silentDatabase();
 
-		const result = await DbService.executeSqlQuery("SELECT 1", createDb(silent.url), LIMIT_MS);
+		try {
+			const result = await DbService.executeSqlQuery("SELECT 1", createDb(silent.url), LIMIT_MS);
 
-		expect(result).toEqual({ error: new Error(timeoutMessage("SQL query", LIMIT_MS)) });
-		expect(silent.connections()).toBe(1);
-		await silent.close();
+			expect(result).toEqual({ error: new Error(timeoutMessage("SQL query", LIMIT_MS)) });
+			expect(silent.connections()).toBe(1);
+			await vi.waitFor(() => expect(silent.hangUps()).toBe(1));
+		} finally {
+			await silent.close();
+		}
 	});
 
 	it("leaves the client open after a query that finishes in time", async () => {
