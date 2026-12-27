@@ -73,7 +73,7 @@ export const AiChat = ({ tokenTimeoutMs }: { tokenTimeoutMs: number }) => {
 			// Clerk retries for minutes when its API is down, so the wait needs its own limit.
 			token = await withTimeLimit(getToken(), tokenTimeoutMs);
 		} catch (error) {
-			// An ended session or a banned user rejects here, and only the sign in dialog helps then.
+			// Clerk's rule decides whether the session is gone, so then only a new sign in helps.
 			if (!isUnauthenticatedError(error)) {
 				setAskState({ status: "failed", message: UNREACHABLE });
 				return;
