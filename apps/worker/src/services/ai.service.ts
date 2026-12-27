@@ -15,6 +15,16 @@ const PROVIDER_OPTIONS = { deepseek: { thinking: { type: MODEL.thinking } } };
 
 export const NO_ANSWER_TEXT = "The model sent no answer text";
 
+function logModelFailure(
+	pathname: string,
+	question: string,
+	{ summary, error }: { summary: string; error: unknown },
+) {
+	Logger.error(pathname, { question, error });
+	// Logger writes JSON, which drops an Error's message and stack.
+	console.error(summary, error);
+}
+
 export class AiService {
 	private readonly model: LanguageModel;
 
@@ -335,9 +345,7 @@ export class AiService {
 			});
 			return { ...ai_query_response.object, usage: ai_query_response.usage };
 		} catch (error) {
-			Logger.error(pathname, { question, error });
-			// Logger writes JSON, which drops an Error's message and stack.
-			console.error("SQL generation failed:", error);
+			logModelFailure(pathname, question, { summary: "SQL generation failed:", error });
 			return { error: "SQL generation failed", code: "model_failed" };
 		}
 	}
@@ -349,11 +357,8 @@ export class AiService {
 		question: string,
 	): Promise<ReadableStream<string> | undefined> {
 		Logger.info(pathname, { message: "streaming ai response" });
-		const logFailure = (error: unknown) => {
-			Logger.error(pathname, { question, error });
-			// Logger writes JSON, which drops an Error's message and stack.
-			console.error("Answer generation failed:", error);
-		};
+		const logFailure = (error: unknown) =>
+			logModelFailure(pathname, question, { summary: "Answer generation failed:", error });
 		const abort = new AbortController();
 		// textStream drops error parts, and cancelling it leaves the model call running.
 		const parts = streamText({
@@ -372,7 +377,7 @@ export class AiService {
 					const { done, value } = await parts.read();
 					if (done) return undefined;
 					if (value.type === "error") break;
-					if (value.type === "text-delta" && value.text) return value.text;
+					if (value.type === "text-delta") return value.text;
 				}
 			} catch (error) {
 				// A broken connection rejects the read and never reaches onError.

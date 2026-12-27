@@ -24,7 +24,7 @@ Win, pick and ban rates, matchups and lore for every Mobile Legends hero.
 
 - **Natural Language Queries** - Ask questions about heroes, meta, and matchups
 - **Data-Backed Answers** - Powered by live database statistics
-- **Credit System** - Free credits for each account, with a monthly refill
+- **Credit System** - Free credits for each account, with a refill every 30 days
 
 ## Tech Stack
 

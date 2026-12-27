@@ -21,6 +21,8 @@ import {
 import { createDb } from "@/db";
 
 const cV = "v1.0.3";
+const HERO_LIST_TTL_SECONDS = 60 * 60 * 24;
+const QUERY_RESULT_TTL_SECONDS = 60 * 60;
 
 const input_schema = z.object({
 	question: z.string().min(1).max(500),
@@ -60,7 +62,7 @@ export const askQuestionsHandler = async (c: Context<AuthedEnv>) => {
 		async () => {
 			return await heroService.getHeroListForAi();
 		},
-		{ ttlSeconds: 60 * 60 * 24 },
+		{ ttlSeconds: HERO_LIST_TTL_SECONDS },
 	);
 	const aiService = new AiService(c.env.DEEPSEEK_API_KEY);
 
@@ -81,7 +83,7 @@ export const askQuestionsHandler = async (c: Context<AuthedEnv>) => {
 		async () => {
 			return await DbService.executeSqlQuery(sqlResult.sql, readonlyDb);
 		},
-		{ ttlSeconds: 60 * 60 },
+		{ ttlSeconds: QUERY_RESULT_TTL_SECONDS },
 	);
 
 	if ("error" in queryResult) {
