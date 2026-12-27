@@ -31,12 +31,12 @@ export const USER_NOT_FOUND = { error: "User not found", code: "user_not_found" 
 export const AUTH_REQUIRED = {
 	error: "Authentication required",
 	code: "auth_required",
-	message: "Sign in to use AI features",
+	details: "Sign in and try again.",
 };
 
 export const INVALID_TOKEN = { error: "Invalid token", code: "invalid_token" };
 
-export const TOKEN_WITHOUT_USER = { error: "invalid token", code: "token_without_user" };
+export const TOKEN_WITHOUT_USER = { error: "Invalid token", code: "token_without_user" };
 
 export const invalidRequest = <Details>(details: Details) => ({
 	error: "Invalid request",
