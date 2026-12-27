@@ -1,6 +1,7 @@
 import { inspect } from "node:util";
 import { usersTable } from "@repo/database";
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
+import { ASK_RATE_LIMIT } from "../src/durable-objects/rateLimitBucket";
 import {
 	CREDIT_DEDUCTION_FAILED,
 	MODEL_FAILED,
@@ -283,6 +284,17 @@ describe("POST /v1/ai/ask responses", () => {
 		expect(response.headers.get("content-type")).toContain("text/plain");
 		expect(await response.text()).toBe(ANSWER);
 		expect(await storedCredits()).toBe(before - CREDIT_COST_PER_ASK);
+	});
+
+	it("reports the rate limit on a streamed answer", async () => {
+		serveModel({ sql: goodSql, answer: streams(ANSWER) });
+		const response = await send({ question: "who?" });
+		await response.text();
+
+		expect(response.status).toBe(200);
+		expect(response.headers.get("X-RateLimit-Limit")).toBe(String(ASK_RATE_LIMIT.capacity));
+		// Each call builds its own limiter, so this is the first request in the window.
+		expect(response.headers.get("X-RateLimit-Remaining")).toBe(String(ASK_RATE_LIMIT.capacity - 1));
 	});
 
 	it("ignores request keys it does not know", async () => {
