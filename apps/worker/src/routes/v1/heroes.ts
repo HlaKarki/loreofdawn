@@ -4,14 +4,11 @@ import { buildCacheKey, cacheKvLayer } from "@/middleware/cache";
 import type { Env } from "@/types";
 import { createDb } from "@/db";
 import { heroRolesEnum } from "@repo/database";
-import { requireSyncToken } from "@/middleware/syncToken";
 import { foldName } from "@/services/name-match";
-import { RANK_LABEL } from "@/services/ml-sync/run";
 
 const cv = "v1.0.1";
 
 const HERO_LIST_KEY = "heroes:list:all";
-const RANKS = Object.values(RANK_LABEL);
 export const heroKey = (name: string, rank: string) =>
 	buildCacheKey`hero:${foldName(name)}:${rank}`;
 export const heroAssetsKey = (name: string) => buildCacheKey`hero-assets:${foldName(name)}`;
@@ -141,41 +138,6 @@ heroesRouter.get("/quadrant_data", async (c) => {
 	const payload = await heroService.getQuadrantData(rank);
 
 	return c.json(payload);
-});
-
-heroesRouter.delete("/:name", requireSyncToken, async (c) => {
-	const name = foldName(c.req.param("name"));
-
-	if (!name) {
-		return c.json({ error: "Hero name is required" }, 400);
-	}
-
-	const db = createDb(c.env.HYPERDRIVE.connectionString);
-
-	if (name === "all") {
-		const heroService = new HeroService(db);
-		const heroes = await heroService.getHeroList();
-
-		for (const hero of heroes) {
-			console.log(`deleting cache for ${hero.display_name}`);
-
-			for (const rank of RANKS) {
-				await cacheKvLayer.delete(heroKey(hero.display_name, rank), c);
-			}
-
-			await cacheKvLayer.delete(heroAssetsKey(hero.display_name), c);
-		}
-
-		await cacheKvLayer.delete(HERO_LIST_KEY, c);
-	} else {
-		for (const rank of RANKS) {
-			await cacheKvLayer.delete(heroKey(name, rank), c);
-		}
-
-		await cacheKvLayer.delete(heroAssetsKey(name), c);
-	}
-
-	return c.json({ success: true, message: `Cache deleted for ${name}` });
 });
 
 heroesRouter.get("/table", async (c) => {

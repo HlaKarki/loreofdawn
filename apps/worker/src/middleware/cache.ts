@@ -118,12 +118,6 @@ class CacheKvLayer {
 		return fresh;
 	}
 
-	async delete(cacheKey: string, c: Context) {
-		const cache = await caches.open(this.namespace);
-		await cache.delete(this.cacheUrlFor(cacheKey));
-		await c.env.KV.delete(cacheKey);
-	}
-
 	async shaCacheKey(context: string, slice: number = 0, opts?: object): Promise<string> {
 		const normalized = context.normalize("NFC").trim().replace(/\s+/g, " ");
 

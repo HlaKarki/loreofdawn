@@ -1,8 +1,10 @@
 import { wikisTable } from "@repo/database";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { createApi, SYNC_TOKEN } from "./helpers/api";
+import { heroAssetsKey, heroKey, heroMetaKey } from "../src/routes/v1/heroes";
+import { loreKey } from "../src/routes/v1/wikis";
+import { createApi } from "./helpers/api";
 import { resetDatabase, withDatabase } from "./helpers/database";
-import { HEROES, listRow, loreRow } from "./helpers/seed";
+import { HEROES, listRow, loreRow, OVERALL } from "./helpers/seed";
 
 const LORE = loreRow(9, "list:all");
 const HERO_LIST = expect.arrayContaining(HEROES.map(listRow));
@@ -28,18 +30,26 @@ describe("the hero list and the lore routes", () => {
 		expect((await get("/v1/heroes/list")).body).toEqual(HERO_LIST);
 		expect(new Set(kv.puts.map((put) => put.key)).size).toBe(2);
 	});
+});
 
-	it("drops the cached hero list when every hero cache is deleted", async () => {
-		const { get, request, kv } = createApi();
-		await get("/v1/heroes/list");
-		const [listKey] = [...kv.entries.keys()];
+describe("the spellings of one name", () => {
+	it("share one cache entry on each route", async () => {
+		const { get, kv } = createApi();
 
-		const response = await request("/v1/heroes/all", {
-			method: "DELETE",
-			headers: { Authorization: `Bearer ${SYNC_TOKEN}` },
-		});
+		for (const name of ["chang'e", "chang_e"]) {
+			await get(`/v1/heroes/${name}/${OVERALL}`);
+			await get(`/v1/heroes/assets/${name}`);
+			await get(`/v1/heroes/meta?name=${name}`);
+			await get(`/v1/wikis/${name}`);
+		}
 
-		expect(response.status).toBe(200);
-		expect(kv.entries.has(listKey)).toBe(false);
+		expect([...kv.entries.keys()].sort()).toEqual(
+			[
+				heroKey("chang_e", OVERALL),
+				heroAssetsKey("chang_e"),
+				heroMetaKey("chang_e", OVERALL),
+				loreKey("chang_e"),
+			].sort(),
+		);
 	});
 });
