@@ -24,7 +24,7 @@ Win, pick and ban rates, matchups and lore for every Mobile Legends hero.
 
 - **Natural Language Queries** - Ask questions about heroes, meta, and matchups
 - **Data-Backed Answers** - Powered by live database statistics
-- **Credit System** - Stripe-integrated monetization with account tiers
+- **Credit System** - Free credits for each account, with a refill every 30 days
 
 ## Tech Stack
 
@@ -50,10 +50,6 @@ Win, pick and ban rates, matchups and lore for every Mobile Legends hero.
 - **Automated Cron Jobs** - Regular data synchronization
 - **API Integration** - Mobile Legends Wiki and game data APIs
 - **Content Processing** - AI-powered metadata extraction and tagging
-
-### Payments
-
-- **Stripe** - Subscription management with webhooks
 
 ## Project Structure
 
@@ -130,9 +126,8 @@ Schema changes ship with `db:push`, so the repo keeps no migration files. Grants
 
 ### Worker (`apps/worker/.dev.vars`)
 
-- `OPENAI_API_KEY` - OpenAI API key for AI features
+- `DEEPSEEK_API_KEY` - DeepSeek API key for AI features
 - `CLERK_SECRET_KEY` - Clerk authentication
-- `STRIPE_SECRET_KEY` - Stripe payments
 - `CLOUDFLARE_HYPERDRIVE_LOCAL_CONNECTION_STRING_HYPERDRIVE` - Local DB connection
 - `ML_BASE_URL`, `ML_FIRST_ID`, `ML_SECOND_ID_{HERO,MATCHUP,META,GRAPH}` - ML stats API endpoints for the sync cron
 - `SYNC_SECRET_TOKEN` - Bearer token for `POST /internal/sync`

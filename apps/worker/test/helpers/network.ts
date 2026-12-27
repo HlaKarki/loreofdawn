@@ -17,7 +17,8 @@ class FakeNetwork {
 
 	fetch = async (input: RequestInfo | URL, init?: RequestInit) => {
 		const request = new Request(input, init);
-		this.calls.push(request.clone());
+		// The original follows the caller's abort signal, so it is the one kept.
+		this.calls.push(request);
 		for (const route of this.routes) {
 			const response = await route(request.clone());
 			if (response) return response;

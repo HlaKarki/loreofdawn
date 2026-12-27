@@ -1,54 +1,35 @@
-import {
-	generateObject,
-	generateText,
-	jsonSchema,
-	LanguageModel,
-	LanguageModelUsage,
-	streamText,
-} from "ai";
-import { google } from "@ai-sdk/google";
-import { openai } from "@ai-sdk/openai";
+import { generateObject, LanguageModel, LanguageModelUsage, streamText } from "ai";
 import { z } from "zod";
-import { deepseek } from "@ai-sdk/deepseek";
+import { createDeepSeek } from "@ai-sdk/deepseek";
 import { Logger } from "@repo/utils";
 
-export const models_enum = ["flash", "flash-lite", "deepseek", "gpt-5-mini", "gpt-5-nano"] as const;
-type ModelTypes = (typeof models_enum)[number];
+export const MODEL = {
+	id: "deepseek-flash",
+	// The model thinks unless told not to, which ignores the temperature and eats into the token cap.
+	thinking: "disabled",
+	sqlTemperature: 0,
+	answerMaxTokens: 1000,
+} as const;
+
+const PROVIDER_OPTIONS = { deepseek: { thinking: { type: MODEL.thinking } } };
+
+export const NO_ANSWER_TEXT = "The model sent no answer text";
+
+function logModelFailure(
+	pathname: string,
+	question: string,
+	{ summary, error }: { summary: string; error: unknown },
+) {
+	Logger.error(pathname, { question, error });
+	// Logger writes JSON, which drops an Error's message and stack.
+	console.error(summary, error);
+}
 
 export class AiService {
-	private model: LanguageModel;
-	private model_name: string;
+	private readonly model: LanguageModel;
 
-	constructor(model?: ModelTypes) {
-		this.model = deepseek("deepseek-chat");
-		this.model_name = "deepseek";
-		if (model) {
-			this.change_model(model);
-		}
-	}
-
-	private change_model(models: ModelTypes): void {
-		switch (models) {
-			case "flash":
-				this.model = google("gemini-2.5-flash");
-				this.model_name = "gemini-2.5-flash";
-				break;
-			case "deepseek":
-				this.model = deepseek("deepseek-chat");
-				this.model_name = "deepseek";
-				break;
-			case "gpt-5-mini":
-				this.model = openai("gpt-5-mini");
-				this.model_name = "gpt-5-mini";
-				break;
-			case "gpt-5-nano":
-				this.model = openai("gpt-5-nano");
-				this.model_name = "gpt-5-nano";
-				break;
-			case "flash-lite":
-				this.model = google("gemini-2.5-flash-lite");
-				this.model_name = "gemini-2.5-flash-lite";
-		}
+	constructor(apiKey: string) {
+		this.model = createDeepSeek({ apiKey })(MODEL.id);
 	}
 
 	sql_z_schema() {
@@ -67,31 +48,6 @@ export class AiService {
 					),
 			}),
 		]);
-	}
-
-	sql_json_schema() {
-		return jsonSchema({
-			$schema: "https://json-schema.org/draft/2020-12/schema",
-			type: "object",
-			additionalProperties: false,
-			properties: {
-				sql: {
-					type: "string",
-					description:
-						"This is the raw sql query that should be runnable in the database sql editor",
-				},
-				explanation: {
-					type: "string",
-					description: "Brief explanation of your reason for the sql query",
-				},
-				error: {
-					type: "string",
-					description:
-						"This is the error message that will be shown to the user. " +
-						"Do not mention anything that'll reveal the internal workings",
-				},
-			},
-		});
 	}
 
 	private wiki_schema(): string {
@@ -370,14 +326,6 @@ export class AiService {
 			`;
 	}
 
-	get_model(): LanguageModel {
-		return this.model;
-	}
-
-	modelToString() {
-		return this.model_name;
-	}
-
 	async generateSqlQuery(
 		pathname: string,
 		question: string,
@@ -388,47 +336,71 @@ export class AiService {
 	> {
 		try {
 			const ai_query_response = await generateObject({
-				model: this.get_model(),
+				model: this.model,
 				schema: this.sql_z_schema(),
 				system: this.sql_system_prompt(heroList),
 				prompt: question,
-				temperature: 0,
+				temperature: MODEL.sqlTemperature,
+				providerOptions: PROVIDER_OPTIONS,
 			});
 			return { ...ai_query_response.object, usage: ai_query_response.usage };
 		} catch (error) {
-			Logger.error(pathname, { question, error });
-			// Logger writes JSON, which drops an Error's message and stack.
-			console.error("SQL generation failed:", error);
+			logModelFailure(pathname, question, { summary: "SQL generation failed:", error });
 			return { error: "SQL generation failed", code: "model_failed" };
 		}
 	}
 
-	async generateResponse(
+	/** Resolves once the model has sent text, so a call that fails first can still be refused. */
+	async startAnswer(
 		pathname: string,
-		stream: boolean,
 		systemPrompt: string,
-		context: string,
-		model: LanguageModel,
-		maxToken: number = 1000,
-	) {
-		const config = {
-			model: model,
+		question: string,
+	): Promise<ReadableStream<string> | undefined> {
+		Logger.info(pathname, { message: "streaming ai response" });
+		const logFailure = (error: unknown) =>
+			logModelFailure(pathname, question, { summary: "Answer generation failed:", error });
+		const abort = new AbortController();
+		// textStream drops error parts, and cancelling it leaves the model call running.
+		const parts = streamText({
+			model: this.model,
 			system: systemPrompt,
-			prompt: context,
-			maxOutputTokens: maxToken,
-		} as const;
+			prompt: question,
+			maxOutputTokens: MODEL.answerMaxTokens,
+			providerOptions: PROVIDER_OPTIONS,
+			abortSignal: abort.signal,
+			onError: ({ error }) => logFailure(error),
+		}).fullStream.getReader();
 
-		try {
-			if (stream) {
-				Logger.info(pathname, { message: "streaming ai response" });
-				return streamText(config);
+		const nextText = async () => {
+			try {
+				for (;;) {
+					const { done, value } = await parts.read();
+					if (done) return undefined;
+					if (value.type === "error") break;
+					if (value.type === "text-delta") return value.text;
+				}
+			} catch (error) {
+				// A broken connection rejects the read and never reaches onError.
+				logFailure(error);
 			}
-			Logger.info(pathname, { message: "generating ai response" });
-			return await generateText(config);
-		} catch (error) {
-			Logger.error(pathname, { error, message: "error generating ai response/stream" });
-			console.error("Answer generation failed:", error);
-			return { error: "model_failed" };
+			abort.abort();
+			return undefined;
+		};
+
+		const first = await nextText();
+		if (first === undefined) {
+			Logger.error(pathname, { question, message: NO_ANSWER_TEXT });
+			return undefined;
 		}
+
+		return new ReadableStream<string>({
+			start: (controller) => controller.enqueue(first),
+			pull: async (controller) => {
+				const text = await nextText();
+				if (text === undefined) controller.close();
+				else controller.enqueue(text);
+			},
+			cancel: () => abort.abort(),
+		});
 	}
 }

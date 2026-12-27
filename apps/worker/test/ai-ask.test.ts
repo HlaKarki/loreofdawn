@@ -1,28 +1,50 @@
 import { inspect } from "node:util";
 import { usersTable } from "@repo/database";
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
+import { ASK_RATE_LIMIT } from "../src/durable-objects/rateLimitBucket";
+import {
+	CREDIT_DEDUCTION_FAILED,
+	INVALID_TOKEN,
+	MODEL_FAILED,
+	MODEL_FAILED_STATUS,
+	outOfCredits,
+	QUERY_FAILED,
+	queryRejected,
+	USER_NOT_FOUND,
+} from "../src/errors";
+import { MODEL, NO_ANSWER_TEXT } from "../src/services/ai.service";
+import {
+	CREDIT_ALLOWANCE,
+	CREDIT_COST_PER_ASK,
+	CREDIT_PERIOD_MS,
+	type Credits,
+	newUserCredits,
+	toCreditColumns,
+} from "../src/services/credits";
 import { createApi, DEEPSEEK_KEY } from "./helpers/api";
 import { serveClerkKeys, sessionToken } from "./helpers/clerk";
 import { resetDatabase, withDatabase } from "./helpers/database";
-import { rejects, says, serveModel, UPSTREAM_DETAIL } from "./helpers/model";
-import { GLORY } from "./helpers/seed";
+import {
+	drops,
+	fails,
+	MODEL_URL,
+	rejects,
+	says,
+	serveModel,
+	stalls,
+	streams,
+	UPSTREAM_DETAIL,
+} from "./helpers/model";
+import { network } from "./helpers/network";
+import { GLORY, userRow } from "./helpers/seed";
 
 const USER = "user_test";
-const CREDITS = 100;
+const FUNDED = newUserCredits(Date.now());
 const SQL = `SELECT name, win_rate FROM hero_metas WHERE rank = '${GLORY}' ORDER BY name LIMIT 1`;
 const FORBIDDEN_SQL = "SELECT email FROM users";
 const goodSql = says(JSON.stringify({ sql: SQL, explanation: "top hero" }));
-
-const MODEL_FAILED = {
-	error: "AI request failed",
-	code: "model_failed",
-	details: "The AI model could not answer. Please try again.",
-};
-const QUERY_FAILED = {
-	error: "Query failed",
-	code: "query_failed",
-	details: "The query for this question could not be run. Try rephrasing it.",
-};
+const CHUNKS = ["Luo ", "Yi", "."];
+const ANSWER = CHUNKS.join("");
 
 const STACK_FRAME = /\bat .+:\d+:\d+/;
 
@@ -57,42 +79,38 @@ function expectLogged(log: string, message: string) {
 }
 
 beforeAll(async () => {
-	await withDatabase((db) =>
-		db.insert(usersTable).values({
-			clerk_user_id: USER,
-			name: "Test",
-			imageUrl: "https://images.test/u.png",
-			email: "test@example.test",
-			tier: "free",
-			credits_remaining: CREDITS,
-			credits_total: CREDITS,
-			credits_reset_at: 0,
-			createdAt: 0,
-			updatedAt: 0,
-		}),
-	);
+	await withDatabase((db) => db.insert(usersTable).values(userRow(USER, FUNDED)));
 });
 afterAll(resetDatabase);
 
-beforeEach(() => {
-	// The model SDKs read their keys from the process env, which Workers fills from the bindings.
-	vi.stubEnv("DEEPSEEK_API_KEY", DEEPSEEK_KEY);
-	serveClerkKeys();
-});
+beforeEach(serveClerkKeys);
 
-afterEach(() => {
-	vi.restoreAllMocks();
-	vi.unstubAllEnvs();
-});
+afterEach(() => vi.restoreAllMocks());
 
-async function ask(body: object, token?: string, { request } = createApi()) {
-	const response = await request("/v1/ai/ask", {
+async function send(body: object, token?: string, { request } = createApi()) {
+	return request("/v1/ai/ask", {
 		method: "POST",
 		headers: { Authorization: `Bearer ${token ?? (await sessionToken(USER))}` },
 		body: JSON.stringify(body),
 	});
+}
+
+async function ask(body: object, token?: string, api = createApi()) {
+	const response = await send(body, token, api);
 	return { status: response.status, text: await response.text() };
 }
+
+// The SQL step calls the model first, so the last call is the answer.
+function answerCall() {
+	const call = network.calls.filter((request) => request.url === MODEL_URL).at(-1);
+	if (!call) throw new Error("The model was never called");
+	return call;
+}
+
+const storedRow = () => withDatabase(async (db) => (await db.select().from(usersTable))[0]);
+const storedCredits = async () => (await storedRow()).credits_remaining;
+const setCredits = (credits: Credits) =>
+	withDatabase((db) => db.update(usersTable).set(toCreditColumns(credits)));
 
 describe("POST /v1/ai/ask when the model fails", () => {
 	it("hides the SDK error from the SQL step and logs it in full", async () => {
@@ -101,7 +119,10 @@ describe("POST /v1/ai/ask when the model fails", () => {
 		const { status, text } = await ask({ question: "who wins most?" });
 
 		expectNoInternals(text);
-		expect({ status, body: JSON.parse(text) }).toEqual({ status: 400, body: MODEL_FAILED });
+		expect({ status, body: JSON.parse(text) }).toEqual({
+			status: MODEL_FAILED_STATUS,
+			body: MODEL_FAILED,
+		});
 		expectLogged(serverLog(), UPSTREAM_DETAIL);
 		expect(serverLog()).toContain("api.deepseek.com");
 		expect(serverLog()).toContain("SQL Generator");
@@ -115,38 +136,131 @@ describe("POST /v1/ai/ask when the model fails", () => {
 
 		expectNoInternals(text);
 		expect(text).not.toContain(garbled);
-		expect({ status, body: JSON.parse(text) }).toEqual({ status: 400, body: MODEL_FAILED });
+		expect({ status, body: JSON.parse(text) }).toEqual({
+			status: MODEL_FAILED_STATUS,
+			body: MODEL_FAILED,
+		});
 		expectLogged(serverLog(), garbled);
 	});
 
-	it("uses the same code when the answer step fails", async () => {
-		serveModel({ sql: goodSql, answer: rejects });
-		const serverLog = captureServerLog();
-		const { status, text } = await ask({ question: "who wins most?", stream: false });
+	it.each([
+		["the model rejects the call", rejects, UPSTREAM_DETAIL],
+		["the model reports an error", fails(), UPSTREAM_DETAIL],
+		["the connection drops", drops(), UPSTREAM_DETAIL],
+		["the answer is empty", streams(""), NO_ANSWER_TEXT],
+	])(
+		"answers 500 and charges nothing when the answer step ends because %s",
+		async (_why, answer, cause) => {
+			serveModel({ sql: goodSql, answer });
+			const serverLog = captureServerLog();
+			const before = await storedRow();
+			const { status, text } = await ask({ question: "who wins most?" });
 
-		expectNoInternals(text);
-		expect({ status, body: JSON.parse(text) }).toEqual({ status: 500, body: MODEL_FAILED });
-		expectLogged(serverLog(), UPSTREAM_DETAIL);
+			expect({ status, body: JSON.parse(text) }).toEqual({
+				status: MODEL_FAILED_STATUS,
+				body: MODEL_FAILED,
+			});
+			expect(await storedRow()).toEqual(before);
+			expect(serverLog()).toContain(cause);
+		},
+	);
+
+	it("stops the model call when it reports an error before any text", async () => {
+		serveModel({ sql: goodSql, answer: fails() });
+		captureServerLog();
+
+		await ask({ question: "who wins most?" });
+
+		expect(answerCall().signal.aborted).toBe(true);
+	});
+});
+
+describe("POST /v1/ai/ask when the answer stops part way", () => {
+	afterEach(() => setCredits(FUNDED));
+
+	it.each([
+		["the model reports an error", fails],
+		["the connection drops", drops],
+	])(
+		"ends the response, stops the model call and keeps the charge when %s",
+		async (_why, reply) => {
+			serveModel({ sql: goodSql, answer: reply(CHUNKS[0]) });
+			const serverLog = captureServerLog();
+			const before = await storedCredits();
+			const { status, text } = await ask({ question: "who wins most?" });
+
+			expect({ status, text }).toEqual({ status: 200, text: CHUNKS[0] });
+			expect(answerCall().signal.aborted).toBe(true);
+			expect(await storedCredits()).toBe(before - CREDIT_COST_PER_ASK);
+			expect(serverLog()).toContain(UPSTREAM_DETAIL);
+		},
+	);
+
+	it("stops the model call when the client goes away", async () => {
+		serveModel({ sql: goodSql, answer: stalls(CHUNKS[0]) });
+		const response = await send({ question: "who wins most?" });
+		const reader = (response.body as ReadableStream).getReader();
+		await reader.read();
+
+		await reader.cancel();
+
+		await vi.waitFor(() => expect(answerCall().signal.aborted).toBe(true));
+	});
+});
+
+describe("POST /v1/ai/ask caching", () => {
+	afterEach(() => setCredits(FUNDED));
+
+	const QUESTIONS = ["first question", "second question"];
+
+	// Each question's SQL selects the question, and the answer repeats whichever row came back.
+	function serveEcho() {
+		const asked: string[] = [];
+		serveModel({
+			sql: (sent) => {
+				const question = sent.messages.at(-1)?.content ?? "";
+				asked.push(question);
+				const sql = `SELECT '${question}' AS asked`;
+				return says(JSON.stringify({ sql, explanation: "x" }))();
+			},
+			answer: (sent) => streams(/"asked":"([^"]*)"/.exec(sent.messages[0].content)?.[1] ?? "")(),
+		});
+		return asked;
+	}
+
+	async function askInTurn(questions: string[]) {
+		const api = createApi();
+		const answers: string[] = [];
+		for (const question of questions) {
+			answers.push((await ask({ question }, undefined, api)).text);
+		}
+		return answers;
+	}
+
+	it("gives each question its own SQL, its own query and its own answer", async () => {
+		const asked = serveEcho();
+
+		expect(await askInTurn(QUESTIONS)).toEqual(QUESTIONS);
+		expect(asked).toEqual(QUESTIONS);
 	});
 
-	it("streams nothing internal when the answer step fails, and logs the error", async () => {
-		serveModel({ sql: goodSql, answer: rejects });
-		const serverLog = captureServerLog();
-		const { text } = await ask({ question: "who wins most?" });
+	it("asks the SQL model once for a question asked twice", async () => {
+		const asked = serveEcho();
+		const [question] = QUESTIONS;
 
-		expectNoInternals(text);
-		expectLogged(serverLog(), UPSTREAM_DETAIL);
+		expect(await askInTurn([question, question])).toEqual([question, question]);
+		expect(asked).toEqual([question]);
 	});
 });
 
 describe("POST /v1/ai/ask after a failure", () => {
 	it("asks the model again instead of serving a cached failure", async () => {
 		let attempts = 0;
-		serveModel({ sql: () => (attempts++ ? goodSql() : rejects()) });
+		serveModel({ sql: () => (attempts++ ? goodSql() : rejects()), answer: streams(ANSWER) });
 		const api = createApi();
-		const body = { question: "who wins most?", ai: false };
+		const body = { question: "who wins most?" };
 
-		expect((await ask(body, undefined, api)).status).toBe(400);
+		expect((await ask(body, undefined, api)).status).toBe(MODEL_FAILED_STATUS);
 		expect((await ask(body, undefined, api)).status).toBe(200);
 	});
 });
@@ -155,7 +269,7 @@ describe("POST /v1/ai/ask when the database fails", () => {
 	it("hides the database error and logs it in full", async () => {
 		serveModel({ sql: says(JSON.stringify({ sql: FORBIDDEN_SQL, explanation: "x" })) });
 		const serverLog = captureServerLog();
-		const { status, text } = await ask({ question: "list emails", debug: true });
+		const { status, text } = await ask({ question: "list emails" });
 
 		expectNoInternals(text);
 		expect(text).not.toContain("users");
@@ -166,48 +280,163 @@ describe("POST /v1/ai/ask when the database fails", () => {
 });
 
 describe("POST /v1/ai/ask when the last credit is spent mid request", () => {
-	const setCredits = (credits: number) =>
-		withDatabase((db) => db.update(usersTable).set({ credits_remaining: credits }));
+	afterEach(() => setCredits(FUNDED));
 
-	afterEach(() => setCredits(CREDITS));
-
-	it("answers 409 and logs the error object from the deduction", async () => {
+	it("answers 409 without charging and cancels the model call", async () => {
 		serveModel({
 			sql: async () => {
-				await setCredits(0);
+				await setCredits({ ...FUNDED, remaining: 0 });
 				return goodSql();
 			},
+			answer: stalls(CHUNKS[0]),
 		});
 
-		const consoleError = vi.spyOn(console, "error");
-		const { status } = await ask({ question: "who?", ai: false });
+		const { status, text } = await ask({ question: "who?" });
 
-		expect(status).toBe(409);
-		expect(consoleError).toHaveBeenCalledWith(expect.any(String), expect.any(Error));
+		expect({ status, body: JSON.parse(text) }).toEqual({
+			status: 409,
+			body: CREDIT_DEDUCTION_FAILED,
+		});
+		expect(await storedCredits()).toBe(0);
+		expect(answerCall().signal.aborted).toBe(true);
+	});
+});
+
+describe("POST /v1/ai/ask when the credit cannot be written", () => {
+	// NOT VALID leaves the stored row alone and makes every later update fail.
+	const refuseUpdates = () =>
+		withDatabase((db) =>
+			db.execute("ALTER TABLE users ADD CONSTRAINT refuse_updates CHECK (false) NOT VALID"),
+		);
+	afterEach(() =>
+		withDatabase((db) => db.execute("ALTER TABLE users DROP CONSTRAINT IF EXISTS refuse_updates")),
+	);
+
+	it("answers 500, charges nothing and stops the model call", async () => {
+		serveModel({
+			sql: async () => {
+				await refuseUpdates();
+				return goodSql();
+			},
+			answer: stalls(CHUNKS[0]),
+		});
+		const serverLog = captureServerLog();
+		const before = await storedRow();
+
+		const { status, text } = await ask({ question: "who?" });
+
+		expectNoInternals(text);
+		expect(status).toBe(500);
+		expect(await storedRow()).toEqual(before);
+		expect(serverLog()).toContain("refuse_updates");
+		expect(answerCall().signal.aborted).toBe(true);
+	});
+});
+
+describe("POST /v1/ai/ask credits", () => {
+	afterEach(() => setCredits(FUNDED));
+
+	it("answers 404 for a user with no row, without asking the model", async () => {
+		const token = await sessionToken("user_without_row");
+		const { status, text } = await ask({ question: "who?" }, token);
+
+		expect({ status, body: JSON.parse(text) }).toEqual({ status: 404, body: USER_NOT_FOUND });
+	});
+
+	it("answers 402 at zero before the reset time, saying when the credits refill", async () => {
+		await setCredits({ ...FUNDED, remaining: 0 });
+		const { status, text } = await ask({ question: "who?" });
+
+		expect({ status, body: JSON.parse(text) }).toEqual({
+			status: 402,
+			body: outOfCredits(FUNDED.resetAt),
+		});
+		expect(text).toContain(new Date(FUNDED.resetAt).toUTCString());
+		expect(text).not.toMatch(/upgrade|plan/i);
+	});
+
+	it("refills and answers once the reset time has passed", async () => {
+		const resetAt = Date.now() - 1;
+		await setCredits({ remaining: 0, total: CREDIT_ALLOWANCE, resetAt });
+		serveModel({ sql: goodSql, answer: streams(ANSWER) });
+		const response = await send({ question: "who?" });
+		const left = CREDIT_ALLOWANCE - CREDIT_COST_PER_ASK;
+
+		expect(response.status).toBe(200);
+		expect(await response.text()).toBe(ANSWER);
+		expect(await storedRow()).toMatchObject(
+			toCreditColumns({
+				remaining: left,
+				total: CREDIT_ALLOWANCE,
+				resetAt: resetAt + CREDIT_PERIOD_MS,
+			}),
+		);
 	});
 });
 
 describe("POST /v1/ai/ask responses", () => {
-	it("ignores the debug flag", async () => {
-		serveModel({ sql: goodSql, answer: says("Luo Yi.") });
-		const { status, text } = await ask({ question: "who?", stream: false, debug: true });
+	it("streams every chunk once and in order, and charges one question", async () => {
+		serveModel({ sql: goodSql, answer: streams(...CHUNKS) });
+		const before = await storedCredits();
+		const response = await send({ question: "who?" });
 
-		expect(status).toBe(200);
-		expect(JSON.parse(text)).toEqual({
-			response: "Luo Yi.",
-			credits_remaining: expect.any(Number),
-		});
+		expect(response.status).toBe(200);
+		expect(response.headers.get("content-type")).toContain("text/plain");
+		expect(await response.text()).toBe(ANSWER);
+		expect(await storedCredits()).toBe(before - CREDIT_COST_PER_ASK);
 	});
 
-	it("returns rows without the SQL or token usage when no answer is wanted", async () => {
-		serveModel({ sql: goodSql });
-		const { status, text } = await ask({ question: "who?", ai: false, debug: true });
+	it("reports the rate limit on a streamed answer", async () => {
+		serveModel({ sql: goodSql, answer: streams(ANSWER) });
+		const response = await send({ question: "who?" });
+		await response.text();
 
-		expect(status).toBe(200);
-		expect(JSON.parse(text)).toEqual({
-			queryResult: [{ name: "Chang'e", win_rate: 0.53 }],
-			credits_remaining: expect.any(Number),
-		});
+		expect(response.status).toBe(200);
+		expect(response.headers.get("X-RateLimit-Limit")).toBe(String(ASK_RATE_LIMIT.capacity));
+		// Each call builds its own limiter, so this is the first request in the window.
+		expect(response.headers.get("X-RateLimit-Remaining")).toBe(String(ASK_RATE_LIMIT.capacity - 1));
+	});
+
+	it("ignores request keys it does not know", async () => {
+		serveModel({ sql: goodSql, answer: streams(ANSWER) });
+		const extra = { prompt: "who?", model: "gpt-5-nano", ai: false, stream: false };
+		const { status, text } = await ask({ question: "who?", ...extra });
+
+		expect({ status, text }).toEqual({ status: 200, text: ANSWER });
+	});
+
+	it("asks the one configured model, without thinking, with the key from the binding", async () => {
+		serveModel({ sql: goodSql, answer: streams(ANSWER) });
+		await ask({ question: "who?" });
+
+		const calls = network.calls.filter((request) => request.url === MODEL_URL);
+		const sent = await Promise.all(
+			calls.map(async (request) => {
+				const body = (await request.json()) as { model: string; thinking?: unknown };
+				const key = request.headers.get("Authorization");
+				return { model: body.model, thinking: body.thinking, key };
+			}),
+		);
+		const expected = {
+			model: MODEL.id,
+			thinking: { type: MODEL.thinking },
+			key: `Bearer ${DEEPSEEK_KEY}`,
+		};
+		expect(sent).toEqual([expected, expected]);
+	});
+
+	it("sends the temperature with the SQL step and the token cap with the answer", async () => {
+		serveModel({ sql: goodSql, answer: streams(ANSWER) });
+		await ask({ question: "who?" });
+
+		const calls = network.calls.filter((request) => request.url === MODEL_URL);
+		const [sqlStep, answerStep] = await Promise.all(
+			calls.map(
+				(request) => request.json() as Promise<{ temperature?: number; max_tokens?: number }>,
+			),
+		);
+		expect(sqlStep.temperature).toBe(MODEL.sqlTemperature);
+		expect(answerStep.max_tokens).toBe(MODEL.answerMaxTokens);
 	});
 
 	it("passes on the reason the model gives for refusing a question, and logs it", async () => {
@@ -218,7 +447,7 @@ describe("POST /v1/ai/ask responses", () => {
 
 		expect({ status, body: JSON.parse(text) }).toEqual({
 			status: 400,
-			body: { error: "Invalid query", code: "query_rejected", details: reason },
+			body: queryRejected(reason),
 		});
 		expect(serverLog()).toContain(reason);
 	});
@@ -228,10 +457,7 @@ describe("POST /v1/ai/ask responses", () => {
 		const { status, text } = await ask({ question: "who?" }, await sessionToken(USER, "ins_other"));
 
 		expect(text).not.toMatch(/ins_|jwks|kid|secret/i);
-		expect({ status, body: JSON.parse(text) }).toEqual({
-			status: 401,
-			body: { error: "Invalid token", code: "invalid_token" },
-		});
+		expect({ status, body: JSON.parse(text) }).toEqual({ status: 401, body: INVALID_TOKEN });
 		expect(serverLog()).toContain("ins_other");
 	});
 });

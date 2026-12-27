@@ -1,7 +1,10 @@
-import { subscriptionStatus, userSchemaType, usersTable, userTableTier } from "@repo/database";
+import { usersTable } from "@repo/database";
 import { eq } from "drizzle-orm";
 import { Logger } from "@repo/utils";
 import type { PostgresJsDatabase } from "drizzle-orm/postgres-js";
+
+// users.tier is NOT NULL with no default, so every insert has to send a value.
+export const NEW_USER_TIER = "free";
 
 export class UserService {
 	private readonly db: PostgresJsDatabase;
@@ -10,9 +13,10 @@ export class UserService {
 		this.db = db;
 	}
 
-	async createUser(data: userSchemaType) {
-		const now = Date.now();
-
+	async createUser(
+		data: Omit<typeof usersTable.$inferInsert, "id" | "createdAt" | "updatedAt">,
+		now: number,
+	) {
 		try {
 			const [user] = await this.db
 				.insert(usersTable)
@@ -38,13 +42,14 @@ export class UserService {
 			name?: string;
 			imageUrl?: string;
 		},
+		now: number,
 	) {
 		try {
 			const [user] = await this.db
 				.update(usersTable)
 				.set({
 					...data,
-					updatedAt: Date.now(),
+					updatedAt: now,
 				})
 				.where(eq(usersTable.clerk_user_id, clerkUserId))
 				.returning();
@@ -68,48 +73,6 @@ export class UserService {
 			return user;
 		} catch (error) {
 			Logger.error("", { message: `Failed to delete user: ${error}` });
-			throw error;
-		}
-	}
-
-	async getUserByClerkId(clerkUserId: string) {
-		try {
-			const [user] = await this.db
-				.select()
-				.from(usersTable)
-				.where(eq(usersTable.clerk_user_id, clerkUserId))
-				.limit(1);
-
-			return user;
-		} catch (error) {
-			Logger.error("", { message: `Failed to get user: ${error}` });
-			throw error;
-		}
-	}
-
-	async updateSubscription(
-		clerkUserId: string,
-		data: {
-			stripe_customer_id?: string;
-			stripe_subscription_id?: string;
-			stripe_subscription_status?: subscriptionStatus;
-			tier?: userTableTier;
-		},
-	) {
-		try {
-			const [user] = await this.db
-				.update(usersTable)
-				.set({
-					...data,
-					updatedAt: Date.now(),
-				})
-				.where(eq(usersTable.clerk_user_id, clerkUserId))
-				.returning();
-
-			Logger.info("", { message: `Subscription updated for user: ${user.id}` });
-			return user;
-		} catch (error) {
-			Logger.error("", { message: `Failed to update subscription: ${error}` });
 			throw error;
 		}
 	}

@@ -2,9 +2,6 @@ import { Hono } from "hono";
 import { WikiService } from "@/services/wikis.service";
 import { buildCacheKey, cacheKvLayer } from "@/middleware/cache";
 import type { Env } from "@/types";
-import { HeroService } from "@/services/heroes.service";
-import { createDb } from "@/db";
-import { requireSyncToken } from "@/middleware/syncToken";
 import { foldName } from "@/services/name-match";
 
 export const loreKey = (name: string) => buildCacheKey`wiki:${foldName(name)}`;
@@ -47,28 +44,4 @@ wikisRouter.get("/:name", async (c) => {
 			ttlSeconds: 60 * 60 * 24,
 		},
 	);
-});
-
-wikisRouter.delete("/:name", requireSyncToken, async (c) => {
-	const name = foldName(c.req.param("name"));
-
-	if (!name) {
-		return c.json({ error: "Hero name is required" }, 400);
-	}
-
-	const db = createDb(c.env.HYPERDRIVE.connectionString);
-
-	if (name === "all") {
-		const heroService = new HeroService(db);
-		const heroes = await heroService.getHeroList();
-
-		for (const hero of heroes) {
-			console.log(`deleting cache for ${hero.display_name}`);
-			await cacheKvLayer.delete(loreKey(hero.display_name), c);
-		}
-	} else {
-		await cacheKvLayer.delete(loreKey(name), c);
-	}
-
-	return c.json({ success: true, message: `Cache deleted for ${name}` });
 });

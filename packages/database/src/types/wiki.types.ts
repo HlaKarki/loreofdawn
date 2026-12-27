@@ -1,13 +1,5 @@
 import z from "zod/v3";
 
-export type StoryMood = string;
-
-export type StoryTheme = string;
-
-export type StoryArc = string;
-
-export type StoryType = string;
-
 export const WikiRelationshipsZod = z.object({
 	relatedHeroes: z
 		.array(z.string())
@@ -190,73 +182,6 @@ export interface WikiMetadata extends WikiMetadataAiGenerated {
 
 	createdAt: number;
 	updatedAt: number;
-}
-
-// Stored in the wiki_analytics table.
-export interface WikiAnalytics {
-	hero: string; // Foreign key to wikis.hero
-
-	viewCount: number;
-	uniqueViewers: number;
-	averageReadTime: number; // seconds
-	completionRate: number; // 0-1
-
-	upvotes: number;
-	downvotes: number;
-	rating: number; // Calculated: upvotes / (upvotes + downvotes)
-
-	viewsLast7Days: number;
-	viewsLast30Days: number;
-	trendingScore: number;
-
-	lastViewed: Date;
-	updatedAt: Date;
-}
-
-export interface WikiFilterOptions {
-	moods?: StoryMood[];
-	themes?: StoryTheme[];
-	storyTypes?: StoryType[];
-	factions?: string[];
-
-	minWordCount?: number;
-	maxWordCount?: number;
-	minRating?: number;
-	minCompleteness?: number;
-
-	hasChapters?: boolean;
-	hasSideStory?: boolean;
-	hasAbilityLore?: boolean;
-
-	trending?: boolean;
-	minViews?: number;
-}
-
-export type WikiSortOption =
-	| "recent"
-	| "popular"
-	| "trending"
-	| "rated"
-	| "longest"
-	| "shortest"
-	| "connected"
-	| "mysterious"
-	| "epic";
-
-export interface GetWikiListRequest {}
-
-export interface GetWikiListResponse {}
-
-export interface GetWikiSearchRequest {}
-
-export interface GetWikiSearchResponse {}
-
-export interface WikiAnalyticsIncrement {
-	hero: string;
-	viewIncrement?: number;
-	upvoteIncrement?: number;
-	downvoteIncrement?: number;
-	readTime?: number; // seconds
 }
 
 export const AiMarkdownResponseZod = z.object({

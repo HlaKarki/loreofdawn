@@ -1,38 +1,21 @@
 import { createMiddleware } from "hono/factory";
-import { Env } from "@/types";
+import type { AuthedEnv } from "@/types";
 import { verifyToken } from "@clerk/backend";
+import { AUTH_REQUIRED, INVALID_TOKEN, TOKEN_WITHOUT_USER } from "@/errors";
 
-export const requireAuth = createMiddleware<Env>(async (c, next) => {
-	if (c.req.method === "OPTIONS") {
-		return next();
-	}
-
+export const requireAuth = createMiddleware<AuthedEnv>(async (c, next) => {
 	const token = c.req.header("Authorization")?.replace("Bearer ", "");
+	if (!token) return c.json(AUTH_REQUIRED, 401);
 
-	if (!token) {
-		return c.json(
-			{
-				error: "Authentication required",
-				message: "Sign in to use AI features",
-			},
-			401,
-		);
-	}
-	try {
-		const payload = await verifyToken(token, {
-			secretKey: c.env.CLERK_SECRET_KEY,
-		});
+	const payload = await verifyToken(token, { secretKey: c.env.CLERK_SECRET_KEY }).catch(
+		(error: unknown) => {
+			console.error("Token verification failed:", error);
+			return undefined;
+		},
+	);
+	if (!payload) return c.json(INVALID_TOKEN, 401);
+	if (!payload.sub) return c.json(TOKEN_WITHOUT_USER, 401);
 
-		const userId = payload.sub;
-
-		if (!userId) {
-			return c.json({ error: "invalid token" }, 401);
-		}
-
-		c.set("clerkUserId", userId);
-		await next();
-	} catch (error) {
-		console.error("Token verification failed:", error);
-		return c.json({ error: "Invalid token", code: "invalid_token" }, 401);
-	}
+	c.set("clerkUserId", payload.sub);
+	await next();
 });

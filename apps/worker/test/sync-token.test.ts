@@ -1,17 +1,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { heroKey } from "../src/routes/v1/heroes";
-import { loreKey } from "../src/routes/v1/wikis";
-import { createApi, SYNC_TOKEN } from "./helpers/api";
+import type { Bindings } from "../src/types";
+import { createApi, ML_URL_PREFIX, SYNC_TOKEN } from "./helpers/api";
 import { network } from "./helpers/network";
-import { OVERALL } from "./helpers/seed";
-
-type Route = [method: string, path: string];
-
-const WIKI_DELETE: Route = ["DELETE", "/v1/wikis/edith"];
-const ROUTES: Route[] = [["DELETE", "/v1/heroes/edith"], WIKI_DELETE, ["POST", "/internal/sync"]];
-
-const HERO_ENTRY = heroKey("edith", OVERALL);
-const CACHED = [HERO_ENTRY, loreKey("edith")];
 
 const REJECTED: [string, Record<string, string>][] = [
 	["a wrong token", { Authorization: "Bearer wrong" }],
@@ -23,52 +13,43 @@ const REJECTED: [string, Record<string, string>][] = [
 
 afterEach(() => vi.restoreAllMocks());
 
-async function send(
-	[method, path]: Route,
-	headers: Record<string, string>,
-	secret: string | undefined = SYNC_TOKEN,
-) {
-	const api = createApi({ SYNC_SECRET_TOKEN: secret as string });
-	for (const key of CACHED) await api.kv.put(key, "{}");
-	const response = await api.request(path, { method, headers });
-	return {
-		status: response.status,
-		cached: CACHED.filter((key) => api.kv.entries.has(key)),
-		apiCalls: network.calls.length,
-	};
+async function sync(headers: Record<string, string>, overrides: Partial<Bindings> = {}) {
+	const { request } = createApi(overrides);
+	const response = await request("/internal/sync", { method: "POST", headers });
+	return { status: response.status, apiCalls: network.calls.length };
 }
 
-const UNTOUCHED = { status: 401, cached: CACHED, apiCalls: 0 };
+const UNTOUCHED = { status: 401, apiCalls: 0 };
 
-describe.each(ROUTES)("%s %s", (...route) => {
+describe("POST /internal/sync", () => {
 	it.each(REJECTED)("rejects %s", async (_case, headers) => {
-		expect(await send(route, headers)).toEqual(UNTOUCHED);
+		expect(await sync(headers)).toEqual(UNTOUCHED);
 	});
 
 	it.each(["", undefined])("rejects every request when the secret is %j", async (secret) => {
+		const overrides = { SYNC_SECRET_TOKEN: secret as string };
+
 		for (const [, headers] of [...REJECTED, ["", { Authorization: `Bearer ${secret}` }] as const]) {
-			const api = createApi({ SYNC_SECRET_TOKEN: secret as string });
-			for (const key of CACHED) await api.kv.put(key, "{}");
-			const response = await api.request(route[1], { method: route[0], headers });
-
-			expect(response.status).toBe(401);
-			expect([...api.kv.entries.keys()]).toEqual(CACHED);
+			expect(await sync(headers, overrides)).toEqual(UNTOUCHED);
 		}
-		expect(network.calls).toEqual([]);
 	});
-});
 
-describe("the sync token check", () => {
 	it("lets the right token through", async () => {
-		const sent = await send(WIKI_DELETE, { Authorization: `Bearer ${SYNC_TOKEN}` });
+		network.use((request) =>
+			request.url.startsWith(ML_URL_PREFIX) ? new Response(null, { status: 503 }) : null,
+		);
 
-		expect(sent).toMatchObject({ status: 200, cached: [HERO_ENTRY] });
+		// The sync answers 500 because the stats API is down here, which still proves the token passed.
+		expect(await sync({ Authorization: `Bearer ${SYNC_TOKEN}` })).toEqual({
+			status: 500,
+			apiCalls: 1,
+		});
 	});
 
 	it("compares SHA-256 digests, so neither the length nor the first wrong byte shows", async () => {
 		const digest = vi.spyOn(crypto.subtle, "digest");
 
-		await send(WIKI_DELETE, { Authorization: "Bearer wrong" });
+		await sync({ Authorization: "Bearer wrong" });
 
 		const hashed = digest.mock.calls.map(([algorithm, data]) => [
 			algorithm,
