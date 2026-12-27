@@ -48,7 +48,7 @@ const fullBucket = {
 	get: () => ({ fetch: async () => new Response(null, { status: 429 }) }),
 } as unknown as DurableObjectNamespace;
 
-// Clients branch on these, so they are typed out here and a rename has to change this table.
+// A code is public contract, so each one is typed out here and a rename has to change this table.
 const CONTRACT: [code: string, status: number, send: () => Promise<Response>][] = [
 	["auth_required", 401, () => me({})],
 	["invalid_token", 401, () => me({ Authorization: "Bearer not-a-token" })],
