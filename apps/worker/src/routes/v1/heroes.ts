@@ -12,7 +12,7 @@ const cv = "v1.0.1";
 const HERO_LIST_KEY = "heroes:list:all";
 export const heroKey = (name: string, rank: string) =>
 	buildCacheKey`hero:${foldName(name)}:${rank}`;
-export const heroAssetsKey = (name: string) => buildCacheKey`hero:assets:${foldName(name)}`;
+export const heroAssetsKey = (name: string) => buildCacheKey`hero-assets:${foldName(name)}`;
 export const heroMetaKey = (name: string, rank: string) =>
 	buildCacheKey`${cv}:heroes:meta:${foldName(name)}:${rank}`;
 

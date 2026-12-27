@@ -31,6 +31,14 @@ describe("request values in cache keys", () => {
 		expect(new Set(kv.puts.map((put) => put.key)).size).toBe(2);
 	});
 
+	it("do not let a hero detail path read a cached assets body", async () => {
+		const { get } = createApi();
+
+		expect((await get("/v1/heroes/assets/edith")).status).toBe(200);
+
+		expect((await get("/v1/heroes/ASSETS/edith")).status).toBe(404);
+	});
+
 	it("keeps a colon apart from the literal text of its escape", () => {
 		expect(buildCacheKey`hero:${"a:b"}`).not.toBe(buildCacheKey`hero:${"a%3Ab"}`);
 	});
