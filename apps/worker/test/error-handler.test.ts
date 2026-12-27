@@ -1,4 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
+import { INTERNAL_ERROR } from "../src/errors";
 import { createApi } from "./helpers/api";
 
 afterEach(() => vi.restoreAllMocks());
@@ -17,7 +18,7 @@ describe("an unexpected error", () => {
 
 		expect(await get("/v1/heroes/list")).toEqual({
 			status: 500,
-			body: { error: "Internal server error" },
+			body: INTERNAL_ERROR,
 		});
 		expect(log).toHaveBeenCalledWith(expect.any(String), failure);
 	});

@@ -12,56 +12,95 @@ import {
 import { Dialog, DialogContent, DialogTitle } from "./ui/dialog";
 import React from "react";
 import { Textarea } from "./ui/textarea";
-import { ArrowUp, X } from "lucide-react";
+import { ArrowUp, CircleAlert, Loader2, X } from "lucide-react";
 import Markdown from "react-markdown";
 import { SignIn, useAuth } from "@clerk/tanstack-react-start";
+import { isUnauthenticatedError } from "@clerk/shared/error";
+import { QUESTION_MAX_LENGTH } from "@repo/database";
 import { useCompletion } from "@ai-sdk/react";
 import { makeUrl } from "@/lib/utils.api";
+import { askFailureMessage, UNREACHABLE } from "@/lib/ask-failure";
+import { withTimeLimit } from "@/lib/time-limit";
 import { useQueryClient } from "@tanstack/react-query";
 import { QUERY_KEY_useUserDb } from "@/hooks/userUser.db";
 import { UserCredits } from "./user-credits";
 import { motion } from "motion/react";
 
-export const AiChat = () => {
+type AskState =
+	| { status: "idle" }
+	| { status: "preparing" }
+	| { status: "failed"; message: string };
+
+export const AiChat = ({ tokenTimeoutMs }: { tokenTimeoutMs: number }) => {
 	const { getToken, isSignedIn } = useAuth();
 	const queryClient = useQueryClient();
 	const [open, setOpen] = React.useState(false);
 	const [showAuthModal, setShowAuthModal] = React.useState(false);
+	const [askState, setAskState] = React.useState<AskState>({ status: "idle" });
+	const refreshCredits = () => {
+		queryClient.invalidateQueries({ queryKey: [QUERY_KEY_useUserDb] });
+	};
 	const { completion, input, handleInputChange, complete, isLoading } = useCompletion({
 		api: makeUrl("/v1/ai/ask"),
 		streamProtocol: "text",
-		onFinish: () => {
-			queryClient.invalidateQueries({ queryKey: [QUERY_KEY_useUserDb] });
+		onFinish: refreshCredits,
+		onError: (error) => {
+			setAskState({ status: "failed", message: askFailureMessage(error) });
+			refreshCredits();
 		},
 	});
+	const busy = askState.status === "preparing" || isLoading;
 
 	const [returnUrl, setReturnUrl] = React.useState("/");
 
+	const askToSignIn = () => {
+		setReturnUrl(window.location.href);
+		setShowAuthModal(true);
+	};
+
 	const handleOpenChange = (nextOpen: boolean) => {
 		if (nextOpen && !isSignedIn) {
-			setReturnUrl(window.location.href);
-			setShowAuthModal(true);
+			askToSignIn();
 			return;
 		}
 		setOpen(nextOpen);
 	};
 
 	const handleAskQuestion = async () => {
-		const token = await getToken();
+		setAskState({ status: "preparing" });
+		let token: string | null;
+		try {
+			// Clerk retries for minutes when its API is down, so the wait needs its own limit.
+			token = await withTimeLimit(getToken(), tokenTimeoutMs);
+		} catch (error) {
+			// Clerk's rule decides whether the session is gone, so then only a new sign in helps.
+			if (!isUnauthenticatedError(error)) {
+				setAskState({ status: "failed", message: UNREACHABLE });
+				return;
+			}
+			token = null;
+		}
+		setAskState({ status: "idle" });
+		if (!token) {
+			askToSignIn();
+			return;
+		}
 		await complete(input, {
 			headers: {
-				Authorization: token ? `Bearer ${token}` : "",
+				Authorization: `Bearer ${token}`,
 			},
 			body: { question: input },
 		});
 	};
 
+	// The dialog can open while Clerk still says signed in, so run this only when `isSignedIn` changes.
 	React.useEffect(() => {
+		setAskState((state) => (state.status === "failed" ? { status: "idle" } : state));
 		if (isSignedIn && showAuthModal) {
 			setShowAuthModal(false);
 			setOpen(true);
 		}
-	}, [isSignedIn, showAuthModal]);
+	}, [isSignedIn]);
 
 	return (
 		<div className={"fixed bottom-4 right-4 z-50"}>
@@ -144,25 +183,32 @@ export const AiChat = () => {
 							</DrawerClose>
 						</div>
 					</DrawerHeader>
-					<AiMessages key={completion.length} aiResponse={completion} />
+					<AiMessages key={completion.length} aiResponse={completion} askState={askState} />
 					<DrawerFooter>
 						<div className="flex gap-3 items-center justify-center">
 							<Textarea
 								autoFocus={false}
 								value={input}
-								placeholder="Which are the top 5 meta picks for assasin?"
+								maxLength={QUESTION_MAX_LENGTH}
+								placeholder="Which are the top 5 meta picks for assassin?"
 								onChange={handleInputChange}
-								disabled={isLoading}
+								disabled={busy}
 								autoCorrect="off"
 								autoComplete="off"
 							/>
 							<Button
 								onClick={handleAskQuestion}
 								type="submit"
-								disabled={isLoading}
+								disabled={busy || !input.trim()}
+								aria-busy={busy}
+								aria-label="Ask"
 								className="ml-auto rounded-full w-10 h-10"
 							>
-								<ArrowUp>Ask</ArrowUp>
+								{busy ? (
+									<Loader2 aria-hidden="true" className="animate-spin" />
+								) : (
+									<ArrowUp aria-hidden="true" />
+								)}
 							</Button>
 						</div>
 					</DrawerFooter>
@@ -172,14 +218,14 @@ export const AiChat = () => {
 	);
 };
 
-const AiMessages = ({ aiResponse }: { aiResponse: string }) => {
+const AiMessages = ({ aiResponse, askState }: { aiResponse: string; askState: AskState }) => {
 	const scrollRef = React.useRef<HTMLDivElement>(null);
 
 	React.useEffect(() => {
 		if (scrollRef.current) {
 			scrollRef.current.scrollTop = scrollRef.current.scrollHeight;
 		}
-	}, [aiResponse]);
+	}, [aiResponse, askState]);
 
 	return (
 		<div
@@ -202,6 +248,12 @@ const AiMessages = ({ aiResponse }: { aiResponse: string }) => {
 			>
 				<Markdown>{aiResponse}</Markdown>
 			</div>
+			{askState.status === "failed" && (
+				<p role="alert" className="flex items-start gap-2 pr-4 text-sm text-destructive">
+					<CircleAlert aria-hidden="true" className="mt-0.5 size-4 shrink-0" />
+					{askState.message}
+				</p>
+			)}
 		</div>
 	);
 };

@@ -1,10 +1,11 @@
 import { inspect } from "node:util";
-import { usersTable } from "@repo/database";
+import { QUESTION_MAX_LENGTH, usersTable } from "@repo/database";
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { ASK_RATE_LIMIT } from "../src/durable-objects/rateLimitBucket";
 import {
 	CREDIT_DEDUCTION_FAILED,
 	INVALID_TOKEN,
+	invalidRequest,
 	MODEL_FAILED,
 	MODEL_FAILED_STATUS,
 	outOfCredits,
@@ -12,6 +13,7 @@ import {
 	queryRejected,
 	USER_NOT_FOUND,
 } from "../src/errors";
+import { QUERY_TIMEOUT_MS } from "../src/handlers/askQuestions.handler";
 import { MODEL, NO_ANSWER_TEXT } from "../src/services/ai.service";
 import {
 	CREDIT_ALLOWANCE,
@@ -21,6 +23,7 @@ import {
 	newUserCredits,
 	toCreditColumns,
 } from "../src/services/credits";
+import { timeoutMessage } from "../src/services/timeout";
 import { createApi, DEEPSEEK_KEY } from "./helpers/api";
 import { serveClerkKeys, sessionToken } from "./helpers/clerk";
 import { resetDatabase, withDatabase } from "./helpers/database";
@@ -141,6 +144,19 @@ describe("POST /v1/ai/ask when the model fails", () => {
 			body: MODEL_FAILED,
 		});
 		expectLogged(serverLog(), garbled);
+	});
+
+	it.each(["", "  "])("counts a rejection that says %j as a model failure", async (message) => {
+		serveModel({ sql: says(JSON.stringify({ error: message })) });
+		captureServerLog();
+		const before = await storedRow();
+		const { status, text } = await ask({ question: "who wins most?" });
+
+		expect({ status, body: JSON.parse(text) }).toEqual({
+			status: MODEL_FAILED_STATUS,
+			body: MODEL_FAILED,
+		});
+		expect(await storedRow()).toEqual(before);
 	});
 
 	it.each([
@@ -279,6 +295,52 @@ describe("POST /v1/ai/ask when the database fails", () => {
 	});
 });
 
+describe("POST /v1/ai/ask when the query outruns its limit", () => {
+	afterEach(() => setCredits(FUNDED));
+
+	const SLEEP_SECONDS = QUERY_TIMEOUT_MS / 1000 + 5;
+
+	// The SQL is cached, so it sleeps only until a set time and the second run shows the query ran again.
+	async function sqlThatSleepsOnce() {
+		const [{ until }] = await withDatabase((db) =>
+			db.execute<{ until: number }>(
+				`SELECT extract(epoch FROM now())::float + ${QUERY_TIMEOUT_MS / 1000} AS until`,
+			),
+		);
+		return `SELECT pg_sleep(CASE WHEN clock_timestamp() < to_timestamp(${until}) THEN ${SLEEP_SECONDS} ELSE 0 END)`;
+	}
+
+	it(
+		"gives up at the limit, charges nothing and caches no failure",
+		async () => {
+			const slow = await sqlThatSleepsOnce();
+			serveModel({
+				sql: says(JSON.stringify({ sql: slow, explanation: "x" })),
+				answer: streams(ANSWER),
+			});
+			const serverLog = captureServerLog();
+			const api = createApi();
+			const before = await storedRow();
+			const started = performance.now();
+
+			const first = await ask({ question: "who is slow?" }, undefined, api);
+
+			expect(performance.now() - started).toBeLessThan(SLEEP_SECONDS * 1000);
+			expect({ status: first.status, body: JSON.parse(first.text) }).toEqual({
+				status: 500,
+				body: QUERY_FAILED,
+			});
+			expect(serverLog()).toContain(timeoutMessage("SQL query", QUERY_TIMEOUT_MS));
+			expect(await storedRow()).toEqual(before);
+
+			const second = await ask({ question: "who is slow?" }, undefined, api);
+
+			expect(second).toEqual({ status: 200, text: ANSWER });
+		},
+		QUERY_TIMEOUT_MS * 2,
+	);
+});
+
 describe("POST /v1/ai/ask when the last credit is spent mid request", () => {
 	afterEach(() => setCredits(FUNDED));
 
@@ -333,6 +395,34 @@ describe("POST /v1/ai/ask when the credit cannot be written", () => {
 	});
 });
 
+describe("POST /v1/ai/ask with a bad request", () => {
+	it("names each field and what is wrong with it", () => {
+		const { details } = invalidRequest([
+			{ code: "custom", path: ["question", 0], message: "Too short" },
+			{ code: "custom", path: [], message: "Expected an object" },
+		]);
+
+		expect(details).toBe("question.0: Too short; Expected an object");
+	});
+
+	it("says which field the route refused", async () => {
+		const { status, text } = await ask({ question: "" });
+
+		expect(status).toBe(400);
+		expect(JSON.parse(text).details).toContain("question:");
+	});
+
+	it("takes a question at the shared length limit and refuses a longer one", async () => {
+		serveModel({ sql: says(JSON.stringify({ error: "no" })) });
+
+		const atLimit = await ask({ question: "a".repeat(QUESTION_MAX_LENGTH) });
+		const tooLong = await ask({ question: "a".repeat(QUESTION_MAX_LENGTH + 1) });
+
+		expect(JSON.parse(atLimit.text).code).toBe("query_rejected");
+		expect(JSON.parse(tooLong.text).code).toBe("invalid_request");
+	});
+});
+
 describe("POST /v1/ai/ask credits", () => {
 	afterEach(() => setCredits(FUNDED));
 
@@ -351,7 +441,7 @@ describe("POST /v1/ai/ask credits", () => {
 			status: 402,
 			body: outOfCredits(FUNDED.resetAt),
 		});
-		expect(text).toContain(new Date(FUNDED.resetAt).toUTCString());
+		expect(JSON.parse(text).resetAt).toBe((await storedRow()).credits_reset_at);
 		expect(text).not.toMatch(/upgrade|plan/i);
 	});
 

@@ -1,4 +1,4 @@
-import { usersTable } from "@repo/database";
+import { type ApiErrorCode, usersTable } from "@repo/database";
 import { eq } from "drizzle-orm";
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { newUserCredits, toCreditColumns } from "../src/services/credits";
@@ -48,41 +48,46 @@ const fullBucket = {
 	get: () => ({ fetch: async () => new Response(null, { status: 429 }) }),
 } as unknown as DurableObjectNamespace;
 
+const brokenKv = {
+	get: async () => {
+		throw new Error("kv unavailable");
+	},
+} as unknown as KVNamespace;
+
+type Row = [status: number, send: () => Promise<Response>];
+
 // A code is public contract, so each one is typed out here and a rename has to change this table.
-const CONTRACT: [code: string, status: number, send: () => Promise<Response>][] = [
-	["auth_required", 401, () => me({})],
-	["invalid_token", 401, () => me({ Authorization: "Bearer not-a-token" })],
-	["token_without_user", 401, async () => me(await bearer(""))],
-	["user_not_found", 404, async () => me(await bearer(MISSING))],
-	["invalid_request", 400, () => ask(FUNDED, {})],
-	["insufficient_credits", 402, () => ask(EMPTY)],
-	["rate_limited", 429, () => ask(FUNDED, undefined, { RateLimiter: fullBucket })],
-	[
-		"model_failed",
+const CONTRACT: Record<ApiErrorCode, Row> = {
+	internal_error: [500, () => ask(FUNDED, undefined, { KV: brokenKv })],
+	auth_required: [401, () => me({})],
+	invalid_token: [401, () => me({ Authorization: "Bearer not-a-token" })],
+	token_without_user: [401, async () => me(await bearer(""))],
+	user_not_found: [404, async () => me(await bearer(MISSING))],
+	invalid_request: [400, () => ask(FUNDED, {})],
+	insufficient_credits: [402, () => ask(EMPTY)],
+	rate_limited: [429, () => ask(FUNDED, undefined, { RateLimiter: fullBucket })],
+	model_failed: [
 		500,
 		() => {
 			serveModel({ sql: rejects });
 			return ask(FUNDED);
 		},
 	],
-	[
-		"query_rejected",
+	query_rejected: [
 		400,
 		() => {
 			serveModel({ sql: sqlReply({ error: "no" }) });
 			return ask(FUNDED);
 		},
 	],
-	[
-		"query_failed",
+	query_failed: [
 		500,
 		() => {
 			serveModel({ sql: sqlReply({ sql: "SELECT email FROM users", explanation: "x" }) });
 			return ask(FUNDED);
 		},
 	],
-	[
-		"credit_deduction_failed",
+	credit_deduction_failed: [
 		409,
 		() => {
 			serveModel({
@@ -100,13 +105,24 @@ const CONTRACT: [code: string, status: number, send: () => Promise<Response>][] 
 			return ask(RACED);
 		},
 	],
-];
+};
 
 describe("the public error codes", () => {
-	it.each(CONTRACT)("answers %s with status %i", async (code, status, send) => {
-		const response = await send();
-		const body = (await response.json()) as { code?: string };
+	it.each(Object.entries(CONTRACT).map(([code, row]) => [code, ...row] as const))(
+		"answers %s with status %i",
+		async (code, status, send) => {
+			const response = await send();
+			const filled = expect.stringMatching(/\S/);
 
-		expect({ status: response.status, code: body.code }).toEqual({ status, code });
-	});
+			expect({ status: response.status, body: await response.json() }).toEqual({
+				status,
+				body: {
+					code,
+					error: filled,
+					details: filled,
+					...(code === "insufficient_credits" && { resetAt: expect.any(Number) }),
+				},
+			});
+		},
+	);
 });

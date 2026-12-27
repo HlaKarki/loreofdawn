@@ -1,8 +1,9 @@
 import { createTextStreamResponse } from "ai";
 import { Context } from "hono";
 import { Logger } from "@repo/utils";
+import { QUESTION_MAX_LENGTH } from "@repo/database";
 import { HeroService } from "@/services/heroes.service";
-import { AiService } from "@/services/ai.service";
+import { AiService, MODEL } from "@/services/ai.service";
 import { DbService } from "@/services/db.service";
 import { z } from "zod";
 import type { AuthedEnv } from "@/types";
@@ -23,9 +24,10 @@ import { createDb } from "@/db";
 const cV = "v1.0.3";
 const HERO_LIST_TTL_SECONDS = 60 * 60 * 24;
 const QUERY_RESULT_TTL_SECONDS = 60 * 60;
+export const QUERY_TIMEOUT_MS = 10_000;
 
 const input_schema = z.object({
-	question: z.string().min(1).max(500),
+	question: z.string().min(1).max(QUESTION_MAX_LENGTH),
 });
 
 export const askQuestionsHandler = async (c: Context<AuthedEnv>) => {
@@ -67,7 +69,12 @@ export const askQuestionsHandler = async (c: Context<AuthedEnv>) => {
 	const aiService = new AiService(c.env.DEEPSEEK_API_KEY);
 
 	const sqlResult = await cacheKvLayer.tryFetch(c, `sqlResult:${cV}:${shaQuestion}`, async () => {
-		return await aiService.generateSqlQuery(pathname, input.question, heroMetadata);
+		return await aiService.generateSqlQuery(
+			pathname,
+			input.question,
+			heroMetadata,
+			MODEL.sqlTimeoutMs,
+		);
 	});
 
 	if ("error" in sqlResult) {
@@ -81,7 +88,7 @@ export const askQuestionsHandler = async (c: Context<AuthedEnv>) => {
 		c,
 		`queryResult:${shaSqlResult}`,
 		async () => {
-			return await DbService.executeSqlQuery(sqlResult.sql, readonlyDb);
+			return await DbService.executeSqlQuery(sqlResult.sql, readonlyDb, QUERY_TIMEOUT_MS);
 		},
 		{ ttlSeconds: QUERY_RESULT_TTL_SECONDS },
 	);
@@ -95,6 +102,7 @@ export const askQuestionsHandler = async (c: Context<AuthedEnv>) => {
 		pathname,
 		buildResponsePrompt(queryResult),
 		input.question,
+		MODEL.firstTextTimeoutMs,
 	);
 	if (!answer) return c.json(MODEL_FAILED, MODEL_FAILED_STATUS);
 
