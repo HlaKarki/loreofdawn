@@ -22,15 +22,6 @@ describe("request values in cache keys", () => {
 		expect(body).toEqual(expect.arrayContaining(HEROES.map(listRow)));
 	});
 
-	it("keep two requests apart when a colon moves between the name and the rank", async () => {
-		const { get, kv } = createApi();
-
-		await get("/v1/heroes/meta?name=a%3Ab&rank=c");
-		await get("/v1/heroes/meta?name=a&rank=b%3Ac");
-
-		expect(new Set(kv.puts.map((put) => put.key)).size).toBe(2);
-	});
-
 	it("do not let a hero detail path read a cached assets body", async () => {
 		const { get } = createApi();
 
@@ -38,8 +29,14 @@ describe("request values in cache keys", () => {
 
 		expect((await get("/v1/heroes/ASSETS/edith")).status).toBe(404);
 	});
+});
+
+describe("buildCacheKey", () => {
+	it("keeps a colon inside the value that holds it", () => {
+		expect(buildCacheKey`${"a:b"}:${"c"}`).not.toBe(buildCacheKey`${"a"}:${"b:c"}`);
+	});
 
 	it("keeps a colon apart from the literal text of its escape", () => {
-		expect(buildCacheKey`hero:${"a:b"}`).not.toBe(buildCacheKey`hero:${"a%3Ab"}`);
+		expect(buildCacheKey`${"a%3Ab"}`).not.toBe(buildCacheKey`${"a:b"}`);
 	});
 });

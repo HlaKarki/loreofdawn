@@ -1,11 +1,15 @@
 import { heroMetaDataTable, wikisTable } from "@repo/database";
 import { and, eq } from "drizzle-orm";
+import { Hono } from "hono";
 import { afterEach, beforeAll, describe, expect, it } from "vitest";
+import { cacheKvLayer } from "../src/middleware/cache";
 import { heroAssetsKey, heroKey, heroMetaKey } from "../src/routes/v1/heroes";
 import { loreKey } from "../src/routes/v1/wikis";
 import { RANK_LABEL } from "../src/services/ml-sync/run";
+import type { Env } from "../src/types";
 import { createApi, SYNC_TOKEN } from "./helpers/api";
 import { withDatabase } from "./helpers/database";
+import { MemoryKv } from "./helpers/memory-kv";
 import { heroByUrlName, loreRow, metaRow, type Rank } from "./helpers/seed";
 
 const AUTHORIZED = { method: "DELETE", headers: { Authorization: `Bearer ${SYNC_TOKEN}` } };
@@ -71,6 +75,35 @@ describe("deleting a cached entry", () => {
 		expect((await request("/v1/wikis/a%3Ab", AUTHORIZED)).status).toBe(200);
 
 		expect([...kv.entries.keys()]).toEqual([]);
+	});
+});
+
+describe.each(["tryFetch", "respond"] as const)("cacheKvLayer.delete after %s", (method) => {
+	it("removes the KV entry and the Cache API copy", async () => {
+		const key = heroAssetsKey("edith");
+		let source = "first";
+		const app = new Hono<Env>()
+			.get("/", async (c) => {
+				const compute = async () => ({ source });
+				if (method === "respond") return (await cacheKvLayer.respond(c, key, compute))!;
+				return c.json(await cacheKvLayer.tryFetch(c, key, compute));
+			})
+			.delete("/", async (c) => {
+				await cacheKvLayer.delete(key, c);
+				return c.body(null);
+			});
+		const kv = new MemoryKv();
+		const env = { KV: kv } as unknown as Env["Bindings"];
+		const read = async () => (await app.request("/", {}, env)).json();
+
+		expect(await read()).toEqual({ source: "first" });
+		source = "second";
+		expect(await read()).toEqual({ source: "first" });
+
+		await app.request("/", { method: "DELETE" }, env);
+
+		expect([...kv.entries.keys()]).toEqual([]);
+		expect(await read()).toEqual({ source: "second" });
 	});
 });
 

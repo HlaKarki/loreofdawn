@@ -1,7 +1,7 @@
 import { Context } from "hono";
 import { Logger } from "@repo/utils";
 
-// A raw ":" in a request value could spell another route's key, so escape it and "%" in every value.
+// Ranks reach keys as raw request values, so escape ":" and "%" to keep each one inside its own part.
 export const buildCacheKey = (parts: TemplateStringsArray, ...values: string[]) =>
 	String.raw(
 		{ raw: parts },
