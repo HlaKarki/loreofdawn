@@ -40,10 +40,14 @@ export const AiChat = () => {
 
 	const [returnUrl, setReturnUrl] = React.useState("/");
 
+	const askToSignIn = () => {
+		setReturnUrl(window.location.href);
+		setShowAuthModal(true);
+	};
+
 	const handleOpenChange = (nextOpen: boolean) => {
 		if (nextOpen && !isSignedIn) {
-			setReturnUrl(window.location.href);
-			setShowAuthModal(true);
+			askToSignIn();
 			return;
 		}
 		setOpen(nextOpen);
@@ -51,20 +55,25 @@ export const AiChat = () => {
 
 	const handleAskQuestion = async () => {
 		const token = await getToken();
+		if (!token) {
+			askToSignIn();
+			return;
+		}
 		await complete(input, {
 			headers: {
-				Authorization: token ? `Bearer ${token}` : "",
+				Authorization: `Bearer ${token}`,
 			},
 			body: { question: input },
 		});
 	};
 
+	// The dialog can open while Clerk still says signed in, so run this only when `isSignedIn` changes.
 	React.useEffect(() => {
 		if (isSignedIn && showAuthModal) {
 			setShowAuthModal(false);
 			setOpen(true);
 		}
-	}, [isSignedIn, showAuthModal]);
+	}, [isSignedIn]);
 
 	return (
 		<div className={"fixed bottom-4 right-4 z-50"}>

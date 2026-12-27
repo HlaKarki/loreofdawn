@@ -9,14 +9,14 @@ import { resetDateLabel } from "@/lib/credits";
 import { makeUrl } from "@/lib/utils.api";
 import { AiChat } from "./AiChat";
 
-const getToken = vi.hoisted(() => {
+const clerk = vi.hoisted(() => {
 	vi.stubEnv("VITE_SERVER_URL", "https://api.test");
 	vi.stubEnv("VITE_CLERK_PUBLISHABLE_KEY", "pk_test_fake");
-	return vi.fn<() => Promise<string | null>>();
+	return { isSignedIn: true, getToken: vi.fn<() => Promise<string | null>>() };
 });
 
 vi.mock("@clerk/tanstack-react-start", () => ({
-	useAuth: () => ({ isSignedIn: true, getToken }),
+	useAuth: () => ({ isSignedIn: clerk.isSignedIn, getToken: clerk.getToken }),
 	SignIn: () => <p>sign in form</p>,
 }));
 
@@ -57,12 +57,21 @@ function serve(...askReplies: (() => Promise<Response>)[]) {
 }
 
 function openDrawer() {
-	render(
-		<QueryClientProvider client={new QueryClient()}>
+	const client = new QueryClient();
+	const app = () => (
+		<QueryClientProvider client={client}>
 			<AiChat />
-		</QueryClientProvider>,
+		</QueryClientProvider>
 	);
+	const { rerender } = render(app());
 	fireEvent.click(screen.getByText("DAWN"));
+
+	return {
+		setSignedIn: (isSignedIn: boolean) => {
+			clerk.isSignedIn = isSignedIn;
+			rerender(app());
+		},
+	};
 }
 
 const askButton = () => screen.getByRole<HTMLButtonElement>("button", { name: "Ask" });
@@ -73,7 +82,8 @@ function ask(question: string) {
 }
 
 beforeEach(() => {
-	getToken.mockResolvedValue("session-token");
+	clerk.isSignedIn = true;
+	clerk.getToken.mockResolvedValue("session-token");
 });
 
 afterEach(() => {
@@ -133,6 +143,36 @@ describe("ASK DAWN", () => {
 		expect(askButton().getAttribute("aria-label")).toBe("Ask");
 		expect(icon?.getAttribute("aria-hidden")).toBe("true");
 		expect(icon?.textContent).toBe("");
+	});
+
+	it("opens once a signed out visitor has signed in", () => {
+		serve();
+		clerk.isSignedIn = false;
+		const session = openDrawer();
+		expect(screen.getByText("sign in form")).toBeDefined();
+		expect(screen.queryByRole("textbox")).toBeNull();
+
+		session.setSignedIn(true);
+
+		expect(screen.queryByText("sign in form")).toBeNull();
+		expect(screen.getByRole("textbox")).toBeDefined();
+	});
+
+	it("asks for a new sign in when the session has ended, and sends nothing", async () => {
+		clerk.getToken.mockResolvedValue(null);
+		const requests = serve();
+		const session = openDrawer();
+
+		await act(async () => ask("who?"));
+
+		expect(screen.getByText("sign in form")).toBeDefined();
+		expect(requests(ASK_URL)).toBe(0);
+
+		session.setSignedIn(false);
+		session.setSignedIn(true);
+
+		expect(screen.queryByText("sign in form")).toBeNull();
+		expect(screen.getByRole<HTMLTextAreaElement>("textbox").value).toBe("who?");
 	});
 
 	it("drops the alert when the next question is sent", async () => {
