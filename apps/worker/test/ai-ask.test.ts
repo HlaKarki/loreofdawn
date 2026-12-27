@@ -425,6 +425,20 @@ describe("POST /v1/ai/ask responses", () => {
 		expect(sent).toEqual([expected, expected]);
 	});
 
+	it("sends the temperature with the SQL step and the token cap with the answer", async () => {
+		serveModel({ sql: goodSql, answer: streams(ANSWER) });
+		await ask({ question: "who?" });
+
+		const calls = network.calls.filter((request) => request.url === MODEL_URL);
+		const [sqlStep, answerStep] = await Promise.all(
+			calls.map(
+				(request) => request.json() as Promise<{ temperature?: number; max_tokens?: number }>,
+			),
+		);
+		expect(sqlStep.temperature).toBe(MODEL.sqlTemperature);
+		expect(answerStep.max_tokens).toBe(MODEL.answerMaxTokens);
+	});
+
 	it("passes on the reason the model gives for refusing a question, and logs it", async () => {
 		const reason = "I only answer hero questions.";
 		serveModel({ sql: says(JSON.stringify({ error: reason })) });

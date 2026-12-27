@@ -2,6 +2,7 @@ import { usersTable } from "@repo/database";
 import { Webhook } from "svix";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { newUserCredits, toCreditColumns } from "../src/services/credits";
+import { NEW_USER_TIER } from "../src/services/users.service";
 import { createApi } from "./helpers/api";
 import { withDatabase } from "./helpers/database";
 
@@ -46,6 +47,7 @@ describe("POST /webhooks/clerk", () => {
 		expect(await withDatabase((db) => db.select().from(usersTable))).toEqual([
 			expect.objectContaining({
 				clerk_user_id: "user_new",
+				tier: NEW_USER_TIER,
 				...toCreditColumns(newUserCredits(NOW)),
 				createdAt: NOW,
 				updatedAt: NOW,
