@@ -5,7 +5,7 @@ export const MODEL_URL = "https://api.deepseek.com/chat/completions";
 
 type Reply = () => Response | Promise<Response>;
 
-export type ModelRequest = { response_format?: unknown; messages: { content: string }[] };
+type ModelRequest = { response_format?: unknown; messages: { content: string }[] };
 type ReplyTo = (sent: ModelRequest) => Response | Promise<Response>;
 
 export const says =
