@@ -153,6 +153,15 @@ describe("POST /v1/ai/ask when the model fails", () => {
 			expect(serverLog()).toContain(cause);
 		},
 	);
+
+	it("stops the model call when it reports an error before any text", async () => {
+		serveModel({ sql: goodSql, answer: fails() });
+		captureServerLog();
+
+		await ask({ question: "who wins most?" });
+
+		expect(answerCall().signal.aborted).toBe(true);
+	});
 });
 
 describe("POST /v1/ai/ask when the answer stops part way", () => {
@@ -161,16 +170,20 @@ describe("POST /v1/ai/ask when the answer stops part way", () => {
 	it.each([
 		["the model reports an error", fails],
 		["the connection drops", drops],
-	])("ends the response, keeps the charge and logs it when %s", async (_why, reply) => {
-		serveModel({ sql: goodSql, answer: reply(CHUNKS[0]) });
-		const serverLog = captureServerLog();
-		const before = await storedCredits();
-		const { status, text } = await ask({ question: "who wins most?" });
+	])(
+		"ends the response, stops the model call and keeps the charge when %s",
+		async (_why, reply) => {
+			serveModel({ sql: goodSql, answer: reply(CHUNKS[0]) });
+			const serverLog = captureServerLog();
+			const before = await storedCredits();
+			const { status, text } = await ask({ question: "who wins most?" });
 
-		expect({ status, text }).toEqual({ status: 200, text: CHUNKS[0] });
-		expect(await storedCredits()).toBe(before - CREDIT_COST_PER_ASK);
-		expect(serverLog()).toContain(UPSTREAM_DETAIL);
-	});
+			expect({ status, text }).toEqual({ status: 200, text: CHUNKS[0] });
+			expect(answerCall().signal.aborted).toBe(true);
+			expect(await storedCredits()).toBe(before - CREDIT_COST_PER_ASK);
+			expect(serverLog()).toContain(UPSTREAM_DETAIL);
+		},
+	);
 
 	it("stops the model call when the client goes away", async () => {
 		serveModel({ sql: goodSql, answer: stalls(CHUNKS[0]) });
@@ -274,6 +287,37 @@ describe("POST /v1/ai/ask when the last credit is spent mid request", () => {
 			body: CREDIT_DEDUCTION_FAILED,
 		});
 		expect(await storedCredits()).toBe(0);
+		expect(answerCall().signal.aborted).toBe(true);
+	});
+});
+
+describe("POST /v1/ai/ask when the credit cannot be written", () => {
+	// NOT VALID leaves the stored row alone and makes every later update fail.
+	const refuseUpdates = () =>
+		withDatabase((db) =>
+			db.execute("ALTER TABLE users ADD CONSTRAINT refuse_updates CHECK (false) NOT VALID"),
+		);
+	afterEach(() =>
+		withDatabase((db) => db.execute("ALTER TABLE users DROP CONSTRAINT IF EXISTS refuse_updates")),
+	);
+
+	it("answers 500, charges nothing and stops the model call", async () => {
+		serveModel({
+			sql: async () => {
+				await refuseUpdates();
+				return goodSql();
+			},
+			answer: stalls(CHUNKS[0]),
+		});
+		const serverLog = captureServerLog();
+		const before = await storedRow();
+
+		const { status, text } = await ask({ question: "who?" });
+
+		expectNoInternals(text);
+		expect(status).toBe(500);
+		expect(await storedRow()).toEqual(before);
+		expect(serverLog()).toContain("refuse_updates");
 		expect(answerCall().signal.aborted).toBe(true);
 	});
 });

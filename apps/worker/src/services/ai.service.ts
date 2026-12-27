@@ -370,14 +370,16 @@ export class AiService {
 			try {
 				for (;;) {
 					const { done, value } = await parts.read();
-					if (done || value.type === "error") return undefined;
+					if (done) return undefined;
+					if (value.type === "error") break;
 					if (value.type === "text-delta" && value.text) return value.text;
 				}
 			} catch (error) {
 				// A broken connection rejects the read and never reaches onError.
 				logFailure(error);
-				return undefined;
 			}
+			abort.abort();
+			return undefined;
 		};
 
 		const first = await nextText();

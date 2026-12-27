@@ -96,7 +96,10 @@ export const askQuestionsHandler = async (c: Context<AuthedEnv>) => {
 	if (!answer) return c.json(MODEL_FAILED, 500);
 
 	// A concurrent request can spend the last credit after the check above, so this can still find none.
-	const spent = await spendCredit(db, clerkUserId, now);
+	const spent = await spendCredit(db, clerkUserId, now).catch(async (error: unknown) => {
+		await answer.cancel();
+		throw error;
+	});
 	if (!spent) {
 		await answer.cancel();
 		Logger.error(pathname, {
