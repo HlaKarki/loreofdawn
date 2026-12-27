@@ -1,3 +1,5 @@
+export const ASK_RATE_LIMIT = { capacity: 5, windowSeconds: 60 };
+
 type Bucket = {
 	tokens: number;
 	lastMs: number;
@@ -9,11 +11,8 @@ export class RateLimitBucket {
 		private env: Env,
 	) {}
 
-	async fetch(request: Request) {
-		const url = new URL(request.url);
-
-		const capacity = Number(url.searchParams.get("capacity") ?? 5);
-		const windowSeconds = Number(url.searchParams.get("windowSecond") ?? 60);
+	async fetch() {
+		const { capacity, windowSeconds } = ASK_RATE_LIMIT;
 		const refillMs = capacity / (windowSeconds * 1000);
 
 		let bucket = await this.state.storage.get<Bucket>("bucket");

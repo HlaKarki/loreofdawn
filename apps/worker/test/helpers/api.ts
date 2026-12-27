@@ -1,3 +1,4 @@
+import { RateLimitBucket } from "../../src/durable-objects/rateLimitBucket";
 import { app } from "../../src/index";
 import type { Bindings } from "../../src/types";
 import { databaseUrl } from "./database";
@@ -11,10 +12,26 @@ const ML_FIRST_ID = "first";
 export const ML_URL_PREFIX = `${ML_BASE_URL}${ML_FIRST_ID}/`;
 export const HERO_NOT_FOUND = { status: 404, body: { error: "Hero not found" } };
 
-const rateLimiter = {
-	idFromName: (name: string) => name,
-	get: () => ({ fetch: async () => new Response("{}") }),
-};
+function memoryBucket() {
+	const values = new Map<string, unknown>();
+	const storage = {
+		get: async (key: string) => values.get(key),
+		put: async (key: string, value: unknown) => void values.set(key, value),
+	};
+	return new RateLimitBucket({ storage } as unknown as DurableObjectState, {} as never);
+}
+
+function memoryRateLimiter() {
+	const buckets = new Map<string, RateLimitBucket>();
+	return {
+		idFromName: (name: string) => name,
+		get: (name: string) => {
+			const bucket = buckets.get(name) ?? memoryBucket();
+			buckets.set(name, bucket);
+			return { fetch: () => bucket.fetch() };
+		},
+	};
+}
 
 function createEnv(kv: MemoryKv, overrides: Partial<Bindings> = {}): Bindings {
 	return {
@@ -23,7 +40,7 @@ function createEnv(kv: MemoryKv, overrides: Partial<Bindings> = {}): Bindings {
 			connectionString: asReadonlyUser(databaseUrl),
 		} as unknown as Hyperdrive,
 		KV: kv as unknown as KVNamespace,
-		RateLimiter: rateLimiter as unknown as DurableObjectNamespace,
+		RateLimiter: memoryRateLimiter() as unknown as DurableObjectNamespace,
 		DEEPSEEK_API_KEY: DEEPSEEK_KEY,
 		CLERK_SECRET_KEY: "sk_test_fake",
 		CLERK_WEBHOOK_SECRET: "fake-clerk-webhook-secret",

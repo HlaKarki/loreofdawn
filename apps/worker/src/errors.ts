@@ -1,3 +1,11 @@
+import { ASK_RATE_LIMIT } from "@/durable-objects/rateLimitBucket";
+
+export const RATE_LIMITED = {
+	error: "Too Many Requests",
+	code: "rate_limited",
+	details: `The limit is ${ASK_RATE_LIMIT.capacity} questions per ${ASK_RATE_LIMIT.windowSeconds} seconds. Please wait and try again.`,
+};
+
 export const MODEL_FAILED = {
 	error: "AI request failed",
 	code: "model_failed",
