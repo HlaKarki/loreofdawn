@@ -144,6 +144,19 @@ describe("POST /v1/ai/ask when the model fails", () => {
 		expectLogged(serverLog(), garbled);
 	});
 
+	it("counts a rejection with no message as a model failure", async () => {
+		serveModel({ sql: says(JSON.stringify({ error: "" })) });
+		captureServerLog();
+		const before = await storedRow();
+		const { status, text } = await ask({ question: "who wins most?" });
+
+		expect({ status, body: JSON.parse(text) }).toEqual({
+			status: MODEL_FAILED_STATUS,
+			body: MODEL_FAILED,
+		});
+		expect(await storedRow()).toEqual(before);
+	});
+
 	it.each([
 		["the model rejects the call", rejects, UPSTREAM_DETAIL],
 		["the model reports an error", fails(), UPSTREAM_DETAIL],
