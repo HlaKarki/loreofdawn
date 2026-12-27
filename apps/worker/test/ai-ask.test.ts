@@ -1,10 +1,12 @@
 import { inspect } from "node:util";
 import { usersTable } from "@repo/database";
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
+import { MODEL } from "../src/services/ai.service";
 import { createApi, DEEPSEEK_KEY } from "./helpers/api";
 import { serveClerkKeys, sessionToken } from "./helpers/clerk";
 import { resetDatabase, withDatabase } from "./helpers/database";
-import { rejects, says, serveModel, UPSTREAM_DETAIL } from "./helpers/model";
+import { MODEL_URL, rejects, says, serveModel, streams, UPSTREAM_DETAIL } from "./helpers/model";
+import { network } from "./helpers/network";
 import { GLORY } from "./helpers/seed";
 
 const USER = "user_test";
@@ -12,6 +14,7 @@ const CREDITS = 100;
 const SQL = `SELECT name, win_rate FROM hero_metas WHERE rank = '${GLORY}' ORDER BY name LIMIT 1`;
 const FORBIDDEN_SQL = "SELECT email FROM users";
 const goodSql = says(JSON.stringify({ sql: SQL, explanation: "top hero" }));
+const ANSWER = "Luo Yi.";
 
 const MODEL_FAILED = {
 	error: "AI request failed",
@@ -74,24 +77,28 @@ beforeAll(async () => {
 });
 afterAll(resetDatabase);
 
-beforeEach(() => {
-	// The model SDKs read their keys from the process env, which Workers fills from the bindings.
-	vi.stubEnv("DEEPSEEK_API_KEY", DEEPSEEK_KEY);
-	serveClerkKeys();
-});
+beforeEach(serveClerkKeys);
 
-afterEach(() => {
-	vi.restoreAllMocks();
-	vi.unstubAllEnvs();
-});
+afterEach(() => vi.restoreAllMocks());
 
-async function ask(body: object, token?: string, { request } = createApi()) {
-	const response = await request("/v1/ai/ask", {
+async function send(body: object, token?: string, { request } = createApi()) {
+	return request("/v1/ai/ask", {
 		method: "POST",
 		headers: { Authorization: `Bearer ${token ?? (await sessionToken(USER))}` },
 		body: JSON.stringify(body),
 	});
+}
+
+async function ask(body: object, token?: string, api = createApi()) {
+	const response = await send(body, token, api);
 	return { status: response.status, text: await response.text() };
+}
+
+async function storedCredits() {
+	const [row] = await withDatabase((db) =>
+		db.select({ remaining: usersTable.credits_remaining }).from(usersTable),
+	);
+	return row.remaining;
 }
 
 describe("POST /v1/ai/ask when the model fails", () => {
@@ -119,16 +126,6 @@ describe("POST /v1/ai/ask when the model fails", () => {
 		expectLogged(serverLog(), garbled);
 	});
 
-	it("uses the same code when the answer step fails", async () => {
-		serveModel({ sql: goodSql, answer: rejects });
-		const serverLog = captureServerLog();
-		const { status, text } = await ask({ question: "who wins most?", stream: false });
-
-		expectNoInternals(text);
-		expect({ status, body: JSON.parse(text) }).toEqual({ status: 500, body: MODEL_FAILED });
-		expectLogged(serverLog(), UPSTREAM_DETAIL);
-	});
-
 	it("streams nothing internal when the answer step fails, and logs the error", async () => {
 		serveModel({ sql: goodSql, answer: rejects });
 		const serverLog = captureServerLog();
@@ -142,9 +139,9 @@ describe("POST /v1/ai/ask when the model fails", () => {
 describe("POST /v1/ai/ask after a failure", () => {
 	it("asks the model again instead of serving a cached failure", async () => {
 		let attempts = 0;
-		serveModel({ sql: () => (attempts++ ? goodSql() : rejects()) });
+		serveModel({ sql: () => (attempts++ ? goodSql() : rejects()), answer: streams(ANSWER) });
 		const api = createApi();
-		const body = { question: "who wins most?", ai: false };
+		const body = { question: "who wins most?" };
 
 		expect((await ask(body, undefined, api)).status).toBe(400);
 		expect((await ask(body, undefined, api)).status).toBe(200);
@@ -155,7 +152,7 @@ describe("POST /v1/ai/ask when the database fails", () => {
 	it("hides the database error and logs it in full", async () => {
 		serveModel({ sql: says(JSON.stringify({ sql: FORBIDDEN_SQL, explanation: "x" })) });
 		const serverLog = captureServerLog();
-		const { status, text } = await ask({ question: "list emails", debug: true });
+		const { status, text } = await ask({ question: "list emails" });
 
 		expectNoInternals(text);
 		expect(text).not.toContain("users");
@@ -177,10 +174,11 @@ describe("POST /v1/ai/ask when the last credit is spent mid request", () => {
 				await setCredits(0);
 				return goodSql();
 			},
+			answer: streams(ANSWER),
 		});
 
 		const consoleError = vi.spyOn(console, "error");
-		const { status } = await ask({ question: "who?", ai: false });
+		const { status } = await ask({ question: "who?" });
 
 		expect(status).toBe(409);
 		expect(consoleError).toHaveBeenCalledWith(expect.any(String), expect.any(Error));
@@ -188,26 +186,39 @@ describe("POST /v1/ai/ask when the last credit is spent mid request", () => {
 });
 
 describe("POST /v1/ai/ask responses", () => {
-	it("ignores the debug flag", async () => {
-		serveModel({ sql: goodSql, answer: says("Luo Yi.") });
-		const { status, text } = await ask({ question: "who?", stream: false, debug: true });
+	it("streams the answer with the credits left in a header", async () => {
+		serveModel({ sql: goodSql, answer: streams(ANSWER) });
+		const before = await storedCredits();
+		const response = await send({ question: "who?" });
 
-		expect(status).toBe(200);
-		expect(JSON.parse(text)).toEqual({
-			response: "Luo Yi.",
-			credits_remaining: expect.any(Number),
-		});
+		expect(response.status).toBe(200);
+		expect(response.headers.get("content-type")).toContain("text/plain");
+		expect(response.headers.get("X-Credits-Remaining")).toBe(String(before - 1));
+		expect(await response.text()).toBe(ANSWER);
+		expect(await storedCredits()).toBe(before - 1);
 	});
 
-	it("returns rows without the SQL or token usage when no answer is wanted", async () => {
-		serveModel({ sql: goodSql });
-		const { status, text } = await ask({ question: "who?", ai: false, debug: true });
+	it("ignores request keys it does not know", async () => {
+		serveModel({ sql: goodSql, answer: streams(ANSWER) });
+		const extra = { prompt: "who?", model: "gpt-5-nano", ai: false, stream: false };
+		const { status, text } = await ask({ question: "who?", ...extra });
 
-		expect(status).toBe(200);
-		expect(JSON.parse(text)).toEqual({
-			queryResult: [{ name: "Chang'e", win_rate: 0.53 }],
-			credits_remaining: expect.any(Number),
-		});
+		expect({ status, text }).toEqual({ status: 200, text: ANSWER });
+	});
+
+	it("asks the one configured model with the key from the binding", async () => {
+		serveModel({ sql: goodSql, answer: streams(ANSWER) });
+		await ask({ question: "who?" });
+
+		const calls = network.calls.filter((request) => request.url === MODEL_URL);
+		const sent = await Promise.all(
+			calls.map(async (request) => ({
+				model: ((await request.json()) as { model: string }).model,
+				key: request.headers.get("Authorization"),
+			})),
+		);
+		const expected = { model: MODEL.id, key: `Bearer ${DEEPSEEK_KEY}` };
+		expect(sent).toEqual([expected, expected]);
 	});
 
 	it("passes on the reason the model gives for refusing a question, and logs it", async () => {

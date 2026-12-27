@@ -24,8 +24,6 @@ function createEnv(kv: MemoryKv, overrides: Partial<Bindings> = {}): Bindings {
 		} as unknown as Hyperdrive,
 		KV: kv as unknown as KVNamespace,
 		RateLimiter: rateLimiter as unknown as DurableObjectNamespace,
-		OPENAI_API_KEY: "fake-openai-key",
-		GOOGLE_GENERATIVE_AI_API_KEY: "fake-google-key",
 		DEEPSEEK_API_KEY: DEEPSEEK_KEY,
 		CLERK_SECRET_KEY: "sk_test_fake",
 		CLERK_WEBHOOK_SECRET: "fake-clerk-webhook-secret",

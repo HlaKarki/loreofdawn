@@ -1,7 +1,7 @@
 import { Context } from "hono";
 import { Logger } from "@repo/utils";
 import { HeroService } from "@/services/heroes.service";
-import { AiService, models_enum } from "@/services/ai.service";
+import { AiService } from "@/services/ai.service";
 import { DbService } from "@/services/db.service";
 import { z } from "zod";
 import type { Env } from "@/types";
@@ -9,7 +9,7 @@ import { cacheKvLayer } from "@/middleware/cache";
 import { CreditService } from "@/services/credits.service";
 import { createDb } from "@/db";
 
-const cV = "v1.0.2";
+const cV = "v1.0.3";
 
 const MODEL_FAILED = {
 	error: "AI request failed",
@@ -25,9 +25,6 @@ const QUERY_FAILED = {
 
 const input_schema = z.object({
 	question: z.string().min(1).max(500),
-	model: z.enum(models_enum).default("deepseek"),
-	ai: z.boolean().default(true),
-	stream: z.boolean().default(true),
 });
 
 export const askQuestionsHandler = async (c: Context<Env>) => {
@@ -71,7 +68,7 @@ export const askQuestionsHandler = async (c: Context<Env>) => {
 		);
 	}
 
-	const shaQuestion = await cacheKvLayer.shaCacheKey(input.question, 16, { model: input.model });
+	const shaQuestion = await cacheKvLayer.shaCacheKey(input.question, 16);
 	const heroMetadata = await cacheKvLayer.tryFetch(
 		c,
 		`heroMetadata:askQuestionsHandler:${cV}`,
@@ -80,7 +77,7 @@ export const askQuestionsHandler = async (c: Context<Env>) => {
 		},
 		{ ttlSeconds: 60 * 60 * 24 },
 	);
-	const aiService = new AiService(input.model);
+	const aiService = new AiService(c.env.DEEPSEEK_API_KEY);
 
 	const sqlResult = await cacheKvLayer.tryFetch(c, `sqlResult:${cV}:${shaQuestion}`, async () => {
 		return await aiService.generateSqlQuery(pathname, input.question, heroMetadata);
@@ -110,21 +107,7 @@ export const askQuestionsHandler = async (c: Context<Env>) => {
 		return c.json(QUERY_FAILED, 500);
 	}
 
-	let aiResponse;
-	if (input.ai) {
-		const prompt = buildResponsePrompt(queryResult);
-
-		aiResponse = await aiService.generateResponse(
-			pathname,
-			input.stream,
-			prompt,
-			input.question,
-			aiService.get_model(),
-		);
-		if ("error" in aiResponse) {
-			return c.json(MODEL_FAILED, 500);
-		}
-	}
+	const answer = aiService.streamAnswer(pathname, buildResponsePrompt(queryResult), input.question);
 
 	let creditsRemaining: number;
 	try {
@@ -152,23 +135,13 @@ export const askQuestionsHandler = async (c: Context<Env>) => {
 		);
 	}
 
-	if (input.ai && aiResponse) {
-		Logger.info(pathname, { sqlQuery: sqlResult.sql, queryResult: queryResult });
+	Logger.info(pathname, { sqlQuery: sqlResult.sql, queryResult: queryResult });
 
-		if (input.stream && "toTextStreamResponse" in aiResponse) {
-			return aiResponse.toTextStreamResponse({
-				headers: {
-					"X-Credits-Remaining": String(creditsRemaining),
-				},
-			});
-		}
-
-		Logger.info(pathname, { ip, model: aiService.modelToString(), usage: aiResponse.usage });
-
-		return c.json({ response: aiResponse.text, credits_remaining: creditsRemaining });
-	}
-
-	return c.json({ queryResult, credits_remaining: creditsRemaining });
+	return answer.toTextStreamResponse({
+		headers: {
+			"X-Credits-Remaining": String(creditsRemaining),
+		},
+	});
 };
 
 const buildResponsePrompt = (queryResults: unknown) => `
