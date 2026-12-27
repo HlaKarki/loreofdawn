@@ -4,68 +4,51 @@ import { HeroService } from "@/services/heroes.service";
 import { AiService } from "@/services/ai.service";
 import { DbService } from "@/services/db.service";
 import { z } from "zod";
-import type { Env } from "@/types";
+import type { AuthedEnv } from "@/types";
 import { cacheKvLayer } from "@/middleware/cache";
-import { CreditService } from "@/services/credits.service";
+import { CREDIT_COST_PER_ASK, readCredits, spendCredit } from "@/services/credits";
+import {
+	CREDIT_DEDUCTION_FAILED,
+	invalidRequest,
+	MODEL_FAILED,
+	outOfCredits,
+	QUERY_FAILED,
+	queryRejected,
+	USER_NOT_FOUND,
+} from "@/errors";
 import { createDb } from "@/db";
 
 const cV = "v1.0.3";
-
-const MODEL_FAILED = {
-	error: "AI request failed",
-	code: "model_failed",
-	details: "The AI model could not answer. Please try again.",
-};
-
-const QUERY_FAILED = {
-	error: "Query failed",
-	code: "query_failed",
-	details: "The query for this question could not be run. Try rephrasing it.",
-};
 
 const input_schema = z.object({
 	question: z.string().min(1).max(500),
 });
 
-export const askQuestionsHandler = async (c: Context<Env>) => {
+export const askQuestionsHandler = async (c: Context<AuthedEnv>) => {
+	const now = Date.now();
 	const pathname = new URL(c.req.url).pathname;
-
 	const clerkUserId = c.get("clerkUserId");
-
-	if (!clerkUserId) {
-		Logger.info(pathname, { message: "No clerkUserId found!" });
-		return c.json(
-			{ error: "Invalid request", details: "No authenticated credentials provided" },
-			400,
-		);
-	}
 
 	const validation = input_schema.safeParse(await c.req.json().catch(() => null));
 	if (!validation.success) {
-		return c.json({ error: "Invalid request", details: validation.error.errors }, 400);
+		return c.json(invalidRequest(validation.error.errors), 400);
 	}
 
 	const db = createDb(c.env.HYPERDRIVE.connectionString);
 	// The model writes this SQL, so it only ever runs as readonly_user.
 	const readonlyDb = createDb(c.env.HYPERDRIVE_READONLY.connectionString);
 
-	const creditService = new CreditService(db);
 	const heroService = new HeroService(db);
 
-	const ip = c.req.header("CF-Connecting-IP") || "unknown";
+	const ip = c.req.header("CF-Connecting-IP");
 	const input = validation.data;
 	Logger.info(pathname, { ip, ...validation.data });
 
-	const hasCredits = await creditService.hasCredits(clerkUserId);
-	if (!hasCredits) {
+	const credits = await readCredits(db, clerkUserId, now);
+	if (!credits) return c.json(USER_NOT_FOUND, 404);
+	if (credits.remaining < CREDIT_COST_PER_ASK) {
 		Logger.warn(pathname, { ip, clerkUserId, message: "Insufficient credits" });
-		return c.json(
-			{
-				error: "Insufficient credits",
-				details: "You don't have enough credits to make this request. Please upgrade your plan.",
-			},
-			402,
-		);
+		return c.json(outOfCredits(credits.resetAt), 402);
 	}
 
 	const shaQuestion = await cacheKvLayer.shaCacheKey(input.question, 16);
@@ -86,10 +69,7 @@ export const askQuestionsHandler = async (c: Context<Env>) => {
 	if ("error" in sqlResult) {
 		Logger.error(pathname, { ip, sqlResult });
 		if ("code" in sqlResult) return c.json(MODEL_FAILED, 400);
-		return c.json(
-			{ error: "Invalid query", code: "query_rejected", details: sqlResult.error },
-			400,
-		);
+		return c.json(queryRejected(sqlResult.error), 400);
 	}
 
 	const shaSqlResult = await cacheKvLayer.shaCacheKey(sqlResult.sql, 16);
@@ -109,37 +89,27 @@ export const askQuestionsHandler = async (c: Context<Env>) => {
 
 	const answer = aiService.streamAnswer(pathname, buildResponsePrompt(queryResult), input.question);
 
-	let creditsRemaining: number;
-	try {
-		const result = await creditService.useCredit(clerkUserId);
-		creditsRemaining = result.credits_remaining;
-		Logger.info(pathname, {
-			clerkUserId,
-			creditsRemaining,
-			message: "Credit deducted successfully",
-		});
-	} catch (error) {
-		// A concurrent request can spend the last credit after the check above, so the deduct can still fail.
+	// A concurrent request can spend the last credit after the check above, so this can still find none.
+	const spent = await spendCredit(db, clerkUserId, now);
+	if (!spent) {
 		Logger.error(pathname, {
 			ip,
 			clerkUserId,
 			message: "Failed to deduct credit (likely concurrent requests)",
 		});
-		console.error("Credit deduction failed:", error);
-		return c.json(
-			{
-				error: "Credit deduction failed",
-				details: "Please try again. Your request was not charged.",
-			},
-			409,
-		);
+		return c.json(CREDIT_DEDUCTION_FAILED, 409);
 	}
+	Logger.info(pathname, {
+		clerkUserId,
+		creditsRemaining: spent.remaining,
+		message: "Credit deducted successfully",
+	});
 
 	Logger.info(pathname, { sqlQuery: sqlResult.sql, queryResult: queryResult });
 
 	return answer.toTextStreamResponse({
 		headers: {
-			"X-Credits-Remaining": String(creditsRemaining),
+			"X-Credits-Remaining": String(spent.remaining),
 		},
 	});
 };

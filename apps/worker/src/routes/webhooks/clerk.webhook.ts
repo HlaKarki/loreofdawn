@@ -1,4 +1,5 @@
 import { createDb } from "@/db";
+import { newUserCredits, toCreditColumns } from "@/services/credits";
 import { UserService } from "@/services/users.service";
 import { WebhookEvent } from "@clerk/backend";
 import { Webhook } from "svix";
@@ -6,7 +7,11 @@ import { Logger } from "@repo/utils";
 import type { Context } from "hono";
 import type { Env } from "@/types";
 
+// users.tier is NOT NULL with no default, so every insert has to send a value.
+const NEW_USER_TIER = "free";
+
 export const clerkWebhookHandler = async (c: Context<Env>) => {
+	const now = Date.now();
 	const pathname = new URL(c.req.url).pathname;
 	const WEBHOOK_SECRET = c.env.CLERK_WEBHOOK_SECRET;
 
@@ -51,16 +56,17 @@ export const clerkWebhookHandler = async (c: Context<Env>) => {
 
 			Logger.info(pathname, { message: `User created: ${id}` });
 			try {
-				await userService.createUser({
-					clerk_user_id: id,
-					email: email_addresses[0]?.email_address || "",
-					name: `${first_name || ""} ${last_name || ""}`.trim() || "Anonymous",
-					imageUrl: image_url || "",
-					tier: "free",
-					credits_remaining: 50,
-					credits_total: 50,
-					credits_reset_at: Date.now() + 30 * 24 * 60 * 60 * 1000,
-				});
+				await userService.createUser(
+					{
+						clerk_user_id: id,
+						email: email_addresses[0]?.email_address || "",
+						name: `${first_name || ""} ${last_name || ""}`.trim() || "Anonymous",
+						imageUrl: image_url || "",
+						tier: NEW_USER_TIER,
+						...toCreditColumns(newUserCredits(now)),
+					},
+					now,
+				);
 				Logger.info(pathname, { message: "User synced to database" });
 			} catch (error) {
 				Logger.error(pathname, { message: `Failed to sync user: ${error}` });
@@ -73,11 +79,15 @@ export const clerkWebhookHandler = async (c: Context<Env>) => {
 			const { id, email_addresses, image_url, first_name, last_name } = evt.data;
 
 			try {
-				await userService.updateUser(id, {
-					email: email_addresses[0]?.email_address,
-					name: `${first_name || ""} ${last_name || ""}`.trim(),
-					imageUrl: image_url,
-				});
+				await userService.updateUser(
+					id,
+					{
+						email: email_addresses[0]?.email_address,
+						name: `${first_name || ""} ${last_name || ""}`.trim(),
+						imageUrl: image_url,
+					},
+					now,
+				);
 				Logger.info(pathname, { message: `User updated: ${id}` });
 			} catch (error) {
 				Logger.error(pathname, { message: `Failed to update user: ${error}` });

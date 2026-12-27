@@ -15,13 +15,10 @@ export type Bindings = {
 	SYNC_SECRET_TOKEN: string;
 };
 
-export type Variables = {
-	cacheKey?: string;
-	clerkUserId?: string;
-	isAuthenticated?: boolean;
-};
-
 export type Env = {
 	Bindings: Bindings;
-	Variables: Variables;
+};
+
+export type AuthedEnv = Env & {
+	Variables: { clerkUserId: string };
 };

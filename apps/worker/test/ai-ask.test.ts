@@ -1,31 +1,36 @@
 import { inspect } from "node:util";
 import { usersTable } from "@repo/database";
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
+import {
+	CREDIT_DEDUCTION_FAILED,
+	MODEL_FAILED,
+	outOfCredits,
+	QUERY_FAILED,
+	queryRejected,
+	USER_NOT_FOUND,
+} from "../src/errors";
 import { MODEL } from "../src/services/ai.service";
+import {
+	CREDIT_ALLOWANCE,
+	CREDIT_COST_PER_ASK,
+	CREDIT_PERIOD_MS,
+	type Credits,
+	newUserCredits,
+	toCreditColumns,
+} from "../src/services/credits";
 import { createApi, DEEPSEEK_KEY } from "./helpers/api";
 import { serveClerkKeys, sessionToken } from "./helpers/clerk";
 import { resetDatabase, withDatabase } from "./helpers/database";
 import { MODEL_URL, rejects, says, serveModel, streams, UPSTREAM_DETAIL } from "./helpers/model";
 import { network } from "./helpers/network";
-import { GLORY } from "./helpers/seed";
+import { GLORY, userRow } from "./helpers/seed";
 
 const USER = "user_test";
-const CREDITS = 100;
+const FUNDED = newUserCredits(Date.now());
 const SQL = `SELECT name, win_rate FROM hero_metas WHERE rank = '${GLORY}' ORDER BY name LIMIT 1`;
 const FORBIDDEN_SQL = "SELECT email FROM users";
 const goodSql = says(JSON.stringify({ sql: SQL, explanation: "top hero" }));
 const ANSWER = "Luo Yi.";
-
-const MODEL_FAILED = {
-	error: "AI request failed",
-	code: "model_failed",
-	details: "The AI model could not answer. Please try again.",
-};
-const QUERY_FAILED = {
-	error: "Query failed",
-	code: "query_failed",
-	details: "The query for this question could not be run. Try rephrasing it.",
-};
 
 const STACK_FRAME = /\bat .+:\d+:\d+/;
 
@@ -60,20 +65,7 @@ function expectLogged(log: string, message: string) {
 }
 
 beforeAll(async () => {
-	await withDatabase((db) =>
-		db.insert(usersTable).values({
-			clerk_user_id: USER,
-			name: "Test",
-			imageUrl: "https://images.test/u.png",
-			email: "test@example.test",
-			tier: "free",
-			credits_remaining: CREDITS,
-			credits_total: CREDITS,
-			credits_reset_at: 0,
-			createdAt: 0,
-			updatedAt: 0,
-		}),
-	);
+	await withDatabase((db) => db.insert(usersTable).values(userRow(USER, FUNDED)));
 });
 afterAll(resetDatabase);
 
@@ -94,12 +86,10 @@ async function ask(body: object, token?: string, api = createApi()) {
 	return { status: response.status, text: await response.text() };
 }
 
-async function storedCredits() {
-	const [row] = await withDatabase((db) =>
-		db.select({ remaining: usersTable.credits_remaining }).from(usersTable),
-	);
-	return row.remaining;
-}
+const storedRow = () => withDatabase(async (db) => (await db.select().from(usersTable))[0]);
+const storedCredits = async () => (await storedRow()).credits_remaining;
+const setCredits = (credits: Credits) =>
+	withDatabase((db) => db.update(usersTable).set(toCreditColumns(credits)));
 
 describe("POST /v1/ai/ask when the model fails", () => {
 	it("hides the SDK error from the SQL step and logs it in full", async () => {
@@ -163,25 +153,66 @@ describe("POST /v1/ai/ask when the database fails", () => {
 });
 
 describe("POST /v1/ai/ask when the last credit is spent mid request", () => {
-	const setCredits = (credits: number) =>
-		withDatabase((db) => db.update(usersTable).set({ credits_remaining: credits }));
+	afterEach(() => setCredits(FUNDED));
 
-	afterEach(() => setCredits(CREDITS));
-
-	it("answers 409 and logs the error object from the deduction", async () => {
+	it("answers 409 without charging", async () => {
 		serveModel({
 			sql: async () => {
-				await setCredits(0);
+				await setCredits({ ...FUNDED, remaining: 0 });
 				return goodSql();
 			},
 			answer: streams(ANSWER),
 		});
 
-		const consoleError = vi.spyOn(console, "error");
-		const { status } = await ask({ question: "who?" });
+		const { status, text } = await ask({ question: "who?" });
 
-		expect(status).toBe(409);
-		expect(consoleError).toHaveBeenCalledWith(expect.any(String), expect.any(Error));
+		expect({ status, body: JSON.parse(text) }).toEqual({
+			status: 409,
+			body: CREDIT_DEDUCTION_FAILED,
+		});
+		expect(await storedCredits()).toBe(0);
+	});
+});
+
+describe("POST /v1/ai/ask credits", () => {
+	afterEach(() => setCredits(FUNDED));
+
+	it("answers 404 for a user with no row, without asking the model", async () => {
+		const token = await sessionToken("user_without_row");
+		const { status, text } = await ask({ question: "who?" }, token);
+
+		expect({ status, body: JSON.parse(text) }).toEqual({ status: 404, body: USER_NOT_FOUND });
+	});
+
+	it("answers 402 at zero before the reset time, saying when the credits refill", async () => {
+		await setCredits({ ...FUNDED, remaining: 0 });
+		const { status, text } = await ask({ question: "who?" });
+
+		expect({ status, body: JSON.parse(text) }).toEqual({
+			status: 402,
+			body: outOfCredits(FUNDED.resetAt),
+		});
+		expect(text).toContain(new Date(FUNDED.resetAt).toUTCString());
+		expect(text).not.toMatch(/upgrade|plan/i);
+	});
+
+	it("refills and answers once the reset time has passed", async () => {
+		const resetAt = Date.now() - 1;
+		await setCredits({ remaining: 0, total: CREDIT_ALLOWANCE, resetAt });
+		serveModel({ sql: goodSql, answer: streams(ANSWER) });
+		const response = await send({ question: "who?" });
+		const left = CREDIT_ALLOWANCE - CREDIT_COST_PER_ASK;
+
+		expect(response.status).toBe(200);
+		expect(response.headers.get("X-Credits-Remaining")).toBe(String(left));
+		expect(await response.text()).toBe(ANSWER);
+		expect(await storedRow()).toMatchObject(
+			toCreditColumns({
+				remaining: left,
+				total: CREDIT_ALLOWANCE,
+				resetAt: resetAt + CREDIT_PERIOD_MS,
+			}),
+		);
 	});
 });
 
@@ -229,7 +260,7 @@ describe("POST /v1/ai/ask responses", () => {
 
 		expect({ status, body: JSON.parse(text) }).toEqual({
 			status: 400,
-			body: { error: "Invalid query", code: "query_rejected", details: reason },
+			body: queryRejected(reason),
 		});
 		expect(serverLog()).toContain(reason);
 	});

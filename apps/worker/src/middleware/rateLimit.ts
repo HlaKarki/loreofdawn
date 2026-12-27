@@ -1,12 +1,12 @@
 import { createMiddleware } from "hono/factory";
-import type { Env } from "@/types";
+import type { AuthedEnv } from "@/types";
 import { createDb } from "@/db";
 import { usersTable, getTierConfig } from "@repo/database";
 import { eq } from "drizzle-orm";
 
 // Mount after requireAuth, or every request falls back to the per-IP limit.
 export function tierBasedRateLimiter() {
-	return createMiddleware<Env>(async (c, next) => {
+	return createMiddleware<AuthedEnv>(async (c, next) => {
 		const clerkUserId = c.get("clerkUserId");
 		const endpoint = new URL(c.req.url).pathname;
 

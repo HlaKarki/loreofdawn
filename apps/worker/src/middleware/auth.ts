@@ -1,12 +1,8 @@
 import { createMiddleware } from "hono/factory";
-import { Env } from "@/types";
+import type { AuthedEnv } from "@/types";
 import { verifyToken } from "@clerk/backend";
 
-export const requireAuth = createMiddleware<Env>(async (c, next) => {
-	if (c.req.method === "OPTIONS") {
-		return next();
-	}
-
+export const requireAuth = createMiddleware<AuthedEnv>(async (c, next) => {
 	const token = c.req.header("Authorization")?.replace("Bearer ", "");
 
 	if (!token) {

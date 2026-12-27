@@ -1,4 +1,4 @@
-import type { userSchemaType } from "@repo/database";
+import type { UserCreditsResponse } from "@repo/database";
 
 class UserFetchError extends Error {
 	constructor(readonly status: number) {
@@ -17,5 +17,5 @@ export const fetchUser = async (url: string, token: string | null) => {
 	});
 	if (!response.ok) throw new UserFetchError(response.status);
 
-	return (await response.json()) as userSchemaType;
+	return (await response.json()) as UserCreditsResponse;
 };

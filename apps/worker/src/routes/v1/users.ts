@@ -1,18 +1,16 @@
 import { Hono } from "hono";
-import type { Env } from "@/types";
+import type { AuthedEnv } from "@/types";
 import { requireAuth } from "@/middleware/auth";
-import { UserService } from "@/services/users.service";
+import { readCredits, toCreditColumns } from "@/services/credits";
+import { USER_NOT_FOUND } from "@/errors";
 import { createDb } from "@/db";
 
-export const usersRouter = new Hono<Env>();
+export const usersRouter = new Hono<AuthedEnv>();
 
 usersRouter.get("/me", requireAuth, async (c) => {
-	const clerkUserId = c.get("clerkUserId");
-	if (!clerkUserId) return c.json({ error: "User not found" }, 404);
+	const db = createDb(c.env.HYPERDRIVE.connectionString);
+	const credits = await readCredits(db, c.get("clerkUserId"), Date.now());
+	if (!credits) return c.json(USER_NOT_FOUND, 404);
 
-	const userService = new UserService(createDb(c.env.HYPERDRIVE.connectionString));
-	const user = await userService.getUserByClerkId(clerkUserId);
-	if (!user) return c.json({ error: "User not found" }, 404);
-
-	return c.json(user);
+	return c.json(toCreditColumns(credits));
 });

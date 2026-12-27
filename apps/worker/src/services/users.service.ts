@@ -1,4 +1,4 @@
-import { userSchemaType, usersTable } from "@repo/database";
+import { usersTable } from "@repo/database";
 import { eq } from "drizzle-orm";
 import { Logger } from "@repo/utils";
 import type { PostgresJsDatabase } from "drizzle-orm/postgres-js";
@@ -10,9 +10,10 @@ export class UserService {
 		this.db = db;
 	}
 
-	async createUser(data: userSchemaType) {
-		const now = Date.now();
-
+	async createUser(
+		data: Omit<typeof usersTable.$inferInsert, "id" | "createdAt" | "updatedAt">,
+		now: number,
+	) {
 		try {
 			const [user] = await this.db
 				.insert(usersTable)
@@ -38,13 +39,14 @@ export class UserService {
 			name?: string;
 			imageUrl?: string;
 		},
+		now: number,
 	) {
 		try {
 			const [user] = await this.db
 				.update(usersTable)
 				.set({
 					...data,
-					updatedAt: Date.now(),
+					updatedAt: now,
 				})
 				.where(eq(usersTable.clerk_user_id, clerkUserId))
 				.returning();
@@ -68,21 +70,6 @@ export class UserService {
 			return user;
 		} catch (error) {
 			Logger.error("", { message: `Failed to delete user: ${error}` });
-			throw error;
-		}
-	}
-
-	async getUserByClerkId(clerkUserId: string) {
-		try {
-			const [user] = await this.db
-				.select()
-				.from(usersTable)
-				.where(eq(usersTable.clerk_user_id, clerkUserId))
-				.limit(1);
-
-			return user;
-		} catch (error) {
-			Logger.error("", { message: `Failed to get user: ${error}` });
 			throw error;
 		}
 	}

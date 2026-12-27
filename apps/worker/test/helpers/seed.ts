@@ -4,9 +4,24 @@ import type {
 	heroMatchupTable,
 	heroMetaDataTable,
 	heroProfileTable,
+	usersTable,
 	wikisTable,
 } from "@repo/database";
+import { type Credits, toCreditColumns } from "../../src/services/credits";
 import { RANK_LABEL } from "../../src/services/ml-sync/run";
+
+export function userRow(clerkUserId: string, credits: Credits): typeof usersTable.$inferInsert {
+	return {
+		clerk_user_id: clerkUserId,
+		name: "Test",
+		imageUrl: "https://images.test/u.png",
+		email: "test@example.test",
+		tier: "free",
+		...toCreditColumns(credits),
+		createdAt: 0,
+		updatedAt: 0,
+	};
+}
 
 export const GLORY = RANK_LABEL[9];
 export const OVERALL = RANK_LABEL[101];
