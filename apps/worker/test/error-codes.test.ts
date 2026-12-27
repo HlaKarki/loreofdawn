@@ -54,42 +54,40 @@ const brokenKv = {
 	},
 } as unknown as KVNamespace;
 
+type Row = [status: number, send: () => Promise<Response>];
+
 // A code is public contract, so each one is typed out here and a rename has to change this table.
-const CONTRACT: [code: ApiErrorCode, status: number, send: () => Promise<Response>][] = [
-	["internal_error", 500, () => ask(FUNDED, undefined, { KV: brokenKv })],
-	["auth_required", 401, () => me({})],
-	["invalid_token", 401, () => me({ Authorization: "Bearer not-a-token" })],
-	["token_without_user", 401, async () => me(await bearer(""))],
-	["user_not_found", 404, async () => me(await bearer(MISSING))],
-	["invalid_request", 400, () => ask(FUNDED, {})],
-	["insufficient_credits", 402, () => ask(EMPTY)],
-	["rate_limited", 429, () => ask(FUNDED, undefined, { RateLimiter: fullBucket })],
-	[
-		"model_failed",
+const CONTRACT: Record<ApiErrorCode, Row> = {
+	internal_error: [500, () => ask(FUNDED, undefined, { KV: brokenKv })],
+	auth_required: [401, () => me({})],
+	invalid_token: [401, () => me({ Authorization: "Bearer not-a-token" })],
+	token_without_user: [401, async () => me(await bearer(""))],
+	user_not_found: [404, async () => me(await bearer(MISSING))],
+	invalid_request: [400, () => ask(FUNDED, {})],
+	insufficient_credits: [402, () => ask(EMPTY)],
+	rate_limited: [429, () => ask(FUNDED, undefined, { RateLimiter: fullBucket })],
+	model_failed: [
 		500,
 		() => {
 			serveModel({ sql: rejects });
 			return ask(FUNDED);
 		},
 	],
-	[
-		"query_rejected",
+	query_rejected: [
 		400,
 		() => {
 			serveModel({ sql: sqlReply({ error: "no" }) });
 			return ask(FUNDED);
 		},
 	],
-	[
-		"query_failed",
+	query_failed: [
 		500,
 		() => {
 			serveModel({ sql: sqlReply({ sql: "SELECT email FROM users", explanation: "x" }) });
 			return ask(FUNDED);
 		},
 	],
-	[
-		"credit_deduction_failed",
+	credit_deduction_failed: [
 		409,
 		() => {
 			serveModel({
@@ -107,20 +105,24 @@ const CONTRACT: [code: ApiErrorCode, status: number, send: () => Promise<Respons
 			return ask(RACED);
 		},
 	],
-];
+};
 
 describe("the public error codes", () => {
-	it.each(CONTRACT)("answers %s with status %i", async (code, status, send) => {
-		const response = await send();
+	it.each(Object.entries(CONTRACT).map(([code, row]) => [code, ...row] as const))(
+		"answers %s with status %i",
+		async (code, status, send) => {
+			const response = await send();
+			const filled = expect.stringMatching(/\S/);
 
-		expect({ status: response.status, body: await response.json() }).toEqual({
-			status,
-			body: {
-				code,
-				error: expect.any(String),
-				details: expect.any(String),
-				...(code === "insufficient_credits" && { resetAt: expect.any(Number) }),
-			},
-		});
-	});
+			expect({ status: response.status, body: await response.json() }).toEqual({
+				status,
+				body: {
+					code,
+					error: filled,
+					details: filled,
+					...(code === "insufficient_credits" && { resetAt: expect.any(Number) }),
+				},
+			});
+		},
+	);
 });
