@@ -88,11 +88,15 @@ function ask(question: string) {
 // An open sign in dialog hides the drawer from role queries, so look through hidden nodes too.
 const alertAnywhere = () => screen.queryByRole("alert", { hidden: true });
 
-const isBusy = () => ({
-	textbox: screen.getByRole<HTMLTextAreaElement>("textbox").disabled,
-	button: askButton().disabled,
-	spinner: askButton().getAttribute("aria-busy") === "true",
-});
+const isBusy = () => {
+	const button = screen.getByRole<HTMLButtonElement>("button", { name: "Ask", hidden: true });
+
+	return {
+		textbox: screen.getByRole<HTMLTextAreaElement>("textbox", { hidden: true }).disabled,
+		button: button.disabled,
+		spinner: button.getAttribute("aria-busy") === "true",
+	};
+};
 const BUSY = { textbox: true, button: true, spinner: true };
 const READY = { textbox: false, button: false, spinner: false };
 
@@ -206,12 +210,14 @@ describe("ASK DAWN", () => {
 		await act(async () => ask("who?"));
 
 		expect(screen.getByText("sign in form")).toBeDefined();
+		expect(isBusy()).toEqual(READY);
 		expect(requests(ASK_URL)).toBe(0);
 
 		session.setSignedIn(false);
 		session.setSignedIn(true);
 
 		expect(screen.queryByText("sign in form")).toBeNull();
+		expect(isBusy()).toEqual(READY);
 		expect(screen.getByRole<HTMLTextAreaElement>("textbox").value).toBe("who?");
 	});
 
@@ -234,6 +240,7 @@ describe("ASK DAWN", () => {
 
 	it.each([
 		["the session is no longer valid", clerkRefusal(401)],
+		["the session state is invalid", clerkRefusal(422)],
 		["the user is banned", clerkRefusal(403, "user_banned")],
 	])("asks for a new sign in when %s, and sends nothing", async (_why, refusal) => {
 		clerk.getToken.mockRejectedValue(refusal);
@@ -247,20 +254,22 @@ describe("ASK DAWN", () => {
 		expect(requests(ASK_URL)).toBe(0);
 	});
 
-	it.each([429, 404, 500])(
-		"says the API could not be reached when Clerk answers %i",
-		async (status) => {
-			clerk.getToken.mockRejectedValue(clerkRefusal(status));
-			const requests = serve();
-			openDrawer();
+	it.each([
+		["429", clerkRefusal(429)],
+		["404", clerkRefusal(404)],
+		["403 with no ban code", clerkRefusal(403)],
+		["500", clerkRefusal(500)],
+	])("says the API could not be reached when Clerk answers %s", async (_answer, refusal) => {
+		clerk.getToken.mockRejectedValue(refusal);
+		const requests = serve();
+		openDrawer();
 
-			await act(async () => ask("who?"));
+		await act(async () => ask("who?"));
 
-			expect(screen.queryByText("sign in form")).toBeNull();
-			expect(screen.getByRole("alert").textContent).toBe(UNREACHABLE);
-			expect(requests(ASK_URL)).toBe(0);
-		},
-	);
+		expect(screen.queryByText("sign in form")).toBeNull();
+		expect(screen.getByRole("alert").textContent).toBe(UNREACHABLE);
+		expect(requests(ASK_URL)).toBe(0);
+	});
 
 	it("drops the token alert when the next question is sent", async () => {
 		clerk.getToken.mockRejectedValue(new ClerkOfflineError("offline"));
