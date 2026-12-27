@@ -40,7 +40,14 @@ const outOfCredits = {
 	resetAt: user.credits_reset_at,
 } satisfies ApiErrorBody;
 
+const rateLimit = {
+	error: "Too Many Requests",
+	code: "rate_limited",
+	details: "Please wait and try again.",
+} satisfies ApiErrorBody;
+
 const refused = async () => Response.json(outOfCredits, { status: 402 });
+const rateLimited = async () => Response.json(rateLimit, { status: 429 });
 const answered = async () => new Response("Bruno leads.");
 const unreachable = async () => {
 	throw new TypeError("Failed to fetch");
@@ -80,6 +87,23 @@ const askButton = () => screen.getByRole<HTMLButtonElement>("button", { name: "A
 function ask(question: string) {
 	fireEvent.change(screen.getByRole("textbox"), { target: { value: question } });
 	fireEvent.click(askButton());
+}
+
+// An open sign in dialog hides the drawer from role queries, so look through hidden nodes too.
+const alertAnywhere = () => screen.queryByRole("alert", { hidden: true });
+
+const isBusy = () => ({
+	textbox: screen.getByRole<HTMLTextAreaElement>("textbox").disabled,
+	button: askButton().disabled,
+	spinner: askButton().getAttribute("aria-busy") === "true",
+});
+const BUSY = { textbox: true, button: true, spinner: true };
+const READY = { textbox: false, button: false, spinner: false };
+
+function pendingToken() {
+	const token = Promise.withResolvers<string | null>();
+	clerk.getToken.mockReturnValue(token.promise);
+	return token;
 }
 
 beforeEach(() => {
@@ -212,6 +236,67 @@ describe("ASK DAWN", () => {
 
 		await screen.findByText("Bruno leads.");
 		expect(screen.queryByRole("alert")).toBeNull();
+	});
+
+	it("sends one question when the button is tapped twice while the token is fetched", async () => {
+		const token = pendingToken();
+		const requests = serve(answered, answered);
+		openDrawer();
+
+		ask("who?");
+		fireEvent.click(askButton());
+		await act(async () => token.resolve("session-token"));
+
+		await screen.findByText("Bruno leads.");
+		expect(requests(ASK_URL)).toBe(1);
+	});
+
+	it("stays busy from the tap until the answer has ended", async () => {
+		const token = pendingToken();
+		const stream = new TransformStream<Uint8Array, Uint8Array>();
+		serve(async () => new Response(stream.readable));
+		openDrawer();
+
+		ask("who?");
+		expect(isBusy()).toEqual(BUSY);
+
+		await act(async () => token.resolve("session-token"));
+		expect(isBusy()).toEqual(BUSY);
+
+		await act(async () => stream.writable.close());
+		await waitFor(() => expect(isBusy()).toEqual(READY));
+	});
+
+	it("drops an API alert when the session has ended by the next question", async () => {
+		serve(rateLimited);
+		openDrawer();
+		ask("who?");
+		await screen.findByRole("alert");
+
+		clerk.getToken.mockResolvedValue(null);
+		await act(async () => ask("who?"));
+
+		expect(screen.getByText("sign in form")).toBeDefined();
+		expect(alertAnywhere()).toBeNull();
+	});
+
+	it("never brings back an API alert after a token failure", async () => {
+		serve(rateLimited, answered);
+		openDrawer();
+		ask("who?");
+		await screen.findByRole("alert");
+
+		clerk.getToken.mockRejectedValue(new ClerkOfflineError("offline"));
+		await act(async () => ask("who?"));
+		expect(screen.getByRole("alert").textContent).toBe(UNREACHABLE);
+
+		const token = pendingToken();
+		ask("who?");
+		expect(alertAnywhere()).toBeNull();
+
+		await act(async () => token.resolve("session-token"));
+		await screen.findByText("Bruno leads.");
+		expect(alertAnywhere()).toBeNull();
 	});
 
 	it("keeps a cut off answer and scrolls to the alert under it", async () => {
