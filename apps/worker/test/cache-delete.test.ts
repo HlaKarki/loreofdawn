@@ -1,11 +1,12 @@
-import { wikisTable } from "@repo/database";
-import { beforeAll, describe, expect, it } from "vitest";
+import { heroMetaDataTable, wikisTable } from "@repo/database";
+import { and, eq } from "drizzle-orm";
+import { afterEach, beforeAll, describe, expect, it } from "vitest";
 import { heroAssetsKey, heroKey, heroMetaKey } from "../src/routes/v1/heroes";
 import { loreKey } from "../src/routes/v1/wikis";
 import { RANK_LABEL } from "../src/services/ml-sync/run";
 import { createApi, SYNC_TOKEN } from "./helpers/api";
 import { withDatabase } from "./helpers/database";
-import { loreRow } from "./helpers/seed";
+import { heroByUrlName, loreRow, metaRow, type Rank } from "./helpers/seed";
 
 const AUTHORIZED = { method: "DELETE", headers: { Authorization: `Bearer ${SYNC_TOKEN}` } };
 const OVERALL = RANK_LABEL[101];
@@ -70,5 +71,42 @@ describe("deleting a cached entry", () => {
 		expect((await request("/v1/wikis/a%3Ab", AUTHORIZED)).status).toBe(200);
 
 		expect([...kv.entries.keys()]).toEqual([]);
+	});
+});
+
+const EDITH = heroByUrlName("edith");
+
+async function setWinRate(rank: Rank, winRate: number) {
+	await withDatabase((db) =>
+		db
+			.update(heroMetaDataTable)
+			.set({ win_rate: winRate })
+			.where(and(eq(heroMetaDataTable.id, EDITH.id), eq(heroMetaDataTable.rank, rank))),
+	);
+}
+
+describe.each(["edith", "all"])("DELETE /v1/heroes/%s", (target) => {
+	const ranks = Object.values(RANK_LABEL);
+
+	afterEach(async () => {
+		for (const rank of ranks) await setWinRate(rank, metaRow(EDITH, rank).win_rate);
+	});
+
+	it.each(ranks)("makes the next %s read come from the database", async (rank) => {
+		const { get, request } = createApi();
+		const read = async () => {
+			const { body } = await get(`/v1/heroes/edith/${rank}`);
+			return (body as { meta: { win_rate: number } }).meta.win_rate;
+		};
+		const before = metaRow(EDITH, rank).win_rate;
+		const after = before + 0.25;
+
+		expect(await read()).toBe(before);
+		await setWinRate(rank, after);
+		expect(await read()).toBe(before);
+
+		expect((await request(`/v1/heroes/${target}`, AUTHORIZED)).status).toBe(200);
+
+		expect(await read()).toBe(after);
 	});
 });

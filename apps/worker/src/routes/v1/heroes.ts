@@ -6,10 +6,12 @@ import { createDb } from "@/db";
 import { heroRolesEnum } from "@repo/database";
 import { requireSyncToken } from "@/middleware/syncToken";
 import { foldName } from "@/services/ml-sync/ml-transform";
+import { RANK_LABEL } from "@/services/ml-sync/run";
 
 const cv = "v1.0.1";
 
 const HERO_LIST_KEY = "heroes:list:all";
+const RANKS = Object.values(RANK_LABEL);
 export const heroKey = (name: string, rank: string) =>
 	buildCacheKey`hero:${foldName(name)}:${rank}`;
 export const heroAssetsKey = (name: string) => buildCacheKey`hero-assets:${foldName(name)}`;
@@ -148,8 +150,6 @@ heroesRouter.delete("/:name", requireSyncToken, async (c) => {
 		return c.json({ error: "Hero name is required" }, 400);
 	}
 
-	const ranks = ["overall", "mythic"];
-
 	const db = createDb(c.env.HYPERDRIVE.connectionString);
 
 	if (name === "all") {
@@ -159,7 +159,7 @@ heroesRouter.delete("/:name", requireSyncToken, async (c) => {
 		for (const hero of heroes) {
 			console.log(`deleting cache for ${hero.display_name}`);
 
-			for (const rank of ranks) {
+			for (const rank of RANKS) {
 				await cacheKvLayer.delete(heroKey(hero.display_name, rank), c);
 			}
 
@@ -168,7 +168,7 @@ heroesRouter.delete("/:name", requireSyncToken, async (c) => {
 
 		await cacheKvLayer.delete(HERO_LIST_KEY, c);
 	} else {
-		for (const rank of ranks) {
+		for (const rank of RANKS) {
 			await cacheKvLayer.delete(heroKey(name, rank), c);
 		}
 
