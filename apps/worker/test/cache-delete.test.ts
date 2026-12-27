@@ -5,15 +5,13 @@ import { afterAll, afterEach, beforeAll, describe, expect, it } from "vitest";
 import { cacheKvLayer } from "../src/middleware/cache";
 import { heroAssetsKey, heroKey, heroMetaKey } from "../src/routes/v1/heroes";
 import { loreKey } from "../src/routes/v1/wikis";
-import { RANK_LABEL } from "../src/services/ml-sync/run";
 import type { Env } from "../src/types";
 import { createApi, SYNC_TOKEN } from "./helpers/api";
 import { resetDatabase, withDatabase } from "./helpers/database";
 import { MemoryKv } from "./helpers/memory-kv";
-import { heroByUrlName, loreRow, metaRow, type Rank } from "./helpers/seed";
+import { heroByUrlName, loreRow, metaRow, OVERALL, type Rank, RANKS } from "./helpers/seed";
 
 const AUTHORIZED = { method: "DELETE", headers: { Authorization: `Bearer ${SYNC_TOKEN}` } };
-const OVERALL = RANK_LABEL[101];
 
 describe("the spellings of one name", () => {
 	it("share one cache entry on each route", async () => {
@@ -120,11 +118,9 @@ async function setWinRate(rank: Rank, winRate: number) {
 }
 
 describe.each(["edith", "all"])("DELETE /v1/heroes/%s", (target) => {
-	const ranks = Object.values(RANK_LABEL);
-
 	afterEach(resetDatabase);
 
-	it.each(ranks)("makes the next %s read come from the database", async (rank) => {
+	it.each(RANKS)("makes the next %s read come from the database", async (rank) => {
 		const { get, request } = createApi();
 		const read = async () => {
 			const { body } = await get(`/v1/heroes/edith/${rank}`);

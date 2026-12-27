@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { createApi } from "./helpers/api";
-import { HEROES, LORES, RANKS } from "./helpers/seed";
+import { HEROES, LORES, NAMES_IN_ORDER, RANKS } from "./helpers/seed";
 
 // The seed inserts heroes and lores out of order, so these pass only if the query sorts.
 const byId = [...HEROES].sort((a, b) => a.id - b.id);
@@ -51,15 +51,7 @@ describe("list order", () => {
 	it("orders heroes by name when no sort is given", async () => {
 		const heroes = await rows<{ profile: { name: string } }>("/v1/heroes");
 
-		expect(heroes.map((hero) => hero.profile.name)).toEqual([
-			"Chang'e",
-			"Edith",
-			"Lapu-Lapu",
-			"Luo Yi",
-			"Popol and Kupa",
-			"X.Borg",
-			"Yi Sun-shin",
-		]);
+		expect(heroes.map((hero) => hero.profile.name)).toEqual(NAMES_IN_ORDER);
 	});
 
 	it("orders the lore list by hero", async () => {

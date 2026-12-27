@@ -1,15 +1,15 @@
 import { describe, expect, it } from "vitest";
 import { buildCacheKey } from "../src/middleware/cache";
 import { createApi } from "./helpers/api";
-import { HEROES, listRow } from "./helpers/seed";
+import { HEROES, listRow, OVERALL } from "./helpers/seed";
 
 describe("request values in cache keys", () => {
 	it("cannot poison the meta entry of a real rank with a fragment", async () => {
 		const { get } = createApi();
 
-		await get("/v1/heroes/meta?name=all&rank=overall%23x");
+		await get(`/v1/heroes/meta?name=all&rank=${OVERALL}%23x`);
 
-		const { body } = await get("/v1/heroes/meta?name=all&rank=overall");
+		const { body } = await get(`/v1/heroes/meta?name=all&rank=${OVERALL}`);
 		expect(body).toHaveLength(HEROES.length);
 	});
 

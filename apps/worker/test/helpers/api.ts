@@ -1,11 +1,15 @@
 import { app } from "../../src/index";
 import type { Bindings } from "../../src/types";
 import { databaseUrl } from "./database";
-import { cacheStorage } from "./memory-cache";
 import { MemoryKv } from "./memory-kv";
 import { asReadonlyUser } from "./readonly-role";
 
 export const SYNC_TOKEN = "fake-sync-token";
+export const DEEPSEEK_KEY = "fake-deepseek-key";
+const ML_BASE_URL = "https://ml.test/";
+const ML_FIRST_ID = "first";
+export const ML_URL_PREFIX = `${ML_BASE_URL}${ML_FIRST_ID}/`;
+export const HERO_NOT_FOUND = { status: 404, body: { error: "Hero not found" } };
 
 const rateLimiter = {
 	idFromName: (name: string) => name,
@@ -22,15 +26,15 @@ function createEnv(kv: MemoryKv, overrides: Partial<Bindings> = {}): Bindings {
 		RateLimiter: rateLimiter as unknown as DurableObjectNamespace,
 		OPENAI_API_KEY: "fake-openai-key",
 		GOOGLE_GENERATIVE_AI_API_KEY: "fake-google-key",
-		DEEPSEEK_API_KEY: "fake-deepseek-key",
+		DEEPSEEK_API_KEY: DEEPSEEK_KEY,
 		CLERK_SECRET_KEY: "sk_test_fake",
 		CLERK_WEBHOOK_SECRET: "fake-clerk-webhook-secret",
 		STRIPE_SECRET_KEY: "fake-stripe-key",
 		STRIPE_WEBHOOK_SECRET: "fake-stripe-webhook-secret",
 		STRIPE_PRICE_ID_MASTER: "fake-price-master",
 		STRIPE_PRICE_ID_MYTHICAL: "fake-price-mythical",
-		ML_BASE_URL: "https://ml.test/",
-		ML_FIRST_ID: "first",
+		ML_BASE_URL,
+		ML_FIRST_ID,
 		ML_SECOND_ID_HERO: "hero",
 		ML_SECOND_ID_MATCHUP: "matchup",
 		ML_SECOND_ID_META: "meta",
@@ -49,7 +53,6 @@ export function createContext(): ExecutionContext {
 }
 
 export function createApi(overrides: Partial<Bindings> = {}) {
-	cacheStorage.clear();
 	const kv = new MemoryKv();
 	const env = createEnv(kv, overrides);
 

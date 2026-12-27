@@ -9,7 +9,18 @@ import {
 import { drizzle, type PostgresJsDatabase } from "drizzle-orm/postgres-js";
 import postgres from "postgres";
 import { resolveTestDatabaseUrl } from "./database-url";
-import { graphRow, HEROES, listRow, LORES, matchupRow, metaRow, profileRow, RANKS } from "./seed";
+import {
+	graphRow,
+	HEROES,
+	listRow,
+	LORES,
+	matchupRow,
+	metaRow,
+	profileRow,
+	type Rank,
+	RANKS,
+	type SeedHero,
+} from "./seed";
 
 export const databaseUrl = resolveTestDatabaseUrl(process.env.TEST_DATABASE_URL);
 
@@ -50,9 +61,8 @@ export async function resetDatabase() {
 			END $$;
 		`);
 
-		const perRank = <Row>(
-			build: (hero: (typeof HEROES)[number], rank: "overall" | "glory") => Row,
-		) => HEROES.flatMap((hero) => RANKS.map((rank) => build(hero, rank)));
+		const perRank = <Row>(build: (hero: SeedHero, rank: Rank) => Row) =>
+			HEROES.flatMap((hero) => RANKS.map((rank) => build(hero, rank)));
 
 		await db.insert(heroesListTable).values(HEROES.map(listRow));
 		await db.insert(heroProfileTable).values(HEROES.map(profileRow));

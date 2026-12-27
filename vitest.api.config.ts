@@ -13,7 +13,7 @@ export default defineConfig({
 		fileParallelism: false,
 		sequence: { shuffle: true },
 		silent: "passed-only",
-		// The app opens a client per request and never closes it, so idle ones must drop quickly.
+		// The app never closes its clients, so postgres.js reads this env variable to drop idle ones fast.
 		env: { PGIDLE_TIMEOUT: "0.1" },
 	},
 });

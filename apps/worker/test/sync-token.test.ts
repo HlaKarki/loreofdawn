@@ -1,13 +1,17 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
+import { heroKey } from "../src/routes/v1/heroes";
+import { loreKey } from "../src/routes/v1/wikis";
 import { createApi, SYNC_TOKEN } from "./helpers/api";
 import { network } from "./helpers/network";
+import { OVERALL } from "./helpers/seed";
 
 type Route = [method: string, path: string];
 
 const WIKI_DELETE: Route = ["DELETE", "/v1/wikis/edith"];
 const ROUTES: Route[] = [["DELETE", "/v1/heroes/edith"], WIKI_DELETE, ["POST", "/internal/sync"]];
 
-const CACHED = ["hero:edith:overall", "wiki:edith"];
+const HERO_ENTRY = heroKey("edith", OVERALL);
+const CACHED = [HERO_ENTRY, loreKey("edith")];
 
 const REJECTED: [string, Record<string, string>][] = [
 	["a wrong token", { Authorization: "Bearer wrong" }],
@@ -58,7 +62,7 @@ describe("the sync token check", () => {
 	it("lets the right token through", async () => {
 		const sent = await send(WIKI_DELETE, { Authorization: `Bearer ${SYNC_TOKEN}` });
 
-		expect(sent).toMatchObject({ status: 200, cached: ["hero:edith:overall"] });
+		expect(sent).toMatchObject({ status: 200, cached: [HERO_ENTRY] });
 	});
 
 	it("compares SHA-256 digests, so neither the length nor the first wrong byte shows", async () => {

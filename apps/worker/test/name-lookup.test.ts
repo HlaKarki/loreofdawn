@@ -1,11 +1,9 @@
 import { wikisTable } from "@repo/database";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { foldName } from "../src/services/name-match";
-import { createApi } from "./helpers/api";
+import { createApi, HERO_NOT_FOUND } from "./helpers/api";
 import { resetDatabase, withDatabase } from "./helpers/database";
-import { HEROES, loreRow, LORES } from "./helpers/seed";
-
-const NOT_FOUND = { status: 404, body: { error: "Hero not found" } };
+import { HEROES, loreRow, LORES, OVERALL } from "./helpers/seed";
 
 const EXTRA_LORES = [
 	loreRow(4, "luo_yi"),
@@ -23,7 +21,7 @@ async function lookUp(name: string) {
 	const { get } = createApi();
 	const encoded = encodeURIComponent(name);
 	return {
-		detail: await get(`/v1/heroes/${encoded}/overall`),
+		detail: await get(`/v1/heroes/${encoded}/${OVERALL}`),
 		assets: await get(`/v1/heroes/assets/${encoded}`),
 		lore: await get(`/v1/wikis/${encoded}`),
 		meta: await get(`/v1/heroes/meta?name=${encoded}`),
@@ -42,9 +40,9 @@ describe("looking up one hero or lore by name", () => {
 		"does not read %s as a pattern",
 		async (name) => {
 			expect(await lookUp(name)).toEqual({
-				detail: NOT_FOUND,
-				assets: NOT_FOUND,
-				lore: NOT_FOUND,
+				detail: HERO_NOT_FOUND,
+				assets: HERO_NOT_FOUND,
+				lore: HERO_NOT_FOUND,
 				meta: { status: 200, body: [] },
 			});
 		},

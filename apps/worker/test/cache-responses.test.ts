@@ -1,9 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { RANK_LABEL } from "../src/services/ml-sync/run";
 import { createApi } from "./helpers/api";
-import { HEROES, profileRow } from "./helpers/seed";
+import { HEROES, profileRow, RANKS } from "./helpers/seed";
 
-const RANKS = Object.values(RANK_LABEL);
 const BY_ID = [...HEROES].sort((a, b) => a.id - b.id);
 const ROLES = [...new Set(HEROES.flatMap((hero) => hero.roles))].sort();
 

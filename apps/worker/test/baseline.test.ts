@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { RANK_LABEL } from "../src/services/ml-sync/run";
-import { createApi } from "./helpers/api";
+import { createApi, HERO_NOT_FOUND } from "./helpers/api";
 import { network } from "./helpers/network";
 import {
+	GLORY,
 	graphRow,
 	heroByUrlName,
 	HEROES,
@@ -10,6 +10,8 @@ import {
 	LORES,
 	matchupRow,
 	metaRow,
+	NAMES_IN_ORDER,
+	OVERALL,
 	profileRow,
 	RANKS,
 } from "./helpers/seed";
@@ -54,30 +56,22 @@ describe("GET /v1/heroes", () => {
 		const { get } = createApi();
 		const { status, body } = await get("/v1/heroes?limit=200&include=meta");
 		expect(status).toBe(200);
-		expect(names(body)).toEqual([
-			"Chang'e",
-			"Edith",
-			"Lapu-Lapu",
-			"Luo Yi",
-			"Popol and Kupa",
-			"X.Borg",
-			"Yi Sun-shin",
-		]);
+		expect(names(body)).toEqual(NAMES_IN_ORDER);
 		expect((body as unknown[])[1]).toEqual({
 			profile: profileRow(heroByUrlName("edith")),
-			meta: metaRow(heroByUrlName("edith"), "overall"),
+			meta: metaRow(heroByUrlName("edith"), OVERALL),
 		});
 	});
 
 	it("searches by part of a name and includes matchups and graph on request", async () => {
 		const { get } = createApi();
 		const edith = heroByUrlName("edith");
-		expect((await get("/v1/heroes?name=edi&include=matchups,graph&rank=glory")).body).toEqual([
+		expect((await get(`/v1/heroes?name=edi&include=matchups,graph&rank=${GLORY}`)).body).toEqual([
 			{
 				profile: profileRow(edith),
-				meta: metaRow(edith, "glory"),
-				matchups: matchupRow(edith, "glory"),
-				graph: graphRow(edith, "glory"),
+				meta: metaRow(edith, GLORY),
+				matchups: matchupRow(edith, GLORY),
+				graph: graphRow(edith, GLORY),
 			},
 		]);
 		expect(names((await get("/v1/heroes?name=yi")).body)).toEqual(["Luo Yi", "Yi Sun-shin"]);
@@ -117,17 +111,14 @@ describe("GET /v1/heroes/:name/:rank", () => {
 
 	it("accepts the display name", async () => {
 		const { get } = createApi();
-		const { status, body } = await get("/v1/heroes/Popol%20and%20Kupa/overall");
+		const { status, body } = await get(`/v1/heroes/Popol%20and%20Kupa/${OVERALL}`);
 		expect(status).toBe(200);
 		expect(body).toMatchObject({ profile: { id: 94 } });
 	});
 
 	it("returns 404 for an unknown hero", async () => {
 		const { get } = createApi();
-		expect(await get("/v1/heroes/nobody/overall")).toEqual({
-			status: 404,
-			body: { error: "Hero not found" },
-		});
+		expect(await get(`/v1/heroes/nobody/${OVERALL}`)).toEqual(HERO_NOT_FOUND);
 	});
 });
 
@@ -143,10 +134,7 @@ describe("GET /v1/heroes/assets/:name", () => {
 
 	it("returns 404 for an unknown hero", async () => {
 		const { get } = createApi();
-		expect(await get("/v1/heroes/assets/nobody")).toEqual({
-			status: 404,
-			body: { error: "Hero not found" },
-		});
+		expect(await get("/v1/heroes/assets/nobody")).toEqual(HERO_NOT_FOUND);
 	});
 });
 
@@ -162,7 +150,7 @@ describe("GET /v1/heroes/meta", () => {
 		const { get } = createApi();
 		expect(await get(`/v1/heroes/meta?name=${encodeURIComponent(name)}`)).toEqual({
 			status: 200,
-			body: [metaRow(heroByUrlName(name), "overall")],
+			body: [metaRow(heroByUrlName(name), OVERALL)],
 		});
 	});
 
@@ -219,18 +207,18 @@ describe("GET /v1/heroes/quadrant_data", () => {
 describe("GET /v1/heroes/stats_by_role", () => {
 	it("averages the rates of each role", async () => {
 		const { get } = createApi();
-		const { status, body } = await get("/v1/heroes/stats_by_role?rank=overall");
+		const { status, body } = await get(`/v1/heroes/stats_by_role?rank=${OVERALL}`);
 		expect(status).toBe(200);
 		const rows = (body as { data: { role: string }[] }).data;
 		const roles = [...new Set<string>(HEROES.flatMap((hero) => hero.roles))].sort();
 		const expected = roles.map((role) => {
 			const metas = HEROES.filter((hero) => (hero.roles as readonly string[]).includes(role)).map(
-				(hero) => metaRow(hero, RANK_LABEL[101]),
+				(hero) => metaRow(hero, OVERALL),
 			);
 			const average = (rate: "pick_rate" | "ban_rate" | "win_rate") =>
 				expect.closeTo(metas.reduce((sum, meta) => sum + meta[rate], 0) / metas.length, 5);
 			return {
-				rank: RANK_LABEL[101],
+				rank: OVERALL,
 				role,
 				averageWinRate: average("win_rate"),
 				averageBanRate: average("ban_rate"),

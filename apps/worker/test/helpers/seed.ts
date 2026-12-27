@@ -6,8 +6,11 @@ import type {
 	heroProfileTable,
 	wikisTable,
 } from "@repo/database";
+import { RANK_LABEL } from "../../src/services/ml-sync/run";
 
-export const RANKS = ["overall", "glory"] as const;
+export const GLORY = RANK_LABEL[9];
+export const OVERALL = RANK_LABEL[101];
+export const RANKS = Object.values(RANK_LABEL);
 export type Rank = (typeof RANKS)[number];
 
 // Listed out of id and name order so a query without ORDER BY cannot look sorted by luck.
@@ -34,6 +37,17 @@ export const HEROES = [
 ] as const;
 
 export type SeedHero = (typeof HEROES)[number];
+
+// Typed by hand, so the expected order never depends on a JS sort agreeing with the database.
+export const NAMES_IN_ORDER: readonly SeedHero["name"][] = [
+	"Chang'e",
+	"Edith",
+	"Lapu-Lapu",
+	"Luo Yi",
+	"Popol and Kupa",
+	"X.Borg",
+	"Yi Sun-shin",
+];
 
 const image = (slug: string) => `https://images.test/${slug}.png`;
 
@@ -77,7 +91,7 @@ export function profileRow(hero: SeedHero) {
 }
 
 export function metaRow(hero: SeedHero, rank: Rank) {
-	const bump = rank === "glory" ? 1 : 0;
+	const bump = rank === GLORY ? 1 : 0;
 	const [pick, ban, win] = hero.rates;
 	return {
 		id: hero.id,
@@ -101,7 +115,7 @@ export function matchupRow(hero: SeedHero, rank: Rank) {
 		least_compatible: [],
 		best_counter: [],
 		worst_counter: [],
-		updatedAt: rank === "glory" ? 2000 : 1000,
+		updatedAt: rank === GLORY ? 2000 : 1000,
 	} satisfies typeof heroMatchupTable.$inferInsert;
 }
 
@@ -117,7 +131,7 @@ export function graphRow(hero: SeedHero, rank: Rank) {
 		points: [
 			{ date: "2026-01-01", pick_rate: pick / 100, ban_rate: ban / 100, win_rate: win / 100 },
 		],
-		updatedAt: rank === "glory" ? 2000 : 1000,
+		updatedAt: rank === GLORY ? 2000 : 1000,
 	} satisfies typeof heroGraphDataTable.$inferInsert;
 }
 

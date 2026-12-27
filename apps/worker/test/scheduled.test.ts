@@ -1,14 +1,14 @@
 import { afterAll, afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import worker from "../src/index";
-import { createApi, createContext } from "./helpers/api";
+import { createApi, createContext, ML_URL_PREFIX } from "./helpers/api";
 import { resetDatabase } from "./helpers/database";
 import { network } from "./helpers/network";
-import { HEROES } from "./helpers/seed";
+import { HEROES, OVERALL } from "./helpers/seed";
 
 // Only the hero list asks for `fields`, so every other stage gets no records and writes no rows.
 beforeEach(() => {
 	network.use(async (request) => {
-		if (!request.url.startsWith("https://ml.test/first/")) return null;
+		if (!request.url.startsWith(ML_URL_PREFIX)) return null;
 		const { fields } = (await request.json()) as { fields?: string[] };
 		const records = fields
 			? HEROES.map((hero) => ({ data: { hero: { data: { heroid: hero.id, name: hero.name } } } }))
@@ -45,7 +45,7 @@ describe("the scheduled handler", () => {
 	it("leaves nothing that a display name request would be answered with", async () => {
 		const { get } = await runCron();
 
-		const { body } = await get("/v1/heroes/Edith/overall");
+		const { body } = await get(`/v1/heroes/Edith/${OVERALL}`);
 
 		expect(Object.keys(body as object).sort()).toEqual(["graph", "matchups", "meta", "profile"]);
 	});

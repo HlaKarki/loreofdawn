@@ -7,12 +7,12 @@ describe("resolveTestDatabaseUrl", () => {
 		expect(resolveTestDatabaseUrl("")).toBe(DEFAULT_TEST_DATABASE_URL);
 	});
 
-	it.each([
-		"postgres://postgres@127.0.0.1:54329/loreofdawn_test",
-		"postgresql://someone@localhost/other_test",
-	])("accepts %s", (url) => {
-		expect(resolveTestDatabaseUrl(url)).toBe(url);
-	});
+	it.each([DEFAULT_TEST_DATABASE_URL, "postgresql://someone@localhost/other_test"])(
+		"accepts %s",
+		(url) => {
+			expect(resolveTestDatabaseUrl(url)).toBe(url);
+		},
+	);
 
 	it.each([
 		"postgres://app:secret@db.example.com:5432/loreofdawn_test",
