@@ -41,7 +41,11 @@ export const test = base.extend<{ expectApiRoutes: (...labels: string[]) => void
 					source.startsWith(`https://${CLERK_HOST}/`);
 				if (!isBlockedClerkScript) problems.push(`console: ${message.text()} (${source})`);
 			});
-			page.on("pageerror", (error) => problems.push(`page error: ${error.message}`));
+			page.on("pageerror", (error) => {
+				// Clerk throws once its retries for the blocked script run out, which a slow test reaches.
+				const isBlockedClerkScript = error.message.includes(`https://${CLERK_HOST}/`);
+				if (!isBlockedClerkScript) problems.push(`page error: ${error.message}`);
+			});
 
 			await use((...labels) => {
 				expected = [...labels].sort();
