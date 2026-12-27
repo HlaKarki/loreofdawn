@@ -2,16 +2,10 @@ import type { ApiErrorBody } from "@repo/database";
 import { describe, expect, it } from "vitest";
 
 import { askFailureMessage, UNEXPECTED_FAILURE, UNREACHABLE } from "./ask-failure";
+import { outOfCredits } from "./ask-failure.fixtures";
 import { resetDateLabel } from "./credits";
 
 const answered = (body: unknown) => new Error(JSON.stringify(body));
-
-const outOfCredits = {
-	error: "Insufficient credits",
-	code: "insufficient_credits",
-	details: "You have no credits left.",
-	resetAt: new Date(2027, 0, 5, 12).getTime(),
-} satisfies ApiErrorBody;
 
 const rateLimited = {
 	error: "Too Many Requests",

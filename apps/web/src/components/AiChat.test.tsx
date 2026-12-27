@@ -7,6 +7,7 @@ import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-libra
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { UNREACHABLE } from "@/lib/ask-failure";
+import { outOfCredits } from "@/lib/ask-failure.fixtures";
 import { resetDateLabel } from "@/lib/credits";
 import { TOKEN_TIMEOUT_MS } from "@/lib/time-limit";
 import { makeUrl } from "@/lib/utils.api";
@@ -32,15 +33,8 @@ const CREDITS_URL = makeUrl("/v1/users/me");
 const user: UserCreditsResponse = {
 	credits_remaining: 0,
 	credits_total: 50,
-	credits_reset_at: new Date(2027, 0, 5, 12).getTime(),
+	credits_reset_at: outOfCredits.resetAt,
 };
-
-const outOfCredits = {
-	error: "Insufficient credits",
-	code: "insufficient_credits",
-	details: "You have no credits left.",
-	resetAt: user.credits_reset_at,
-} satisfies ApiErrorBody;
 
 const rateLimit = {
 	error: "Too Many Requests",
