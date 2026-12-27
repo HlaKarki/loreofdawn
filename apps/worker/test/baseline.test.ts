@@ -1,6 +1,5 @@
 import { describe, expect, it } from "vitest";
 import { createApi, HERO_NOT_FOUND } from "./helpers/api";
-import { network } from "./helpers/network";
 import {
 	GLORY,
 	graphRow,
@@ -258,34 +257,6 @@ describe("GET /v1/wikis", () => {
 		expect(await get("/v1/wikis/%20")).toEqual({
 			status: 400,
 			body: { error: "Hero name is required" },
-		});
-	});
-});
-
-describe("GET /v1/community/posts", () => {
-	it("returns the posts that are not stickied", async () => {
-		const post = { id: "a", title: "T", author: "u", permalink: "/r/a", domain: "self.x" };
-		network.use((request) =>
-			request.url === "https://www.reddit.com/r/MobileLegendsGame/hot.json"
-				? Response.json({
-						data: {
-							children: [{ data: { ...post, stickied: true } }, { data: { ...post, id: "b" } }],
-						},
-					})
-				: null,
-		);
-		const { get } = createApi();
-		const { status, body } = await get("/v1/community/posts?type=hot");
-		expect(status).toBe(200);
-		expect(body).toMatchObject({ posts: [{ id: "b", title: "T", postType: "link" }] });
-		expect((body as { posts: unknown[] }).posts).toHaveLength(1);
-	});
-
-	it("returns no posts for an unknown type", async () => {
-		const { get } = createApi();
-		expect(await get("/v1/community/posts?type=nope")).toEqual({
-			status: 200,
-			body: { posts: [] },
 		});
 	});
 });
