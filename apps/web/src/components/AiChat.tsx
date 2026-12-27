@@ -95,6 +95,7 @@ export const AiChat = ({ tokenTimeoutMs }: { tokenTimeoutMs: number }) => {
 
 	// The dialog can open while Clerk still says signed in, so run this only when `isSignedIn` changes.
 	React.useEffect(() => {
+		setAskState((state) => (state.status === "failed" ? { status: "idle" } : state));
 		if (isSignedIn && showAuthModal) {
 			setShowAuthModal(false);
 			setOpen(true);

@@ -221,6 +221,30 @@ describe("ASK DAWN", () => {
 		expect(screen.getByRole<HTMLTextAreaElement>("textbox").value).toBe("who?");
 	});
 
+	it("drops the alert when the visitor signs in again", async () => {
+		serve(rateLimited);
+		const session = openDrawer();
+		ask("who?");
+		await screen.findByRole("alert");
+
+		session.setSignedIn(false);
+		session.setSignedIn(true);
+
+		expect(alertAnywhere()).toBeNull();
+	});
+
+	it("stays busy when the sign in changes while the token is fetched", () => {
+		pendingToken();
+		serve();
+		const session = openDrawer();
+		ask("who?");
+
+		session.setSignedIn(false);
+		session.setSignedIn(true);
+
+		expect(isBusy()).toEqual(BUSY);
+	});
+
 	it("says the API could not be reached when the token cannot be fetched, and sends nothing", async () => {
 		clerk.getToken.mockRejectedValue(new ClerkOfflineError("offline"));
 		const requests = serve();
