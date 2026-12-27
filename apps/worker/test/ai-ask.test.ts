@@ -305,18 +305,23 @@ describe("POST /v1/ai/ask responses", () => {
 		expect({ status, text }).toEqual({ status: 200, text: ANSWER });
 	});
 
-	it("asks the one configured model with the key from the binding", async () => {
+	it("asks the one configured model, without thinking, with the key from the binding", async () => {
 		serveModel({ sql: goodSql, answer: streams(ANSWER) });
 		await ask({ question: "who?" });
 
 		const calls = network.calls.filter((request) => request.url === MODEL_URL);
 		const sent = await Promise.all(
-			calls.map(async (request) => ({
-				model: ((await request.json()) as { model: string }).model,
-				key: request.headers.get("Authorization"),
-			})),
+			calls.map(async (request) => {
+				const body = (await request.json()) as { model: string; thinking?: unknown };
+				const key = request.headers.get("Authorization");
+				return { model: body.model, thinking: body.thinking, key };
+			}),
 		);
-		const expected = { model: MODEL.id, key: `Bearer ${DEEPSEEK_KEY}` };
+		const expected = {
+			model: MODEL.id,
+			thinking: { type: MODEL.thinking },
+			key: `Bearer ${DEEPSEEK_KEY}`,
+		};
 		expect(sent).toEqual([expected, expected]);
 	});
 

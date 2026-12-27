@@ -3,7 +3,15 @@ import { z } from "zod";
 import { createDeepSeek } from "@ai-sdk/deepseek";
 import { Logger } from "@repo/utils";
 
-export const MODEL = { id: "deepseek-chat", sqlTemperature: 0, answerMaxTokens: 1000 } as const;
+export const MODEL = {
+	id: "deepseek-flash",
+	// The model thinks unless told not to, which ignores the temperature and eats into the token cap.
+	thinking: "disabled",
+	sqlTemperature: 0,
+	answerMaxTokens: 1000,
+} as const;
+
+const PROVIDER_OPTIONS = { deepseek: { thinking: { type: MODEL.thinking } } };
 
 export const NO_ANSWER_TEXT = "The model sent no answer text";
 
@@ -323,6 +331,7 @@ export class AiService {
 				system: this.sql_system_prompt(heroList),
 				prompt: question,
 				temperature: MODEL.sqlTemperature,
+				providerOptions: PROVIDER_OPTIONS,
 			});
 			return { ...ai_query_response.object, usage: ai_query_response.usage };
 		} catch (error) {
@@ -352,6 +361,7 @@ export class AiService {
 			system: systemPrompt,
 			prompt: question,
 			maxOutputTokens: MODEL.answerMaxTokens,
+			providerOptions: PROVIDER_OPTIONS,
 			abortSignal: abort.signal,
 			onError: ({ error }) => logFailure(error),
 		}).fullStream.getReader();
