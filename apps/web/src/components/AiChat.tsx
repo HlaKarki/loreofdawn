@@ -166,7 +166,7 @@ export const AiChat = () => {
 							<Textarea
 								autoFocus={false}
 								value={input}
-								placeholder="Which are the top 5 meta picks for assasin?"
+								placeholder="Which are the top 5 meta picks for assassin?"
 								onChange={handleInputChange}
 								disabled={isLoading}
 								autoCorrect="off"
