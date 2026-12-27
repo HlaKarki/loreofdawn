@@ -1,4 +1,4 @@
-import { usersTable } from "@repo/database";
+import { type ApiErrorCode, usersTable } from "@repo/database";
 import { eq } from "drizzle-orm";
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { newUserCredits, toCreditColumns } from "../src/services/credits";
@@ -48,8 +48,15 @@ const fullBucket = {
 	get: () => ({ fetch: async () => new Response(null, { status: 429 }) }),
 } as unknown as DurableObjectNamespace;
 
+const brokenKv = {
+	get: async () => {
+		throw new Error("kv unavailable");
+	},
+} as unknown as KVNamespace;
+
 // A code is public contract, so each one is typed out here and a rename has to change this table.
-const CONTRACT: [code: string, status: number, send: () => Promise<Response>][] = [
+const CONTRACT: [code: ApiErrorCode, status: number, send: () => Promise<Response>][] = [
+	["internal_error", 500, () => ask(FUNDED, undefined, { KV: brokenKv })],
 	["auth_required", 401, () => me({})],
 	["invalid_token", 401, () => me({ Authorization: "Bearer not-a-token" })],
 	["token_without_user", 401, async () => me(await bearer(""))],
@@ -105,8 +112,15 @@ const CONTRACT: [code: string, status: number, send: () => Promise<Response>][] 
 describe("the public error codes", () => {
 	it.each(CONTRACT)("answers %s with status %i", async (code, status, send) => {
 		const response = await send();
-		const body = (await response.json()) as { code?: string };
 
-		expect({ status: response.status, code: body.code }).toEqual({ status, code });
+		expect({ status: response.status, body: await response.json() }).toEqual({
+			status,
+			body: {
+				code,
+				error: expect.any(String),
+				details: expect.any(String),
+				...(code === "insufficient_credits" && { resetAt: expect.any(Number) }),
+			},
+		});
 	});
 });

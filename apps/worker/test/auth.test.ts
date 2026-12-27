@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it } from "vitest";
-import { AUTH_REQUIRED, TOKEN_WITHOUT_USER } from "../src/errors";
+import { AUTH_REQUIRED, INVALID_TOKEN, TOKEN_WITHOUT_USER } from "../src/errors";
 import { createApi } from "./helpers/api";
 import { serveClerkKeys, sessionToken } from "./helpers/clerk";
 
@@ -25,6 +25,13 @@ describe("a route behind sign in", () => {
 			status: 401,
 			body,
 		});
+	});
+
+	it("tells every 401 caller to do the same thing", () => {
+		expect([INVALID_TOKEN.details, TOKEN_WITHOUT_USER.details]).toEqual([
+			AUTH_REQUIRED.details,
+			AUTH_REQUIRED.details,
+		]);
 	});
 
 	// Hono only hands Error instances to the error handler, so any other value reaches the caller.

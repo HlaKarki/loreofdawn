@@ -5,6 +5,7 @@ import { ASK_RATE_LIMIT } from "../src/durable-objects/rateLimitBucket";
 import {
 	CREDIT_DEDUCTION_FAILED,
 	INVALID_TOKEN,
+	invalidRequest,
 	MODEL_FAILED,
 	MODEL_FAILED_STATUS,
 	outOfCredits,
@@ -333,6 +334,24 @@ describe("POST /v1/ai/ask when the credit cannot be written", () => {
 	});
 });
 
+describe("POST /v1/ai/ask with a bad request", () => {
+	it("names each field and what is wrong with it", () => {
+		const { details } = invalidRequest([
+			{ code: "custom", path: ["question", 0], message: "Too short" },
+			{ code: "custom", path: [], message: "Expected an object" },
+		]);
+
+		expect(details).toBe("question.0: Too short; Expected an object");
+	});
+
+	it("says which field the route refused", async () => {
+		const { status, text } = await ask({ question: "" });
+
+		expect(status).toBe(400);
+		expect(JSON.parse(text).details).toContain("question:");
+	});
+});
+
 describe("POST /v1/ai/ask credits", () => {
 	afterEach(() => setCredits(FUNDED));
 
@@ -351,7 +370,7 @@ describe("POST /v1/ai/ask credits", () => {
 			status: 402,
 			body: outOfCredits(FUNDED.resetAt),
 		});
-		expect(text).toContain(new Date(FUNDED.resetAt).toUTCString());
+		expect(JSON.parse(text).resetAt).toBe((await storedRow()).credits_reset_at);
 		expect(text).not.toMatch(/upgrade|plan/i);
 	});
 
