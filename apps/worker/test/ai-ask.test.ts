@@ -4,6 +4,7 @@ import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } 
 import { ASK_RATE_LIMIT } from "../src/durable-objects/rateLimitBucket";
 import {
 	CREDIT_DEDUCTION_FAILED,
+	INVALID_TOKEN,
 	MODEL_FAILED,
 	outOfCredits,
 	QUERY_FAILED,
@@ -432,10 +433,7 @@ describe("POST /v1/ai/ask responses", () => {
 		const { status, text } = await ask({ question: "who?" }, await sessionToken(USER, "ins_other"));
 
 		expect(text).not.toMatch(/ins_|jwks|kid|secret/i);
-		expect({ status, body: JSON.parse(text) }).toEqual({
-			status: 401,
-			body: { error: "Invalid token", code: "invalid_token" },
-		});
+		expect({ status, body: JSON.parse(text) }).toEqual({ status: 401, body: INVALID_TOKEN });
 		expect(serverLog()).toContain("ins_other");
 	});
 });
