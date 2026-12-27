@@ -114,12 +114,7 @@ export const askQuestionsHandler = async (c: Context<AuthedEnv>) => {
 
 	Logger.info(pathname, { sqlQuery: sqlResult.sql, queryResult: queryResult });
 
-	return createTextStreamResponse({
-		textStream: answer,
-		headers: {
-			"X-Credits-Remaining": String(spent.remaining),
-		},
-	});
+	return createTextStreamResponse({ textStream: answer });
 };
 
 const buildResponsePrompt = (queryResults: unknown) => `

@@ -262,7 +262,6 @@ describe("POST /v1/ai/ask credits", () => {
 		const left = CREDIT_ALLOWANCE - CREDIT_COST_PER_ASK;
 
 		expect(response.status).toBe(200);
-		expect(response.headers.get("X-Credits-Remaining")).toBe(String(left));
 		expect(await response.text()).toBe(ANSWER);
 		expect(await storedRow()).toMatchObject(
 			toCreditColumns({
@@ -282,10 +281,8 @@ describe("POST /v1/ai/ask responses", () => {
 
 		expect(response.status).toBe(200);
 		expect(response.headers.get("content-type")).toContain("text/plain");
-		const left = before - CREDIT_COST_PER_ASK;
-		expect(response.headers.get("X-Credits-Remaining")).toBe(String(left));
 		expect(await response.text()).toBe(ANSWER);
-		expect(await storedCredits()).toBe(left);
+		expect(await storedCredits()).toBe(before - CREDIT_COST_PER_ASK);
 	});
 
 	it("ignores request keys it does not know", async () => {
