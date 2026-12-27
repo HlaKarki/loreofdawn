@@ -47,6 +47,9 @@ describe("askFailureMessage", () => {
 		["JSON that is not an object", "null"],
 		["a body with no code", JSON.stringify({ error: "Hero not found" })],
 		["a body with no details", JSON.stringify({ ...rateLimited, details: undefined })],
+		["a body with empty details", JSON.stringify({ ...rateLimited, details: "" })],
+		["a body with an empty error", JSON.stringify({ ...rateLimited, error: "" })],
+		["a credits body with empty details", JSON.stringify({ ...outOfCredits, details: "" })],
 		["a credits body with no reset time", JSON.stringify({ ...outOfCredits, resetAt: undefined })],
 	])("does not show %s", (_case, body) => {
 		expect(askFailureMessage(new Error(body))).toBe(UNEXPECTED_FAILURE);

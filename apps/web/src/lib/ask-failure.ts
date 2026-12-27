@@ -8,7 +8,7 @@ export const UNEXPECTED_FAILURE = "Something went wrong. Please try again.";
 
 const OUT_OF_CREDITS = "insufficient_credits" satisfies ApiErrorCode;
 
-const errorFields = { error: z.string(), details: z.string() };
+const errorFields = { error: z.string().min(1), details: z.string().min(1) };
 
 const apiErrorBody = z.union([
 	z.object({ ...errorFields, code: z.literal(OUT_OF_CREDITS), resetAt: z.number() }),
