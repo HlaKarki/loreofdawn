@@ -60,7 +60,7 @@ function serve(...askReplies: (() => Promise<Response>)[]) {
 	return (url: string) => fetchStub.mock.calls.filter(([input]) => String(input) === url).length;
 }
 
-function openDrawer(tokenTimeoutMs: number = TOKEN_TIMEOUT_MS) {
+function openDrawer(tokenTimeoutMs: number) {
 	const client = new QueryClient();
 	const app = () => (
 		<QueryClientProvider client={client}>
@@ -120,7 +120,7 @@ afterEach(() => {
 describe("ASK DAWN", () => {
 	it("says why there are no credits and when they refill, and reloads the balance", async () => {
 		const requests = serve(refused);
-		openDrawer();
+		openDrawer(TOKEN_TIMEOUT_MS);
 		await waitFor(() => expect(requests(CREDITS_URL)).toBe(1));
 
 		ask("who?");
@@ -134,7 +134,7 @@ describe("ASK DAWN", () => {
 
 	it("reloads the balance after an answer", async () => {
 		const requests = serve(answered);
-		openDrawer();
+		openDrawer(TOKEN_TIMEOUT_MS);
 		await waitFor(() => expect(requests(CREDITS_URL)).toBe(1));
 
 		ask("who?");
@@ -144,7 +144,7 @@ describe("ASK DAWN", () => {
 
 	it("says the API could not be reached when the request fails", async () => {
 		serve(unreachable);
-		openDrawer();
+		openDrawer(TOKEN_TIMEOUT_MS);
 
 		ask("who?");
 
@@ -153,7 +153,7 @@ describe("ASK DAWN", () => {
 
 	it("shows the answer and no alert", async () => {
 		serve(answered);
-		openDrawer();
+		openDrawer(TOKEN_TIMEOUT_MS);
 
 		ask("who?");
 
@@ -163,7 +163,7 @@ describe("ASK DAWN", () => {
 
 	it.each(["", "   "])("does not send the question %j", async (question) => {
 		const requests = serve();
-		openDrawer();
+		openDrawer(TOKEN_TIMEOUT_MS);
 
 		await act(async () => ask(question));
 
@@ -173,14 +173,14 @@ describe("ASK DAWN", () => {
 
 	it("stops the question at the length the API accepts", () => {
 		serve();
-		openDrawer();
+		openDrawer(TOKEN_TIMEOUT_MS);
 
 		expect(screen.getByRole<HTMLTextAreaElement>("textbox").maxLength).toBe(QUESTION_MAX_LENGTH);
 	});
 
 	it("names the send button and hides its icon from screen readers", () => {
 		serve();
-		openDrawer();
+		openDrawer(TOKEN_TIMEOUT_MS);
 
 		const icon = askButton().querySelector("svg");
 
@@ -192,7 +192,7 @@ describe("ASK DAWN", () => {
 	it("opens once a signed out visitor has signed in", () => {
 		serve();
 		clerk.isSignedIn = false;
-		const session = openDrawer();
+		const session = openDrawer(TOKEN_TIMEOUT_MS);
 		expect(screen.getByText("sign in form")).toBeDefined();
 		expect(screen.queryByRole("textbox")).toBeNull();
 
@@ -205,7 +205,7 @@ describe("ASK DAWN", () => {
 	it("asks for a new sign in when the session has ended, and sends nothing", async () => {
 		clerk.getToken.mockResolvedValue(null);
 		const requests = serve();
-		const session = openDrawer();
+		const session = openDrawer(TOKEN_TIMEOUT_MS);
 
 		await act(async () => ask("who?"));
 
@@ -223,7 +223,7 @@ describe("ASK DAWN", () => {
 
 	it("drops the alert when the visitor signs in again", async () => {
 		serve(rateLimited);
-		const session = openDrawer();
+		const session = openDrawer(TOKEN_TIMEOUT_MS);
 		ask("who?");
 		await screen.findByRole("alert");
 
@@ -236,7 +236,7 @@ describe("ASK DAWN", () => {
 	it("stays busy when the sign in changes while the token is fetched", () => {
 		pendingToken();
 		serve();
-		const session = openDrawer();
+		const session = openDrawer(TOKEN_TIMEOUT_MS);
 		ask("who?");
 
 		session.setSignedIn(false);
@@ -248,7 +248,7 @@ describe("ASK DAWN", () => {
 	it("says the API could not be reached when the token cannot be fetched, and sends nothing", async () => {
 		clerk.getToken.mockRejectedValue(new ClerkOfflineError("offline"));
 		const requests = serve();
-		openDrawer();
+		openDrawer(TOKEN_TIMEOUT_MS);
 
 		ask("who?");
 
@@ -269,7 +269,7 @@ describe("ASK DAWN", () => {
 	])("asks for a new sign in when %s, and sends nothing", async (_why, refusal) => {
 		clerk.getToken.mockRejectedValue(refusal);
 		const requests = serve();
-		openDrawer();
+		openDrawer(TOKEN_TIMEOUT_MS);
 
 		await act(async () => ask("who?"));
 
@@ -286,7 +286,7 @@ describe("ASK DAWN", () => {
 	])("says the API could not be reached when Clerk answers %s", async (_answer, refusal) => {
 		clerk.getToken.mockRejectedValue(refusal);
 		const requests = serve();
-		openDrawer();
+		openDrawer(TOKEN_TIMEOUT_MS);
 
 		await act(async () => ask("who?"));
 
@@ -298,7 +298,7 @@ describe("ASK DAWN", () => {
 	it("drops the token alert when the next question is sent", async () => {
 		clerk.getToken.mockRejectedValue(new ClerkOfflineError("offline"));
 		serve(answered);
-		openDrawer();
+		openDrawer(TOKEN_TIMEOUT_MS);
 		ask("who?");
 		await screen.findByRole("alert");
 
@@ -311,7 +311,7 @@ describe("ASK DAWN", () => {
 
 	it("drops the alert when the next question is sent", async () => {
 		serve(refused, answered);
-		openDrawer();
+		openDrawer(TOKEN_TIMEOUT_MS);
 		ask("who?");
 		await screen.findByRole("alert");
 
@@ -349,7 +349,7 @@ describe("ASK DAWN", () => {
 	it("sends one question when the button is tapped twice while the token is fetched", async () => {
 		const token = pendingToken();
 		const requests = serve(answered, answered);
-		openDrawer();
+		openDrawer(TOKEN_TIMEOUT_MS);
 
 		ask("who?");
 		fireEvent.click(askButton());
@@ -363,7 +363,7 @@ describe("ASK DAWN", () => {
 		const token = pendingToken();
 		const stream = new TransformStream<Uint8Array, Uint8Array>();
 		serve(async () => new Response(stream.readable));
-		openDrawer();
+		openDrawer(TOKEN_TIMEOUT_MS);
 
 		ask("who?");
 		expect(isBusy()).toEqual(BUSY);
@@ -377,7 +377,7 @@ describe("ASK DAWN", () => {
 
 	it("drops an API alert when the session has ended by the next question", async () => {
 		serve(rateLimited);
-		openDrawer();
+		openDrawer(TOKEN_TIMEOUT_MS);
 		ask("who?");
 		await screen.findByRole("alert");
 
@@ -390,7 +390,7 @@ describe("ASK DAWN", () => {
 
 	it("never brings back an API alert after a token failure", async () => {
 		serve(rateLimited, answered);
-		openDrawer();
+		openDrawer(TOKEN_TIMEOUT_MS);
 		ask("who?");
 		await screen.findByRole("alert");
 
@@ -426,7 +426,7 @@ describe("ASK DAWN", () => {
 				}),
 			);
 		});
-		openDrawer();
+		openDrawer(TOKEN_TIMEOUT_MS);
 
 		ask("who?");
 
