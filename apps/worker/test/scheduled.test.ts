@@ -1,6 +1,7 @@
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { afterAll, afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import worker from "../src/index";
 import { createApi, createContext } from "./helpers/api";
+import { resetDatabase } from "./helpers/database";
 import { network } from "./helpers/network";
 import { HEROES } from "./helpers/seed";
 
@@ -17,6 +18,8 @@ beforeEach(() => {
 });
 
 afterEach(() => vi.restoreAllMocks());
+// The sync rewrites the hero list.
+afterAll(resetDatabase);
 
 async function runCron() {
 	const api = createApi();

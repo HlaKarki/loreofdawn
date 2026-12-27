@@ -1,8 +1,8 @@
 import { wikisTable } from "@repo/database";
-import { beforeAll, describe, expect, it } from "vitest";
+import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { foldName } from "../src/services/ml-sync/ml-transform";
 import { createApi } from "./helpers/api";
-import { withDatabase } from "./helpers/database";
+import { resetDatabase, withDatabase } from "./helpers/database";
 import { HEROES, loreRow, LORES } from "./helpers/seed";
 
 const NOT_FOUND = { status: 404, body: { error: "Hero not found" } };
@@ -17,6 +17,7 @@ const EXTRA_LORES = [
 beforeAll(async () => {
 	await withDatabase((db) => db.insert(wikisTable).values(EXTRA_LORES));
 });
+afterAll(resetDatabase);
 
 async function lookUp(name: string) {
 	const { get } = createApi();

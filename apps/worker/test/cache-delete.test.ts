@@ -1,23 +1,19 @@
 import { heroMetaDataTable, wikisTable } from "@repo/database";
 import { and, eq } from "drizzle-orm";
 import { Hono } from "hono";
-import { afterEach, beforeAll, describe, expect, it } from "vitest";
+import { afterAll, afterEach, beforeAll, describe, expect, it } from "vitest";
 import { cacheKvLayer } from "../src/middleware/cache";
 import { heroAssetsKey, heroKey, heroMetaKey } from "../src/routes/v1/heroes";
 import { loreKey } from "../src/routes/v1/wikis";
 import { RANK_LABEL } from "../src/services/ml-sync/run";
 import type { Env } from "../src/types";
 import { createApi, SYNC_TOKEN } from "./helpers/api";
-import { withDatabase } from "./helpers/database";
+import { resetDatabase, withDatabase } from "./helpers/database";
 import { MemoryKv } from "./helpers/memory-kv";
 import { heroByUrlName, loreRow, metaRow, type Rank } from "./helpers/seed";
 
 const AUTHORIZED = { method: "DELETE", headers: { Authorization: `Bearer ${SYNC_TOKEN}` } };
 const OVERALL = RANK_LABEL[101];
-
-beforeAll(async () => {
-	await withDatabase((db) => db.insert(wikisTable).values(loreRow(8, "a:b")));
-});
 
 describe("the spellings of one name", () => {
 	it("share one cache entry on each route", async () => {
@@ -67,6 +63,11 @@ describe("the spellings of one name", () => {
 });
 
 describe("deleting a cached entry", () => {
+	beforeAll(async () => {
+		await withDatabase((db) => db.insert(wikisTable).values(loreRow(8, "a:b")));
+	});
+	afterAll(resetDatabase);
+
 	it("drops a lore whose name holds a colon", async () => {
 		const { get, request, kv } = createApi();
 		await get("/v1/wikis/a%3Ab");
@@ -121,9 +122,7 @@ async function setWinRate(rank: Rank, winRate: number) {
 describe.each(["edith", "all"])("DELETE /v1/heroes/%s", (target) => {
 	const ranks = Object.values(RANK_LABEL);
 
-	afterEach(async () => {
-		for (const rank of ranks) await setWinRate(rank, metaRow(EDITH, rank).win_rate);
-	});
+	afterEach(resetDatabase);
 
 	it.each(ranks)("makes the next %s read come from the database", async (rank) => {
 		const { get, request } = createApi();

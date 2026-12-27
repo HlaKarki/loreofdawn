@@ -1,9 +1,9 @@
 import { inspect } from "node:util";
 import { usersTable } from "@repo/database";
-import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
+import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { createApi } from "./helpers/api";
 import { serveClerkKeys, sessionToken } from "./helpers/clerk";
-import { withDatabase } from "./helpers/database";
+import { resetDatabase, withDatabase } from "./helpers/database";
 import { rejects, says, serveModel, UPSTREAM_DETAIL } from "./helpers/model";
 
 const USER = "user_test";
@@ -64,6 +64,7 @@ beforeAll(async () => {
 		}),
 	);
 });
+afterAll(resetDatabase);
 
 beforeEach(() => {
 	serverLog = "";

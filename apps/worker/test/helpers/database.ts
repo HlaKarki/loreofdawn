@@ -22,6 +22,22 @@ export async function withDatabase<T>(work: (db: PostgresJsDatabase) => Promise<
 	}
 }
 
+export async function snapshotDatabase() {
+	return withDatabase(async (db) => {
+		const tables = await db.execute<{ tablename: string }>(
+			"SELECT tablename FROM pg_tables WHERE schemaname = 'public' ORDER BY tablename",
+		);
+		const snapshot: Record<string, string[]> = {};
+		for (const { tablename } of tables) {
+			const rows = await db.execute<{ row: string }>(
+				`SELECT to_jsonb(t)::text AS row FROM "${tablename}" AS t ORDER BY 1`,
+			);
+			snapshot[tablename] = rows.map(({ row }) => row);
+		}
+		return snapshot;
+	});
+}
+
 export async function resetDatabase() {
 	await withDatabase(async (db) => {
 		await db.execute(`

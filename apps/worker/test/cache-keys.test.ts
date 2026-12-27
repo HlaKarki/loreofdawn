@@ -1,7 +1,7 @@
 import { wikisTable } from "@repo/database";
-import { beforeAll, describe, expect, it } from "vitest";
+import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { createApi, SYNC_TOKEN } from "./helpers/api";
-import { withDatabase } from "./helpers/database";
+import { resetDatabase, withDatabase } from "./helpers/database";
 import { HEROES, listRow, loreRow } from "./helpers/seed";
 
 const LORE = loreRow(9, "list:all");
@@ -10,6 +10,7 @@ const HERO_LIST = expect.arrayContaining(HEROES.map(listRow));
 beforeAll(async () => {
 	await withDatabase((db) => db.insert(wikisTable).values(LORE));
 });
+afterAll(resetDatabase);
 
 describe("the hero list and the lore routes", () => {
 	it("serve their own bodies with the hero list first", async () => {

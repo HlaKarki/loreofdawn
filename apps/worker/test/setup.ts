@@ -1,5 +1,5 @@
 import { afterEach, beforeAll, beforeEach, expect, vi } from "vitest";
-import { resetDatabase } from "./helpers/database";
+import { resetDatabase, snapshotDatabase } from "./helpers/database";
 import { cacheStorage } from "./helpers/memory-cache";
 import { network } from "./helpers/network";
 
@@ -7,7 +7,12 @@ import { network } from "./helpers/network";
 vi.stubGlobal("fetch", network.fetch);
 vi.stubGlobal("caches", cacheStorage);
 
-beforeAll(resetDatabase);
+// A file that leaves rows behind has tests that can pass or fail on their order.
+beforeAll(async () => {
+	await resetDatabase();
+	const seeded = await snapshotDatabase();
+	return async () => expect(await snapshotDatabase()).toEqual(seeded);
+});
 
 beforeEach(() => {
 	network.reset();

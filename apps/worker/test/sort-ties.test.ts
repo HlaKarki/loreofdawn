@@ -1,18 +1,19 @@
 import { heroMetaDataTable, heroProfileTable } from "@repo/database";
-import { beforeAll, describe, expect, it } from "vitest";
+import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { createApi } from "./helpers/api";
-import { withDatabase } from "./helpers/database";
+import { resetDatabase, withDatabase } from "./helpers/database";
 import { heroByUrlName, HEROES, profileRow } from "./helpers/seed";
 
 const ids = HEROES.map((hero) => hero.id).sort((a, b) => a - b);
 
-beforeAll(async () => {
-	await withDatabase((db) =>
-		db.update(heroMetaDataTable).set({ pick_rate: 0.1, ban_rate: 0.1, win_rate: 0.5 }),
-	);
-});
-
 describe("heroes that tie on the sort", () => {
+	beforeAll(async () => {
+		await withDatabase((db) =>
+			db.update(heroMetaDataTable).set({ pick_rate: 0.1, ban_rate: 0.1, win_rate: 0.5 }),
+		);
+	});
+	afterAll(resetDatabase);
+
 	it.each([
 		"win_rate",
 		"-win_rate",
@@ -38,6 +39,7 @@ describe("heroes that share a name", () => {
 	beforeAll(async () => {
 		await withDatabase((db) => db.insert(heroProfileTable).values(TWIN));
 	});
+	afterAll(resetDatabase);
 
 	it.each(["", "?sort=name", "?sort=-name"])("are ordered by hero id for %j", async (query) => {
 		const { get } = createApi();
