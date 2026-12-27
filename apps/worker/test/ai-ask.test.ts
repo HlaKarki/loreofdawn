@@ -146,8 +146,8 @@ describe("POST /v1/ai/ask when the model fails", () => {
 		expectLogged(serverLog(), garbled);
 	});
 
-	it("counts a rejection with no message as a model failure", async () => {
-		serveModel({ sql: says(JSON.stringify({ error: "" })) });
+	it.each(["", "  "])("counts a rejection that says %j as a model failure", async (message) => {
+		serveModel({ sql: says(JSON.stringify({ error: message })) });
 		captureServerLog();
 		const before = await storedRow();
 		const { status, text } = await ask({ question: "who wins most?" });

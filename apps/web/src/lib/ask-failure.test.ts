@@ -44,6 +44,9 @@ describe("askFailureMessage", () => {
 		["a body with empty details", JSON.stringify({ ...rateLimited, details: "" })],
 		["a body with an empty error", JSON.stringify({ ...rateLimited, error: "" })],
 		["a credits body with empty details", JSON.stringify({ ...outOfCredits, details: "" })],
+		["a body with blank details", JSON.stringify({ ...rateLimited, details: "  " })],
+		["a body with a blank error", JSON.stringify({ ...rateLimited, error: "\n\t " })],
+		["a credits body with blank details", JSON.stringify({ ...outOfCredits, details: "  " })],
 		["a credits body with no reset time", JSON.stringify({ ...outOfCredits, resetAt: undefined })],
 	])("does not show %s", (_case, body) => {
 		expect(askFailureMessage(new Error(body))).toBe(UNEXPECTED_FAILURE);

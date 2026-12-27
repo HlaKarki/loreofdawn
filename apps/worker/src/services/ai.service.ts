@@ -46,7 +46,7 @@ export class AiService {
 			z.object({
 				error: z
 					.string()
-					.min(1)
+					.regex(/\S/)
 					.describe(
 						"This is the error message that will be shown to the user. Do not mention anything that'll reveal the internal workings",
 					),
