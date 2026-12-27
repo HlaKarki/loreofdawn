@@ -43,8 +43,6 @@ const capitalizeParts = (w: string) =>
 
 export function tidyLabel(s: string): string {
 	const text = s.replace(/_/g, " ").replace(/\s+/g, " ").trim();
-	if (!text) return "";
-
 	const words = text.split(" ");
 
 	return words
