@@ -226,11 +226,17 @@ describe("ASK DAWN", () => {
 		expect(requests(ASK_URL)).toBe(0);
 	});
 
-	const clerkRefusal = (status: number) =>
-		new ClerkAPIResponseError("refused", { status, data: [] });
+	const clerkRefusal = (status: number, ...codes: string[]) =>
+		new ClerkAPIResponseError("refused", {
+			status,
+			data: codes.map((code) => ({ code, message: "refused" })),
+		});
 
-	it("asks for a new sign in when Clerk refuses the token request, and sends nothing", async () => {
-		clerk.getToken.mockRejectedValue(clerkRefusal(401));
+	it.each([
+		["the session is no longer valid", clerkRefusal(401)],
+		["the user is banned", clerkRefusal(403, "user_banned")],
+	])("asks for a new sign in when %s, and sends nothing", async (_why, refusal) => {
+		clerk.getToken.mockRejectedValue(refusal);
 		const requests = serve();
 		openDrawer();
 
@@ -241,17 +247,20 @@ describe("ASK DAWN", () => {
 		expect(requests(ASK_URL)).toBe(0);
 	});
 
-	it("says the API could not be reached when Clerk itself fails", async () => {
-		clerk.getToken.mockRejectedValue(clerkRefusal(500));
-		const requests = serve();
-		openDrawer();
+	it.each([429, 404, 500])(
+		"says the API could not be reached when Clerk answers %i",
+		async (status) => {
+			clerk.getToken.mockRejectedValue(clerkRefusal(status));
+			const requests = serve();
+			openDrawer();
 
-		ask("who?");
+			await act(async () => ask("who?"));
 
-		expect((await screen.findByRole("alert")).textContent).toBe(UNREACHABLE);
-		expect(screen.queryByText("sign in form")).toBeNull();
-		expect(requests(ASK_URL)).toBe(0);
-	});
+			expect(screen.queryByText("sign in form")).toBeNull();
+			expect(screen.getByRole("alert").textContent).toBe(UNREACHABLE);
+			expect(requests(ASK_URL)).toBe(0);
+		},
+	);
 
 	it("drops the token alert when the next question is sent", async () => {
 		clerk.getToken.mockRejectedValue(new ClerkOfflineError("offline"));
