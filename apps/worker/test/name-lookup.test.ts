@@ -1,6 +1,6 @@
 import { wikisTable } from "@repo/database";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { foldName } from "../src/services/ml-sync/ml-transform";
+import { foldName } from "../src/services/name-match";
 import { createApi } from "./helpers/api";
 import { resetDatabase, withDatabase } from "./helpers/database";
 import { HEROES, loreRow, LORES } from "./helpers/seed";

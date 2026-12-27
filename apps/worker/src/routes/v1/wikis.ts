@@ -5,7 +5,7 @@ import type { Env } from "@/types";
 import { HeroService } from "@/services/heroes.service";
 import { createDb } from "@/db";
 import { requireSyncToken } from "@/middleware/syncToken";
-import { foldName } from "@/services/ml-sync/ml-transform";
+import { foldName } from "@/services/name-match";
 
 export const loreKey = (name: string) => buildCacheKey`wiki:${foldName(name)}`;
 

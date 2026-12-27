@@ -11,22 +11,9 @@ import type {
 	MlMetaApiRecord,
 	MlMetaSummary,
 } from "@repo/database";
-import { sql } from "drizzle-orm";
-import type { AnyPgColumn } from "drizzle-orm/pg-core";
+import { toUrlName } from "@/services/name-match";
 
 export type HeroMap = Map<number, MlHeroList>;
-
-const toUrlName = (name: string) => name.trim().toLowerCase().replaceAll(" ", "_");
-
-// Site links spell one name several ways, so a lookup folds both the request and the column.
-const NAME_GAP = "[^a-z0-9]+";
-const NAME_JOIN = "_";
-
-export const foldName = (name: string) =>
-	name.trim().toLowerCase().replace(new RegExp(NAME_GAP, "g"), NAME_JOIN);
-
-export const foldColumn = (column: AnyPgColumn) =>
-	sql`regexp_replace(lower(${column}), ${NAME_GAP}, ${NAME_JOIN}, 'g')`;
 
 function parseCooldownAndMana(s: string) {
 	const text = s.replace(/\s+/g, " ").trim();

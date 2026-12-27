@@ -5,7 +5,7 @@ import type { Env } from "@/types";
 import { createDb } from "@/db";
 import { heroRolesEnum } from "@repo/database";
 import { requireSyncToken } from "@/middleware/syncToken";
-import { foldName } from "@/services/ml-sync/ml-transform";
+import { foldName } from "@/services/name-match";
 import { RANK_LABEL } from "@/services/ml-sync/run";
 
 const cv = "v1.0.1";
