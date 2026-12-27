@@ -5,6 +5,9 @@ export const MODEL_URL = "https://api.deepseek.com/chat/completions";
 
 type Reply = () => Response | Promise<Response>;
 
+export type ModelRequest = { response_format?: unknown; messages: { content: string }[] };
+type ReplyTo = (sent: ModelRequest) => Response | Promise<Response>;
+
 export const says =
 	(content: string): Reply =>
 	() =>
@@ -87,11 +90,11 @@ export const rejects: Reply = () =>
 	);
 
 // Only the SQL step asks for JSON output, which tells the two model calls apart.
-export function serveModel(replies: { sql: Reply; answer?: Reply }) {
+export function serveModel(replies: { sql: ReplyTo; answer?: ReplyTo }) {
 	network.use(async (request) => {
 		if (request.url !== MODEL_URL) return null;
-		const body = (await request.json()) as { response_format?: unknown };
-		if (body.response_format) return replies.sql();
-		return replies.answer ? replies.answer() : null;
+		const body = (await request.json()) as ModelRequest;
+		if (body.response_format) return replies.sql(body);
+		return replies.answer ? replies.answer(body) : null;
 	});
 }

@@ -184,6 +184,51 @@ describe("POST /v1/ai/ask when the answer stops part way", () => {
 	});
 });
 
+describe("POST /v1/ai/ask caching", () => {
+	afterEach(() => setCredits(FUNDED));
+
+	const QUESTIONS = ["first question", "second question"];
+
+	// Each question's SQL selects the question, and the answer repeats whichever row came back.
+	function serveEcho() {
+		const asked: string[] = [];
+		serveModel({
+			sql: (sent) => {
+				const question = sent.messages.at(-1)?.content ?? "";
+				asked.push(question);
+				const sql = `SELECT '${question}' AS asked`;
+				return says(JSON.stringify({ sql, explanation: "x" }))();
+			},
+			answer: (sent) => streams(/"asked":"([^"]*)"/.exec(sent.messages[0].content)?.[1] ?? "")(),
+		});
+		return asked;
+	}
+
+	async function askInTurn(questions: string[]) {
+		const api = createApi();
+		const answers: string[] = [];
+		for (const question of questions) {
+			answers.push((await ask({ question }, undefined, api)).text);
+		}
+		return answers;
+	}
+
+	it("gives each question its own SQL, its own query and its own answer", async () => {
+		const asked = serveEcho();
+
+		expect(await askInTurn(QUESTIONS)).toEqual(QUESTIONS);
+		expect(asked).toEqual(QUESTIONS);
+	});
+
+	it("asks the SQL model once for a question asked twice", async () => {
+		const asked = serveEcho();
+		const [question] = QUESTIONS;
+
+		expect(await askInTurn([question, question])).toEqual([question, question]);
+		expect(asked).toEqual([question]);
+	});
+});
+
 describe("POST /v1/ai/ask after a failure", () => {
 	it("asks the model again instead of serving a cached failure", async () => {
 		let attempts = 0;
