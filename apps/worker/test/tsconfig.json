@@ -1,0 +1,11 @@
+{
+	"extends": "../tsconfig.json",
+	"compilerOptions": {
+		"types": ["node"],
+		"lib": ["ES2023"],
+		"paths": {
+			"@/*": ["../src/*"]
+		}
+	},
+	"include": ["**/*.ts", "../worker-configuration.d.ts", "../../../vitest.api.config.ts"]
+}

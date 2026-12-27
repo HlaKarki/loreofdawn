@@ -29,6 +29,10 @@ jobs:
         run: bun run check-types
       - name: Unit tests
         run: bun run test
+      - name: Test database
+        run: bun run test:db:up
+      - name: API tests
+        run: bun run test:api
       - name: Build
         run: bun run build
       - name: Install Chromium

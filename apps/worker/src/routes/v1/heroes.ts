@@ -1,12 +1,22 @@
 import { Hono } from "hono";
 import { HeroService } from "@/services/heroes.service";
-import { cacheKvLayer } from "@/middleware/cache";
+import { buildCacheKey, cacheKvLayer } from "@/middleware/cache";
 import type { Env } from "@/types";
 import { createDb } from "@/db";
 import { heroRolesEnum } from "@repo/database";
 import { requireSyncToken } from "@/middleware/syncToken";
+import { foldName } from "@/services/name-match";
+import { RANK_LABEL } from "@/services/ml-sync/run";
 
 const cv = "v1.0.1";
+
+const HERO_LIST_KEY = "heroes:list:all";
+const RANKS = Object.values(RANK_LABEL);
+export const heroKey = (name: string, rank: string) =>
+	buildCacheKey`hero:${foldName(name)}:${rank}`;
+export const heroAssetsKey = (name: string) => buildCacheKey`hero-assets:${foldName(name)}`;
+export const heroMetaKey = (name: string, rank: string) =>
+	buildCacheKey`${cv}:heroes:meta:${foldName(name)}:${rank}`;
 
 export const heroesRouter = new Hono<Env>();
 
@@ -35,13 +45,13 @@ heroesRouter.get("/", async (c) => {
 	const db = createDb(c.env.HYPERDRIVE.connectionString);
 
 	return cacheKvLayer.respond(c, shaKey, async () => {
-		const heroService = new HeroService(db, c.env.KV);
+		const heroService = new HeroService(db);
 		return heroService.queryHeroes({
 			name,
 			roles,
 			limit: limitNum,
 			sort,
-			rank: rank ?? "overall",
+			rank: rank?.toLowerCase() ?? "overall",
 			include: includeFields,
 			minBanRate: minBanRate ? parseFloat(minBanRate) : undefined,
 			minWinRate: minWinRate ? parseFloat(minWinRate) : undefined,
@@ -54,30 +64,30 @@ heroesRouter.get("/", async (c) => {
 });
 
 heroesRouter.get("/list", async (c) => {
-	const cacheKey = `wiki:list:all`;
 	const db = createDb(c.env.HYPERDRIVE.connectionString);
-	return cacheKvLayer.respond(c, cacheKey, async () => {
-		const heroService = new HeroService(db, c.env.KV);
+	return cacheKvLayer.respond(c, HERO_LIST_KEY, async () => {
+		const heroService = new HeroService(db);
 		return heroService.getHeroList();
 	});
 });
 
 heroesRouter.get("/meta", async (c) => {
-	const name = c.req.query("name")?.trim().toLowerCase();
+	const query = c.req.query("name");
+	const name = query && foldName(query);
 	const rank = c.req.query("rank")?.trim().toLowerCase() || "overall";
 
 	if (!name) {
 		return c.json({ error: "name is required" }, 400);
 	}
 
-	const cacheKey = `${cv}:heroes:meta:${name}:${rank}`;
+	const cacheKey = heroMetaKey(name, rank);
 	const db = createDb(c.env.HYPERDRIVE.connectionString);
 
 	const data = await cacheKvLayer.tryFetch(
 		c,
 		cacheKey,
 		async () => {
-			const heroService = new HeroService(db, c.env.KV);
+			const heroService = new HeroService(db);
 			return await heroService.getMetaProfile(name, rank);
 		},
 		{ ttlSeconds: 60 * 15 },
@@ -87,37 +97,36 @@ heroesRouter.get("/meta", async (c) => {
 });
 
 heroesRouter.get("/assets/:name", async (c) => {
-	const name = c.req.param("name");
-	const cacheKey = `hero:assets:${name}`;
+	const name = foldName(c.req.param("name"));
+	const cacheKey = heroAssetsKey(name);
 	const db = createDb(c.env.HYPERDRIVE.connectionString);
 
 	return cacheKvLayer.respond(c, cacheKey, async () => {
-		const heroService = new HeroService(db, c.env.KV);
+		const heroService = new HeroService(db);
 		return heroService.getHeroAssets(name);
 	});
 });
 
 heroesRouter.get("/:name/:rank", async (c) => {
-	const name = c.req.param("name");
-	const rank = c.req.param("rank");
-	const cacheKey = `hero:${name}:${rank}`;
+	const name = foldName(c.req.param("name"));
+	const rank = c.req.param("rank").toLowerCase();
+	const cacheKey = heroKey(name, rank);
 
 	const db = createDb(c.env.HYPERDRIVE.connectionString);
 
 	return cacheKvLayer.respond(c, cacheKey, async () => {
-		const heroService = new HeroService(db, c.env.KV);
+		const heroService = new HeroService(db);
 		return await heroService.getHeroProfile(name, rank);
 	});
 });
 
 heroesRouter.get("/stats_by_role", async (c) => {
-	const { rank } = c.req.query();
-	const resolvedRank = rank ?? "overall";
-	const cacheKey = `heroes:stats_by_role:${resolvedRank}`;
+	const resolvedRank = c.req.query("rank")?.toLowerCase() ?? "overall";
+	const cacheKey = buildCacheKey`heroes:stats_by_role:${resolvedRank}`;
 	const db = createDb(c.env.HYPERDRIVE.connectionString);
 
 	const payload = await cacheKvLayer.tryFetch(c, cacheKey, async () => {
-		const heroService = new HeroService(db, c.env.KV);
+		const heroService = new HeroService(db);
 		return await heroService.getStatsByRoles(resolvedRank);
 	});
 
@@ -125,48 +134,45 @@ heroesRouter.get("/stats_by_role", async (c) => {
 });
 
 heroesRouter.get("/quadrant_data", async (c) => {
-	const { rank } = c.req.query();
+	const rank = c.req.query("rank")?.toLowerCase();
 
 	const db = createDb(c.env.HYPERDRIVE.connectionString);
-	const heroService = new HeroService(db, c.env.KV);
+	const heroService = new HeroService(db);
 	const payload = await heroService.getQuadrantData(rank);
 
 	return c.json(payload);
 });
 
 heroesRouter.delete("/:name", requireSyncToken, async (c) => {
-	const name = c.req.param("name")?.trim().toLowerCase();
+	const name = foldName(c.req.param("name"));
 
 	if (!name) {
 		return c.json({ error: "Hero name is required" }, 400);
 	}
 
-	const ranks = ["overall", "mythic"];
-
 	const db = createDb(c.env.HYPERDRIVE.connectionString);
 
 	if (name === "all") {
-		const heroService = new HeroService(db, c.env.KV);
+		const heroService = new HeroService(db);
 		const heroes = await heroService.getHeroList();
 
 		for (const hero of heroes) {
 			console.log(`deleting cache for ${hero.display_name}`);
-			const heroName = hero.display_name.toLowerCase();
 
-			for (const rank of ranks) {
-				await cacheKvLayer.delete(`hero:${heroName}:${rank}`, c);
+			for (const rank of RANKS) {
+				await cacheKvLayer.delete(heroKey(hero.display_name, rank), c);
 			}
 
-			await cacheKvLayer.delete(`hero:assets:${heroName}`, c);
+			await cacheKvLayer.delete(heroAssetsKey(hero.display_name), c);
 		}
 
-		await cacheKvLayer.delete("wiki:list:all", c);
+		await cacheKvLayer.delete(HERO_LIST_KEY, c);
 	} else {
-		for (const rank of ranks) {
-			await cacheKvLayer.delete(`hero:${name}:${rank}`, c);
+		for (const rank of RANKS) {
+			await cacheKvLayer.delete(heroKey(name, rank), c);
 		}
 
-		await cacheKvLayer.delete(`hero:assets:${name}`, c);
+		await cacheKvLayer.delete(heroAssetsKey(name), c);
 	}
 
 	return c.json({ success: true, message: `Cache deleted for ${name}` });
@@ -174,14 +180,14 @@ heroesRouter.delete("/:name", requireSyncToken, async (c) => {
 
 heroesRouter.get("/table", async (c) => {
 	const rank = c.req.query("rank")?.trim().toLowerCase() || "overall";
-	const cacheKey = `${cv}:heroes:table:${rank}`;
+	const cacheKey = buildCacheKey`${cv}:heroes:table:${rank}`;
 
 	const db = createDb(c.env.HYPERDRIVE.connectionString);
 	const payload = await cacheKvLayer.tryFetch(
 		c,
 		cacheKey,
 		async () => {
-			const heroService = new HeroService(db, c.env.KV);
+			const heroService = new HeroService(db);
 			return await heroService.getTableData(rank);
 		},
 		{ ttlSeconds: 60 * 30 },

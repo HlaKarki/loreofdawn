@@ -9,22 +9,20 @@ import {
 	StatsByRolesType,
 	MlMetaSummary,
 } from "@repo/database";
-import { and, eq, ilike, sql, desc, asc } from "drizzle-orm";
+import { and, eq, ilike, or, sql, desc, asc } from "drizzle-orm";
 import { HTTPException } from "hono/http-exception";
 import { PostgresJsDatabase } from "drizzle-orm/postgres-js";
-import { Bindings } from "@/types";
+import { containsText, matchesName } from "@/services/name-match";
 
 export class HeroService {
 	private db: PostgresJsDatabase;
-	private KV: Bindings["KV"];
 
-	constructor(db: PostgresJsDatabase, KV: Bindings["KV"]) {
+	constructor(db: PostgresJsDatabase) {
 		this.db = db;
-		this.KV = KV;
 	}
 
 	async getHeroList() {
-		const heroes = await this.db.select().from(heroesListTable);
+		const heroes = await this.db.select().from(heroesListTable).orderBy(asc(heroesListTable.id));
 
 		if (!heroes) {
 			throw new Error("Could not fetch data list from the database");
@@ -89,7 +87,10 @@ export class HeroService {
 		const conditions = [];
 
 		if (name) {
-			conditions.push(ilike(heroProfileTable.name, `%${name}%`));
+			const pattern = containsText(name);
+			conditions.push(
+				or(ilike(heroProfileTable.name, pattern), ilike(heroProfileTable.url_name, pattern)),
+			);
 		}
 
 		if (roles && roles.length > 0) {
@@ -147,9 +148,9 @@ export class HeroService {
 				return isDesc ? desc(column) : asc(column);
 			});
 
-			query = query.orderBy(...orderClauses);
+			query = query.orderBy(...orderClauses, asc(heroProfileTable.id));
 		} else {
-			query = query.orderBy(asc(heroProfileTable.name));
+			query = query.orderBy(asc(heroProfileTable.name), asc(heroProfileTable.id));
 		}
 
 		const results = await query.limit(Math.min(limit, 500));
@@ -195,8 +196,6 @@ export class HeroService {
 	}
 
 	async getHeroProfile(name: string, rank: string) {
-		const normalizedName = name.trim().toLowerCase().replaceAll("_", " ");
-
 		const result = await this.db
 			.select()
 			.from(heroProfileTable)
@@ -212,10 +211,10 @@ export class HeroService {
 				heroGraphDataTable,
 				and(
 					ilike(heroProfileTable.name, heroGraphDataTable.name),
-					ilike(heroGraphDataTable.rank, rank),
+					eq(heroGraphDataTable.rank, rank),
 				),
 			)
-			.where(ilike(heroProfileTable.name, normalizedName))
+			.where(matchesName(heroProfileTable.url_name, name))
 			.limit(1);
 
 		if (!result[0]) {
@@ -232,11 +231,12 @@ export class HeroService {
 
 	async getStatsByRoles(rank: string = "overall"): Promise<{ data: StatsByRolesType[] }> {
 		const resolvedRank = rank ?? "overall";
+		const role = sql<string>`jsonb_array_elements(roles)->>'title'`;
 
 		const stats: StatsByRolesType[] = await this.db
 			.select({
 				rank: sql<string>`${resolvedRank}`,
-				role: sql<string>`jsonb_array_elements(roles)->>'title'`,
+				role,
 				averageWinRate: sql<number>`AVG(win_rate)`,
 				averageBanRate: sql<number>`AVG(ban_rate)`,
 				averagePickRate: sql<number>`AVG(pick_rate)`,
@@ -250,48 +250,12 @@ export class HeroService {
 					eq(heroMetaDataTable.rank, resolvedRank),
 				),
 			)
-			.groupBy(sql`jsonb_array_elements(roles)->>'title'`);
+			.groupBy(role)
+			.orderBy(asc(role));
 
 		return {
 			data: stats,
 		};
-	}
-
-	async seedHeroCache(heroName: string, rank: string): Promise<void> {
-		const normalizedName = heroName.trim().toLowerCase().replaceAll("_", " ");
-
-		const result = await this.db
-			.select()
-			.from(heroProfileTable)
-			.innerJoin(
-				heroMetaDataTable,
-				and(ilike(heroProfileTable.name, heroMetaDataTable.name), eq(heroMetaDataTable.rank, rank)),
-			)
-			.leftJoin(
-				heroMatchupTable,
-				and(ilike(heroProfileTable.name, heroMatchupTable.name), eq(heroMatchupTable.rank, rank)),
-			)
-			.leftJoin(
-				heroGraphDataTable,
-				and(
-					ilike(heroProfileTable.name, heroGraphDataTable.name),
-					ilike(heroGraphDataTable.rank, rank),
-				),
-			)
-			.where(ilike(heroProfileTable.name, normalizedName))
-			.limit(1);
-
-		if (result[0]) {
-			const data = {
-				...result[0].hero_profiles,
-				...result[0].hero_matchups,
-				...result[0].hero_metas,
-				...result[0].hero_graphs,
-			};
-
-			const cacheKey = `hero:${heroName}:${rank}`;
-			await this.KV.put(cacheKey, JSON.stringify(data), { expirationTtl: 3600 });
-		}
 	}
 
 	async getHeroAssets(name: string): Promise<{
@@ -306,7 +270,7 @@ export class HeroService {
 				roles: heroProfileTable.roles,
 			})
 			.from(heroProfileTable)
-			.where(ilike(heroProfileTable.name, name))
+			.where(matchesName(heroProfileTable.url_name, name))
 			.limit(1);
 
 		if (!assets) {
@@ -330,7 +294,8 @@ export class HeroService {
 			.innerJoin(
 				heroMetaDataTable,
 				and(ilike(heroProfileTable.name, heroMetaDataTable.name), eq(heroMetaDataTable.rank, rank)),
-			);
+			)
+			.orderBy(asc(heroProfileTable.id));
 	}
 
 	async getMetaProfile(name: string, rank: string): Promise<MlMetaSummary[]> {
@@ -339,12 +304,15 @@ export class HeroService {
 				return await this.db
 					.select()
 					.from(heroMetaDataTable)
-					.where(ilike(heroMetaDataTable.rank, rank));
+					.where(eq(heroMetaDataTable.rank, rank))
+					.orderBy(asc(heroMetaDataTable.id), asc(heroMetaDataTable.rank));
 			default:
 				return await this.db
 					.select()
 					.from(heroMetaDataTable)
-					.where(and(ilike(heroMetaDataTable.name, name), eq(heroMetaDataTable.rank, rank)));
+					.where(
+						and(matchesName(heroMetaDataTable.url_name, name), eq(heroMetaDataTable.rank, rank)),
+					);
 		}
 	}
 
@@ -357,10 +325,8 @@ export class HeroService {
 			.from(heroProfileTable)
 			.innerJoin(
 				heroMetaDataTable,
-				and(
-					ilike(heroProfileTable.name, heroMetaDataTable.name),
-					ilike(heroMetaDataTable.rank, rank),
-				),
-			);
+				and(ilike(heroProfileTable.name, heroMetaDataTable.name), eq(heroMetaDataTable.rank, rank)),
+			)
+			.orderBy(asc(heroProfileTable.id), asc(heroMetaDataTable.rank));
 	}
 }

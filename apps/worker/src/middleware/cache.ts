@@ -1,6 +1,13 @@
 import { Context } from "hono";
 import { Logger } from "@repo/utils";
 
+// Ranks reach keys as raw request values, so escape ":" and "%" to keep each one inside its own part.
+export const buildCacheKey = (parts: TemplateStringsArray, ...values: string[]) =>
+	String.raw(
+		{ raw: parts },
+		...values.map((value) => value.replaceAll("%", "%25").replaceAll(":", "%3A")),
+	);
+
 class CacheKvLayer {
 	private readonly namespace: string;
 	private readonly ttlSeconds: number;
@@ -11,7 +18,8 @@ class CacheKvLayer {
 	}
 
 	private cacheUrlFor(cacheKey: string) {
-		return `https://cache.loreofdawn.com/${cacheKey}`;
+		// The Cache API parses this as a URL, so encode the key or "#", "?" and "../" name another entry.
+		return `https://cache.loreofdawn.com/${encodeURIComponent(cacheKey)}`;
 	}
 
 	private async readCache(cacheKey: string) {

@@ -11,10 +11,9 @@ import type {
 	MlMetaApiRecord,
 	MlMetaSummary,
 } from "@repo/database";
+import { toUrlName } from "@/services/name-match";
 
 export type HeroMap = Map<number, MlHeroList>;
-
-const toUrlName = (name: string) => name.trim().toLowerCase().replaceAll(" ", "_");
 
 function parseCooldownAndMana(s: string) {
 	const text = s.replace(/\s+/g, " ").trim();

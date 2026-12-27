@@ -87,6 +87,7 @@
         "zod": "^3.25.76",
       },
       "devDependencies": {
+        "drizzle-kit": "^0.31.2",
         "typescript": "^5.9.3",
         "wrangler": "^4.129.0",
       },

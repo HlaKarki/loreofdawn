@@ -1,7 +1,9 @@
 import { createDb } from "@/db";
 import { Bindings } from "@/types";
 import { wikisTable } from "@repo/database";
-import { ilike } from "drizzle-orm";
+import { asc } from "drizzle-orm";
+import { HTTPException } from "hono/http-exception";
+import { matchesName } from "@/services/name-match";
 
 export class WikiService {
 	private db: ReturnType<typeof createDb>;
@@ -14,11 +16,11 @@ export class WikiService {
 		const [response] = await this.db
 			.select()
 			.from(wikisTable)
-			.where(ilike(wikisTable.hero, name))
+			.where(matchesName(wikisTable.urlName, name))
 			.limit(1);
 
 		if (!response) {
-			throw new Error("Hero not found");
+			throw new HTTPException(404, { message: "Hero not found" });
 		}
 
 		return {
@@ -34,7 +36,8 @@ export class WikiService {
 				metadata: wikisTable.metadata,
 				lastUpdated: wikisTable.lastUpdated,
 			})
-			.from(wikisTable);
+			.from(wikisTable)
+			.orderBy(asc(wikisTable.hero));
 
 		return wikis;
 	}

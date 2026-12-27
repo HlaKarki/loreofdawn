@@ -1,10 +1,13 @@
 import { Hono } from "hono";
 import { WikiService } from "@/services/wikis.service";
-import { cacheKvLayer } from "@/middleware/cache";
+import { buildCacheKey, cacheKvLayer } from "@/middleware/cache";
 import type { Env } from "@/types";
 import { HeroService } from "@/services/heroes.service";
 import { createDb } from "@/db";
 import { requireSyncToken } from "@/middleware/syncToken";
+import { foldName } from "@/services/name-match";
+
+export const loreKey = (name: string) => buildCacheKey`wiki:${foldName(name)}`;
 
 export const wikisRouter = new Hono<Env>();
 
@@ -25,13 +28,13 @@ wikisRouter.get("/", async (c) => {
 });
 
 wikisRouter.get("/:name", async (c) => {
-	const name = c.req.param("name")?.trim().toLowerCase();
+	const name = foldName(c.req.param("name"));
 
 	if (!name) {
 		return c.json({ error: "Hero name is required" }, 400);
 	}
 
-	const cacheKey = `wiki:${name}`;
+	const cacheKey = loreKey(name);
 
 	return cacheKvLayer.respond(
 		c,
@@ -47,7 +50,7 @@ wikisRouter.get("/:name", async (c) => {
 });
 
 wikisRouter.delete("/:name", requireSyncToken, async (c) => {
-	const name = c.req.param("name")?.trim().toLowerCase();
+	const name = foldName(c.req.param("name"));
 
 	if (!name) {
 		return c.json({ error: "Hero name is required" }, 400);
@@ -56,17 +59,15 @@ wikisRouter.delete("/:name", requireSyncToken, async (c) => {
 	const db = createDb(c.env.HYPERDRIVE.connectionString);
 
 	if (name === "all") {
-		const heroService = new HeroService(db, c.env.KV);
+		const heroService = new HeroService(db);
 		const heroes = await heroService.getHeroList();
 
 		for (const hero of heroes) {
 			console.log(`deleting cache for ${hero.display_name}`);
-			const cacheKey = `wiki:${hero.display_name.toLowerCase()}`;
-			await cacheKvLayer.delete(cacheKey, c);
+			await cacheKvLayer.delete(loreKey(hero.display_name), c);
 		}
 	} else {
-		const cacheKey = `wiki:${name}`;
-		await cacheKvLayer.delete(cacheKey, c);
+		await cacheKvLayer.delete(loreKey(name), c);
 	}
 
 	return c.json({ success: true, message: `Cache deleted for ${name}` });

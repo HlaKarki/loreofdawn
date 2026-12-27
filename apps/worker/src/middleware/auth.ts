@@ -32,12 +32,7 @@ export const requireAuth = createMiddleware<Env>(async (c, next) => {
 		c.set("clerkUserId", userId);
 		await next();
 	} catch (error) {
-		return c.json(
-			{
-				error: "Invalid token",
-				details: error instanceof Error ? error.message : "Token verification failed",
-			},
-			401,
-		);
+		console.error("Token verification failed:", error);
+		return c.json({ error: "Invalid token", code: "invalid_token" }, 401);
 	}
 });
