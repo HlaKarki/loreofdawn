@@ -24,7 +24,7 @@ import { createDb } from "@/db";
 const cV = "v1.0.3";
 const HERO_LIST_TTL_SECONDS = 60 * 60 * 24;
 const QUERY_RESULT_TTL_SECONDS = 60 * 60;
-const QUERY_TIMEOUT_MS = 10_000;
+export const QUERY_TIMEOUT_MS = 10_000;
 
 const input_schema = z.object({
 	question: z.string().min(1).max(QUESTION_MAX_LENGTH),
