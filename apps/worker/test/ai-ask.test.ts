@@ -210,18 +210,17 @@ describe("POST /v1/ai/ask responses", () => {
 		});
 	});
 
-	it("passes on the reason the model gives for refusing a question", async () => {
-		serveModel({ sql: says(JSON.stringify({ error: "I only answer hero questions." })) });
+	it("passes on the reason the model gives for refusing a question, and logs it", async () => {
+		const reason = "I only answer hero questions.";
+		serveModel({ sql: says(JSON.stringify({ error: reason })) });
+		const serverLog = captureServerLog();
 		const { status, text } = await ask({ question: "what is the weather?" });
 
 		expect({ status, body: JSON.parse(text) }).toEqual({
 			status: 400,
-			body: {
-				error: "Invalid query",
-				code: "query_rejected",
-				details: "I only answer hero questions.",
-			},
+			body: { error: "Invalid query", code: "query_rejected", details: reason },
 		});
+		expect(serverLog()).toContain(reason);
 	});
 
 	it("does not say why a token was rejected", async () => {
