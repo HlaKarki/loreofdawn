@@ -16,10 +16,12 @@ export const says =
 			usage: { prompt_tokens: 11, completion_tokens: 7, total_tokens: 18 },
 		});
 
+export const UPSTREAM_DETAIL = "upstream-secret-detail";
+
 // A 401 is not retried by the SDK, so failing tests do not wait on backoff.
 export const rejects: Reply = () =>
 	Response.json(
-		{ error: { message: "upstream-secret-detail", type: "authentication_error" } },
+		{ error: { message: UPSTREAM_DETAIL, type: "authentication_error" } },
 		{ status: 401, headers: { "x-upstream-trace": "upstream-trace-id" } },
 	);
 

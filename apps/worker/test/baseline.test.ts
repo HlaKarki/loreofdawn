@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { RANK_LABEL } from "../src/services/ml-sync/run";
 import { createApi } from "./helpers/api";
 import { network } from "./helpers/network";
 import {
@@ -221,25 +222,23 @@ describe("GET /v1/heroes/stats_by_role", () => {
 		const { status, body } = await get("/v1/heroes/stats_by_role?rank=overall");
 		expect(status).toBe(200);
 		const rows = (body as { data: { role: string }[] }).data;
-		const role = (
-			name: string,
-			[pickRate, banRate, winRate]: [number, number, number],
-			heroCount: string,
-		) => ({
-			rank: "overall",
-			role: name,
-			averageWinRate: expect.closeTo(winRate, 5),
-			averageBanRate: expect.closeTo(banRate, 5),
-			averagePickRate: expect.closeTo(pickRate, 5),
-			heroCount,
+		const roles = [...new Set<string>(HEROES.flatMap((hero) => hero.roles))].sort();
+		const expected = roles.map((role) => {
+			const metas = HEROES.filter((hero) => (hero.roles as readonly string[]).includes(role)).map(
+				(hero) => metaRow(hero, RANK_LABEL[101]),
+			);
+			const average = (rate: "pick_rate" | "ban_rate" | "win_rate") =>
+				expect.closeTo(metas.reduce((sum, meta) => sum + meta[rate], 0) / metas.length, 5);
+			return {
+				rank: RANK_LABEL[101],
+				role,
+				averageWinRate: average("win_rate"),
+				averageBanRate: average("ban_rate"),
+				averagePickRate: average("pick_rate"),
+				heroCount: String(metas.length),
+			};
 		});
-		expect(byText(rows, (row) => row.role)).toEqual([
-			role("assassin", [0.04, 0.3, 0.54], "1"),
-			role("fighter", [0.04, 0.2, 0.45], "2"),
-			role("mage", [0.045, 0.35, 0.54], "2"),
-			role("marksman", [0.11 / 3, 0.8 / 3, 1.52 / 3], "3"),
-			role("tank", [0.02, 0.1, 0.5], "1"),
-		]);
+		expect(byText(rows, (row) => row.role)).toEqual(expected);
 	});
 });
 

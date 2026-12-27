@@ -19,7 +19,7 @@ function describeError(error: unknown): string {
 	const head = error.message.split("\n")[0].slice(0, 200);
 	return cause ? `${head}, cause: ${cause}` : head;
 }
-const RANK_LABEL = { 9: "glory", 101: "overall" } as const;
+export const RANK_LABEL = { 9: "glory", 101: "overall" } as const;
 
 export async function runMlSync(db: PostgresJsDatabase, env: MlSyncEnv): Promise<MlSyncSummary> {
 	const startedAt = new Date();

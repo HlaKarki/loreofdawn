@@ -31,7 +31,8 @@ describe("heroes that tie on the sort", () => {
 });
 
 // Inserted last with a lower id, so insertion order disagrees with id order.
-const TWIN = { ...profileRow(heroByUrlName("edith")), id: 7, url_name: "edith_two" };
+const ORIGINAL = heroByUrlName("edith");
+const TWIN = { ...profileRow(ORIGINAL), id: 7, url_name: `${ORIGINAL.urlName}_two` };
 
 describe("heroes that share a name", () => {
 	beforeAll(async () => {
@@ -46,6 +47,6 @@ describe("heroes that share a name", () => {
 		const twins = (body as { profile: { id: number; name: string } }[])
 			.map((row) => row.profile)
 			.filter((profile) => profile.name === TWIN.name);
-		expect(twins.map((profile) => profile.id)).toEqual([TWIN.id, heroByUrlName("edith").id]);
+		expect(twins.map((profile) => profile.id)).toEqual([TWIN.id, ORIGINAL.id]);
 	});
 });

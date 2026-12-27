@@ -1,10 +1,14 @@
 import { wikisTable } from "@repo/database";
 import { beforeAll, describe, expect, it } from "vitest";
+import { heroAssetsKey, heroKey, heroMetaKey } from "../src/routes/v1/heroes";
+import { loreKey } from "../src/routes/v1/wikis";
+import { RANK_LABEL } from "../src/services/ml-sync/run";
 import { createApi, SYNC_TOKEN } from "./helpers/api";
 import { withDatabase } from "./helpers/database";
 import { loreRow } from "./helpers/seed";
 
 const AUTHORIZED = { method: "DELETE", headers: { Authorization: `Bearer ${SYNC_TOKEN}` } };
+const OVERALL = RANK_LABEL[101];
 
 beforeAll(async () => {
 	await withDatabase((db) => db.insert(wikisTable).values(loreRow(8, "a:b")));
@@ -15,23 +19,25 @@ describe("the spellings of one name", () => {
 		const { get, kv } = createApi();
 
 		for (const name of ["chang'e", "chang_e"]) {
-			await get(`/v1/heroes/${name}/overall`);
+			await get(`/v1/heroes/${name}/${OVERALL}`);
 			await get(`/v1/heroes/assets/${name}`);
 			await get(`/v1/heroes/meta?name=${name}`);
 			await get(`/v1/wikis/${name}`);
 		}
 
-		expect([...kv.entries.keys()].sort()).toEqual([
-			"hero:assets:chang_e",
-			"hero:chang_e:overall",
-			"v1.0.1:heroes:meta:chang_e:overall",
-			"wiki:chang_e",
-		]);
+		expect([...kv.entries.keys()].sort()).toEqual(
+			[
+				heroKey("chang_e", OVERALL),
+				heroAssetsKey("chang_e"),
+				heroMetaKey("chang_e", OVERALL),
+				loreKey("chang_e"),
+			].sort(),
+		);
 	});
 
 	it("are all cleared by a delete of another spelling", async () => {
 		const { get, request, kv } = createApi();
-		await get("/v1/heroes/chang'e/overall");
+		await get(`/v1/heroes/chang'e/${OVERALL}`);
 		await get("/v1/heroes/assets/chang'e");
 		await get("/v1/wikis/chang'e");
 
@@ -43,7 +49,7 @@ describe("the spellings of one name", () => {
 
 	it("are cleared by a delete of everything", async () => {
 		const { get, request, kv } = createApi();
-		await get("/v1/heroes/yi_sun-shin/overall");
+		await get(`/v1/heroes/yi_sun-shin/${OVERALL}`);
 		await get("/v1/heroes/assets/lapu_lapu");
 		await get("/v1/wikis/chang_e");
 		expect(kv.entries.size).toBe(3);

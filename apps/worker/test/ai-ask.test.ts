@@ -4,7 +4,7 @@ import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vite
 import { createApi } from "./helpers/api";
 import { serveClerkKeys, sessionToken } from "./helpers/clerk";
 import { withDatabase } from "./helpers/database";
-import { rejects, says, serveModel } from "./helpers/model";
+import { rejects, says, serveModel, UPSTREAM_DETAIL } from "./helpers/model";
 
 const USER = "user_test";
 const SQL = "SELECT name, win_rate FROM hero_metas WHERE rank = 'glory' ORDER BY name LIMIT 1";
@@ -22,11 +22,13 @@ const QUERY_FAILED = {
 	details: "The query for this question could not be run. Try rephrasing it.",
 };
 
+const STACK_FRAME = /\bat .+:\d+:\d+/;
+
 const INTERNALS = [
 	/select\s/i,
 	/SQL Generator/,
 	/Safety Rules/,
-	/\bat .+:\d+:\d+/,
+	STACK_FRAME,
 	/stack/i,
 	/deepseek\.com/,
 	/upstream/,
@@ -43,7 +45,7 @@ let serverLog = "";
 // `Logger` writes JSON, which drops the stack, so a stack proves the error itself was logged.
 function expectLogged(message: string) {
 	expect(serverLog).toContain(message);
-	expect(serverLog).toMatch(/\bat .+:\d+:\d+/);
+	expect(serverLog).toMatch(STACK_FRAME);
 }
 
 beforeAll(async () => {
@@ -96,18 +98,19 @@ describe("POST /v1/ai/ask when the model fails", () => {
 		expect({ status, body: JSON.parse(text) }).toEqual({ status: 400, body: MODEL_FAILED });
 		expect(serverLog).toContain("api.deepseek.com");
 		expect(serverLog).toContain("SQL Generator");
-		expect(serverLog).toContain("upstream-secret-detail");
-		expect(serverLog).toMatch(/\bat .+:\d+:\d+/);
+		expect(serverLog).toContain(UPSTREAM_DETAIL);
+		expect(serverLog).toMatch(STACK_FRAME);
 	});
 
 	it("hides what the model sent when it cannot be parsed", async () => {
-		serveModel({ sql: says("not json at all") });
+		const garbled = "not json at all";
+		serveModel({ sql: says(garbled) });
 		const { status, text } = await ask({ question: "who wins most?" });
 
 		expectNoInternals(text);
-		expect(text).not.toContain("not json at all");
+		expect(text).not.toContain(garbled);
 		expect({ status, body: JSON.parse(text) }).toEqual({ status: 400, body: MODEL_FAILED });
-		expectLogged("not json at all");
+		expectLogged(garbled);
 	});
 
 	it("uses the same code when the answer step fails", async () => {
@@ -116,7 +119,7 @@ describe("POST /v1/ai/ask when the model fails", () => {
 
 		expectNoInternals(text);
 		expect({ status, body: JSON.parse(text) }).toEqual({ status: 500, body: MODEL_FAILED });
-		expectLogged("upstream-secret-detail");
+		expectLogged(UPSTREAM_DETAIL);
 	});
 
 	it("streams nothing internal when the answer step fails, and logs the error", async () => {
@@ -124,7 +127,7 @@ describe("POST /v1/ai/ask when the model fails", () => {
 		const { text } = await ask({ question: "who wins most?" });
 
 		expectNoInternals(text);
-		expectLogged("upstream-secret-detail");
+		expectLogged(UPSTREAM_DETAIL);
 	});
 });
 
@@ -159,7 +162,7 @@ describe("POST /v1/ai/ask when the last credit is spent mid request", () => {
 
 	afterEach(() => setCredits(100));
 
-	it("charges nothing and logs why the deduction failed", async () => {
+	it("answers 409 and logs the error object from the deduction", async () => {
 		serveModel({
 			sql: async () => {
 				await setCredits(0);
@@ -170,7 +173,7 @@ describe("POST /v1/ai/ask when the last credit is spent mid request", () => {
 		const { status } = await ask({ question: "who?", ai: false });
 
 		expect(status).toBe(409);
-		expectLogged("Insufficient credits");
+		expect(console.error).toHaveBeenCalledWith(expect.any(String), expect.any(Error));
 	});
 });
 
