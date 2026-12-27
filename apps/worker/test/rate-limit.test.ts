@@ -12,6 +12,8 @@ const { capacity, windowSeconds } = ASK_RATE_LIMIT;
 // Out of credits, so an allowed request stops at 402 without calling the model.
 const WITH_ROW = { userId: "user_limited", allowed: 402 };
 const WITHOUT_ROW = { userId: "user_without_row", allowed: 404 };
+// The router decodes these before matching, so all three reach /ask.
+const SPELLINGS = ["/v1/ai/ask", "/v1/ai/%61sk", "/v1/ai/a%73k"];
 
 beforeAll(async () => {
 	const credits = { ...newUserCredits(Date.now()), remaining: 0 };
@@ -26,8 +28,8 @@ beforeEach(() => {
 });
 afterEach(() => vi.useRealTimers());
 
-async function ask({ request }: ReturnType<typeof createApi>, userId: string) {
-	return request("/v1/ai/ask", {
+async function ask({ request }: ReturnType<typeof createApi>, userId: string, path = SPELLINGS[0]) {
+	return request(path, {
 		method: "POST",
 		headers: { Authorization: `Bearer ${await sessionToken(userId)}` },
 		body: JSON.stringify({ question: "who?" }),
@@ -66,6 +68,18 @@ describe("the /ask rate limit", () => {
 
 		expect((await ask(api, WITH_ROW.userId)).status).toBe(WITH_ROW.allowed);
 		expect((await ask(api, WITH_ROW.userId)).status).toBe(429);
+	});
+
+	it("counts every spelling of the path against the same limit", async () => {
+		const api = createApi();
+
+		const statuses: number[] = [];
+		for (let sent = 0; sent <= capacity; sent++) {
+			const path = SPELLINGS[sent % SPELLINGS.length];
+			statuses.push((await ask(api, WITH_ROW.userId, path)).status);
+		}
+
+		expect(statuses).toEqual([...Array(capacity).fill(WITH_ROW.allowed), 429]);
 	});
 
 	it("counts each user separately", async () => {

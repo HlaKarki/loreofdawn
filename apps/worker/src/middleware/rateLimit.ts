@@ -11,7 +11,8 @@ const FORWARDED_HEADERS = [
 ];
 
 export const askRateLimiter = createMiddleware<AuthedEnv>(async (c, next) => {
-	const actorKey = `user:${c.get("clerkUserId")}:endpoint:${new URL(c.req.url).pathname}`;
+	// The URL has many spellings of one route, so the key names the limit and leaves the path out.
+	const actorKey = `ask:user:${c.get("clerkUserId")}`;
 	const stub = c.env.RateLimiter.get(c.env.RateLimiter.idFromName(actorKey));
 	const result = await stub.fetch("https://do", { method: "POST" });
 
