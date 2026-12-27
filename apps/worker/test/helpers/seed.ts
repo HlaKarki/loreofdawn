@@ -9,6 +9,7 @@ import type {
 } from "@repo/database";
 import { type Credits, toCreditColumns } from "../../src/services/credits";
 import { RANK_LABEL } from "../../src/services/ml-sync/run";
+import { NEW_USER_TIER } from "../../src/services/users.service";
 
 export function userRow(clerkUserId: string, credits: Credits): typeof usersTable.$inferInsert {
 	return {
@@ -16,7 +17,7 @@ export function userRow(clerkUserId: string, credits: Credits): typeof usersTabl
 		name: "Test",
 		imageUrl: "https://images.test/u.png",
 		email: "test@example.test",
-		tier: "free",
+		tier: NEW_USER_TIER,
 		...toCreditColumns(credits),
 		createdAt: 0,
 		updatedAt: 0,

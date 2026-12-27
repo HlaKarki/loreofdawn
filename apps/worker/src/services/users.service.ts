@@ -3,6 +3,9 @@ import { eq } from "drizzle-orm";
 import { Logger } from "@repo/utils";
 import type { PostgresJsDatabase } from "drizzle-orm/postgres-js";
 
+// users.tier is NOT NULL with no default, so every insert has to send a value.
+export const NEW_USER_TIER = "free";
+
 export class UserService {
 	private readonly db: PostgresJsDatabase;
 

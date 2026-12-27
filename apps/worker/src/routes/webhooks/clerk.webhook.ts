@@ -1,14 +1,11 @@
 import { createDb } from "@/db";
 import { newUserCredits, toCreditColumns } from "@/services/credits";
-import { UserService } from "@/services/users.service";
+import { NEW_USER_TIER, UserService } from "@/services/users.service";
 import { WebhookEvent } from "@clerk/backend";
 import { Webhook } from "svix";
 import { Logger } from "@repo/utils";
 import type { Context } from "hono";
 import type { Env } from "@/types";
-
-// users.tier is NOT NULL with no default, so every insert has to send a value.
-const NEW_USER_TIER = "free";
 
 export const clerkWebhookHandler = async (c: Context<Env>) => {
 	const now = Date.now();
