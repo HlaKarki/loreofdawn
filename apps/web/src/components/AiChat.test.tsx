@@ -1,0 +1,157 @@
+// @vitest-environment happy-dom
+import type { ApiErrorBody, UserCreditsResponse } from "@repo/database";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+
+import { UNREACHABLE } from "@/lib/ask-failure";
+import { resetDateLabel } from "@/lib/credits";
+import { makeUrl } from "@/lib/utils.api";
+import { AiChat } from "./AiChat";
+
+const getToken = vi.hoisted(() => {
+	vi.stubEnv("VITE_SERVER_URL", "https://api.test");
+	vi.stubEnv("VITE_CLERK_PUBLISHABLE_KEY", "pk_test_fake");
+	return vi.fn<() => Promise<string | null>>();
+});
+
+vi.mock("@clerk/tanstack-react-start", () => ({
+	useAuth: () => ({ isSignedIn: true, getToken }),
+	SignIn: () => <p>sign in form</p>,
+}));
+
+// happy-dom throws an unhandled rejection when an animation is cancelled, so hide `animate` from motion.
+Reflect.deleteProperty(Element.prototype, "animate");
+
+const ASK_URL = makeUrl("/v1/ai/ask");
+const CREDITS_URL = makeUrl("/v1/users/me");
+
+const user: UserCreditsResponse = {
+	credits_remaining: 0,
+	credits_total: 50,
+	credits_reset_at: new Date(2027, 0, 5, 12).getTime(),
+};
+
+const outOfCredits = {
+	error: "Insufficient credits",
+	code: "insufficient_credits",
+	details: "You have no credits left.",
+	resetAt: user.credits_reset_at,
+} satisfies ApiErrorBody;
+
+const refused = async () => Response.json(outOfCredits, { status: 402 });
+const answered = async () => new Response("Bruno leads.");
+const unreachable = async () => {
+	throw new TypeError("Failed to fetch");
+};
+
+function serve(...askReplies: (() => Promise<Response>)[]) {
+	const fetchStub = vi.fn(async (input: RequestInfo | URL) => {
+		if (String(input) === CREDITS_URL) return Response.json(user);
+		const reply = String(input) === ASK_URL ? askReplies.shift() : undefined;
+		if (!reply) throw new Error(`Unexpected request: ${String(input)}`);
+		return reply();
+	});
+	vi.stubGlobal("fetch", fetchStub);
+	return (url: string) => fetchStub.mock.calls.filter(([input]) => String(input) === url).length;
+}
+
+function openDrawer() {
+	render(
+		<QueryClientProvider client={new QueryClient()}>
+			<AiChat />
+		</QueryClientProvider>,
+	);
+	fireEvent.click(screen.getByText("DAWN"));
+}
+
+const askButton = () => screen.getByRole<HTMLButtonElement>("button", { name: "Ask" });
+
+function ask(question: string) {
+	fireEvent.change(screen.getByRole("textbox"), { target: { value: question } });
+	fireEvent.click(askButton());
+}
+
+beforeEach(() => {
+	getToken.mockResolvedValue("session-token");
+});
+
+afterEach(() => {
+	cleanup();
+	vi.unstubAllGlobals();
+});
+
+describe("ASK DAWN", () => {
+	it("says why there are no credits and when they refill, and reloads the balance", async () => {
+		const requests = serve(refused);
+		openDrawer();
+		await waitFor(() => expect(requests(CREDITS_URL)).toBe(1));
+
+		ask("who?");
+
+		expect((await screen.findByRole("alert")).textContent).toBe(
+			`${outOfCredits.details} They refill on ${resetDateLabel(outOfCredits.resetAt)}.`,
+		);
+		await waitFor(() => expect(requests(CREDITS_URL)).toBe(2));
+	});
+
+	it("says the API could not be reached when the request fails", async () => {
+		serve(unreachable);
+		openDrawer();
+
+		ask("who?");
+
+		expect((await screen.findByRole("alert")).textContent).toBe(UNREACHABLE);
+	});
+
+	it("shows the answer and no alert", async () => {
+		serve(answered);
+		openDrawer();
+
+		ask("who?");
+
+		expect(await screen.findByText("Bruno leads.")).toBeDefined();
+		expect(screen.queryByRole("alert")).toBeNull();
+	});
+
+	it("drops the alert when the next question is sent", async () => {
+		serve(refused, answered);
+		openDrawer();
+		ask("who?");
+		await screen.findByRole("alert");
+
+		ask("who?");
+
+		await screen.findByText("Bruno leads.");
+		expect(screen.queryByRole("alert")).toBeNull();
+	});
+
+	it("keeps a cut off answer and scrolls to the alert under it", async () => {
+		// happy-dom has no layout, so the alert is what makes the answer area taller here.
+		vi.spyOn(HTMLElement.prototype, "scrollHeight", "get").mockImplementation(function (
+			this: HTMLElement,
+		) {
+			return this.querySelector('[role="alert"]') ? 500 : 100;
+		});
+		serve(async () => {
+			let sent = false;
+			return new Response(
+				new ReadableStream({
+					pull(controller) {
+						if (sent) return controller.error(new TypeError("network error"));
+						sent = true;
+						controller.enqueue(new TextEncoder().encode("Bruno"));
+					},
+				}),
+			);
+		});
+		openDrawer();
+
+		ask("who?");
+
+		const alert = await screen.findByRole("alert");
+		const answer = screen.getByText("Bruno");
+		expect(answer.compareDocumentPosition(alert)).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
+		await waitFor(() => expect(alert.parentElement?.scrollTop).toBe(500));
+	});
+});

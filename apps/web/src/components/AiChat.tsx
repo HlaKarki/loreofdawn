@@ -12,11 +12,12 @@ import {
 import { Dialog, DialogContent, DialogTitle } from "./ui/dialog";
 import React from "react";
 import { Textarea } from "./ui/textarea";
-import { ArrowUp, X } from "lucide-react";
+import { ArrowUp, CircleAlert, X } from "lucide-react";
 import Markdown from "react-markdown";
 import { SignIn, useAuth } from "@clerk/tanstack-react-start";
 import { useCompletion } from "@ai-sdk/react";
 import { makeUrl } from "@/lib/utils.api";
+import { askFailureMessage } from "@/lib/ask-failure";
 import { useQueryClient } from "@tanstack/react-query";
 import { QUERY_KEY_useUserDb } from "@/hooks/userUser.db";
 import { UserCredits } from "./user-credits";
@@ -27,12 +28,14 @@ export const AiChat = () => {
 	const queryClient = useQueryClient();
 	const [open, setOpen] = React.useState(false);
 	const [showAuthModal, setShowAuthModal] = React.useState(false);
-	const { completion, input, handleInputChange, complete, isLoading } = useCompletion({
+	const refreshCredits = () => {
+		queryClient.invalidateQueries({ queryKey: [QUERY_KEY_useUserDb] });
+	};
+	const { completion, input, handleInputChange, complete, isLoading, error } = useCompletion({
 		api: makeUrl("/v1/ai/ask"),
 		streamProtocol: "text",
-		onFinish: () => {
-			queryClient.invalidateQueries({ queryKey: [QUERY_KEY_useUserDb] });
-		},
+		onFinish: refreshCredits,
+		onError: refreshCredits,
 	});
 
 	const [returnUrl, setReturnUrl] = React.useState("/");
@@ -144,7 +147,11 @@ export const AiChat = () => {
 							</DrawerClose>
 						</div>
 					</DrawerHeader>
-					<AiMessages key={completion.length} aiResponse={completion} />
+					<AiMessages
+						key={completion.length}
+						aiResponse={completion}
+						failure={error && askFailureMessage(error)}
+					/>
 					<DrawerFooter>
 						<div className="flex gap-3 items-center justify-center">
 							<Textarea
@@ -172,14 +179,14 @@ export const AiChat = () => {
 	);
 };
 
-const AiMessages = ({ aiResponse }: { aiResponse: string }) => {
+const AiMessages = ({ aiResponse, failure }: { aiResponse: string; failure?: string }) => {
 	const scrollRef = React.useRef<HTMLDivElement>(null);
 
 	React.useEffect(() => {
 		if (scrollRef.current) {
 			scrollRef.current.scrollTop = scrollRef.current.scrollHeight;
 		}
-	}, [aiResponse]);
+	}, [aiResponse, failure]);
 
 	return (
 		<div
@@ -202,6 +209,12 @@ const AiMessages = ({ aiResponse }: { aiResponse: string }) => {
 			>
 				<Markdown>{aiResponse}</Markdown>
 			</div>
+			{failure && (
+				<p role="alert" className="flex items-start gap-2 pr-4 text-sm text-destructive">
+					<CircleAlert aria-hidden="true" className="mt-0.5 size-4 shrink-0" />
+					{failure}
+				</p>
+			)}
 		</div>
 	);
 };
