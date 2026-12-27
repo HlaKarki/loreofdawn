@@ -67,7 +67,6 @@ export const AiChat = ({ tokenTimeoutMs }: { tokenTimeoutMs: number }) => {
 	};
 
 	const handleAskQuestion = async () => {
-		if (busy) return;
 		setAskState({ status: "preparing" });
 		let token: string | null;
 		try {
