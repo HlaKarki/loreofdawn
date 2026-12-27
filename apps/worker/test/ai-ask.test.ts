@@ -1,5 +1,5 @@
 import { inspect } from "node:util";
-import { usersTable } from "@repo/database";
+import { QUESTION_MAX_LENGTH, usersTable } from "@repo/database";
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { ASK_RATE_LIMIT } from "../src/durable-objects/rateLimitBucket";
 import {
@@ -362,6 +362,16 @@ describe("POST /v1/ai/ask with a bad request", () => {
 
 		expect(status).toBe(400);
 		expect(JSON.parse(text).details).toContain("question:");
+	});
+
+	it("takes a question at the shared length limit and refuses a longer one", async () => {
+		serveModel({ sql: says(JSON.stringify({ error: "no" })) });
+
+		const atLimit = await ask({ question: "a".repeat(QUESTION_MAX_LENGTH) });
+		const tooLong = await ask({ question: "a".repeat(QUESTION_MAX_LENGTH + 1) });
+
+		expect(JSON.parse(atLimit.text).code).toBe("query_rejected");
+		expect(JSON.parse(tooLong.text).code).toBe("invalid_request");
 	});
 });
 

@@ -16,6 +16,7 @@ import { ArrowUp, CircleAlert, Loader2, X } from "lucide-react";
 import Markdown from "react-markdown";
 import { SignIn, useAuth } from "@clerk/tanstack-react-start";
 import { isClerkAPIResponseError } from "@clerk/tanstack-react-start/errors";
+import { QUESTION_MAX_LENGTH } from "@repo/database";
 import { useCompletion } from "@ai-sdk/react";
 import { makeUrl } from "@/lib/utils.api";
 import { askFailureMessage, UNREACHABLE } from "@/lib/ask-failure";
@@ -194,6 +195,7 @@ export const AiChat = ({ tokenTimeoutMs }: { tokenTimeoutMs: number }) => {
 							<Textarea
 								autoFocus={false}
 								value={input}
+								maxLength={QUESTION_MAX_LENGTH}
 								placeholder="Which are the top 5 meta picks for assassin?"
 								onChange={handleInputChange}
 								disabled={busy}

@@ -1,7 +1,7 @@
 // @vitest-environment happy-dom
 import { ClerkAPIResponseError } from "@clerk/shared/error";
 import { ClerkOfflineError } from "@clerk/tanstack-react-start/errors";
-import type { ApiErrorBody, UserCreditsResponse } from "@repo/database";
+import { type ApiErrorBody, QUESTION_MAX_LENGTH, type UserCreditsResponse } from "@repo/database";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
@@ -171,6 +171,13 @@ describe("ASK DAWN", () => {
 
 		expect(askButton().disabled).toBe(true);
 		expect(requests(ASK_URL)).toBe(0);
+	});
+
+	it("stops the question at the length the API accepts", () => {
+		serve();
+		openDrawer();
+
+		expect(screen.getByRole<HTMLTextAreaElement>("textbox").maxLength).toBe(QUESTION_MAX_LENGTH);
 	});
 
 	it("names the send button and hides its icon from screen readers", () => {

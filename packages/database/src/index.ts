@@ -6,3 +6,5 @@ export * from "./types/ml.types";
 export * from "./types/wiki.types";
 export * from "./types/users.types";
 export * from "./types/errors.types";
+
+export * from "./limits";

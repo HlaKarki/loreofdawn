@@ -1,6 +1,7 @@
 import { createTextStreamResponse } from "ai";
 import { Context } from "hono";
 import { Logger } from "@repo/utils";
+import { QUESTION_MAX_LENGTH } from "@repo/database";
 import { HeroService } from "@/services/heroes.service";
 import { AiService, MODEL } from "@/services/ai.service";
 import { DbService } from "@/services/db.service";
@@ -26,7 +27,7 @@ const QUERY_RESULT_TTL_SECONDS = 60 * 60;
 const QUERY_TIMEOUT_MS = 10_000;
 
 const input_schema = z.object({
-	question: z.string().min(1).max(500),
+	question: z.string().min(1).max(QUESTION_MAX_LENGTH),
 });
 
 export const askQuestionsHandler = async (c: Context<AuthedEnv>) => {
