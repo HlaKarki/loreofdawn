@@ -1,16 +1,14 @@
 import type { ConsolidatedHeroOptional, QuadrantDataType, StatsByRolesType } from "@repo/database";
-import type { RedditPostType } from "@repo/utils";
 import { Await, createFileRoute } from "@tanstack/react-router";
 import { Crown, Gem, Users } from "lucide-react";
 import { z } from "zod";
-import { CommunityPosts } from "@/features/meta/communityPosts";
 import { QuadrantChart } from "@/features/meta/quadrantChart";
 import { StatsByRoles } from "@/features/meta/statsByRoles";
 import { TopThree } from "@/features/meta/topThree";
 import { RankSelector } from "@/features/stats/rank-selector";
 import { makeUrl } from "@/lib/utils.api";
 
-export type StatsByRolesResponse = {
+type StatsByRolesResponse = {
 	rank: string;
 	lastUpdated: number;
 	data: StatsByRolesType[];
@@ -22,7 +20,6 @@ const hiddenGemQuery = (rank: string) =>
 	`/v1/heroes?limit=3&sort=-win_rate,pick_rate&filter.min_ban_rate=0.01&filter.max_ban_rate=0.08&filter.max_pick_rate=0.05&filter.min_win_rate=0.52&include=meta&rank=${rank}`;
 const quadrantQuery = (rank: string) => `/v1/heroes/quadrant_data?rank=${rank}`;
 const statsByRoleQuery = (rank: string) => `/v1/heroes/stats_by_role?rank=${rank}`;
-const communityPostsQuery = `/v1/community/posts?type=hot`;
 
 const title = "Meta Report - Tier Lists & Competitive Picks | Lore of Dawn";
 const description =
@@ -42,9 +39,6 @@ const fetchMeta = (rank: string) =>
 			(r) => r.json() as Promise<ConsolidatedHeroOptional[]>,
 		),
 		fetch(makeUrl(quadrantQuery(rank))).then((r) => r.json() as Promise<QuadrantDataType[]>),
-		fetch(makeUrl(communityPostsQuery)).then(
-			(r) => r.json() as Promise<{ posts: RedditPostType[] }>,
-		),
 	]);
 
 const rankSchema = z.enum(["overall", "glory"]).catch("glory");
@@ -84,7 +78,7 @@ function MetaContent({
 	rank: string;
 	data: Awaited<ReturnType<typeof fetchMeta>>;
 }) {
-	const [topThreeData, statsByRoleData, hiddenGemData, quadrantData, communityPostsData] = data;
+	const [topThreeData, statsByRoleData, hiddenGemData, quadrantData] = data;
 
 	const metaKing = topThreeData[0];
 	const hiddenGem = hiddenGemData[0];
@@ -184,8 +178,6 @@ function MetaContent({
 			/>
 
 			<QuadrantChart data={quadrantData} rank={rank} />
-
-			<CommunityPosts data={communityPostsData.posts} />
 		</>
 	);
 }

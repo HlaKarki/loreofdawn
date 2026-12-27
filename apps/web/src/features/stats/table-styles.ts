@@ -12,11 +12,6 @@ export const TABLE_CONFIG = {
 		},
 		pickRate: "text-blue-500",
 		banRate: "text-purple-500",
-		trend: {
-			rising: "text-green-500",
-			falling: "text-red-500",
-			stable: "text-muted-foreground",
-		},
 		difficulty: {
 			easy: "text-green-500",
 			medium: "text-yellow-500",
@@ -24,26 +19,10 @@ export const TABLE_CONFIG = {
 		},
 	},
 
-	typography: {
-		header: "text-xs sm:text-sm font-semibold",
-		cellDefault: "text-xs sm:text-sm",
-		cellEmphasis: "text-xs sm:text-sm font-semibold",
-		cellMuted: "text-xs sm:text-sm text-muted-foreground",
-	},
-
-	spacing: {
-		cellPadding: "px-4 py-3",
-		headerPadding: "px-4 py-3",
-	},
-
 	alignment: {
-		hero: "text-left",
-		role: "text-left",
-		lane: "text-left",
 		winRate: "text-center",
 		pickRate: "text-center",
 		banRate: "text-center",
-		trend: "text-center",
 		difficulty: "text-center",
 	},
 

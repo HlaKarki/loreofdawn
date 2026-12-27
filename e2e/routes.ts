@@ -55,5 +55,4 @@ export const API_ROUTES: readonly ApiRoute[] = [
 	{ path: "/v1/heroes/assets/nobody", status: 404 },
 	{ path: "/v1/wikis" },
 	...LORES.map((lore) => ({ path: `/v1/wikis/${lore}` })),
-	{ path: "/v1/community/posts", query: { type: "hot" } },
 ];

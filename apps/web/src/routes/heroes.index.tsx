@@ -197,17 +197,7 @@ function HeroesPage() {
 								className="group flex gap-4 rounded-xl border border-border/60 bg-card p-4 transition-colors hover:border-border hover:bg-accent/30"
 							>
 								<div className="h-16 w-16 shrink-0 overflow-hidden rounded-lg border border-border/60">
-									{image ? (
-										<img
-											src={image}
-											alt={hero.profile.name}
-											className="h-full w-full object-cover"
-										/>
-									) : (
-										<div className="flex h-full w-full items-center justify-center bg-muted text-lg font-bold text-muted-foreground">
-											{hero.profile.name.charAt(0)}
-										</div>
-									)}
+									<img src={image} alt={hero.profile.name} className="h-full w-full object-cover" />
 								</div>
 
 								<div className="min-w-0 flex-1">

@@ -4,7 +4,7 @@ type JsonLdProps = {
 	data: Record<string, unknown>;
 };
 
-export function JsonLd({ data }: JsonLdProps) {
+function JsonLd({ data }: JsonLdProps) {
 	return (
 		<script
 			type="application/ld+json"
@@ -37,17 +37,9 @@ type ArticleJsonLdProps = {
 	title: string;
 	description: string;
 	url: string;
-	datePublished?: string;
-	dateModified?: string;
 };
 
-export function ArticleJsonLd({
-	title,
-	description,
-	url,
-	datePublished,
-	dateModified,
-}: ArticleJsonLdProps) {
+export function ArticleJsonLd({ title, description, url }: ArticleJsonLdProps) {
 	const data = {
 		"@context": "https://schema.org",
 		"@type": "Article",
@@ -64,8 +56,6 @@ export function ArticleJsonLd({
 			name: "Lore of Dawn",
 			url: "https://loreofdawn.com",
 		},
-		...(datePublished && { datePublished }),
-		...(dateModified && { dateModified }),
 	};
 
 	return <JsonLd data={data} />;

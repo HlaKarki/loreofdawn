@@ -142,6 +142,16 @@ test("the sitemap lists every hero", async ({ request, expectApiRoutes }) => {
 	expect(xml).toContain("<loc>https://loreofdawn.com/lores/chang&apos;e</loc>");
 });
 
+test("robots.txt allows every path and names the sitemap", async ({ request, expectApiRoutes }) => {
+	expectApiRoutes();
+	const response = await request.get("/robots.txt");
+	expect(response.status()).toBe(200);
+	expect(response.headers()["content-type"]).toBe("text/plain");
+	expect(await response.text()).toBe(
+		"User-Agent: *\nAllow: /\n\nSitemap: https://loreofdawn.com/sitemap.xml\n",
+	);
+});
+
 test("the manifest icons exist at their declared sizes", async ({ request, expectApiRoutes }) => {
 	expectApiRoutes();
 	const manifest = (await (await request.get("/manifest.webmanifest")).json()) as {
@@ -284,7 +294,6 @@ test("lore detail keeps the double quotes in the text", async ({ page, expectApi
 
 test("meta shows every section", async ({ page, expectApiRoutes }, info) => {
 	expectApiRoutes(
-		"/v1/community/posts?type=hot",
 		"/v1/heroes?filter.max_ban_rate=0.08&filter.max_pick_rate=0.05&filter.min_ban_rate=0.01&filter.min_win_rate=0.52&include=meta&limit=3&rank=glory&sort=-win_rate,pick_rate",
 		"/v1/heroes?include=meta&limit=3&rank=glory&sort=-ban_rate,-win_rate,-pick_rate",
 		"/v1/heroes/quadrant_data?rank=glory",
@@ -492,7 +501,7 @@ test("meta shows the rank picked on stats", async ({ page, expectApiRoutes }) =>
 		`/v1/heroes?include=meta&limit=3&rank=${rank}&sort=-ban_rate,-win_rate,-pick_rate`,
 		`/v1/heroes?filter.max_ban_rate=0.08&filter.max_pick_rate=0.05&filter.min_ban_rate=0.01&filter.min_win_rate=0.52&include=meta&limit=3&rank=${rank}&sort=-win_rate,pick_rate`,
 	]);
-	expectApiRoutes("/v1/community/posts?type=hot", ...bothRanks);
+	expectApiRoutes(...bothRanks);
 
 	await open(page, "/stats");
 	await page.waitForLoadState("networkidle");

@@ -1,6 +1,6 @@
 import type { userSchemaType } from "@repo/database";
 
-export class UserFetchError extends Error {
+class UserFetchError extends Error {
 	constructor(readonly status: number) {
 		super(`Failed to load your account: ${status}`);
 	}
