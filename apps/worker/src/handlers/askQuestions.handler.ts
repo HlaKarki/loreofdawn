@@ -1,3 +1,4 @@
+import { createTextStreamResponse } from "ai";
 import { Context } from "hono";
 import { Logger } from "@repo/utils";
 import { HeroService } from "@/services/heroes.service";
@@ -87,11 +88,17 @@ export const askQuestionsHandler = async (c: Context<AuthedEnv>) => {
 		return c.json(QUERY_FAILED, 500);
 	}
 
-	const answer = aiService.streamAnswer(pathname, buildResponsePrompt(queryResult), input.question);
+	const answer = await aiService.startAnswer(
+		pathname,
+		buildResponsePrompt(queryResult),
+		input.question,
+	);
+	if (!answer) return c.json(MODEL_FAILED, 500);
 
 	// A concurrent request can spend the last credit after the check above, so this can still find none.
 	const spent = await spendCredit(db, clerkUserId, now);
 	if (!spent) {
+		await answer.cancel();
 		Logger.error(pathname, {
 			ip,
 			clerkUserId,
@@ -107,7 +114,8 @@ export const askQuestionsHandler = async (c: Context<AuthedEnv>) => {
 
 	Logger.info(pathname, { sqlQuery: sqlResult.sql, queryResult: queryResult });
 
-	return answer.toTextStreamResponse({
+	return createTextStreamResponse({
+		textStream: answer,
 		headers: {
 			"X-Credits-Remaining": String(spent.remaining),
 		},

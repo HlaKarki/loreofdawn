@@ -26,15 +26,58 @@ const streamEvent = (delta: object, finishReason: string | null) =>
 		choices: [{ index: 0, delta, finish_reason: finishReason }],
 	})}\n\n`;
 
-export const streams =
-	(content: string): Reply =>
-	() =>
-		new Response(
-			`${streamEvent({ role: "assistant", content }, null)}${streamEvent({}, "stop")}data: [DONE]\n\n`,
-			{ headers: { "content-type": "text/event-stream" } },
-		);
-
 export const UPSTREAM_DETAIL = "upstream-secret-detail";
+
+const textEvents = (chunks: string[]) =>
+	chunks.map((content) => streamEvent({ role: "assistant", content }, null)).join("");
+
+const DONE = `${streamEvent({}, "stop")}data: [DONE]\n\n`;
+
+const eventStream = (body: BodyInit) =>
+	new Response(body, { headers: { "content-type": "text/event-stream" } });
+
+export const streams =
+	(...chunks: string[]): Reply =>
+	() =>
+		eventStream(`${textEvents(chunks)}${DONE}`);
+
+// The model reports an error after these chunks and then carries on, so the reader has to stop itself.
+export const fails =
+	(...chunks: string[]): Reply =>
+	() => {
+		const error = `data: ${JSON.stringify({ error: { message: UPSTREAM_DETAIL } })}\n\n`;
+		return eventStream(`${textEvents(chunks)}${error}${textEvents(["after the error"])}${DONE}`);
+	};
+
+function openStream(
+	chunks: string[],
+	then: (controller: ReadableStreamDefaultController) => Promise<void>,
+) {
+	let sent = false;
+	return eventStream(
+		new ReadableStream({
+			pull(controller) {
+				if (sent) return then(controller);
+				sent = true;
+				controller.enqueue(new TextEncoder().encode(textEvents(chunks)));
+			},
+		}),
+	);
+}
+
+// Erroring a stream discards what is still queued, so the chunks get a tick to be read first.
+export const drops =
+	(...chunks: string[]): Reply =>
+	() =>
+		openStream(chunks, async (controller) => {
+			await new Promise((resolve) => setTimeout(resolve));
+			controller.error(new Error(UPSTREAM_DETAIL));
+		});
+
+export const stalls =
+	(...chunks: string[]): Reply =>
+	() =>
+		openStream(chunks, () => new Promise<void>(() => {}));
 
 // A 401 is not retried by the SDK, so failing tests do not wait on backoff.
 export const rejects: Reply = () =>

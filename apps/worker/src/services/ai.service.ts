@@ -5,6 +5,8 @@ import { Logger } from "@repo/utils";
 
 export const MODEL = { id: "deepseek-chat", sqlTemperature: 0, answerMaxTokens: 1000 } as const;
 
+export const NO_ANSWER_TEXT = "The model sent no answer text";
+
 export class AiService {
 	private readonly model: LanguageModel;
 
@@ -331,13 +333,57 @@ export class AiService {
 		}
 	}
 
-	streamAnswer(pathname: string, systemPrompt: string, question: string) {
+	/** Resolves once the model has sent text, so a call that fails first can still be refused. */
+	async startAnswer(
+		pathname: string,
+		systemPrompt: string,
+		question: string,
+	): Promise<ReadableStream<string> | undefined> {
 		Logger.info(pathname, { message: "streaming ai response" });
-		return streamText({
+		const logFailure = (error: unknown) => {
+			Logger.error(pathname, { question, error });
+			// Logger writes JSON, which drops an Error's message and stack.
+			console.error("Answer generation failed:", error);
+		};
+		const abort = new AbortController();
+		// textStream drops error parts, and cancelling it leaves the model call running.
+		const parts = streamText({
 			model: this.model,
 			system: systemPrompt,
 			prompt: question,
 			maxOutputTokens: MODEL.answerMaxTokens,
+			abortSignal: abort.signal,
+			onError: ({ error }) => logFailure(error),
+		}).fullStream.getReader();
+
+		const nextText = async () => {
+			try {
+				for (;;) {
+					const { done, value } = await parts.read();
+					if (done || value.type === "error") return undefined;
+					if (value.type === "text-delta" && value.text) return value.text;
+				}
+			} catch (error) {
+				// A broken connection rejects the read and never reaches onError.
+				logFailure(error);
+				return undefined;
+			}
+		};
+
+		const first = await nextText();
+		if (first === undefined) {
+			Logger.error(pathname, { question, message: NO_ANSWER_TEXT });
+			return undefined;
+		}
+
+		return new ReadableStream<string>({
+			start: (controller) => controller.enqueue(first),
+			pull: async (controller) => {
+				const text = await nextText();
+				if (text === undefined) controller.close();
+				else controller.enqueue(text);
+			},
+			cancel: () => abort.abort(),
 		});
 	}
 }

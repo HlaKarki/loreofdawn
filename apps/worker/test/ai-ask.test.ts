@@ -9,7 +9,7 @@ import {
 	queryRejected,
 	USER_NOT_FOUND,
 } from "../src/errors";
-import { MODEL } from "../src/services/ai.service";
+import { MODEL, NO_ANSWER_TEXT } from "../src/services/ai.service";
 import {
 	CREDIT_ALLOWANCE,
 	CREDIT_COST_PER_ASK,
@@ -21,7 +21,17 @@ import {
 import { createApi, DEEPSEEK_KEY } from "./helpers/api";
 import { serveClerkKeys, sessionToken } from "./helpers/clerk";
 import { resetDatabase, withDatabase } from "./helpers/database";
-import { MODEL_URL, rejects, says, serveModel, streams, UPSTREAM_DETAIL } from "./helpers/model";
+import {
+	drops,
+	fails,
+	MODEL_URL,
+	rejects,
+	says,
+	serveModel,
+	stalls,
+	streams,
+	UPSTREAM_DETAIL,
+} from "./helpers/model";
 import { network } from "./helpers/network";
 import { GLORY, userRow } from "./helpers/seed";
 
@@ -30,7 +40,8 @@ const FUNDED = newUserCredits(Date.now());
 const SQL = `SELECT name, win_rate FROM hero_metas WHERE rank = '${GLORY}' ORDER BY name LIMIT 1`;
 const FORBIDDEN_SQL = "SELECT email FROM users";
 const goodSql = says(JSON.stringify({ sql: SQL, explanation: "top hero" }));
-const ANSWER = "Luo Yi.";
+const CHUNKS = ["Luo ", "Yi", "."];
+const ANSWER = CHUNKS.join("");
 
 const STACK_FRAME = /\bat .+:\d+:\d+/;
 
@@ -86,6 +97,13 @@ async function ask(body: object, token?: string, api = createApi()) {
 	return { status: response.status, text: await response.text() };
 }
 
+// The SQL step calls the model first, so the last call is the answer.
+function answerCall() {
+	const call = network.calls.filter((request) => request.url === MODEL_URL).at(-1);
+	if (!call) throw new Error("The model was never called");
+	return call;
+}
+
 const storedRow = () => withDatabase(async (db) => (await db.select().from(usersTable))[0]);
 const storedCredits = async () => (await storedRow()).credits_remaining;
 const setCredits = (credits: Credits) =>
@@ -116,13 +134,52 @@ describe("POST /v1/ai/ask when the model fails", () => {
 		expectLogged(serverLog(), garbled);
 	});
 
-	it("streams nothing internal when the answer step fails, and logs the error", async () => {
-		serveModel({ sql: goodSql, answer: rejects });
-		const serverLog = captureServerLog();
-		const { text } = await ask({ question: "who wins most?" });
+	it.each([
+		["the model rejects the call", rejects, UPSTREAM_DETAIL],
+		["the model reports an error", fails(), UPSTREAM_DETAIL],
+		["the connection drops", drops(), UPSTREAM_DETAIL],
+		["the answer is empty", streams(""), NO_ANSWER_TEXT],
+	])(
+		"answers 500 and charges nothing when the answer step ends because %s",
+		async (_why, answer, cause) => {
+			serveModel({ sql: goodSql, answer });
+			const serverLog = captureServerLog();
+			const before = await storedRow();
+			const { status, text } = await ask({ question: "who wins most?" });
 
-		expectNoInternals(text);
-		expectLogged(serverLog(), UPSTREAM_DETAIL);
+			expect({ status, body: JSON.parse(text) }).toEqual({ status: 500, body: MODEL_FAILED });
+			expect(await storedRow()).toEqual(before);
+			expect(serverLog()).toContain(cause);
+		},
+	);
+});
+
+describe("POST /v1/ai/ask when the answer stops part way", () => {
+	afterEach(() => setCredits(FUNDED));
+
+	it.each([
+		["the model reports an error", fails],
+		["the connection drops", drops],
+	])("ends the response, keeps the charge and logs it when %s", async (_why, reply) => {
+		serveModel({ sql: goodSql, answer: reply(CHUNKS[0]) });
+		const serverLog = captureServerLog();
+		const before = await storedCredits();
+		const { status, text } = await ask({ question: "who wins most?" });
+
+		expect({ status, text }).toEqual({ status: 200, text: CHUNKS[0] });
+		expect(await storedCredits()).toBe(before - CREDIT_COST_PER_ASK);
+		expect(serverLog()).toContain(UPSTREAM_DETAIL);
+	});
+
+	it("stops the model call when the client goes away", async () => {
+		serveModel({ sql: goodSql, answer: stalls(CHUNKS[0]) });
+		const response = await send({ question: "who wins most?" });
+		const reader = (response.body as ReadableStream).getReader();
+		await reader.read();
+
+		await reader.cancel();
+
+		await vi.waitFor(() => expect(answerCall().signal.aborted).toBe(true));
 	});
 });
 
@@ -155,13 +212,13 @@ describe("POST /v1/ai/ask when the database fails", () => {
 describe("POST /v1/ai/ask when the last credit is spent mid request", () => {
 	afterEach(() => setCredits(FUNDED));
 
-	it("answers 409 without charging", async () => {
+	it("answers 409 without charging and cancels the model call", async () => {
 		serveModel({
 			sql: async () => {
 				await setCredits({ ...FUNDED, remaining: 0 });
 				return goodSql();
 			},
-			answer: streams(ANSWER),
+			answer: stalls(CHUNKS[0]),
 		});
 
 		const { status, text } = await ask({ question: "who?" });
@@ -171,6 +228,7 @@ describe("POST /v1/ai/ask when the last credit is spent mid request", () => {
 			body: CREDIT_DEDUCTION_FAILED,
 		});
 		expect(await storedCredits()).toBe(0);
+		expect(answerCall().signal.aborted).toBe(true);
 	});
 });
 
@@ -217,8 +275,8 @@ describe("POST /v1/ai/ask credits", () => {
 });
 
 describe("POST /v1/ai/ask responses", () => {
-	it("streams the answer with the credits left in a header", async () => {
-		serveModel({ sql: goodSql, answer: streams(ANSWER) });
+	it("streams every chunk once and in order, and charges one question", async () => {
+		serveModel({ sql: goodSql, answer: streams(...CHUNKS) });
 		const before = await storedCredits();
 		const response = await send({ question: "who?" });
 
