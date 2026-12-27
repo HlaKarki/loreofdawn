@@ -1,4 +1,5 @@
 // @vitest-environment happy-dom
+import { ClerkOfflineError } from "@clerk/tanstack-react-start/errors";
 import type { ApiErrorBody, UserCreditsResponse } from "@repo/database";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
@@ -174,6 +175,31 @@ describe("ASK DAWN", () => {
 
 		expect(screen.queryByText("sign in form")).toBeNull();
 		expect(screen.getByRole<HTMLTextAreaElement>("textbox").value).toBe("who?");
+	});
+
+	it("says the API could not be reached when the token cannot be fetched, and sends nothing", async () => {
+		clerk.getToken.mockRejectedValue(new ClerkOfflineError("offline"));
+		const requests = serve();
+		openDrawer();
+
+		ask("who?");
+
+		expect((await screen.findByRole("alert")).textContent).toBe(UNREACHABLE);
+		expect(requests(ASK_URL)).toBe(0);
+	});
+
+	it("drops the token alert when the next question is sent", async () => {
+		clerk.getToken.mockRejectedValue(new ClerkOfflineError("offline"));
+		serve(answered);
+		openDrawer();
+		ask("who?");
+		await screen.findByRole("alert");
+
+		clerk.getToken.mockResolvedValue("session-token");
+		ask("who wins?");
+
+		await screen.findByText("Bruno leads.");
+		expect(screen.queryByRole("alert")).toBeNull();
 	});
 
 	it("drops the alert when the next question is sent", async () => {

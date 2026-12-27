@@ -17,7 +17,7 @@ import Markdown from "react-markdown";
 import { SignIn, useAuth } from "@clerk/tanstack-react-start";
 import { useCompletion } from "@ai-sdk/react";
 import { makeUrl } from "@/lib/utils.api";
-import { askFailureMessage } from "@/lib/ask-failure";
+import { askFailureMessage, UNREACHABLE } from "@/lib/ask-failure";
 import { useQueryClient } from "@tanstack/react-query";
 import { QUERY_KEY_useUserDb } from "@/hooks/userUser.db";
 import { UserCredits } from "./user-credits";
@@ -28,6 +28,7 @@ export const AiChat = () => {
 	const queryClient = useQueryClient();
 	const [open, setOpen] = React.useState(false);
 	const [showAuthModal, setShowAuthModal] = React.useState(false);
+	const [tokenFailed, setTokenFailed] = React.useState(false);
 	const refreshCredits = () => {
 		queryClient.invalidateQueries({ queryKey: [QUERY_KEY_useUserDb] });
 	};
@@ -54,7 +55,14 @@ export const AiChat = () => {
 	};
 
 	const handleAskQuestion = async () => {
-		const token = await getToken();
+		setTokenFailed(false);
+		let token;
+		try {
+			token = await getToken();
+		} catch {
+			setTokenFailed(true);
+			return;
+		}
 		if (!token) {
 			askToSignIn();
 			return;
@@ -159,7 +167,7 @@ export const AiChat = () => {
 					<AiMessages
 						key={completion.length}
 						aiResponse={completion}
-						failure={error && askFailureMessage(error)}
+						failure={tokenFailed ? UNREACHABLE : error && askFailureMessage(error)}
 					/>
 					<DrawerFooter>
 						<div className="flex gap-3 items-center justify-center">
