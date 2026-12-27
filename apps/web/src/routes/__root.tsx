@@ -6,6 +6,7 @@ import Header from "@/components/header/header";
 import { WebsiteJsonLd } from "@/components/json-ld";
 import Providers from "@/components/providers";
 import appCss from "@/index.css?url";
+import { TOKEN_TIMEOUT_MS } from "@/lib/time-limit";
 
 const siteConfig = {
 	name: "Lore of Dawn",
@@ -92,7 +93,7 @@ function RootDocument({ children }: { children: React.ReactNode }) {
 						<div className="grid grid-rows-[auto_1fr_auto] h-svh">
 							<Header />
 							<main className={"pt-25"}>{children}</main>
-							<AiChat />
+							<AiChat tokenTimeoutMs={TOKEN_TIMEOUT_MS} />
 							<Footer />
 						</div>
 					</Providers>

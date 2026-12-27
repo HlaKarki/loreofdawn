@@ -18,6 +18,7 @@ import { SignIn, useAuth } from "@clerk/tanstack-react-start";
 import { useCompletion } from "@ai-sdk/react";
 import { makeUrl } from "@/lib/utils.api";
 import { askFailureMessage, UNREACHABLE } from "@/lib/ask-failure";
+import { withTimeLimit } from "@/lib/time-limit";
 import { useQueryClient } from "@tanstack/react-query";
 import { QUERY_KEY_useUserDb } from "@/hooks/userUser.db";
 import { UserCredits } from "./user-credits";
@@ -28,7 +29,7 @@ type AskState =
 	| { status: "preparing" }
 	| { status: "failed"; message: string };
 
-export const AiChat = () => {
+export const AiChat = ({ tokenTimeoutMs }: { tokenTimeoutMs: number }) => {
 	const { getToken, isSignedIn } = useAuth();
 	const queryClient = useQueryClient();
 	const [open, setOpen] = React.useState(false);
@@ -68,7 +69,8 @@ export const AiChat = () => {
 		setAskState({ status: "preparing" });
 		let token;
 		try {
-			token = await getToken();
+			// Clerk retries for minutes when its API is down, so the wait needs its own limit.
+			token = await withTimeLimit(getToken(), tokenTimeoutMs);
 		} catch {
 			setAskState({ status: "failed", message: UNREACHABLE });
 			return;

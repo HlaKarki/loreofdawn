@@ -7,6 +7,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { UNREACHABLE } from "@/lib/ask-failure";
 import { resetDateLabel } from "@/lib/credits";
+import { TOKEN_TIMEOUT_MS } from "@/lib/time-limit";
 import { makeUrl } from "@/lib/utils.api";
 import { AiChat } from "./AiChat";
 
@@ -64,11 +65,11 @@ function serve(...askReplies: (() => Promise<Response>)[]) {
 	return (url: string) => fetchStub.mock.calls.filter(([input]) => String(input) === url).length;
 }
 
-function openDrawer() {
+function openDrawer(tokenTimeoutMs: number = TOKEN_TIMEOUT_MS) {
 	const client = new QueryClient();
 	const app = () => (
 		<QueryClientProvider client={client}>
-			<AiChat />
+			<AiChat tokenTimeoutMs={tokenTimeoutMs} />
 		</QueryClientProvider>
 	);
 	const { rerender } = render(app());
@@ -247,6 +248,31 @@ describe("ASK DAWN", () => {
 
 		await screen.findByText("Bruno leads.");
 		expect(screen.queryByRole("alert")).toBeNull();
+	});
+
+	it("gives up on a token that does not arrive within the limit", async () => {
+		pendingToken();
+		const requests = serve();
+		openDrawer(20);
+
+		ask("who?");
+
+		expect((await screen.findByRole("alert")).textContent).toBe(UNREACHABLE);
+		expect(isBusy()).toEqual(READY);
+		expect(requests(ASK_URL)).toBe(0);
+	});
+
+	it("sends nothing when the token arrives after the limit", async () => {
+		const token = pendingToken();
+		const requests = serve(answered);
+		openDrawer(20);
+		ask("who?");
+		await screen.findByRole("alert");
+
+		await act(async () => token.resolve("session-token"));
+
+		expect(requests(ASK_URL)).toBe(0);
+		expect(screen.getByRole("alert").textContent).toBe(UNREACHABLE);
 	});
 
 	it("sends one question when the button is tapped twice while the token is fetched", async () => {
