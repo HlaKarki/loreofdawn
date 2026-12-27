@@ -15,6 +15,7 @@ import { Textarea } from "./ui/textarea";
 import { ArrowUp, CircleAlert, Loader2, X } from "lucide-react";
 import Markdown from "react-markdown";
 import { SignIn, useAuth } from "@clerk/tanstack-react-start";
+import { isClerkAPIResponseError } from "@clerk/tanstack-react-start/errors";
 import { useCompletion } from "@ai-sdk/react";
 import { makeUrl } from "@/lib/utils.api";
 import { askFailureMessage, UNREACHABLE } from "@/lib/ask-failure";
@@ -28,6 +29,13 @@ type AskState =
 	| { status: "idle" }
 	| { status: "preparing" }
 	| { status: "failed"; message: string };
+
+// Clerk rejects with a 4xx once its server has ended the session, so only a new sign in helps.
+const isRefusedSession = (error: unknown) =>
+	error instanceof Error &&
+	isClerkAPIResponseError(error) &&
+	error.status >= 400 &&
+	error.status < 500;
 
 export const AiChat = ({ tokenTimeoutMs }: { tokenTimeoutMs: number }) => {
 	const { getToken, isSignedIn } = useAuth();
@@ -71,9 +79,12 @@ export const AiChat = ({ tokenTimeoutMs }: { tokenTimeoutMs: number }) => {
 		try {
 			// Clerk retries for minutes when its API is down, so the wait needs its own limit.
 			token = await withTimeLimit(getToken(), tokenTimeoutMs);
-		} catch {
-			setAskState({ status: "failed", message: UNREACHABLE });
-			return;
+		} catch (error) {
+			if (!isRefusedSession(error)) {
+				setAskState({ status: "failed", message: UNREACHABLE });
+				return;
+			}
+			token = null;
 		}
 		setAskState({ status: "idle" });
 		if (!token) {

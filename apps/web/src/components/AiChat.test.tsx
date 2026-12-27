@@ -1,4 +1,5 @@
 // @vitest-environment happy-dom
+import { ClerkAPIResponseError } from "@clerk/shared/error";
 import { ClerkOfflineError } from "@clerk/tanstack-react-start/errors";
 import type { ApiErrorBody, UserCreditsResponse } from "@repo/database";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
@@ -221,6 +222,33 @@ describe("ASK DAWN", () => {
 		ask("who?");
 
 		expect((await screen.findByRole("alert")).textContent).toBe(UNREACHABLE);
+		expect(requests(ASK_URL)).toBe(0);
+	});
+
+	const clerkRefusal = (status: number) =>
+		new ClerkAPIResponseError("refused", { status, data: [] });
+
+	it("asks for a new sign in when Clerk refuses the token request, and sends nothing", async () => {
+		clerk.getToken.mockRejectedValue(clerkRefusal(401));
+		const requests = serve();
+		openDrawer();
+
+		await act(async () => ask("who?"));
+
+		expect(screen.getByText("sign in form")).toBeDefined();
+		expect(alertAnywhere()).toBeNull();
+		expect(requests(ASK_URL)).toBe(0);
+	});
+
+	it("says the API could not be reached when Clerk itself fails", async () => {
+		clerk.getToken.mockRejectedValue(clerkRefusal(500));
+		const requests = serve();
+		openDrawer();
+
+		ask("who?");
+
+		expect((await screen.findByRole("alert")).textContent).toBe(UNREACHABLE);
+		expect(screen.queryByText("sign in form")).toBeNull();
 		expect(requests(ASK_URL)).toBe(0);
 	});
 
