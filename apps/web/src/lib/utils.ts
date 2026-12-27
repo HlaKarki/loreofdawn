@@ -38,8 +38,7 @@ const UPPER_WORDS = ["API", "MLBB", "AI", "ID"];
 const capitalize = (w: string) =>
 	w.charAt(0).toLocaleUpperCase(LOCALE) + w.slice(1).toLocaleLowerCase(LOCALE);
 
-const capitalizeParts = (w: string) =>
-	w.split("'").map(capitalize).join("'").split("-").map(capitalize).join("-");
+const capitalizeParts = (w: string) => w.split("-").map(capitalize).join("-");
 
 export function tidyLabel(s: string): string {
 	const text = s.replace(/_/g, " ").replace(/\s+/g, " ").trim();
