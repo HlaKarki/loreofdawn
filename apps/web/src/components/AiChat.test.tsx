@@ -1,13 +1,13 @@
 // @vitest-environment happy-dom
 import { ClerkAPIResponseError } from "@clerk/shared/error";
 import { ClerkOfflineError } from "@clerk/tanstack-react-start/errors";
-import { type ApiErrorBody, QUESTION_MAX_LENGTH, type UserCreditsResponse } from "@repo/database";
+import { QUESTION_MAX_LENGTH, type UserCreditsResponse } from "@repo/database";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { UNREACHABLE } from "@/lib/ask-failure";
-import { outOfCredits } from "@/lib/ask-failure.fixtures";
+import { outOfCredits, rateLimit } from "@/lib/ask-failure.fixtures";
 import { resetDateLabel } from "@/lib/credits";
 import { TOKEN_TIMEOUT_MS } from "@/lib/time-limit";
 import { makeUrl } from "@/lib/utils.api";
@@ -35,12 +35,6 @@ const user: UserCreditsResponse = {
 	credits_total: 50,
 	credits_reset_at: outOfCredits.resetAt,
 };
-
-const rateLimit = {
-	error: "Too Many Requests",
-	code: "rate_limited",
-	details: "Please wait and try again.",
-} satisfies ApiErrorBody;
 
 const refused = async () => Response.json(outOfCredits, { status: 402 });
 const rateLimited = async () => Response.json(rateLimit, { status: 429 });

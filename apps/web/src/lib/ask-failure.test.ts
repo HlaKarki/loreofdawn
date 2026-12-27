@@ -1,17 +1,10 @@
-import type { ApiErrorBody } from "@repo/database";
 import { describe, expect, it } from "vitest";
 
 import { askFailureMessage, UNEXPECTED_FAILURE, UNREACHABLE } from "./ask-failure";
-import { outOfCredits } from "./ask-failure.fixtures";
+import { outOfCredits, rateLimit } from "./ask-failure.fixtures";
 import { resetDateLabel } from "./credits";
 
 const answered = (body: unknown) => new Error(JSON.stringify(body));
-
-const rateLimited = {
-	error: "Too Many Requests",
-	code: "rate_limited",
-	details: "Please wait and try again.",
-} satisfies ApiErrorBody;
 
 describe("askFailureMessage", () => {
 	it("says when the credits refill", () => {
@@ -21,12 +14,12 @@ describe("askFailureMessage", () => {
 	});
 
 	it("shows the details of any other code", () => {
-		expect(askFailureMessage(answered(rateLimited))).toBe(rateLimited.details);
+		expect(askFailureMessage(answered(rateLimit))).toBe(rateLimit.details);
 	});
 
 	// The API deploys on its own, so it can send a code that this build has never seen.
 	it("shows the details of a code this build does not know", () => {
-		const newer = { ...rateLimited, code: "code_from_a_newer_api" };
+		const newer = { ...rateLimit, code: "code_from_a_newer_api" };
 
 		expect(askFailureMessage(answered(newer))).toBe(newer.details);
 	});
@@ -40,12 +33,12 @@ describe("askFailureMessage", () => {
 		["an empty body", ""],
 		["JSON that is not an object", "null"],
 		["a body with no code", JSON.stringify({ error: "Hero not found" })],
-		["a body with no details", JSON.stringify({ ...rateLimited, details: undefined })],
-		["a body with empty details", JSON.stringify({ ...rateLimited, details: "" })],
-		["a body with an empty error", JSON.stringify({ ...rateLimited, error: "" })],
+		["a body with no details", JSON.stringify({ ...rateLimit, details: undefined })],
+		["a body with empty details", JSON.stringify({ ...rateLimit, details: "" })],
+		["a body with an empty error", JSON.stringify({ ...rateLimit, error: "" })],
 		["a credits body with empty details", JSON.stringify({ ...outOfCredits, details: "" })],
-		["a body with blank details", JSON.stringify({ ...rateLimited, details: "  " })],
-		["a body with a blank error", JSON.stringify({ ...rateLimited, error: "\n\t " })],
+		["a body with blank details", JSON.stringify({ ...rateLimit, details: "  " })],
+		["a body with a blank error", JSON.stringify({ ...rateLimit, error: "\n\t " })],
 		["a credits body with blank details", JSON.stringify({ ...outOfCredits, details: "  " })],
 		["a credits body with no reset time", JSON.stringify({ ...outOfCredits, resetAt: undefined })],
 	])("does not show %s", (_case, body) => {
