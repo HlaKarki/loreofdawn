@@ -166,10 +166,11 @@ export const AiChat = () => {
 							<Button
 								onClick={handleAskQuestion}
 								type="submit"
-								disabled={isLoading}
+								disabled={isLoading || !input.trim()}
+								aria-label="Ask"
 								className="ml-auto rounded-full w-10 h-10"
 							>
-								<ArrowUp>Ask</ArrowUp>
+								<ArrowUp aria-hidden="true" />
 							</Button>
 						</div>
 					</DrawerFooter>

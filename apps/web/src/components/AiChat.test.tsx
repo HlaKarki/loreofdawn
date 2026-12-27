@@ -1,7 +1,7 @@
 // @vitest-environment happy-dom
 import type { ApiErrorBody, UserCreditsResponse } from "@repo/database";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { UNREACHABLE } from "@/lib/ask-failure";
@@ -112,6 +112,27 @@ describe("ASK DAWN", () => {
 
 		expect(await screen.findByText("Bruno leads.")).toBeDefined();
 		expect(screen.queryByRole("alert")).toBeNull();
+	});
+
+	it.each(["", "   "])("does not send the question %j", async (question) => {
+		const requests = serve();
+		openDrawer();
+
+		await act(async () => ask(question));
+
+		expect(askButton().disabled).toBe(true);
+		expect(requests(ASK_URL)).toBe(0);
+	});
+
+	it("names the send button and hides its icon from screen readers", () => {
+		serve();
+		openDrawer();
+
+		const icon = askButton().querySelector("svg");
+
+		expect(askButton().getAttribute("aria-label")).toBe("Ask");
+		expect(icon?.getAttribute("aria-hidden")).toBe("true");
+		expect(icon?.textContent).toBe("");
 	});
 
 	it("drops the alert when the next question is sent", async () => {
