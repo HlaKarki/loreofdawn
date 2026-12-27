@@ -224,9 +224,10 @@ describe("POST /v1/ai/ask responses", () => {
 
 		expect(response.status).toBe(200);
 		expect(response.headers.get("content-type")).toContain("text/plain");
-		expect(response.headers.get("X-Credits-Remaining")).toBe(String(before - 1));
+		const left = before - CREDIT_COST_PER_ASK;
+		expect(response.headers.get("X-Credits-Remaining")).toBe(String(left));
 		expect(await response.text()).toBe(ANSWER);
-		expect(await storedCredits()).toBe(before - 1);
+		expect(await storedCredits()).toBe(left);
 	});
 
 	it("ignores request keys it does not know", async () => {
