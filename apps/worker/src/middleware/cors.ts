@@ -14,6 +14,6 @@ export const ALLOWED_ORIGINS = [
 export const corsPolicy = cors({
 	origin: (origin) => (ALLOWED_ORIGINS.includes(origin) ? origin : SITE_ORIGIN),
 	credentials: true,
-	allowMethods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
+	allowMethods: ["GET", "POST"],
 	allowHeaders: ["Content-Type", "Authorization", "User-Agent", "user-agent"],
 });
