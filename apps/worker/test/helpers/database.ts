@@ -6,6 +6,7 @@ import {
 	heroProfileTable,
 	wikisTable,
 } from "@repo/database";
+import type { Logger } from "drizzle-orm/logger";
 import { drizzle, type PostgresJsDatabase } from "drizzle-orm/postgres-js";
 import postgres from "postgres";
 import { resolveTestDatabaseUrl } from "./database-url";
@@ -24,10 +25,13 @@ import {
 
 export const databaseUrl = resolveTestDatabaseUrl(process.env.TEST_DATABASE_URL);
 
-export async function withDatabase<T>(work: (db: PostgresJsDatabase) => Promise<T>) {
+export async function withDatabase<T>(
+	work: (db: PostgresJsDatabase) => Promise<T>,
+	logger?: Logger,
+) {
 	const client = postgres(databaseUrl, { max: 1, onnotice: () => {} });
 	try {
-		return await work(drizzle(client));
+		return await work(drizzle(client, { logger }));
 	} finally {
 		await client.end();
 	}

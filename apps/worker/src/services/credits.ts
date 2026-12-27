@@ -1,5 +1,5 @@
 import { type UserCreditsResponse, usersTable } from "@repo/database";
-import { eq } from "drizzle-orm";
+import { and, type Column, eq, gte, type SQL, sql } from "drizzle-orm";
 import type { PostgresJsDatabase } from "drizzle-orm/postgres-js";
 
 export const CREDIT_ALLOWANCE = 50;
@@ -20,18 +20,21 @@ export const toCreditColumns = (credits: Credits): UserCreditsResponse => ({
 	credits_reset_at: credits.resetAt,
 });
 
-export function currentCredits(stored: Credits, now: number): Credits {
-	if (now < stored.resetAt) return stored;
-	const periods = Math.floor((now - stored.resetAt) / CREDIT_PERIOD_MS) + 1;
-	return {
-		remaining: CREDIT_ALLOWANCE,
-		total: CREDIT_ALLOWANCE,
-		resetAt: stored.resetAt + periods * CREDIT_PERIOD_MS,
-	};
-}
-
 export function newUserCredits(now: number): Credits {
 	return { remaining: CREDIT_ALLOWANCE, total: CREDIT_ALLOWANCE, resetAt: now + CREDIT_PERIOD_MS };
+}
+
+function creditsAt(now: number) {
+	const at = sql`${now}::bigint`;
+	const due = sql`${usersTable.credits_reset_at} <= ${at}`;
+	const nextReset = sql`${usersTable.credits_reset_at} + ((${at} - ${usersTable.credits_reset_at}) / ${CREDIT_PERIOD_MS} + 1) * ${CREDIT_PERIOD_MS}`;
+	const onceDue = (refilled: SQL | number, stored: Column) =>
+		sql`case when ${due} then ${refilled} else ${stored} end`.mapWith(Number);
+	return {
+		remaining: onceDue(CREDIT_ALLOWANCE, usersTable.credits_remaining),
+		total: onceDue(CREDIT_ALLOWANCE, usersTable.credits_total),
+		resetAt: onceDue(nextReset, usersTable.credits_reset_at),
+	};
 }
 
 export async function readCredits(
@@ -39,11 +42,12 @@ export async function readCredits(
 	clerkUserId: string,
 	now: number,
 ): Promise<Credits | undefined> {
-	const [stored] = await db
-		.select(CREDIT_COLUMNS)
+	// Hyperdrive caches reads and writes never clear it, so `now` has to stay a query parameter.
+	const [credits] = await db
+		.select(creditsAt(now))
 		.from(usersTable)
 		.where(eq(usersTable.clerk_user_id, clerkUserId));
-	return stored && currentCredits(stored, now);
+	return credits;
 }
 
 export async function spendCredit(
@@ -51,20 +55,18 @@ export async function spendCredit(
 	clerkUserId: string,
 	now: number,
 ): Promise<Credits | undefined> {
-	const isUser = eq(usersTable.clerk_user_id, clerkUserId);
-	return db.transaction(async (tx) => {
-		// The row lock makes a second spend wait, so it reads the balance this one leaves behind.
-		const [stored] = await tx.select(CREDIT_COLUMNS).from(usersTable).where(isUser).for("update");
-		if (!stored) return undefined;
-
-		const credits = currentCredits(stored, now);
-		if (credits.remaining < CREDIT_COST_PER_ASK) return undefined;
-
-		const spent = { ...credits, remaining: credits.remaining - CREDIT_COST_PER_ASK };
-		await tx
-			.update(usersTable)
-			.set({ ...toCreditColumns(spent), updatedAt: now })
-			.where(isUser);
-		return spent;
-	});
+	const current = creditsAt(now);
+	const [spent] = await db
+		.update(usersTable)
+		.set({
+			credits_remaining: sql`${current.remaining} - ${CREDIT_COST_PER_ASK}`,
+			credits_total: current.total,
+			credits_reset_at: current.resetAt,
+			updatedAt: now,
+		})
+		.where(
+			and(eq(usersTable.clerk_user_id, clerkUserId), gte(current.remaining, CREDIT_COST_PER_ASK)),
+		)
+		.returning(CREDIT_COLUMNS);
+	return spent;
 }
