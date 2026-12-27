@@ -129,6 +129,17 @@ describe("ASK DAWN", () => {
 			`${outOfCredits.details} They refill on ${resetDateLabel(outOfCredits.resetAt)}.`,
 		);
 		await waitFor(() => expect(requests(CREDITS_URL)).toBe(2));
+		expect(screen.getByRole<HTMLTextAreaElement>("textbox").value).toBe("who?");
+	});
+
+	it("reloads the balance after an answer", async () => {
+		const requests = serve(answered);
+		openDrawer();
+		await waitFor(() => expect(requests(CREDITS_URL)).toBe(1));
+
+		ask("who?");
+
+		await waitFor(() => expect(requests(CREDITS_URL)).toBe(2));
 	});
 
 	it("says the API could not be reached when the request fails", async () => {
