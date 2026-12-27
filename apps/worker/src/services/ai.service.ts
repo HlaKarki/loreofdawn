@@ -2,13 +2,16 @@ import { generateObject, LanguageModel, LanguageModelUsage, streamText } from "a
 import { z } from "zod";
 import { createDeepSeek } from "@ai-sdk/deepseek";
 import { Logger } from "@repo/utils";
+import { timeoutMessage } from "@/services/timeout";
 
 export const MODEL = {
 	id: "deepseek-flash",
 	// The model thinks unless told not to, which ignores the temperature and eats into the token cap.
 	thinking: "disabled",
 	sqlTemperature: 0,
+	sqlTimeoutMs: 30_000,
 	answerMaxTokens: 1000,
+	firstTextTimeoutMs: 30_000,
 } as const;
 
 const PROVIDER_OPTIONS = { deepseek: { thinking: { type: MODEL.thinking } } };
@@ -330,10 +333,12 @@ export class AiService {
 		pathname: string,
 		question: string,
 		heroList: string,
+		timeoutMs: number,
 	): Promise<
 		| { sql: string; explanation: string; usage: LanguageModelUsage }
 		| { error: string; code?: "model_failed" }
 	> {
+		const limit = AbortSignal.timeout(timeoutMs);
 		try {
 			const ai_query_response = await generateObject({
 				model: this.model,
@@ -342,10 +347,14 @@ export class AiService {
 				prompt: question,
 				temperature: MODEL.sqlTemperature,
 				providerOptions: PROVIDER_OPTIONS,
+				abortSignal: limit,
 			});
 			return { ...ai_query_response.object, usage: ai_query_response.usage };
 		} catch (error) {
-			logModelFailure(pathname, question, { summary: "SQL generation failed:", error });
+			const summary = limit.aborted
+				? timeoutMessage("SQL generation", timeoutMs)
+				: "SQL generation failed";
+			logModelFailure(pathname, question, { summary: `${summary}:`, error });
 			return { error: "SQL generation failed", code: "model_failed" };
 		}
 	}
@@ -355,6 +364,7 @@ export class AiService {
 		pathname: string,
 		systemPrompt: string,
 		question: string,
+		timeoutMs: number,
 	): Promise<ReadableStream<string> | undefined> {
 		Logger.info(pathname, { message: "streaming ai response" });
 		const logFailure = (error: unknown) =>
@@ -387,7 +397,12 @@ export class AiService {
 			return undefined;
 		};
 
+		const limit = setTimeout(() => {
+			console.error(timeoutMessage("first answer text", timeoutMs));
+			abort.abort();
+		}, timeoutMs);
 		const first = await nextText();
+		clearTimeout(limit);
 		if (first === undefined) {
 			Logger.error(pathname, { question, message: NO_ANSWER_TEXT });
 			return undefined;

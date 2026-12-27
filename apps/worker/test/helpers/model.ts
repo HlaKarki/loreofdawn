@@ -6,7 +6,7 @@ export const MODEL_URL = "https://api.deepseek.com/chat/completions";
 type Reply = () => Response | Promise<Response>;
 
 type ModelRequest = { response_format?: unknown; messages: { content: string }[] };
-type ReplyTo = (sent: ModelRequest) => Response | Promise<Response>;
+type ReplyTo = (sent: ModelRequest, signal: AbortSignal) => Response | Promise<Response>;
 
 export const says =
 	(content: string): Reply =>
@@ -82,6 +82,40 @@ export const stalls =
 	() =>
 		openStream(chunks, () => new Promise<void>(() => {}));
 
+// Real `fetch` fails a pending call or body read when its signal aborts, so the next three do too.
+const onAbort = (signal: AbortSignal, fail: (reason: unknown) => void) =>
+	signal.addEventListener("abort", () => fail(signal.reason), { once: true });
+
+export const neverAnswers: ReplyTo = (_sent, signal) =>
+	new Promise<never>((_, reject) => onAbort(signal, reject));
+
+export const neverSends: ReplyTo = (_sent, signal) =>
+	eventStream(
+		new ReadableStream({
+			start: (controller) => onAbort(signal, (reason) => controller.error(reason)),
+		}),
+	);
+
+export const pausesAfter =
+	(first: string, pauseMs: number, rest: string): ReplyTo =>
+	(_sent, signal) =>
+		eventStream(
+			new ReadableStream({
+				start: (controller) => {
+					const send = (events: string) => controller.enqueue(new TextEncoder().encode(events));
+					send(textEvents([first]));
+					const later = setTimeout(() => {
+						send(`${textEvents([rest])}${DONE}`);
+						controller.close();
+					}, pauseMs);
+					onAbort(signal, (reason) => {
+						clearTimeout(later);
+						controller.error(reason);
+					});
+				},
+			}),
+		);
+
 // A 401 is not retried by the SDK, so failing tests do not wait on backoff.
 export const rejects: Reply = () =>
 	Response.json(
@@ -91,10 +125,10 @@ export const rejects: Reply = () =>
 
 // Only the SQL step asks for JSON output, which tells the two model calls apart.
 export function serveModel(replies: { sql: ReplyTo; answer?: ReplyTo }) {
-	network.use(async (request) => {
+	network.use(async (request, signal) => {
 		if (request.url !== MODEL_URL) return null;
 		const body = (await request.json()) as ModelRequest;
-		if (body.response_format) return replies.sql(body);
-		return replies.answer ? replies.answer(body) : null;
+		if (body.response_format) return replies.sql(body, signal);
+		return replies.answer ? replies.answer(body, signal) : null;
 	});
 }

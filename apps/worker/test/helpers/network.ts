@@ -1,4 +1,4 @@
-type Route = (request: Request) => Response | null | Promise<Response | null>;
+type Route = (request: Request, signal: AbortSignal) => Response | null | Promise<Response | null>;
 
 class FakeNetwork {
 	private routes: Route[] = [];
@@ -20,7 +20,7 @@ class FakeNetwork {
 		// The original follows the caller's abort signal, so it is the one kept.
 		this.calls.push(request);
 		for (const route of this.routes) {
-			const response = await route(request.clone());
+			const response = await route(request.clone(), request.signal);
 			if (response) return response;
 		}
 		// Code under test may swallow this error, so the URL is also recorded and checked after each test.
