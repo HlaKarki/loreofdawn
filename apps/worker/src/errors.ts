@@ -6,6 +6,8 @@ export const RATE_LIMITED = {
 	details: `The limit is ${ASK_RATE_LIMIT.capacity} questions per ${ASK_RATE_LIMIT.windowSeconds} seconds. Please wait and try again.`,
 };
 
+export const MODEL_FAILED_STATUS = 500;
+
 export const MODEL_FAILED = {
 	error: "AI request failed",
 	code: "model_failed",

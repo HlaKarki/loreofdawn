@@ -12,6 +12,7 @@ import {
 	CREDIT_DEDUCTION_FAILED,
 	invalidRequest,
 	MODEL_FAILED,
+	MODEL_FAILED_STATUS,
 	outOfCredits,
 	QUERY_FAILED,
 	queryRejected,
@@ -69,7 +70,7 @@ export const askQuestionsHandler = async (c: Context<AuthedEnv>) => {
 
 	if ("error" in sqlResult) {
 		Logger.error(pathname, { ip, sqlResult });
-		if ("code" in sqlResult) return c.json(MODEL_FAILED, 400);
+		if ("code" in sqlResult) return c.json(MODEL_FAILED, MODEL_FAILED_STATUS);
 		return c.json(queryRejected(sqlResult.error), 400);
 	}
 
@@ -93,7 +94,7 @@ export const askQuestionsHandler = async (c: Context<AuthedEnv>) => {
 		buildResponsePrompt(queryResult),
 		input.question,
 	);
-	if (!answer) return c.json(MODEL_FAILED, 500);
+	if (!answer) return c.json(MODEL_FAILED, MODEL_FAILED_STATUS);
 
 	// A concurrent request can spend the last credit after the check above, so this can still find none.
 	const spent = await spendCredit(db, clerkUserId, now).catch(async (error: unknown) => {

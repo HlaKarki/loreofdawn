@@ -6,6 +6,7 @@ import {
 	CREDIT_DEDUCTION_FAILED,
 	INVALID_TOKEN,
 	MODEL_FAILED,
+	MODEL_FAILED_STATUS,
 	outOfCredits,
 	QUERY_FAILED,
 	queryRejected,
@@ -118,7 +119,10 @@ describe("POST /v1/ai/ask when the model fails", () => {
 		const { status, text } = await ask({ question: "who wins most?" });
 
 		expectNoInternals(text);
-		expect({ status, body: JSON.parse(text) }).toEqual({ status: 400, body: MODEL_FAILED });
+		expect({ status, body: JSON.parse(text) }).toEqual({
+			status: MODEL_FAILED_STATUS,
+			body: MODEL_FAILED,
+		});
 		expectLogged(serverLog(), UPSTREAM_DETAIL);
 		expect(serverLog()).toContain("api.deepseek.com");
 		expect(serverLog()).toContain("SQL Generator");
@@ -132,7 +136,10 @@ describe("POST /v1/ai/ask when the model fails", () => {
 
 		expectNoInternals(text);
 		expect(text).not.toContain(garbled);
-		expect({ status, body: JSON.parse(text) }).toEqual({ status: 400, body: MODEL_FAILED });
+		expect({ status, body: JSON.parse(text) }).toEqual({
+			status: MODEL_FAILED_STATUS,
+			body: MODEL_FAILED,
+		});
 		expectLogged(serverLog(), garbled);
 	});
 
@@ -149,7 +156,10 @@ describe("POST /v1/ai/ask when the model fails", () => {
 			const before = await storedRow();
 			const { status, text } = await ask({ question: "who wins most?" });
 
-			expect({ status, body: JSON.parse(text) }).toEqual({ status: 500, body: MODEL_FAILED });
+			expect({ status, body: JSON.parse(text) }).toEqual({
+				status: MODEL_FAILED_STATUS,
+				body: MODEL_FAILED,
+			});
 			expect(await storedRow()).toEqual(before);
 			expect(serverLog()).toContain(cause);
 		},
@@ -250,7 +260,7 @@ describe("POST /v1/ai/ask after a failure", () => {
 		const api = createApi();
 		const body = { question: "who wins most?" };
 
-		expect((await ask(body, undefined, api)).status).toBe(400);
+		expect((await ask(body, undefined, api)).status).toBe(MODEL_FAILED_STATUS);
 		expect((await ask(body, undefined, api)).status).toBe(200);
 	});
 });
