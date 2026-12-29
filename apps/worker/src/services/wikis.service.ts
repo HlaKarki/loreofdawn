@@ -41,4 +41,13 @@ export class WikiService {
 
 		return wikis;
 	}
+
+	async getWikiNames() {
+		const wikis = await this.db
+			.select({ urlName: wikisTable.urlName })
+			.from(wikisTable)
+			.orderBy(asc(wikisTable.urlName));
+
+		return wikis.map((wiki) => wiki.urlName);
+	}
 }
