@@ -12,15 +12,16 @@ import { HeroSkills } from "@/features/heroes/skills.hero";
 import { HeroTale } from "@/features/heroes/tale.hero";
 import { fetchLoreNames } from "@/features/lores/lore-names";
 import { loreSlugFor } from "@/features/lores/related-links";
+import { rankSchemaFor } from "@/features/stats/rank-selector";
 import { tidyLabel } from "@/lib/utils";
 import { makeUrl } from "@/lib/utils.api";
 
-const rankSchema = z.enum(["overall", "glory"]).catch("overall");
+const rankSchema = rankSchemaFor("overall");
 
 // The server 307s to whatever validateSearch returns, so default rank in loaderDeps instead.
 export const Route = createFileRoute("/heroes/$hero")({
 	validateSearch: z.object({
-		rank: z.string().optional(),
+		rank: z.unknown().optional(),
 	}),
 	loaderDeps: ({ search }) => ({ rank: rankSchema.parse(search.rank) }),
 	loader: async ({ params, deps }) => {
@@ -103,8 +104,8 @@ function HeroPage() {
 				]}
 			/>
 			<div className="mx-auto w-full max-w-6xl px-4 pb-16 pt-6 sm:px-6 lg:px-8">
-				<HeroRankSelector />
-				<HeroHeader data={profile} metadata={meta} loreSlug={loreSlug} />
+				<HeroRankSelector rank={rank} />
+				<HeroHeader data={profile} metadata={meta} loreSlug={loreSlug} rank={rank} />
 				<HeroTale data={profile} />
 				<HeroSkills data={profile} />
 				<HeroRelationship data={profile} rank={rank} />

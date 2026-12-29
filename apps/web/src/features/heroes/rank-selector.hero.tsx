@@ -1,4 +1,4 @@
-import { useNavigate, useSearch } from "@tanstack/react-router";
+import { useNavigate } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
 
 const RANKS = [
@@ -6,9 +6,8 @@ const RANKS = [
 	{ value: "glory", label: "Glory" },
 ] as const;
 
-export function HeroRankSelector() {
+export function HeroRankSelector({ rank: currentRank }: { rank: string }) {
 	const navigate = useNavigate();
-	const currentRank = useSearch({ from: "/heroes/$hero", select: (s) => s.rank }) || "overall";
 
 	const handleRankChange = (rank: (typeof RANKS)[number]["value"]) => {
 		navigate({ to: ".", search: (prev) => ({ ...prev, rank }) });

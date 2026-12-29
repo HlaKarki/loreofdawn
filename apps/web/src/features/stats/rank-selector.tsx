@@ -18,7 +18,14 @@ type Rank = (typeof RANK_OPTIONS)[number]["value"];
 
 const DEFAULT_RANK: Rank = "glory";
 
-export const rankSchema = z.enum(["overall", "glory"]).catch(DEFAULT_RANK);
+export const rankSchemaFor = (fallback: Rank) =>
+	z
+		.string()
+		.toLowerCase()
+		.pipe(z.enum(["overall", "glory"]))
+		.catch(fallback);
+
+export const rankSchema = rankSchemaFor(DEFAULT_RANK);
 
 const STORAGE_KEY = "stats-rank-preference";
 

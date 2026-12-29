@@ -300,6 +300,13 @@ export interface MlMatchupSummary {
 	worst_counter: MlMatchupSubHeroSummary[];
 }
 
+export type MlCounterEntry = Pick<MlMatchupSubHeroSummary, "id" | "increase_win_rate">;
+
+export type MlHeroCounters = Pick<MlMatchupSummary, "id" | "name" | "updatedAt"> & {
+	best_counter: MlCounterEntry[];
+	worst_counter: MlCounterEntry[];
+};
+
 export interface MlMetaSummary {
 	id: number;
 	name: string;

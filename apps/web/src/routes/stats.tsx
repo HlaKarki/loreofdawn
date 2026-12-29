@@ -4,7 +4,7 @@ import { BarChart3, Crown, Ghost, Scale } from "lucide-react";
 import { z } from "zod";
 import { UpdatedAtLabel } from "@/components/updated-at-label";
 import { DataTable } from "@/features/stats/data-table";
-import { RankSelector } from "@/features/stats/rank-selector";
+import { RankSelector, rankSchema } from "@/features/stats/rank-selector";
 import { TableSkeleton } from "@/features/stats/table-skeleton";
 import { TABLE_CONFIG } from "@/features/stats/table-styles";
 import { makeUrl } from "@/lib/utils.api";
@@ -22,12 +22,10 @@ const fetchTableData = (rank: string) =>
 		(r) => r.json() as Promise<ConsolidatedHeroOptional[]>,
 	);
 
-const rankSchema = z.enum(["overall", "glory"]).catch("glory");
-
 // The server 307s to whatever validateSearch returns, so default rank in loaderDeps instead.
 export const Route = createFileRoute("/stats")({
 	validateSearch: z.object({
-		rank: z.string().optional(),
+		rank: z.unknown().optional(),
 	}),
 	loaderDeps: ({ search }) => ({ rank: rankSchema.parse(search.rank) }),
 	loader: ({ deps: { rank } }) => ({ tableData: fetchTableData(rank) }),

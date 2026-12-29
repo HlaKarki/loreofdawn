@@ -5,7 +5,7 @@ import { z } from "zod";
 import { QuadrantChart } from "@/features/meta/quadrantChart";
 import { StatsByRoles } from "@/features/meta/statsByRoles";
 import { TopThree } from "@/features/meta/topThree";
-import { RankSelector } from "@/features/stats/rank-selector";
+import { RankSelector, rankSchema } from "@/features/stats/rank-selector";
 import { makeUrl } from "@/lib/utils.api";
 
 type StatsByRolesResponse = {
@@ -41,12 +41,10 @@ const fetchMeta = (rank: string) =>
 		fetch(makeUrl(quadrantQuery(rank))).then((r) => r.json() as Promise<QuadrantDataType[]>),
 	]);
 
-const rankSchema = z.enum(["overall", "glory"]).catch("glory");
-
 // The server 307s to whatever validateSearch returns, so default rank in loaderDeps instead.
 export const Route = createFileRoute("/meta")({
 	validateSearch: z.object({
-		rank: z.string().optional(),
+		rank: z.unknown().optional(),
 	}),
 	loaderDeps: ({ search }) => ({ rank: rankSchema.parse(search.rank) }),
 	loader: ({ deps: { rank } }) => ({ meta: fetchMeta(rank) }),

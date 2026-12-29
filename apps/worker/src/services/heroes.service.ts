@@ -8,11 +8,16 @@ import {
 	heroRolesEnum,
 	StatsByRolesType,
 	MlMetaSummary,
+	MlHeroCounters,
+	MlMatchupSubHeroSummary,
 } from "@repo/database";
 import { and, eq, ilike, or, sql, desc, asc } from "drizzle-orm";
 import { HTTPException } from "hono/http-exception";
 import { PostgresJsDatabase } from "drizzle-orm/postgres-js";
 import { containsText, matchesName } from "@/services/name-match";
+
+const toCounterEntries = (heroes: MlMatchupSubHeroSummary[] | null) =>
+	(heroes ?? []).map(({ id, increase_win_rate }) => ({ id, increase_win_rate }));
 
 export class HeroService {
 	private db: PostgresJsDatabase;
@@ -314,6 +319,30 @@ export class HeroService {
 						and(matchesName(heroMetaDataTable.url_name, name), eq(heroMetaDataTable.rank, rank)),
 					);
 		}
+	}
+
+	async getMatchups(rank: string): Promise<MlHeroCounters[]> {
+		const rows = await this.db
+			.select({
+				id: heroMatchupTable.id,
+				name: heroMatchupTable.name,
+				updatedAt: heroMatchupTable.updatedAt,
+				best_counter: heroMatchupTable.best_counter,
+				worst_counter: heroMatchupTable.worst_counter,
+			})
+			.from(heroMatchupTable)
+			.where(eq(heroMatchupTable.rank, rank))
+			.orderBy(asc(heroMatchupTable.id));
+
+		if (rows.length === 0) {
+			throw new HTTPException(404, { message: "Rank not found" });
+		}
+
+		return rows.map((row) => ({
+			...row,
+			best_counter: toCounterEntries(row.best_counter),
+			worst_counter: toCounterEntries(row.worst_counter),
+		}));
 	}
 
 	async getTableData(rank: string = "overall") {

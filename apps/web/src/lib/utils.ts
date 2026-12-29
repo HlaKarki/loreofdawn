@@ -8,6 +8,13 @@ export function cn(...inputs: ClassValue[]) {
 // The form the API writes to `url_name`, for the payloads that only carry a hero's name.
 export const toUrlName = (name: string) => name.trim().toLowerCase().replaceAll(" ", "_");
 
+// The API folds a requested name this way, so `chang_e` and `chang'e` are one hero.
+export const foldName = (name: string) =>
+	name
+		.trim()
+		.toLowerCase()
+		.replace(/[^a-z0-9]+/g, "_");
+
 const LOCALE = "en-US";
 
 const MINOR_WORDS = new Set([

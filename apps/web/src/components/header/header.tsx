@@ -10,6 +10,7 @@ const links = [
 	{ to: "/stats", label: "Stats" },
 	{ to: "/meta", label: "Meta" },
 	{ to: "/tier-list", label: "Tier List" },
+	{ to: "/counters", label: "Counters" },
 ] as const;
 
 export default function Header() {
@@ -84,7 +85,7 @@ export default function Header() {
 					</Link>
 				</div>
 
-				<nav className="hidden -translate-x-1/8 items-center gap-6 text-sm font-medium sm:flex">
+				<nav className="hidden items-center gap-6 text-sm font-medium sm:flex md:-translate-x-1/8">
 					{links.map(({ to, label }) => {
 						const isActive = to === "/" ? pathname === "/" : (pathname?.startsWith(to) ?? false);
 

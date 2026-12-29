@@ -42,6 +42,7 @@ export const API_ROUTES: readonly ApiRoute[] = [
 		...heroQueries(rank),
 		{ path: "/v1/heroes/meta", query: { name: "all", rank } },
 		{ path: "/v1/heroes/table", query: { rank } },
+		{ path: "/v1/heroes/matchups", query: { rank } },
 		{ path: "/v1/heroes/quadrant_data", query: { rank } },
 		{ path: "/v1/heroes/stats_by_role", query: { rank } },
 		...HEROES.flatMap((hero) => [
