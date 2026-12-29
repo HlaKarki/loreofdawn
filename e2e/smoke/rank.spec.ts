@@ -21,7 +21,9 @@ for (const [path, routes] of [
 	test(`${path} reads a rank in any capitals`, async ({ page, request, expectApiRoutes }) => {
 		expectApiRoutes(...routes);
 
-		const response = await request.get(`${path}?rank=OVERALL`, { maxRedirects: 0 });
+		const response = await request.get(`${path}?rank=${DEFAULT_RANK.toUpperCase()}`, {
+			maxRedirects: 0,
+		});
 		expect(response.status()).toBe(200);
 
 		await page.goto(`${path}?rank=${DEFAULT_LABEL}`);
@@ -35,7 +37,9 @@ for (const [path, routes] of [
 test("a hero page reads a rank in any capitals", async ({ page, request, expectApiRoutes }) => {
 	expectApiRoutes(`/v1/heroes/edith/${BOARD_DEFAULT_RANK}`, "/v1/wikis/names");
 
-	const response = await request.get("/heroes/edith?rank=GLORY", { maxRedirects: 0 });
+	const response = await request.get(`/heroes/edith?rank=${BOARD_DEFAULT_RANK.toUpperCase()}`, {
+		maxRedirects: 0,
+	});
 	expect(response.status()).toBe(200);
 
 	await page.goto(`/heroes/edith?rank=${BOARD_LABEL}`);

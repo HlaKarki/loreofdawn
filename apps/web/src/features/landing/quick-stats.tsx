@@ -39,27 +39,33 @@ const resolveImageSrc = (...sources: (string | undefined | null)[]) =>
 
 export function QuickStats() {
 	const [rank, setRank] = useState<RankId>(BOARD_DEFAULT_RANK);
-	// Null means the fetch failed, which an empty list for a rank with no stats does not.
+	// Null means the fetch failed, so an empty list can only mean the rank has no stats.
 	const [fetched, setHeroes] = useState<ConsolidatedHeroOptional[] | null>([]);
 	const heroes = useMemo(() => fetched ?? [], [fetched]);
 	const [isLoading, setIsLoading] = useState(true);
 
 	useEffect(() => {
+		// A slow answer for the rank picked before must not land under this one.
+		let current = true;
 		async function fetchHeroes() {
 			setIsLoading(true);
 			try {
 				const response = await fetch(
 					makeUrl(`/v1/heroes?limit=${ALL_HEROES_LIMIT}&include=meta&rank=${rank}`),
 				);
-				setHeroes(response.ok ? ((await response.json()) as ConsolidatedHeroOptional[]) : null);
+				const data = response.ok ? ((await response.json()) as ConsolidatedHeroOptional[]) : null;
+				if (current) setHeroes(data);
 			} catch (error) {
-				setHeroes(null);
+				if (current) setHeroes(null);
 				console.error("Failed to fetch heroes:", error);
 			} finally {
-				setIsLoading(false);
+				if (current) setIsLoading(false);
 			}
 		}
 		fetchHeroes();
+		return () => {
+			current = false;
+		};
 	}, [rank]);
 
 	const latestUpdatedAt = useMemo(

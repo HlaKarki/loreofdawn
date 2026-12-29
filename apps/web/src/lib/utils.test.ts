@@ -24,7 +24,7 @@ describe("tidyLabel", () => {
 		["gold lane", "Gold Lane"],
 		["mid_lane", "Mid Lane"],
 		["jungle", "Jungle"],
-		...RANKS.map(({ id, label }) => [id, label]),
+		...RANKS.map(({ id, label }): [string, string] => [id, label]),
 	])("writes the role, lane or rank %s as %s", (input, label) => {
 		expect(tidyLabel(input)).toBe(label);
 	});
