@@ -18,7 +18,7 @@ type Rank = (typeof RANK_OPTIONS)[number]["value"];
 
 const DEFAULT_RANK: Rank = "glory";
 
-const rankSchema = z.enum(["overall", "glory"]).catch(DEFAULT_RANK);
+export const rankSchema = z.enum(["overall", "glory"]).catch(DEFAULT_RANK);
 
 const STORAGE_KEY = "stats-rank-preference";
 
@@ -57,9 +57,9 @@ export function RankSelector() {
 		};
 
 		restore(router.history.location);
-		// A same page link does not remount this, so watch history too, but let Back show the default.
+		// A same page link does not remount this, so watch pushes, and leave Back and filter replaces alone.
 		return router.history.subscribe(({ location, action }) => {
-			if (action.type === "PUSH" || action.type === "REPLACE") restore(location);
+			if (action.type === "PUSH") restore(location);
 		});
 	}, []);
 

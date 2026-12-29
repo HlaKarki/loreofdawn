@@ -92,6 +92,12 @@ async function buildSitemap() {
 			priority: 0.9,
 		},
 		{
+			url: `${BASE_URL}/tier-list`,
+			lastModified: statsUpdated,
+			changeFrequency: "daily",
+			priority: 0.9,
+		},
+		{
 			url: `${BASE_URL}/stats`,
 			lastModified: statsUpdated,
 			changeFrequency: "daily",
