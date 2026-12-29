@@ -10,6 +10,11 @@ export const filterOptions = (titles: string[]): FilterOption[] =>
 		.map(([value, label]) => ({ value, label }))
 		.sort((a, b) => a.label.localeCompare(b.label, "en-US"));
 
+export const selectedFilter = (options: FilterOption[], param: unknown) => {
+	const slug = toUrlName(String(param ?? ""));
+	return options.find((option) => option.value === slug)?.value;
+};
+
 export const matchesFilters = ({ roles, lanes }: Filterable, role?: string, lane?: string) =>
 	(!role || roles.some((title) => toUrlName(title) === role)) &&
 	(!lane || lanes.some((title) => toUrlName(title) === lane));

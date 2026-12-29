@@ -4,7 +4,7 @@ import { z } from "zod";
 import { UpdatedAtLabel } from "@/components/updated-at-label";
 import { RankSelector, rankSchema } from "@/features/stats/rank-selector";
 import { FilterChips } from "@/features/tier-list/filter-chips";
-import { filterOptions, matchesFilters } from "@/features/tier-list/filters";
+import { filterOptions, matchesFilters, selectedFilter } from "@/features/tier-list/filters";
 import { TierFormula } from "@/features/tier-list/formula";
 import { TierGrid } from "@/features/tier-list/tier-grid";
 import { tierize } from "@/features/tier-list/tierize";
@@ -69,8 +69,8 @@ function TierListPage() {
 
 	const roles = filterOptions(entries.flatMap(({ hero }) => hero.roles));
 	const lanes = filterOptions(entries.flatMap(({ hero }) => hero.lanes));
-	const role = roles.find((option) => option.value === search.role)?.value;
-	const lane = lanes.find((option) => option.value === search.lane)?.value;
+	const role = selectedFilter(roles, search.role);
+	const lane = selectedFilter(lanes, search.lane);
 	const shown = entries.filter(({ hero }) => matchesFilters(hero, role, lane));
 
 	return (
@@ -83,20 +83,8 @@ function TierListPage() {
 			</div>
 
 			<div className="mt-3 space-y-2">
-				<FilterChips
-					param="role"
-					allLabel="All roles"
-					options={roles}
-					selected={role}
-					rank={rank}
-				/>
-				<FilterChips
-					param="lane"
-					allLabel="All lanes"
-					options={lanes}
-					selected={lane}
-					rank={rank}
-				/>
+				<FilterChips param="role" allLabel="All roles" options={roles} selected={role} />
+				<FilterChips param="lane" allLabel="All lanes" options={lanes} selected={lane} />
 			</div>
 
 			<p className="mt-3 mb-1 text-xs text-muted-foreground">
@@ -113,7 +101,7 @@ function TierListPage() {
 					No hero has both that role and that lane.{" "}
 					<Link
 						to="/tier-list"
-						search={{ rank }}
+						search={(previous) => ({ ...previous, role: undefined, lane: undefined })}
 						replace
 						resetScroll={false}
 						className="underline underline-offset-4"

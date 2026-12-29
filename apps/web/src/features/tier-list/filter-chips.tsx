@@ -8,10 +8,9 @@ type FilterChipsProps = {
 	allLabel: string;
 	options: FilterOption[];
 	selected?: string;
-	rank: string;
 };
 
-export function FilterChips({ param, allLabel, options, selected, rank }: FilterChipsProps) {
+export function FilterChips({ param, allLabel, options, selected }: FilterChipsProps) {
 	return (
 		<ul aria-label={`Filter by ${param}`} className="flex flex-wrap gap-1.5">
 			{[{ value: undefined, label: allLabel }, ...options].map(({ value, label }) => {
@@ -26,10 +25,9 @@ export function FilterChips({ param, allLabel, options, selected, rank }: Filter
 								isSelected && "bg-brand text-brand-foreground hover:bg-brand/90",
 							)}
 						>
-							{/* The rank goes along so a filter tap cannot swap in the saved one. */}
 							<Link
 								to="/tier-list"
-								search={(previous) => ({ ...previous, rank, [param]: value })}
+								search={(previous) => ({ ...previous, [param]: value })}
 								replace
 								resetScroll={false}
 								activeOptions={{ exact: true, explicitUndefined: true }}

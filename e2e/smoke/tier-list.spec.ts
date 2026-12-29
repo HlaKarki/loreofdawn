@@ -78,6 +78,7 @@ test.describe("tier list in the server HTML", () => {
 			).toBeVisible();
 			await expectTiers(page, rows, rank);
 			await expect(page.getByText("plus 0.05 times its ban rate")).toBeVisible();
+			await expect(page.getByText("one with a win rate under 50%, cannot be in S")).toBeVisible();
 		});
 	}
 
@@ -100,8 +101,23 @@ test.describe("tier list in the server HTML", () => {
 
 		await page.goto("/tier-list");
 		await filter(page, "role", "Tank").click();
-		await expect(page).toHaveURL(/\/tier-list\?rank=glory&role=tank$/);
+		await expect(page).toHaveURL(/\/tier-list\?role=tank$/);
 		expect((await hrefs(heroLinks(page))).sort()).toEqual(namesWith(table("glory"), "tank"));
+	});
+
+	test("matches the filters in the URL whatever their capitals", async ({
+		page,
+		expectApiRoutes,
+	}) => {
+		expectApiRoutes(TABLE("glory"));
+
+		await page.goto("/tier-list?role=Tank&lane=ROAM");
+		expect((await hrefs(heroLinks(page))).sort()).toEqual(
+			namesWith(table("glory"), "tank", "Roam"),
+		);
+		await expect(filter(page, "role", "Tank")).toHaveAttribute("aria-current", /.+/);
+		await expect(filter(page, "lane", "Roam")).toHaveAttribute("aria-current", /.+/);
+		await expect(filter(page, "role", "All roles")).not.toHaveAttribute("aria-current", /.+/);
 	});
 });
 
@@ -136,7 +152,7 @@ test("tier list filters by role and lane from the URL", async ({ page, expectApi
 	await expect(filter(page, "role", "Tank")).toHaveAttribute("aria-current", /.+/);
 	await expect(heroLinks(page)).toHaveCount(namesWith(rows, "tank").length);
 	await filter(page, "lane", "Roam").click();
-	await expect(page).toHaveURL(/\/tier-list\?rank=glory&role=tank&lane=roam$/);
+	await expect(page).toHaveURL(/\/tier-list\?role=tank&lane=roam$/);
 	await expect(heroLinks(page)).toHaveCount(both.length);
 	expect((await hrefs(heroLinks(page))).sort()).toEqual(both);
 
@@ -144,7 +160,7 @@ test("tier list filters by role and lane from the URL", async ({ page, expectApi
 	await expect(heroLinks(page)).toHaveCount(both.length);
 	await filter(page, "role", "All roles").click();
 	await filter(page, "lane", "All lanes").click();
-	await expect(page).toHaveURL(/\/tier-list\?rank=glory$/);
+	await expect(page).toHaveURL(/\/tier-list$/);
 	await expect(heroLinks(page)).toHaveCount(rows.length);
 });
 
@@ -158,16 +174,64 @@ test("tier list says when no hero has both filters", async ({ page, expectApiRou
 	await expect(heroLinks(page)).toHaveCount(0);
 	await page.getByRole("link", { name: "Clear filters" }).click();
 	await expect(heroLinks(page)).toHaveCount(rows.length);
+	await expect(page).toHaveURL(/\/tier-list$/);
+});
+
+const rankSelector = (page: Page) =>
+	page.getByRole("combobox").filter({ hasText: /^(Overall|Glory)$/ });
+
+test("tier list keeps the saved rank when a filter is tapped while it loads", async ({
+	page,
+	expectApiRoutes,
+}) => {
+	expectApiRoutes(TABLE("glory"), TABLE("overall"));
+	await page.addInitScript(() => localStorage.setItem("stats-rank-preference", "overall"));
+	const held = Promise.withResolvers<void>();
+	await page.route(`**${TABLE("overall")}`, async (route) => {
+		await held.promise;
+		await route.fallback();
+	});
+
+	await page.goto("/tier-list");
+	await expect(page).toHaveURL(/\/tier-list\?rank=overall$/);
+	await filter(page, "role", "Tank").click();
+	await expect(page).toHaveURL(/role=tank/);
+	held.resolve();
+
+	await expect(page).toHaveURL(/\/tier-list\?rank=overall&role=tank$/);
+	await expect(rankSelector(page)).toHaveText("Overall");
+	await expect(page.locator('main a[href$="?rank=glory"]')).toHaveCount(0);
+	await expect(page.locator('main a[href$="?rank=overall"]').first()).toBeVisible();
+});
+
+test("tier list adds no rank on a filter tap after going back to the default", async ({
+	page,
+	expectApiRoutes,
+}) => {
+	expectApiRoutes(TABLE("glory"), TABLE("overall"));
+
+	await page.goto("/tier-list");
+	await page.waitForLoadState("networkidle");
+	await rankSelector(page).click();
+	await page.getByRole("option", { name: "Overall" }).click();
+	await expect(page).toHaveURL(/\/tier-list\?rank=overall$/);
+	await page.goBack();
+	await expect(rankSelector(page)).toHaveText("Glory");
+
+	await filter(page, "role", "Tank").click();
+	await expect(heroLinks(page)).toHaveCount(namesWith(table("glory"), "tank").length);
+	await page.waitForLoadState("networkidle");
+	await expect(page).toHaveURL(/\/tier-list\?role=tank$/);
+	await expect(rankSelector(page)).toHaveText("Glory");
 });
 
 test("tier list changes rank and keeps the filter", async ({ page, expectApiRoutes }) => {
 	expectApiRoutes(TABLE("glory"), TABLE("overall"));
 	const overall = table("overall");
-	const selector = page.getByRole("combobox").filter({ hasText: /^(Overall|Glory)$/ });
 
 	await page.goto("/tier-list?role=tank");
 	await page.waitForLoadState("networkidle");
-	await selector.click();
+	await rankSelector(page).click();
 	await page.getByRole("option", { name: "Overall" }).click();
 	await expect(page).toHaveURL(/\/tier-list\?role=tank&rank=overall$/);
 	await expect(page.locator('main a[href$="?rank=glory"]')).toHaveCount(0);
