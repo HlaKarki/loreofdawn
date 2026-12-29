@@ -1,5 +1,6 @@
 import type { APIRequestContext, Locator, Page } from "@playwright/test";
-import { exactly, fixture } from "./fixtures";
+import { FIXTURE_PORT } from "../lib/ports";
+import { exactly, fixture, today } from "./fixtures";
 import { expect, test } from "./test";
 
 type Hero = {
@@ -22,6 +23,23 @@ const hrefs = async (links: Locator): Promise<string[]> =>
 	(await links.evaluateAll((all) => all.map((link) => link.getAttribute("href") ?? ""))).map(
 		decodeURIComponent,
 	);
+
+const answerWith = (request: APIRequestContext, route: string, answer: string) =>
+	request.get(`http://127.0.0.1:${FIXTURE_PORT}/__answer`, { params: { route, with: answer } });
+
+const HOME_ROUTES = [
+	"/v1/heroes?include=meta&limit=500",
+	"/v1/heroes?include=meta&limit=500&rank=glory",
+	"/v1/heroes/meta?name=all&rank=glory",
+	"/v1/wikis/names",
+];
+
+const LORE_ROUTES = [
+	"/v1/heroes/assets/edith",
+	"/v1/heroes/list",
+	"/v1/wikis/edith",
+	"/v1/wikis/names",
+];
 
 const heroLinks = (page: Page) => page.locator('a[href^="/heroes/"]');
 const loreLinks = (page: Page) => page.locator('a[href^="/lores/"]');
@@ -84,7 +102,7 @@ test.describe("in the server HTML", () => {
 		page,
 		expectApiRoutes,
 	}) => {
-		expectApiRoutes("/v1/heroes/edith/glory");
+		expectApiRoutes("/v1/heroes/edith/glory", "/v1/wikis/names");
 		const { profile, matchups } = fixture<HeroDetail>("/v1/heroes/edith/glory");
 		const related = Object.values(profile.relation).flatMap((groups) =>
 			groups.flatMap((group) => group.heroes),
@@ -101,7 +119,12 @@ test.describe("in the server HTML", () => {
 	});
 
 	test("a lore page links only the pages that exist", async ({ page, expectApiRoutes }) => {
-		expectApiRoutes("/v1/heroes/assets/edith", "/v1/heroes/list", "/v1/wikis", "/v1/wikis/edith");
+		expectApiRoutes(
+			"/v1/heroes/assets/edith",
+			"/v1/heroes/list",
+			"/v1/wikis/names",
+			"/v1/wikis/edith",
+		);
 		const lores = fixture<Wiki[]>("/v1/wikis").map((wiki) => `/lores/${wiki.urlName}`);
 
 		await page.goto("/lores/edith");
@@ -118,7 +141,7 @@ test("every spelling of a lore names one canonical url", async ({ request, expec
 		"/v1/heroes/assets/chang'e",
 		"/v1/heroes/assets/chang_e",
 		"/v1/heroes/list",
-		"/v1/wikis",
+		"/v1/wikis/names",
 		"/v1/wikis/chang'e",
 		"/v1/wikis/chang_e",
 	);
@@ -130,7 +153,7 @@ test("every spelling of a lore names one canonical url", async ({ request, expec
 });
 
 test("hero titles name the site", async ({ request, expectApiRoutes }) => {
-	expectApiRoutes("/v1/heroes/edith/overall");
+	expectApiRoutes("/v1/heroes/edith/overall", "/v1/wikis/names");
 	const page = await head(request, "/heroes/edith");
 	expect(page.title).toEqual(["Edith - Stats, Abilities & Matchups | Lore of Dawn"]);
 	expect(page.robots.join()).not.toContain("noindex");
@@ -141,7 +164,7 @@ test("unknown hero and lore pages ask not to be indexed", async ({ request, expe
 		"/v1/heroes/assets/nobody",
 		"/v1/heroes/list",
 		"/v1/heroes/nobody/overall",
-		"/v1/wikis",
+		"/v1/wikis/names",
 		"/v1/wikis/nobody",
 	);
 	for (const [path, title] of [
@@ -237,7 +260,7 @@ test("stats links heroes at the shown rank", async ({ page, expectApiRoutes }) =
 });
 
 test("hero cards show their names without a pointer", async ({ page, expectApiRoutes }, info) => {
-	expectApiRoutes("/v1/heroes/edith/overall");
+	expectApiRoutes("/v1/heroes/edith/overall", "/v1/wikis/names");
 	const { profile } = fixture<HeroDetail>("/v1/heroes/edith/overall");
 	const name = profile.relation.strong_against[0].heroes[0].name;
 
@@ -255,7 +278,7 @@ test("a stat label opens its popover without leaving the page", async ({
 	expectApiRoutes,
 }, info) => {
 	const onPhone = info.project.name === "mobile";
-	expectApiRoutes(...(onPhone ? ["/v1/heroes/edith/overall"] : []));
+	expectApiRoutes(...(onPhone ? ["/v1/heroes/edith/overall", "/v1/wikis/names"] : []));
 	test.skip(!onPhone, "the popover exists only on a phone");
 
 	await page.goto("/heroes/edith");
@@ -296,10 +319,105 @@ test.describe("in a German browser outside UTC", () => {
 	}
 
 	test("a lore page hydrates", async ({ page, expectApiRoutes }) => {
-		expectApiRoutes("/v1/heroes/assets/edith", "/v1/heroes/list", "/v1/wikis", "/v1/wikis/edith");
+		expectApiRoutes(
+			"/v1/heroes/assets/edith",
+			"/v1/heroes/list",
+			"/v1/wikis/names",
+			"/v1/wikis/edith",
+		);
 
 		await page.goto("/lores/edith");
 		await page.waitForLoadState("networkidle");
 		await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
 	});
+});
+
+test("a hero with no lore gets no lore link", async ({ page, expectApiRoutes }) => {
+	expectApiRoutes("/v1/heroes/edith/overall", "/v1/heroes/sora/overall", "/v1/wikis/names");
+
+	await page.goto("/heroes/sora");
+	await expect(page.getByRole("heading", { level: 1, name: exactly("Sora") })).toBeVisible();
+	await expect(loreLinks(page)).toHaveCount(0);
+
+	await page.goto("/heroes/edith");
+	await expect(loreLinks(page)).toHaveAttribute("href", "/lores/edith");
+});
+
+for (const answer of ["404", "drop"]) {
+	test(`a hero page keeps its lore link when the lore names ${answer}`, async ({
+		page,
+		request,
+		expectApiRoutes,
+	}) => {
+		expectApiRoutes("/v1/heroes/sora/overall", "/v1/wikis/names");
+		await answerWith(request, "/v1/wikis/names", answer);
+
+		expect((await page.goto("/heroes/sora"))?.status()).toBe(200);
+		await expect(loreLinks(page)).toHaveAttribute("href", "/lores/sora");
+	});
+}
+
+test("home offers the lore only when the hero of the day has one", async ({
+	page,
+	request,
+	expectApiRoutes,
+}) => {
+	expectApiRoutes(...HOME_ROUTES);
+	const heroes = fixture<Hero[]>("/v1/heroes", { limit: "500", include: "meta" });
+	const { url_name } = heroes[today() % heroes.length].profile;
+	const hasLore = fixture<string[]>("/v1/wikis/names").includes(url_name);
+	const readLore = page.getByRole("link", { name: "Read lore", exact: true });
+
+	await page.goto("/");
+	await page.waitForLoadState("networkidle");
+	await expect(readLore).toHaveCount(hasLore ? 1 : 0);
+
+	await answerWith(request, "/v1/wikis/names", "empty");
+	await page.goto("/");
+	await page.waitForLoadState("networkidle");
+	await expect(page.getByRole("link", { name: "View Hero" })).toBeVisible();
+	await expect(readLore).toHaveCount(0);
+
+	await answerWith(request, "/v1/wikis/names", "404");
+	await page.goto("/");
+	await expect(readLore).toHaveAttribute("href", `/lores/${url_name}`);
+});
+
+for (const answer of ["404", "500", "drop", "hang"]) {
+	test(`a lore page keeps every related link when its lookups ${answer}`, async ({
+		page,
+		request,
+		expectApiRoutes,
+	}) => {
+		expectApiRoutes(...LORE_ROUTES);
+		await answerWith(request, "/v1/wikis/names", answer);
+		await answerWith(request, "/v1/heroes/list", answer);
+
+		expect((await page.goto("/lores/edith"))?.status()).toBe(200);
+		const linked = await hrefs(loreLinks(page));
+		expect(linked).toEqual(expect.arrayContaining(["/lores/kaja", "/lores/evil_god"]));
+	});
+}
+
+test("a lore page still drops dead links when only the hero list fails", async ({
+	page,
+	request,
+	expectApiRoutes,
+}) => {
+	expectApiRoutes(...LORE_ROUTES);
+	await answerWith(request, "/v1/heroes/list", "drop");
+
+	await page.goto("/lores/edith");
+	const linked = await hrefs(loreLinks(page));
+	expect(linked).toContain("/lores/kaja");
+	expect(linked).not.toContain("/lores/evil_god");
+});
+
+test("an unmatched url asks not to be indexed", async ({ request, expectApiRoutes }) => {
+	expectApiRoutes();
+	for (const path of ["/no-such-page", "/heroes/edith/nothing", "/lores/edith/nothing"]) {
+		const page = await head(request, path);
+		expect(page.status, path).toBe(404);
+		expect(page.robots, path).toEqual(["noindex", "noindex"]);
+	}
 });
