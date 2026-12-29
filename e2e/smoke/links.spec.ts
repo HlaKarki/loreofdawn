@@ -280,7 +280,7 @@ test.describe("in a German browser outside UTC", () => {
 		],
 		["/stats", ["/v1/heroes/table?rank=glory"]],
 	] as const) {
-		test(`${path} hydrates and then shows local time`, async ({
+		test(`${path} serves a UTC time and the browser shows local time`, async ({
 			page,
 			request,
 			expectApiRoutes,
