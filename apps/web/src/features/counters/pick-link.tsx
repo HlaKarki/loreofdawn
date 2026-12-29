@@ -26,6 +26,7 @@ export function PickLink({ picks, hero, ...props }: PickLinkProps) {
 			to="/counters"
 			search={picksSearch(togglePick(picks, hero))}
 			replace
+			resetScroll={false}
 			rel="nofollow"
 			preload={false}
 			activeOptions={{ exact: true, explicitUndefined: true }}

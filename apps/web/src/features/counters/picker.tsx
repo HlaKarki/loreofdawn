@@ -25,7 +25,12 @@ export function CounterPicker({
 	const pickFirstMatch = () => {
 		const first = matches.find((hero) => !picks.includes(hero));
 		if (!query.trim() || !first || full) return;
-		navigate({ to: "/counters", search: picksSearch(togglePick(picks, first)), replace: true });
+		navigate({
+			to: "/counters",
+			search: picksSearch(togglePick(picks, first)),
+			replace: true,
+			resetScroll: false,
+		});
 		setQuery("");
 	};
 

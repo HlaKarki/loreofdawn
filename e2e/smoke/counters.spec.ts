@@ -246,6 +246,37 @@ test("counters keeps the grid where it was scrolled to after a pick", async ({
 	expect(await heroes(page).evaluate((grid) => grid.scrollTop)).toBe(before);
 });
 
+test("counters stays where the page was scrolled to after a pick or a removal", async ({
+	page,
+	expectApiRoutes,
+	hasTouch,
+}) => {
+	expectApiRoutes(...BOTH("glory"));
+	const scrolled = () => page.evaluate(() => Math.round(scrollY));
+	const settled = async (picks: number) => {
+		await expect(slots(page)).toHaveCount(picks);
+		await page.waitForLoadState("networkidle");
+	};
+
+	await open(page, "/counters?enemies=miya,tigreal,layla");
+	await page.evaluate(() => scrollTo(0, 120));
+	expect(await scrolled()).toBe(120);
+
+	await press(tile(page, "Aamon"), hasTouch);
+	await settled(4);
+	expect(await scrolled(), "after a pick").toBe(120);
+
+	await press(removeSlot(page, "Aamon"), hasTouch);
+	await settled(3);
+	expect(await scrolled(), "after a removal").toBe(120);
+
+	await search(page).evaluate((box) => (box as HTMLInputElement).focus({ preventScroll: true }));
+	await page.keyboard.type("akai");
+	await page.keyboard.press("Enter");
+	await settled(4);
+	expect(await scrolled(), "after Enter").toBe(120);
+});
+
 test("counters drops unknown and repeated names and stops at 5", async ({
 	page,
 	expectApiRoutes,
