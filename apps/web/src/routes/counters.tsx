@@ -85,8 +85,8 @@ function CountersPage() {
 	});
 
 	return (
-		<div className="mx-auto w-full max-w-6xl px-4 max-sm:min-h-[calc(100svh-6.25rem)] sm:px-6">
-			<h1 className="text-2xl font-bold tracking-tight sm:text-3xl">
+		<div className="mx-auto w-full max-w-6xl px-4 max-sm:-mt-5 max-sm:min-h-[calc(100svh-5rem)] sm:px-6">
+			<h1 className="text-xl font-bold tracking-tight sm:text-3xl">
 				Mobile Legends Counter Picker
 			</h1>
 
