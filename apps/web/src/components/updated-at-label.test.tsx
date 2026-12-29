@@ -32,4 +32,14 @@ describe("UpdatedAtLabel", () => {
 		expect(container.textContent).toContain("5:11 PM EST");
 		await act(async () => root.unmount());
 	});
+
+	it("renders the same server text however the engine words a date", () => {
+		const locale = vi.spyOn(Date.prototype, "toLocaleString").mockReturnValue("Dec 25 at 10:11 PM");
+
+		expect(renderToString(<UpdatedAtLabel date={DATE} />)).toContain("Dec 25, 10:11 PM UTC");
+		expect(renderToString(<UpdatedAtLabel date={Date.UTC(2026, 0, 1, 0, 5)} />)).toContain(
+			"Jan 1, 12:05 AM UTC",
+		);
+		locale.mockRestore();
+	});
 });
