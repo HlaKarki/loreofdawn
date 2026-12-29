@@ -93,6 +93,24 @@ heroesRouter.get("/meta", async (c) => {
 	return c.json(data);
 });
 
+heroesRouter.get("/matchups", async (c) => {
+	const rank = c.req.query("rank")?.trim().toLowerCase() || "overall";
+	const cacheKey = buildCacheKey`${cv}:heroes:matchups:${rank}`;
+
+	const db = createDb(c.env.HYPERDRIVE.connectionString);
+	const payload = await cacheKvLayer.tryFetch(
+		c,
+		cacheKey,
+		async () => {
+			const heroService = new HeroService(db);
+			return await heroService.getMatchups(rank);
+		},
+		{ ttlSeconds: 60 * 30 },
+	);
+
+	return c.json(payload);
+});
+
 heroesRouter.get("/assets/:name", async (c) => {
 	const name = foldName(c.req.param("name"));
 	const cacheKey = heroAssetsKey(name);
