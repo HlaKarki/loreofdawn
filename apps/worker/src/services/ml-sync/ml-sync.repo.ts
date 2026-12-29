@@ -10,12 +10,26 @@ import {
 	type MlMatchupSummary,
 	type MlMetaSummary,
 } from "@repo/database";
-import { getTableColumns, sql, type SQL } from "drizzle-orm";
+import { isRankId, type RankId } from "@repo/utils";
+import { and, eq, getTableColumns, inArray, sql, type SQL } from "drizzle-orm";
 import type { PgTable } from "drizzle-orm/pg-core";
 import type { PostgresJsDatabase } from "drizzle-orm/postgres-js";
 import type { HeroMap } from "./ml-transform";
 
 const CHUNK_SIZE = 50;
+// One run deletes at most this share of a rank's rows, so a bad answer cannot empty a table.
+const MAX_STALE_SHARE = 0.05;
+
+export type Removal = { removed: number; kept?: string };
+
+type HeroTable = typeof heroesListTable | typeof heroProfileTable;
+type RankedTable = typeof heroMatchupTable | typeof heroMetaDataTable | typeof heroGraphDataTable;
+
+function overLimit(stale: number, rows: number): Removal | undefined {
+	if (stale <= rows * MAX_STALE_SHARE) return;
+	const limit = `${MAX_STALE_SHARE * 100}%`;
+	return { removed: 0, kept: `${stale} of ${rows} rows are stale, over the ${limit} limit` };
+}
 
 function excluded<T extends PgTable>(table: T, keys: (keyof T["_"]["columns"] & string)[]) {
 	const columns = getTableColumns(table);
@@ -36,6 +50,32 @@ export class MlSyncRepo {
 	async loadHeroMap(): Promise<HeroMap> {
 		const rows = await this.db.select().from(heroesListTable);
 		return new Map(rows.map((row) => [row.id, row]));
+	}
+
+	async removeHeroes(
+		table: HeroTable | RankedTable,
+		keep: ReadonlySet<number>,
+		rank?: RankId,
+	): Promise<Removal> {
+		const scope = rank && "rank" in table ? eq(table.rank, rank) : undefined;
+		const rows = await this.db.select({ id: table.id }).from(table).where(scope);
+		const stale = rows.filter((row) => !keep.has(row.id)).map((row) => row.id);
+
+		const refused = overLimit(stale.length, rows.length);
+		if (refused) return refused;
+		if (stale.length) await this.db.delete(table).where(and(scope, inArray(table.id, stale)));
+		return { removed: stale.length };
+	}
+
+	// These ranks are never fetched, so their rows are measured against the whole table.
+	async removeUnlistedRanks(table: RankedTable): Promise<Removal> {
+		const rows = await this.db.select({ rank: table.rank }).from(table);
+		const stale = rows.map((row) => row.rank).filter((rank) => !isRankId(rank));
+
+		const refused = overLimit(stale.length, rows.length);
+		if (refused) return refused;
+		if (stale.length) await this.db.delete(table).where(inArray(table.rank, [...new Set(stale)]));
+		return { removed: stale.length };
 	}
 
 	async upsertHeroList(rows: MlHeroList[]) {
