@@ -286,6 +286,10 @@ test("counters tabs through the page in the order it shows", async ({
 	const rank = page.getByRole("combobox");
 	const result = suggestions(page).getByRole("link");
 	const tiles = heroes(page).getByRole("link");
+	// Focusing a hero link preloads its page, and no fixture holds that data.
+	await page.route(/\/v1\/(heroes\/\w+\/glory|wikis\/names)$/, (route) =>
+		route.fulfill({ json: {} }),
+	);
 	const tabFrom = async (from: Locator, to: Locator) => {
 		await from.focus();
 		await page.keyboard.press("Tab");

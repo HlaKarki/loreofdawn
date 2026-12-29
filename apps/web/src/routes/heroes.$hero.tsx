@@ -21,7 +21,7 @@ const rankSchema = rankSchemaFor("overall");
 // The server 307s to whatever validateSearch returns, so default rank in loaderDeps instead.
 export const Route = createFileRoute("/heroes/$hero")({
 	validateSearch: z.object({
-		rank: z.string().optional(),
+		rank: z.unknown().optional(),
 	}),
 	loaderDeps: ({ search }) => ({ rank: rankSchema.parse(search.rank) }),
 	loader: async ({ params, deps }) => {
