@@ -95,39 +95,43 @@ test("home shows meta stats and finds a hero", async ({ page, expectApiRoutes },
 	const heroOfTheDay = heroes[today() % heroes.length];
 
 	await open(page, "/");
-	await expect(page.getByText(`Explore ${heroes.length}+ heroes`)).toBeVisible();
-	await expect(page.getByRole("link", { name: /Most Banned/ })).toContainText(topBanned(board), {
-		ignoreCase: true,
-	});
+	await expect(page.getByRole("link", { name: `all ${heroes.length} heroes` })).toHaveAttribute(
+		"href",
+		"/heroes",
+	);
+	const main = page.getByRole("main");
+	await expect(main.getByRole("link", { name: /^Counter picker/ })).toHaveAttribute(
+		"href",
+		"/counters",
+	);
+	await expect(main.getByRole("link", { name: /^Tier list/ })).toHaveAttribute(
+		"href",
+		"/tier-list",
+	);
+	for (const [label, key] of [
+		["Most banned", "ban_rate"],
+		["Most picked", "pick_rate"],
+		["Highest win rate", "win_rate"],
+	] as const) {
+		const leader = [...board].sort((a, b) => b.meta[key] - a.meta[key])[0];
+		const top = page.getByRole("list", { name: label }).getByRole("link").first();
+		await expect(top).toContainText(leader.profile.name, { ignoreCase: true });
+		await expect(top).toContainText(percent(leader.meta[key]));
+		await expect(top).toHaveAttribute(
+			"href",
+			`/heroes/${leader.profile.url_name}?rank=${BOARD_DEFAULT_RANK}`,
+		);
+	}
 
-	const featured = page
-		.locator("section")
-		.filter({ has: page.getByText("Hero of the Day", { exact: true }) })
-		.last();
+	const featured = page.getByRole("region", { name: "Hero of the day" });
 	await expect(
-		featured.getByRole("heading", { level: 2, name: exactly(heroOfTheDay.profile.name) }),
+		featured.getByRole("heading", { level: 3, name: exactly(heroOfTheDay.profile.name) }),
 	).toBeVisible();
 	await expect(featured).toContainText(percent(heroOfTheDay.meta.win_rate));
-	await expect(featured.getByRole("link", { name: "View Hero" })).toHaveAttribute(
+	await expect(featured.getByRole("link", { name: "View hero" })).toHaveAttribute(
 		"href",
 		`/heroes/${heroOfTheDay.profile.url_name}`,
 	);
-
-	const quickAccess = sectionWith(page, 2, "Explore");
-	await expect(quickAccess).toContainText(`${heroes.length}+ heroes`);
-	await expect(quickAccess.getByRole("link")).toHaveCount(4);
-	for (const [title, href] of [
-		["Hero Lores", "/lores"],
-		["Hero Directory", "/heroes"],
-		["Statistics", "/stats"],
-		["Meta Report", "/meta"],
-	]) {
-		await expect(
-			quickAccess
-				.getByRole("link")
-				.filter({ has: page.getByRole("heading", { level: 3, name: title }) }),
-		).toHaveAttribute("href", href);
-	}
 
 	const search = page.getByPlaceholder("Search heroes by name...");
 	await search.click();
