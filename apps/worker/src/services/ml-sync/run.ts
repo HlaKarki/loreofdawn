@@ -54,15 +54,16 @@ export async function runMlSync(db: PostgresJsDatabase, env: MlSyncEnv): Promise
 	// Resolves to whether the table is now free of stale rows.
 	const prune = async (name: string, work: () => Promise<Removal>) => {
 		try {
-			const { removed, kept } = await work();
+			const { removed, kept, recent } = await work();
 			if (kept) {
 				stages.push({ name, rows: 0, kept });
 				console.warn(`[ml-sync] ${name} kept stale rows: ${kept}`);
 				return false;
 			}
-			if (removed) {
-				stages.push({ name, rows: removed });
-				console.log(`[ml-sync] ${name}: removed ${removed} rows`);
+			if (removed || recent) {
+				const held = recent ? `${recent} stale rows were refreshed in the last 7 days` : undefined;
+				stages.push({ name, rows: removed, ...(held && { kept: held }) });
+				console.log(`[ml-sync] ${name}: removed ${removed} rows${held ? `, ${held}` : ""}`);
 			}
 			return true;
 		} catch (error) {

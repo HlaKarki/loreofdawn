@@ -6,7 +6,7 @@ import {
 	heroProfileTable,
 } from "@repo/database";
 import { DEFAULT_RANK, RANK_IDS, RANKS, rankByBigrank, type RankId } from "@repo/utils";
-import { eq, sql } from "drizzle-orm";
+import { eq, inArray, sql } from "drizzle-orm";
 import { afterAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { createDb } from "../src/db";
 import { runMlSync } from "../src/services/ml-sync/run";
@@ -87,7 +87,9 @@ function record({ endpoint }: Call, id: number, bigrank: string) {
 }
 
 // The game answers every call in full unless `change` says otherwise.
-function game(change: (call: Call) => Reply | undefined = () => undefined) {
+type Change = (call: Call) => Reply | undefined | Promise<Reply | undefined>;
+
+function game(change: Change = () => undefined) {
 	network.use(async (request) => {
 		if (!request.url.startsWith(ML_URL_PREFIX)) return null;
 		const type = request.url.slice(ML_URL_PREFIX.length);
@@ -102,7 +104,7 @@ function game(change: (call: Call) => Reply | undefined = () => undefined) {
 			rank: rankByBigrank(filter("bigrank") ?? 0)?.id,
 			counter: filter("match_type") === 0,
 		};
-		const reply = change(call) ?? {};
+		const reply = (await change(call)) ?? {};
 		const ids = reply.ids ?? LISTED;
 		const bigrank = String(reply.bigrank ?? filter("bigrank"));
 		return Response.json(
@@ -343,6 +345,107 @@ describe("a hero list", () => {
 
 		expect(network.calls).toHaveLength(1);
 		for (const ids of await everyStoredId()) expect(ids).toEqual(STORED);
+	});
+});
+
+const DAY_MS = 24 * 60 * 60 * 1000;
+const UNITS = {
+	seconds: (ageMs: number) => Math.floor((Date.now() - ageMs) / 1000),
+	milliseconds: (ageMs: number) => Date.now() - ageMs,
+};
+const ALL_TABLES = [heroesListTable, heroProfileTable, ...Object.values(RANKED)];
+
+const restamp = (tables: typeof ALL_TABLES, ids: number[], updatedAt: number) =>
+	withDatabase(async (db) => {
+		for (const table of tables) {
+			await db.update(table).set({ updatedAt }).where(inArray(table.id, ids));
+		}
+	});
+
+describe("a row a sync refreshed in the last 7 days", () => {
+	it("survives a run that started before another run wrote it", async () => {
+		const added = 950;
+		game(async ({ endpoint }) => {
+			// The other run lands while this one still holds an answer from before the hero existed.
+			if (endpoint !== "list") return;
+			await withDatabase(async (db) => {
+				await db.insert(heroesListTable).values({ ...listRow(hero(added)), updatedAt: Date.now() });
+				await db.insert(heroProfileTable).values(profileRow(hero(added)));
+			});
+			for (const name of Object.keys(RANKED) as RankedName[]) {
+				for (const rank of RANK_IDS) await insertStats(name, [added], rank);
+			}
+			return undefined;
+		});
+
+		await sync();
+
+		for (const ids of await everyStoredId()) expect(ids).toEqual([...LISTED, added]);
+	});
+
+	it("survives a short hero list whose total matches its short page", async () => {
+		const short = LISTED.slice(0, -1);
+		await restamp([heroesListTable], LISTED, Date.now() - DAY_MS / 8);
+		game(() => ({ ids: short }));
+
+		const { stages } = await sync();
+
+		for (const ids of await everyStoredId()) expect(ids).toEqual(LISTED);
+		expect(stages).toContainEqual({
+			name: "prune:heroList",
+			rows: GONE.length,
+			kept: "1 stale rows were refreshed in the last 7 days",
+		});
+	});
+
+	describe.each(Object.keys(UNITS) as (keyof typeof UNITS)[])("stamped in %s", (unit) => {
+		it.each([
+			{ days: 6, left: STORED },
+			{ days: 8, left: LISTED },
+		])("is judged at $days days by the hero list", async ({ days, left }) => {
+			await restamp([heroesListTable], GONE, UNITS[unit](days * DAY_MS));
+			game();
+
+			await sync();
+
+			for (const ids of await everyStoredId()) expect(ids).toEqual(left);
+		});
+
+		it.each([
+			{ days: 6, left: STORED },
+			{ days: 8, left: LISTED },
+		])("is judged at $days days by itself once the list has no hero", async ({ days, left }) => {
+			await withDatabase((db) =>
+				db.delete(heroesListTable).where(inArray(heroesListTable.id, GONE)),
+			);
+			await restamp(ALL_TABLES.slice(1), GONE, UNITS[unit](days * DAY_MS));
+			game();
+
+			await sync();
+
+			const [, ...others] = await everyStoredId();
+			for (const ids of others) expect(ids).toEqual(left);
+		});
+	});
+
+	it("is kept when its rank is not in the list", async () => {
+		await insertStats("metas", [1, 2], "retired");
+		await withDatabase((db) =>
+			db
+				.update(heroMetaDataTable)
+				.set({ updatedAt: UNITS.seconds(DAY_MS) })
+				.where(eq(heroMetaDataTable.rank, "retired")),
+		);
+		game();
+
+		const { stages } = await sync();
+
+		expect(await idsIn("metas", "retired")).toEqual([1, 2]);
+		expect(stages).toContainEqual({
+			name: "prune:metas:unlisted",
+			rows: 0,
+			kept: "2 stale rows were refreshed in the last 7 days",
+		});
 	});
 });
 

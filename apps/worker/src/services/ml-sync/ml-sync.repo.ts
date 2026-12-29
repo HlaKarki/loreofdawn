@@ -11,16 +11,18 @@ import {
 	type MlMetaSummary,
 } from "@repo/database";
 import { isRankId, type RankId } from "@repo/utils";
-import { and, eq, getTableColumns, inArray, sql, type SQL } from "drizzle-orm";
-import type { PgTable } from "drizzle-orm/pg-core";
+import { and, eq, getTableColumns, inArray, not, notExists, sql, type SQL } from "drizzle-orm";
+import type { PgColumn, PgTable } from "drizzle-orm/pg-core";
 import type { PostgresJsDatabase } from "drizzle-orm/postgres-js";
 import type { HeroMap } from "./ml-transform";
 
 const CHUNK_SIZE = 50;
 // One run deletes at most this share of a rank's rows, so a bad answer cannot empty a table.
 const MAX_STALE_SHARE = 0.05;
+// No row is deleted sooner than this after a sync last saw it, whatever the current answer says.
+const MIN_IDLE_MS = 7 * 24 * 60 * 60 * 1000;
 
-export type Removal = { removed: number; kept?: string };
+export type Removal = { removed: number; kept?: string; recent?: number };
 
 type HeroTable = typeof heroesListTable | typeof heroProfileTable;
 type RankedTable = typeof heroMatchupTable | typeof heroMetaDataTable | typeof heroGraphDataTable;
@@ -30,6 +32,10 @@ function overLimit(stale: number, rows: number): Removal | undefined {
 	const limit = `${MAX_STALE_SHARE * 100}%`;
 	return { removed: 0, kept: `${stale} of ${rows} rows are stale, over the ${limit} limit` };
 }
+
+// The game stamps some rows in seconds and others in milliseconds, and 1e11 separates the two.
+const olderThan = (column: PgColumn, cutoff: number) =>
+	sql`(case when ${column} < 100000000000 then ${column} * 1000 else ${column} end) < ${cutoff}`;
 
 function excluded<T extends PgTable>(table: T, keys: (keyof T["_"]["columns"] & string)[]) {
 	const columns = getTableColumns(table);
@@ -63,8 +69,29 @@ export class MlSyncRepo {
 
 		const refused = overLimit(stale.length, rows.length);
 		if (refused) return refused;
-		if (stale.length) await this.db.delete(table).where(and(scope, inArray(table.id, stale)));
-		return { removed: stale.length };
+		if (!stale.length) return { removed: 0 };
+
+		const cutoff = Date.now() - MIN_IDLE_MS;
+		// Only heroes_list holds our own write time, and every run writes it before any other table.
+		const unseen =
+			table === heroesListTable
+				? undefined
+				: notExists(
+						this.db
+							.select({ id: heroesListTable.id })
+							.from(heroesListTable)
+							.where(
+								and(
+									eq(heroesListTable.id, table.id),
+									not(olderThan(heroesListTable.updatedAt, cutoff)),
+								),
+							),
+					);
+		const deleted = await this.db
+			.delete(table)
+			.where(and(scope, inArray(table.id, stale), olderThan(table.updatedAt, cutoff), unseen))
+			.returning({ id: table.id });
+		return { removed: deleted.length, recent: stale.length - deleted.length };
 	}
 
 	// These ranks are never fetched, so their rows are measured against the whole table.
@@ -74,8 +101,15 @@ export class MlSyncRepo {
 
 		const refused = overLimit(stale.length, rows.length);
 		if (refused) return refused;
-		if (stale.length) await this.db.delete(table).where(inArray(table.rank, [...new Set(stale)]));
-		return { removed: stale.length };
+		if (!stale.length) return { removed: 0 };
+
+		// The hero is still listed here, so the row's own stamp is the only evidence of its age.
+		const cutoff = Date.now() - MIN_IDLE_MS;
+		const deleted = await this.db
+			.delete(table)
+			.where(and(inArray(table.rank, [...new Set(stale)]), olderThan(table.updatedAt, cutoff)))
+			.returning({ id: table.id });
+		return { removed: deleted.length, recent: stale.length - deleted.length };
 	}
 
 	async upsertHeroList(rows: MlHeroList[]) {
