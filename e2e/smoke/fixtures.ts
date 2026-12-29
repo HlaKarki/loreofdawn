@@ -1,6 +1,11 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
+import { BOARD_DEFAULT_RANK, DEFAULT_RANK, rankLabel, RANKS } from "../../packages/utils/src/ranks";
 import { FIXTURE_DIR, fixtureFile } from "../lib/fixture-path";
+
+export const BOARD_LABEL = rankLabel(BOARD_DEFAULT_RANK);
+export const DEFAULT_LABEL = rankLabel(DEFAULT_RANK);
+export const RANK_NAME = new RegExp(`^(${RANKS.map((rank) => rank.label).join("|")})$`);
 
 export const fixture = <T>(path: string, query?: Record<string, string>): T =>
 	JSON.parse(readFileSync(join(FIXTURE_DIR, fixtureFile({ path, query })), "utf8")) as T;

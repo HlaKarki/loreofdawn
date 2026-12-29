@@ -2,8 +2,9 @@ import type { Locator, Page } from "@playwright/test";
 import { fileURLToPath } from "node:url";
 import { TIERS, tierize } from "../../apps/web/src/features/tier-list/tierize";
 import { FIXTURE_PORT } from "../lib/ports";
-import { exactly, fixture, percent } from "./fixtures";
+import { exactly, fixture, percent, BOARD_LABEL, DEFAULT_LABEL, RANK_NAME } from "./fixtures";
 import { expect, test } from "./test";
+import { BOARD_DEFAULT_RANK, DEFAULT_RANK } from "../../packages/utils/src/ranks";
 
 type Row = {
 	profile: {
@@ -61,13 +62,13 @@ const namesWith = (rows: Row[], role: string, lane?: string) =>
 				profile.roles.some((r) => r.title.toLowerCase() === role) &&
 				(!lane || profile.lanes.some((l) => l.title === lane)),
 		)
-		.map(({ profile }) => `/heroes/${profile.url_name}?rank=glory`)
+		.map(({ profile }) => `/heroes/${profile.url_name}?rank=${BOARD_DEFAULT_RANK}`)
 		.sort();
 
 test.describe("tier list in the server HTML", () => {
 	test.use({ javaScriptEnabled: false });
 
-	for (const rank of ["glory", "overall"]) {
+	for (const rank of [BOARD_DEFAULT_RANK, DEFAULT_RANK]) {
 		test(`links every hero once, in its ${rank} tier`, async ({ page, expectApiRoutes }) => {
 			expectApiRoutes(TABLE(rank));
 			const rows = table(rank);
@@ -83,13 +84,13 @@ test.describe("tier list in the server HTML", () => {
 	}
 
 	test("shows the win rate and the rarely picked mark", async ({ page, expectApiRoutes }) => {
-		expectApiRoutes(TABLE("overall"));
-		const rows = table("overall");
+		expectApiRoutes(TABLE(DEFAULT_RANK));
+		const rows = table(DEFAULT_RANK);
 		const rare = rows.filter(({ meta }) => meta.pick_rate < 0.003);
 		const edith = rows.find(({ profile }) => profile.url_name === "edith")!;
 
-		await page.goto("/tier-list?rank=overall");
-		await expect(page.locator('a[href="/heroes/edith?rank=overall"]')).toContainText(
+		await page.goto(`/tier-list?rank=${DEFAULT_RANK}`);
+		await expect(page.locator(`a[href="/heroes/edith?rank=${DEFAULT_RANK}"]`)).toContainText(
 			percent(edith.meta.win_rate),
 		);
 		await expect(heroLinks(page).filter({ hasText: "rarely picked" })).toHaveCount(rare.length);
@@ -97,23 +98,25 @@ test.describe("tier list in the server HTML", () => {
 	});
 
 	test("follows a filter link without JavaScript", async ({ page, expectApiRoutes }) => {
-		expectApiRoutes(TABLE("glory"));
+		expectApiRoutes(TABLE(BOARD_DEFAULT_RANK));
 
 		await page.goto("/tier-list");
 		await filter(page, "role", "Tank").click();
 		await expect(page).toHaveURL(/\/tier-list\?role=tank$/);
-		expect((await hrefs(heroLinks(page))).sort()).toEqual(namesWith(table("glory"), "tank"));
+		expect((await hrefs(heroLinks(page))).sort()).toEqual(
+			namesWith(table(BOARD_DEFAULT_RANK), "tank"),
+		);
 	});
 
 	test("matches the filters in the URL whatever their capitals", async ({
 		page,
 		expectApiRoutes,
 	}) => {
-		expectApiRoutes(TABLE("glory"));
+		expectApiRoutes(TABLE(BOARD_DEFAULT_RANK));
 
 		await page.goto("/tier-list?role=Tank&lane=ROAM");
 		expect((await hrefs(heroLinks(page))).sort()).toEqual(
-			namesWith(table("glory"), "tank", "Roam"),
+			namesWith(table(BOARD_DEFAULT_RANK), "tank", "Roam"),
 		);
 		await expect(filter(page, "role", "Tank")).toHaveAttribute("aria-current", /.+/);
 		await expect(filter(page, "lane", "Roam")).toHaveAttribute("aria-current", /.+/);
@@ -122,11 +125,16 @@ test.describe("tier list in the server HTML", () => {
 });
 
 test("tier list names itself and keeps one canonical url", async ({ request, expectApiRoutes }) => {
-	expectApiRoutes(TABLE("glory"), TABLE("overall"), "/v1/heroes?limit=500", "/v1/wikis");
+	expectApiRoutes(
+		TABLE(BOARD_DEFAULT_RANK),
+		TABLE(DEFAULT_RANK),
+		"/v1/heroes?limit=500",
+		"/v1/wikis",
+	);
 
 	for (const path of [
 		"/tier-list",
-		"/tier-list?rank=overall&role=tank&lane=roam",
+		`/tier-list?rank=${DEFAULT_RANK}&role=tank&lane=roam`,
 		"/tier-list?rank=1&role=2&utm_source=x",
 	]) {
 		const response = await request.get(path, { maxRedirects: 0 });
@@ -141,8 +149,8 @@ test("tier list names itself and keeps one canonical url", async ({ request, exp
 });
 
 test("tier list filters by role and lane from the URL", async ({ page, expectApiRoutes }) => {
-	expectApiRoutes(TABLE("glory"));
-	const rows = table("glory");
+	expectApiRoutes(TABLE(BOARD_DEFAULT_RANK));
+	const rows = table(BOARD_DEFAULT_RANK);
 	const both = namesWith(rows, "tank", "Roam");
 
 	await page.goto("/tier-list");
@@ -165,8 +173,8 @@ test("tier list filters by role and lane from the URL", async ({ page, expectApi
 });
 
 test("tier list says when no hero has both filters", async ({ page, expectApiRoutes }) => {
-	expectApiRoutes(TABLE("glory"));
-	const rows = table("glory");
+	expectApiRoutes(TABLE(BOARD_DEFAULT_RANK));
+	const rows = table(BOARD_DEFAULT_RANK);
 	expect(namesWith(rows, "marksman", "Roam")).toHaveLength(0);
 
 	await page.goto("/tier-list?role=marksman&lane=roam");
@@ -177,77 +185,79 @@ test("tier list says when no hero has both filters", async ({ page, expectApiRou
 	await expect(page).toHaveURL(/\/tier-list$/);
 });
 
-const rankSelector = (page: Page) =>
-	page.getByRole("combobox").filter({ hasText: /^(Overall|Glory)$/ });
+const rankSelector = (page: Page) => page.getByRole("combobox").filter({ hasText: RANK_NAME });
 
 test("tier list keeps the saved rank when a filter is tapped while it loads", async ({
 	page,
 	expectApiRoutes,
 }) => {
-	expectApiRoutes(TABLE("glory"), TABLE("overall"));
-	await page.addInitScript(() => localStorage.setItem("stats-rank-preference", "overall"));
+	expectApiRoutes(TABLE(BOARD_DEFAULT_RANK), TABLE(DEFAULT_RANK));
+	await page.addInitScript(
+		(rank) => localStorage.setItem("stats-rank-preference", rank),
+		DEFAULT_RANK,
+	);
 	const held = Promise.withResolvers<void>();
-	await page.route(`**${TABLE("overall")}`, async (route) => {
+	await page.route(`**${TABLE(DEFAULT_RANK)}`, async (route) => {
 		await held.promise;
 		await route.fallback();
 	});
 
 	await page.goto("/tier-list");
-	await expect(page).toHaveURL(/\/tier-list\?rank=overall$/);
+	await expect(page).toHaveURL(new RegExp(`/tier-list\\?rank=${DEFAULT_RANK}$`));
 	await filter(page, "role", "Tank").click();
 	await expect(page).toHaveURL(/role=tank/);
 	held.resolve();
 
-	await expect(page).toHaveURL(/\/tier-list\?rank=overall&role=tank$/);
-	await expect(rankSelector(page)).toHaveText("Overall");
-	await expect(page.locator('main a[href$="?rank=glory"]')).toHaveCount(0);
-	await expect(page.locator('main a[href$="?rank=overall"]').first()).toBeVisible();
+	await expect(page).toHaveURL(new RegExp(`/tier-list\\?rank=${DEFAULT_RANK}&role=tank$`));
+	await expect(rankSelector(page)).toHaveText(DEFAULT_LABEL);
+	await expect(page.locator(`main a[href$="?rank=${BOARD_DEFAULT_RANK}"]`)).toHaveCount(0);
+	await expect(page.locator(`main a[href$="?rank=${DEFAULT_RANK}"]`).first()).toBeVisible();
 });
 
 test("tier list adds no rank on a filter tap after going back to the default", async ({
 	page,
 	expectApiRoutes,
 }) => {
-	expectApiRoutes(TABLE("glory"), TABLE("overall"));
+	expectApiRoutes(TABLE(BOARD_DEFAULT_RANK), TABLE(DEFAULT_RANK));
 
 	await page.goto("/tier-list");
 	await page.waitForLoadState("networkidle");
 	await rankSelector(page).click();
-	await page.getByRole("option", { name: "Overall" }).click();
-	await expect(page).toHaveURL(/\/tier-list\?rank=overall$/);
+	await page.getByRole("option", { name: DEFAULT_LABEL }).click();
+	await expect(page).toHaveURL(new RegExp(`/tier-list\\?rank=${DEFAULT_RANK}$`));
 	await page.goBack();
-	await expect(rankSelector(page)).toHaveText("Glory");
+	await expect(rankSelector(page)).toHaveText(BOARD_LABEL);
 
 	await filter(page, "role", "Tank").click();
-	await expect(heroLinks(page)).toHaveCount(namesWith(table("glory"), "tank").length);
+	await expect(heroLinks(page)).toHaveCount(namesWith(table(BOARD_DEFAULT_RANK), "tank").length);
 	await page.waitForLoadState("networkidle");
 	await expect(page).toHaveURL(/\/tier-list\?role=tank$/);
-	await expect(rankSelector(page)).toHaveText("Glory");
+	await expect(rankSelector(page)).toHaveText(BOARD_LABEL);
 });
 
 test("tier list changes rank and keeps the filter", async ({ page, expectApiRoutes }) => {
-	expectApiRoutes(TABLE("glory"), TABLE("overall"));
-	const overall = table("overall");
+	expectApiRoutes(TABLE(BOARD_DEFAULT_RANK), TABLE(DEFAULT_RANK));
+	const everyRank = table(DEFAULT_RANK);
 
 	await page.goto("/tier-list?role=tank");
 	await page.waitForLoadState("networkidle");
 	await rankSelector(page).click();
-	await page.getByRole("option", { name: "Overall" }).click();
-	await expect(page).toHaveURL(/\/tier-list\?role=tank&rank=overall$/);
-	await expect(page.locator('main a[href$="?rank=glory"]')).toHaveCount(0);
+	await page.getByRole("option", { name: DEFAULT_LABEL }).click();
+	await expect(page).toHaveURL(new RegExp(`/tier-list\\?role=tank&rank=${DEFAULT_RANK}$`));
+	await expect(page.locator(`main a[href$="?rank=${BOARD_DEFAULT_RANK}"]`)).toHaveCount(0);
 	expect(await hrefs(heroLinks(page))).toEqual(
-		tiersOf(overall)
+		tiersOf(everyRank)
 			.filter((entry) =>
-				overall
+				everyRank
 					.find(({ profile }) => profile.url_name === entry.hero.urlName)!
 					.profile.roles.some((role) => role.title.toLowerCase() === "tank"),
 			)
-			.map((entry) => `/heroes/${entry.hero.urlName}?rank=overall`),
+			.map((entry) => `/heroes/${entry.hero.urlName}?rank=${DEFAULT_RANK}`),
 	);
 });
 
 test("tier list opens from the header", async ({ page, expectApiRoutes }) => {
-	expectApiRoutes("/v1/wikis", TABLE("glory"));
+	expectApiRoutes("/v1/wikis", TABLE(BOARD_DEFAULT_RANK));
 
 	await page.goto("/lores");
 	await page.waitForLoadState("networkidle");
@@ -258,16 +268,16 @@ test("tier list opens from the header", async ({ page, expectApiRoutes }) => {
 		.getByRole("link", { name: exactly("Tier List") })
 		.click();
 	await expect(page).toHaveURL(/\/tier-list$/);
-	await expect(heroLinks(page)).toHaveCount(table("glory").length);
+	await expect(heroLinks(page)).toHaveCount(table(BOARD_DEFAULT_RANK).length);
 });
 
 test("tier list shows the error page when the table fails", async ({
 	request,
 	expectApiRoutes,
 }) => {
-	expectApiRoutes(TABLE("glory"));
+	expectApiRoutes(TABLE(BOARD_DEFAULT_RANK));
 	await request.get(`http://127.0.0.1:${FIXTURE_PORT}/__answer`, {
-		params: { route: TABLE("glory"), with: "500" },
+		params: { route: TABLE(BOARD_DEFAULT_RANK), with: "500" },
 	});
 
 	const response = await request.get("/tier-list");
@@ -278,7 +288,7 @@ test("tier list shows the error page when the table fails", async ({
 });
 
 test("tier list screenshots", async ({ page, expectApiRoutes }, info) => {
-	expectApiRoutes(TABLE("glory"));
+	expectApiRoutes(TABLE(BOARD_DEFAULT_RANK));
 
 	await page.goto("/tier-list");
 	await page.waitForLoadState("networkidle");

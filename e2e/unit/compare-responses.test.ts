@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { compareRoute } from "../lib/compare-responses";
 import { diffJson, MISSING } from "../lib/diff-json";
+import { DEFAULT_RANK } from "../../packages/utils/src/ranks";
 
 const ok = (value: unknown) => ({ status: 200, body: JSON.stringify(value) });
 
@@ -44,7 +45,7 @@ describe("diffJson", () => {
 
 describe("compareRoute", () => {
 	const route = { path: "/v1/wikis" };
-	const missing = { path: "/v1/heroes/nobody/overall", status: 404 };
+	const missing = { path: `/v1/heroes/nobody/${DEFAULT_RANK}`, status: 404 };
 	const broken = { status: 500, body: '{"error":"boom"}' };
 	const notFound = { status: 404, body: '{"error":"Hero not found"}' };
 
