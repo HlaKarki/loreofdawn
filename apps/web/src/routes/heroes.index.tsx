@@ -2,6 +2,7 @@ import { Link, createFileRoute } from "@tanstack/react-router";
 import { useState, useMemo } from "react";
 import { z } from "zod";
 import type { ConsolidatedHeroOptional } from "@repo/database";
+import { DEFAULT_RANK } from "@repo/utils";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -210,7 +211,7 @@ function HeroesPage() {
 								key={hero.id}
 								to="/heroes/$hero"
 								params={{ hero: hero.urlName }}
-								search={{ rank: "overall" }}
+								search={{ rank: DEFAULT_RANK }}
 								className="group flex gap-4 rounded-xl border border-border/60 bg-card p-4 transition-colors hover:border-border hover:bg-accent/30"
 							>
 								<div className="h-16 w-16 shrink-0 overflow-hidden rounded-lg border border-border/60">

@@ -1,7 +1,9 @@
 import type { ConsolidatedHeroOptional, QuadrantDataType, StatsByRolesType } from "@repo/database";
+import type { RankId } from "@repo/utils";
 import { Await, Link, createFileRoute } from "@tanstack/react-router";
 import { Crown, Gem, Users } from "lucide-react";
 import { z } from "zod";
+import { NoRankStats } from "@/components/no-rank-stats";
 import { QuadrantChart } from "@/features/meta/quadrantChart";
 import { StatsByRoles } from "@/features/meta/statsByRoles";
 import { TopThree } from "@/features/meta/topThree";
@@ -73,7 +75,7 @@ function MetaContent({
 	rank,
 	data,
 }: {
-	rank: string;
+	rank: RankId;
 	data: Awaited<ReturnType<typeof fetchMeta>>;
 }) {
 	const [topThreeData, statsByRoleData, hiddenGemData, quadrantData] = data;
@@ -140,66 +142,73 @@ function MetaContent({
 				</div>
 			</header>
 
-			<div className="mb-10 grid grid-cols-1 gap-4 sm:grid-cols-3">
-				{overviewCards.map((card) => {
-					const className =
-						"rounded-2xl border border-border/60 bg-card p-4 transition-colors hover:bg-accent/5";
-					const body = (
-						<>
-							<div className="mb-3 flex items-center justify-between">
-								<span className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
-									{card.label}
-								</span>
-								<div
-									className={`flex h-8 w-8 items-center justify-center rounded-lg ${card.iconBg}`}
+			{/* This query has no filters, so it is only empty when the rank has no stats at all. */}
+			{topThreeData.length === 0 ? (
+				<NoRankStats rank={rank} />
+			) : (
+				<>
+					<div className="mb-10 grid grid-cols-1 gap-4 sm:grid-cols-3">
+						{overviewCards.map((card) => {
+							const className =
+								"rounded-2xl border border-border/60 bg-card p-4 transition-colors hover:bg-accent/5";
+							const body = (
+								<>
+									<div className="mb-3 flex items-center justify-between">
+										<span className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
+											{card.label}
+										</span>
+										<div
+											className={`flex h-8 w-8 items-center justify-center rounded-lg ${card.iconBg}`}
+										>
+											<card.icon className={`h-4 w-4 ${card.iconColor}`} />
+										</div>
+									</div>
+									<div className="text-xl font-bold capitalize">{card.value}</div>
+									<p className="mt-1 text-sm text-muted-foreground">{card.description}</p>
+								</>
+							);
+
+							return card.hero ? (
+								<Link
+									key={card.label}
+									to="/heroes/$hero"
+									params={{ hero: card.hero }}
+									search={{ rank }}
+									className={className}
 								>
-									<card.icon className={`h-4 w-4 ${card.iconColor}`} />
+									{body}
+								</Link>
+							) : (
+								<div key={card.label} className={className}>
+									{body}
 								</div>
-							</div>
-							<div className="text-xl font-bold capitalize">{card.value}</div>
-							<p className="mt-1 text-sm text-muted-foreground">{card.description}</p>
-						</>
-					);
+							);
+						})}
+					</div>
 
-					return card.hero ? (
-						<Link
-							key={card.label}
-							to="/heroes/$hero"
-							params={{ hero: card.hero }}
-							search={{ rank }}
-							className={className}
-						>
-							{body}
-						</Link>
-					) : (
-						<div key={card.label} className={className}>
-							{body}
-						</div>
-					);
-				})}
-			</div>
+					<TopThree
+						data={topThreeData}
+						title="Meta Picks"
+						rank={rank}
+						description="Heroes popping off in the current meta."
+					/>
 
-			<TopThree
-				data={topThreeData}
-				title="Meta Picks"
-				rank={rank}
-				description="Heroes popping off in the current meta."
-			/>
+					<StatsByRoles
+						data={statsByRoleData.data}
+						lastUpdated={topThreeData[0]?.meta?.updatedAt}
+						rank={rank}
+					/>
 
-			<StatsByRoles
-				data={statsByRoleData.data}
-				lastUpdated={topThreeData[0]?.meta?.updatedAt}
-				rank={rank}
-			/>
+					<TopThree
+						data={hiddenGemData}
+						title="Hidden Gems"
+						rank={rank}
+						description="Underplayed heroes with standout win rates worth trying."
+					/>
 
-			<TopThree
-				data={hiddenGemData}
-				title="Hidden Gems"
-				rank={rank}
-				description="Underplayed heroes with standout win rates worth trying."
-			/>
-
-			<QuadrantChart data={quadrantData} rank={rank} />
+					<QuadrantChart data={quadrantData} rank={rank} />
+				</>
+			)}
 		</>
 	);
 }

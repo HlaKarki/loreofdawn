@@ -1,6 +1,7 @@
 import { createFileRoute, notFound } from "@tanstack/react-router";
 import { z } from "zod";
 import type { ConsolidatedHero } from "@repo/database";
+import { DEFAULT_RANK } from "@repo/utils";
 import { BreadcrumbJsonLd } from "@/components/json-ld";
 import { HeroGraph } from "@/features/heroes/graph.hero";
 import { HeroHeader } from "@/features/heroes/header.hero";
@@ -16,7 +17,7 @@ import { rankSchemaFor } from "@/features/stats/rank-selector";
 import { tidyLabel } from "@/lib/utils";
 import { makeUrl } from "@/lib/utils.api";
 
-const rankSchema = rankSchemaFor("overall");
+const rankSchema = rankSchemaFor(DEFAULT_RANK);
 
 // The server 307s to whatever validateSearch returns, so default rank in loaderDeps instead.
 export const Route = createFileRoute("/heroes/$hero")({
@@ -109,8 +110,8 @@ function HeroPage() {
 				<HeroTale data={profile} />
 				<HeroSkills data={profile} />
 				<HeroRelationship data={profile} rank={rank} />
-				<HeroMatchup data={matchups} rank={rank} />
-				<HeroGraph data={graph} />
+				{matchups && <HeroMatchup data={matchups} rank={rank} />}
+				{graph?.points?.length ? <HeroGraph data={graph} /> : null}
 			</div>
 		</>
 	);

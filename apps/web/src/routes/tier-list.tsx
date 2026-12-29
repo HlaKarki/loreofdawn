@@ -1,6 +1,7 @@
 import type { ConsolidatedHeroOptional } from "@repo/database";
 import { Link, createFileRoute } from "@tanstack/react-router";
 import { z } from "zod";
+import { NoRankStats } from "@/components/no-rank-stats";
 import { UpdatedAtLabel } from "@/components/updated-at-label";
 import { RankSelector, rankSchema } from "@/features/stats/rank-selector";
 import { FilterChips } from "@/features/tier-list/filter-chips";
@@ -82,17 +83,21 @@ function TierListPage() {
 				{updatedAt && <UpdatedAtLabel date={updatedAt} prefix="Updated" />}
 			</div>
 
-			<div className="mt-3 space-y-2">
-				<FilterChips param="role" allLabel="All roles" options={roles} selected={role} />
-				<FilterChips param="lane" allLabel="All lanes" options={lanes} selected={lane} />
-			</div>
+			{entries.length > 0 && (
+				<>
+					<div className="mt-3 space-y-2">
+						<FilterChips param="role" allLabel="All roles" options={roles} selected={role} />
+						<FilterChips param="lane" allLabel="All lanes" options={lanes} selected={lane} />
+					</div>
 
-			<p className="mt-3 mb-1 text-xs text-muted-foreground">
-				The number under each hero is its win rate.{" "}
-				<a href="#formula" className="underline underline-offset-4 hover:text-foreground">
-					How tiers work
-				</a>
-			</p>
+					<p className="mt-3 mb-1 text-xs text-muted-foreground">
+						The number under each hero is its win rate.{" "}
+						<a href="#formula" className="underline underline-offset-4 hover:text-foreground">
+							How tiers work
+						</a>
+					</p>
+				</>
+			)}
 
 			{shown.length > 0 ? (
 				<TierGrid entries={shown} rank={rank} />
@@ -110,7 +115,7 @@ function TierListPage() {
 					</Link>
 				</p>
 			) : (
-				<p className="py-8 text-sm">There are no stats for this rank yet.</p>
+				<NoRankStats rank={rank} className="py-8" />
 			)}
 
 			<TierFormula />

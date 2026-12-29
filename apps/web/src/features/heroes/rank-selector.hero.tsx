@@ -1,15 +1,11 @@
+import { RANKS, type RankId } from "@repo/utils";
 import { useNavigate } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
 
-const RANKS = [
-	{ value: "overall", label: "Overall" },
-	{ value: "glory", label: "Glory" },
-] as const;
-
-export function HeroRankSelector({ rank: currentRank }: { rank: string }) {
+export function HeroRankSelector({ rank: currentRank }: { rank: RankId }) {
 	const navigate = useNavigate();
 
-	const handleRankChange = (rank: (typeof RANKS)[number]["value"]) => {
+	const handleRankChange = (rank: RankId) => {
 		navigate({ to: ".", search: (prev) => ({ ...prev, rank }) });
 	};
 
@@ -19,12 +15,12 @@ export function HeroRankSelector({ rank: currentRank }: { rank: string }) {
 			<div className="flex flex-wrap gap-1">
 				{RANKS.map((rank) => (
 					<Button
-						key={rank.value}
-						variant={currentRank === rank.value ? "default" : "outline"}
+						key={rank.id}
+						variant={currentRank === rank.id ? "default" : "outline"}
 						size="sm"
-						onClick={() => handleRankChange(rank.value)}
+						onClick={() => handleRankChange(rank.id)}
 						className={
-							currentRank === rank.value
+							currentRank === rank.id
 								? "bg-amber-500 text-amber-950 hover:bg-amber-600"
 								: "border-border/60"
 						}

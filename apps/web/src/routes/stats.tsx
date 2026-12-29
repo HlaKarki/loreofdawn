@@ -1,7 +1,9 @@
 import type { ConsolidatedHeroOptional } from "@repo/database";
+import type { RankId } from "@repo/utils";
 import { Await, createFileRoute } from "@tanstack/react-router";
 import { BarChart3, Crown, Ghost, Scale } from "lucide-react";
 import { z } from "zod";
+import { NoRankStats } from "@/components/no-rank-stats";
 import { UpdatedAtLabel } from "@/components/updated-at-label";
 import { DataTable } from "@/features/stats/data-table";
 import { RankSelector, rankSchema } from "@/features/stats/rank-selector";
@@ -54,7 +56,7 @@ function StatsContent({
 	rank,
 	tableData,
 }: {
-	rank: string;
+	rank: RankId;
 	tableData: ConsolidatedHeroOptional[];
 }) {
 	const totalHeroes = tableData.length;
@@ -131,27 +133,35 @@ function StatsContent({
 				</div>
 			</header>
 
-			<div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
-				{overviewCards.map((card) => (
-					<div
-						key={card.label}
-						className="rounded-2xl border border-border/60 bg-card p-4 transition-colors hover:bg-accent/5"
-					>
-						<div className="mb-3 flex items-center justify-between">
-							<span className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
-								{card.label}
-							</span>
-							<div className={`flex h-8 w-8 items-center justify-center rounded-lg ${card.iconBg}`}>
-								<card.icon className={`h-4 w-4 ${card.iconColor}`} />
+			{totalHeroes === 0 ? (
+				<NoRankStats rank={rank} />
+			) : (
+				<>
+					<div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+						{overviewCards.map((card) => (
+							<div
+								key={card.label}
+								className="rounded-2xl border border-border/60 bg-card p-4 transition-colors hover:bg-accent/5"
+							>
+								<div className="mb-3 flex items-center justify-between">
+									<span className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
+										{card.label}
+									</span>
+									<div
+										className={`flex h-8 w-8 items-center justify-center rounded-lg ${card.iconBg}`}
+									>
+										<card.icon className={`h-4 w-4 ${card.iconColor}`} />
+									</div>
+								</div>
+								<div className={`text-2xl font-bold sm:text-3xl ${card.accent}`}>{card.value}</div>
+								<p className="mt-1 text-xs text-muted-foreground">{card.description}</p>
 							</div>
-						</div>
-						<div className={`text-2xl font-bold sm:text-3xl ${card.accent}`}>{card.value}</div>
-						<p className="mt-1 text-xs text-muted-foreground">{card.description}</p>
+						))}
 					</div>
-				))}
-			</div>
 
-			<DataTable data={tableData} rank={rank} />
+					<DataTable data={tableData} rank={rank} />
+				</>
+			)}
 		</>
 	);
 }
