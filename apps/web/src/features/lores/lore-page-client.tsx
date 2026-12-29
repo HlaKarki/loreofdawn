@@ -26,9 +26,10 @@ export type WikiListing = {
 
 type LorePageClientProps = {
 	wikis: WikiListing[];
+	day: number;
 };
 
-export const LorePageClient = ({ wikis }: LorePageClientProps) => {
+export const LorePageClient = ({ wikis, day }: LorePageClientProps) => {
 	const [search, setSearch] = useState("");
 	const [selectedMoods, setSelectedMoods] = useState<string[]>([]);
 	const [selectedThemes, setSelectedThemes] = useState<string[]>([]);
@@ -91,20 +92,10 @@ export const LorePageClient = ({ wikis }: LorePageClientProps) => {
 		return filtered;
 	}, [baseResults, selectedMoods, selectedThemes]);
 
-	const displayedWikis = useMemo(
-		() => filteredWikis.slice(0, visibleCount),
-		[filteredWikis, visibleCount],
-	);
+	const shownCount = Math.min(visibleCount, filteredWikis.length);
 
-	const daysSinceEpoch = Math.floor(Date.now() / (1000 * 60 * 60 * 24));
-	const loreOfTheDay = useMemo(
-		() => pickLoreOfTheDay(wikis, daysSinceEpoch),
-		[wikis, daysSinceEpoch],
-	);
-	const featuredLores = useMemo(
-		() => pickFeaturedLores(wikis, daysSinceEpoch),
-		[wikis, daysSinceEpoch],
-	);
+	const loreOfTheDay = useMemo(() => pickLoreOfTheDay(wikis, day), [wikis, day]);
+	const featuredLores = useMemo(() => pickFeaturedLores(wikis, day), [wikis, day]);
 
 	const filtersActive = search.trim() || selectedMoods.length > 0 || selectedThemes.length > 0;
 
@@ -251,7 +242,7 @@ export const LorePageClient = ({ wikis }: LorePageClientProps) => {
 							{filtersActive ? "Search Results" : "All Lores"}
 						</h2>
 						<p className="text-sm text-muted-foreground">
-							Showing {displayedWikis.length} of {filteredWikis.length} lores
+							Showing {shownCount} of {filteredWikis.length} lores
 						</p>
 					</div>
 				</div>
@@ -269,15 +260,22 @@ export const LorePageClient = ({ wikis }: LorePageClientProps) => {
 				) : (
 					<>
 						<div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-							{displayedWikis.map((wiki) => (
-								<LoreCard key={wiki.urlName} wiki={wiki} />
-							))}
+							{filteredWikis.map((wiki, index) =>
+								index < visibleCount ? (
+									<LoreCard key={wiki.urlName} wiki={wiki} />
+								) : (
+									// Crawlers follow links in the HTML and never press "Show more".
+									<Link key={wiki.urlName} to="/lores/$hero" params={{ hero: wiki.urlName }} hidden>
+										{tidyLabel(wiki.hero)}
+									</Link>
+								),
+							)}
 						</div>
 
-						{filteredWikis.length > displayedWikis.length && (
+						{filteredWikis.length > shownCount && (
 							<div className="mt-8 flex justify-center">
 								<Button onClick={() => setVisibleCount((count) => count + 9)} variant="outline">
-									Show more ({filteredWikis.length - displayedWikis.length} remaining)
+									Show more ({filteredWikis.length - shownCount} remaining)
 								</Button>
 							</div>
 						)}

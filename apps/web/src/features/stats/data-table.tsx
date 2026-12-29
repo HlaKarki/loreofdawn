@@ -65,7 +65,7 @@ export function DataTable({ data, rank }: DataTableProps) {
 
 	const densityConfig = getDensityConfig(density);
 
-	const columns = useMemo(() => createColumns(densityConfig), [densityConfig]);
+	const columns = useMemo(() => createColumns(densityConfig, rank), [densityConfig, rank]);
 
 	const [columnVisibility, setColumnVisibility] = useState<VisibilityState>({
 		difficulty: density === "comfortable",

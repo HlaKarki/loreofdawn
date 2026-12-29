@@ -24,6 +24,20 @@ wikisRouter.get("/", async (c) => {
 	);
 });
 
+wikisRouter.get("/names", async (c) => {
+	return cacheKvLayer.respond(
+		c,
+		"wikis:names",
+		async () => {
+			const wikiService = new WikiService(c.env);
+			return await wikiService.getWikiNames();
+		},
+		{
+			ttlSeconds: 60 * 60 * 6,
+		},
+	);
+});
+
 wikisRouter.get("/:name", async (c) => {
 	const name = foldName(c.req.param("name"));
 

@@ -16,7 +16,7 @@ export default function Footer() {
 					</div>
 
 					<div className="text-xs text-muted-foreground flex items-center gap-3">
-						<span>© {new Date().getFullYear()} Lore of Dawn</span>
+						<span suppressHydrationWarning>© {new Date().getUTCFullYear()} Lore of Dawn</span>
 						<span>·</span>
 						<a
 							href="https://buymeacoffee.com/hlakarki"

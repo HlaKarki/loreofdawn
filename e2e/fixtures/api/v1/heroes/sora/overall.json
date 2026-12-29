@@ -1,0 +1,783 @@
+{
+	"profile": {
+		"id": 131,
+		"name": "Sora",
+		"url_name": "sora",
+		"createdAt": 1765865849335,
+		"updatedAt": 1765974775176,
+		"images": {
+			"head": "https://akmweb.youngjoygame.com/web/gms/image/72a206fce9a1ec0063cb4d52053f47b9.jpg",
+			"head_big": "https://akmweb.youngjoygame.com/web/gms/image/d6348e65d8d0d4ca8b0738d691cef440.jpg",
+			"painting": "",
+			"smallmap": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_4749a1f7fe99cbedfc5ef23fc1287d6c.png",
+			"squarehead": "",
+			"squarehead_big": ""
+		},
+		"difficulty": "50",
+		"skills": [
+			{
+				"cd": 0,
+				"icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_3612a82fab54424686631e59c7a8c322.png",
+				"mana": 0,
+				"name": "Mystic Surge",
+				"tags": [],
+				"description": "Sora can ascend to Thunder or Torrent by using his Ultimate. After ascending, dealing damage to heroes or summoned units grants 1 stack of Cloudstep. Upon reaching 5 stacks, he unlocks his True Art.\n\nThunder: Adopts an assassin style, converting 30% Max HP into Physical Attack (Equal to 10% of Max HP).\nTorrent: Adopts a tank style, converting 30% Physical Attack into Max HP (Gains 10 HP for every 1 Attack)."
+			},
+			{
+				"cd": 5,
+				"icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_3e241dd044b166bccbc62957f2aaf0f8.png",
+				"mana": 0,
+				"name": "Sundering Strike",
+				"tags": [],
+				"description": "Sora strikes twice, dealing 130 (+0.5 Total Physical Attack) Physical Damage, then lunges forward, dealing 220 (+0.05 Max HP) Physical Damage. He can dash after striking."
+			},
+			{
+				"cd": 8,
+				"icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_14dbfe16a6a19c482ecc88eb0d9307a7.png",
+				"mana": 0,
+				"name": "Windstride",
+				"tags": [],
+				"description": "Sora leaps forward, dealing 140 (+0.55 Total Physical Attack) Physical Damage. If he hits an enemy hero or reaches max range, he slams the ground, dealing an additional 140 (+0.08 Max HP) Physical Damage and slowing them by 40% for 0.5s. Successful hits reduce the cooldown by 2s."
+			},
+			{
+				"cd": 32,
+				"icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_cea96e22851430931feb523f9bfac657.png",
+				"mana": 0,
+				"name": "Shifting Skies",
+				"tags": [],
+				"description": "Swipe left to ascend into Thunder for 10s. Sora gains a brief bonus Movement Speed and becomes untargetable. He then summons lightning to strike nearby enemies 3 time(s), each dealing 120 (+0.5 Total Physical Attack) Physical Damage.\n\nSwipe right to ascend into Torrent for 10s. Sora gains Control Immunity. After a short delay, he pulls nearby enemies in and deals 250 (+0.08 Max HP) Physical Damage."
+			},
+			{
+				"cd": 0,
+				"icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_3612a82fab54424686631e59c7a8c322.png",
+				"mana": 0,
+				"name": "Mystic Surge",
+				"tags": [],
+				"description": "Sora can ascend to Thunder or Torrent by using his Ultimate. After ascending, dealing damage to heroes or summoned units grants 1 stack of Cloudstep. Upon reaching 5 stacks, he unlocks his True Art.\n\nThunder: Adopts an assassin style, converting 30% Max HP into Physical Attack (Equal to 10% of Max HP).\nTorrent: Adopts a tank style, converting 30% Physical Attack into Max HP (Gains 10 HP for every 1 Attack)."
+			},
+			{
+				"cd": 5,
+				"icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_e7981942a32da2499ed7ee5d955274bf.png",
+				"mana": 0,
+				"name": "Sundering Strike - Thunderflash",
+				"tags": [],
+				"description": "Sora strikes four times, dealing 130 (+0.5 Total Physical Attack) Physical Damage, then lunges forward, dealing 220 (+0.05 Max HP) Physical Damage. He can move freely during this skill."
+			},
+			{
+				"cd": 8,
+				"icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_44c7378609f0dbc2cbc31eda36e1b41d.png",
+				"mana": 0,
+				"name": "Windstride - Thunder Rush",
+				"tags": [],
+				"description": "Sora leaps forward, dealing 120 (+0.45 Total Physical Attack) Physical Damage. Upon hitting a hero or reaching the max distance, he summons a thunderstorm, dealing 120 (+0.06 Max HP) Physical Damage and slowing enemies by 50% for 0.5s. This skill can be cast again within 4s if it hits an enemy."
+			},
+			{
+				"cd": 0,
+				"icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_7dd6e441e24c876f2a908d7bb23f91bb.png",
+				"mana": 0,
+				"name": "Heaven's Wrath",
+				"tags": [],
+				"description": "Sora leaps into the air and strikes a target area 16 time(s), dealing 88 (+0.3 Total Physical Attack) Physical Damage with each hit. Sora can move freely and ignore terrain during this skill."
+			},
+			{
+				"cd": 0,
+				"icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_3612a82fab54424686631e59c7a8c322.png",
+				"mana": 0,
+				"name": "Mystic Surge",
+				"tags": [],
+				"description": "Sora can ascend to Thunder or Torrent by using his Ultimate. After ascending, dealing damage to heroes or summoned units grants 1 stack of Cloudstep. Upon reaching 5 stacks, he unlocks his True Art.\n\nThunder: Adopts an assassin style, converting 30% Max HP into Physical Attack (Equal to 10% of Max HP).\nTorrent: Adopts a tank style, converting 30% Physical Attack into Max HP (Gains 10 HP for every 1 Attack)."
+			},
+			{
+				"cd": 5,
+				"icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_6d3d6f49e87e9b470decddd96ceeb8f7.png",
+				"mana": 0,
+				"name": "Sundering Strike - Overwhelm",
+				"tags": [],
+				"description": "Sora strikes twice, dealing 130 (+0.5 Total Physical Attack) Physical Damage and slowing enemies for 40%. He then lunges forward, dealing 220 (+0.05 Max HP) Physical Damage, stunning enemies for 0.5s."
+			},
+			{
+				"cd": 8,
+				"icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_6238f98e4a8ecc15e9ab7787882edce9.png",
+				"mana": 0,
+				"name": "Windstride - Skyfall",
+				"tags": [],
+				"description": "Sora leaps forward, dealing 140 (+0.55 Total Physical Attack) Physical Damage, knocking enemies airborne, and knocking them back to the landing point. He then smashes the ground, knocking enemies airborne again for 0.5s, dealing 140 (+0.08 Max HP) Physical Damage, and slowing them by 50% for 1s. Hits reduce cooldown by 2s."
+			},
+			{
+				"cd": 0,
+				"icon": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_110416b6328d192138f7a74c88f96242.png",
+				"mana": 0,
+				"name": "Stormbind",
+				"tags": [],
+				"description": "Sora leaps into the air and strikes the target area 5 time(s), dealing 120 (+0.05 Max HP) Physical Damage and briefly stunning enemies with each hit. Sora can move freely and ignore terrain during this skill."
+			}
+		],
+		"lanes": [
+			{
+				"icon": "https://akmweb.youngjoygame.com/web/gms/image/6a246099f7eb83a8856306d8b4c84fc2.svg",
+				"title": "Exp Lane"
+			}
+		],
+		"roles": [
+			{
+				"icon": "https://akmweb.youngjoygame.com/web/gms/image/629e282165d4b63deceaf350426ea440.png",
+				"title": "fighter"
+			},
+			{
+				"icon": "https://akmweb.youngjoygame.com/web/gms/image/d0b8b65a47fc43dc7bb2bac447072fd2.png",
+				"title": "assassin"
+			}
+		],
+		"speciality": [
+			"Charge",
+			"Burst"
+		],
+		"tagline": "A pure and free-spirited boy with unshakeable resolve, drifting across the golden sands.",
+		"tale": "",
+		"relation": {
+			"weak_against": [
+				{
+					"heroes": [
+						{
+							"id": 57,
+							"name": "Valir",
+							"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_bf16690876761b80822df90eb3320d69.png"
+						},
+						{
+							"id": 17,
+							"name": "Fanny",
+							"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_3391df36d6dcc54dd1c417098e15ec59.png"
+						},
+						{
+							"id": 120,
+							"name": "Arlott",
+							"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_f666faa5ec6be5353f10dcd1d8997a42.png"
+						}
+					],
+					"description": "Sora relies on landing his 1st Skill to get Cloudstep stacks. Heroes with high mobility or Knockbacks, like Fanny, Arlott, and Valir, can prevent Sora from gaining this precious resource."
+				}
+			],
+			"strong_against": [
+				{
+					"heroes": [
+						{
+							"id": 18,
+							"name": "Layla",
+							"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_b2b38e9406ea0de0b866db7674feea0f.png"
+						},
+						{
+							"id": 1,
+							"name": "Miya",
+							"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_da894b37bfb5cadb32307f371f31918a.png"
+						},
+						{
+							"id": 60,
+							"name": "Hanabi",
+							"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_8a9c1966feb34e85d7bdcc1ed01ffb5d.png"
+						}
+					],
+					"description": "Sora excels at diving in with explosive burst damage and AOE CC, so squishy heroes without escape abilities—like Layla, Miya, and Hanabi—will find themselves helpless against Sora's relentless assault."
+				}
+			],
+			"compatible_with": [
+				{
+					"heroes": [
+						{
+							"id": 41,
+							"name": "Gatotkaca",
+							"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_96f9dbbc096e0f0a28f9b9e587d06a9c.png"
+						},
+						{
+							"id": 6,
+							"name": "Tigreal",
+							"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_8b30576754be1a4f8bebd09df8d6bec7.png"
+						},
+						{
+							"id": 19,
+							"name": "Minotaur",
+							"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_3ecd2c0843df7ec85044dafff6bf4553.png"
+						}
+					],
+					"description": "Sora's transformed Ultimate deals considerable damage, and pairing him with Tigreal, Minotaur, Gatotkaca, and other strong CC heroes will maximize Sora's damage potential."
+				}
+			]
+		},
+		"source_link": null
+	},
+	"matchups": {
+		"id": 131,
+		"name": "Sora",
+		"url_name": "sora",
+		"rank": "overall",
+		"most_compatible": [
+			{
+				"id": 11,
+				"name": "Bane",
+				"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_7e4e74bb161da0f477cc0d1819fa39e6.png",
+				"index": 1,
+				"win_rate": 0.530285,
+				"pick_rate": 0.003455,
+				"min_win_rate6": 1,
+				"min_win_rate20": 0.481548,
+				"min_win_rate6_8": 0.5525,
+				"min_win_rate8_10": 0.720117,
+				"increase_win_rate": 0.020806,
+				"min_win_rate10_12": 0.647684,
+				"min_win_rate12_14": 0.568357,
+				"min_win_rate14_16": 0.534245,
+				"min_win_rate16_18": 0.498983,
+				"min_win_rate18_20": 0.499076
+			},
+			{
+				"id": 116,
+				"name": "Julian",
+				"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_5511ddc0ad2789b525f32ef572b017eb.png",
+				"index": 2,
+				"win_rate": 0.487956,
+				"pick_rate": 0.006131,
+				"min_win_rate6": 0.666667,
+				"min_win_rate20": 0.476437,
+				"min_win_rate6_8": 0.531148,
+				"min_win_rate8_10": 0.616526,
+				"increase_win_rate": 0.018924,
+				"min_win_rate10_12": 0.57654,
+				"min_win_rate12_14": 0.518699,
+				"min_win_rate14_16": 0.484053,
+				"min_win_rate16_18": 0.47203,
+				"min_win_rate18_20": 0.469173
+			},
+			{
+				"id": 112,
+				"name": "Floryn",
+				"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_5a57b91e4914cf071a3849e352e530a5.png",
+				"index": 3,
+				"win_rate": 0.562487,
+				"pick_rate": 0.009835,
+				"min_win_rate6": 0.909091,
+				"min_win_rate20": 0.451663,
+				"min_win_rate6_8": 0.69506,
+				"min_win_rate8_10": 0.713865,
+				"increase_win_rate": 0.016386,
+				"min_win_rate10_12": 0.668252,
+				"min_win_rate12_14": 0.609674,
+				"min_win_rate14_16": 0.573744,
+				"min_win_rate16_18": 0.518662,
+				"min_win_rate18_20": 0.487495
+			},
+			{
+				"id": 102,
+				"name": "Mathilda",
+				"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_24d08ed788a9f5984bcf3b732ddcaf04.png",
+				"index": 4,
+				"win_rate": 0.474424,
+				"pick_rate": 0.002117,
+				"min_win_rate6": 1,
+				"min_win_rate20": 0.476725,
+				"min_win_rate6_8": 0.52027,
+				"min_win_rate8_10": 0.5246,
+				"increase_win_rate": 0.015095,
+				"min_win_rate10_12": 0.505357,
+				"min_win_rate12_14": 0.491737,
+				"min_win_rate14_16": 0.486984,
+				"min_win_rate16_18": 0.476498,
+				"min_win_rate18_20": 0.480038
+			},
+			{
+				"id": 34,
+				"name": "Estes",
+				"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_ff4de3b0aabd1d2f6e184db1c831f6a9.png",
+				"index": 5,
+				"win_rate": 0.520037,
+				"pick_rate": 0.006027,
+				"min_win_rate6": 1,
+				"min_win_rate20": 0.432792,
+				"min_win_rate6_8": 0.629365,
+				"min_win_rate8_10": 0.686048,
+				"increase_win_rate": 0.014748,
+				"min_win_rate10_12": 0.619741,
+				"min_win_rate12_14": 0.552994,
+				"min_win_rate14_16": 0.519928,
+				"min_win_rate16_18": 0.470266,
+				"min_win_rate18_20": 0.460499
+			}
+		],
+		"least_compatible": [
+			{
+				"id": 37,
+				"name": "Lapu-Lapu",
+				"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_28036c4584c914c5aad4d2feeafb2452.png",
+				"index": 1,
+				"win_rate": 0.502781,
+				"pick_rate": 0.00497,
+				"min_win_rate6": 0,
+				"min_win_rate20": 0.415401,
+				"min_win_rate6_8": 0.366667,
+				"min_win_rate8_10": 0.511278,
+				"increase_win_rate": -0.06809,
+				"min_win_rate10_12": 0.494292,
+				"min_win_rate12_14": 0.451249,
+				"min_win_rate14_16": 0.425128,
+				"min_win_rate16_18": 0.399173,
+				"min_win_rate18_20": 0.4
+			},
+			{
+				"id": 82,
+				"name": "Terizla",
+				"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_c4bb270c28c7be663f57e993b0d6d3d8.png",
+				"index": 2,
+				"win_rate": 0.509669,
+				"pick_rate": 0.003651,
+				"min_win_rate6": 0,
+				"min_win_rate20": 0.430788,
+				"min_win_rate6_8": 0.37931,
+				"min_win_rate8_10": 0.452174,
+				"increase_win_rate": -0.0678,
+				"min_win_rate10_12": 0.444444,
+				"min_win_rate12_14": 0.445596,
+				"min_win_rate14_16": 0.452381,
+				"min_win_rate16_18": 0.436242,
+				"min_win_rate18_20": 0.426316
+			},
+			{
+				"id": 59,
+				"name": "Uranus",
+				"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_2e15a0a506aaecd9b3de40a8cc9f7ec7.png",
+				"index": 3,
+				"win_rate": 0.511919,
+				"pick_rate": 0.004546,
+				"min_win_rate6": 0,
+				"min_win_rate20": 0.453408,
+				"min_win_rate6_8": 0.534483,
+				"min_win_rate8_10": 0.443299,
+				"increase_win_rate": -0.06232,
+				"min_win_rate10_12": 0.460657,
+				"min_win_rate12_14": 0.47564,
+				"min_win_rate14_16": 0.453044,
+				"min_win_rate16_18": 0.409183,
+				"min_win_rate18_20": 0.416978
+			},
+			{
+				"id": 95,
+				"name": "Yu Zhong",
+				"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_9823ce4fe5eb89c0082b24f6d5ea67f6.png",
+				"index": 4,
+				"win_rate": 0.494347,
+				"pick_rate": 0.007006,
+				"min_win_rate6": 0,
+				"min_win_rate20": 0.445331,
+				"min_win_rate6_8": 0.413043,
+				"min_win_rate8_10": 0.361582,
+				"increase_win_rate": -0.061801,
+				"min_win_rate10_12": 0.4375,
+				"min_win_rate12_14": 0.410897,
+				"min_win_rate14_16": 0.434501,
+				"min_win_rate16_18": 0.42902,
+				"min_win_rate18_20": 0.449084
+			},
+			{
+				"id": 106,
+				"name": "Phoveus",
+				"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_af21c0dd8b5308c27974bff900803a9a.png",
+				"index": 5,
+				"win_rate": 0.501672,
+				"pick_rate": 0.0032,
+				"min_win_rate6": 0,
+				"min_win_rate20": 0.464363,
+				"min_win_rate6_8": 0.2,
+				"min_win_rate8_10": 0.428571,
+				"increase_win_rate": -0.06053,
+				"min_win_rate10_12": 0.458647,
+				"min_win_rate12_14": 0.466772,
+				"min_win_rate14_16": 0.429191,
+				"min_win_rate16_18": 0.375556,
+				"min_win_rate18_20": 0.45481
+			}
+		],
+		"best_counter": [
+			{
+				"id": 106,
+				"name": "Phoveus",
+				"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_af21c0dd8b5308c27974bff900803a9a.png",
+				"index": 1,
+				"win_rate": 0.501672,
+				"pick_rate": 0.0032,
+				"min_win_rate6": 0.666667,
+				"min_win_rate20": 0.470414,
+				"min_win_rate6_8": 0.6,
+				"min_win_rate8_10": 0.574104,
+				"increase_win_rate": -0.025635,
+				"min_win_rate10_12": 0.515689,
+				"min_win_rate12_14": 0.465259,
+				"min_win_rate14_16": 0.45139,
+				"min_win_rate16_18": 0.459439,
+				"min_win_rate18_20": 0.456839
+			},
+			{
+				"id": 78,
+				"name": "Khufra",
+				"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_2fe99f4001211d18b3d2b95d0d3dc395.png",
+				"index": 2,
+				"win_rate": 0.56559,
+				"pick_rate": 0.004837,
+				"min_win_rate6": 0,
+				"min_win_rate20": 0.415704,
+				"min_win_rate6_8": 0.405444,
+				"min_win_rate8_10": 0.451424,
+				"increase_win_rate": -0.0219,
+				"min_win_rate10_12": 0.420526,
+				"min_win_rate12_14": 0.415718,
+				"min_win_rate14_16": 0.405864,
+				"min_win_rate16_18": 0.400695,
+				"min_win_rate18_20": 0.402864
+			},
+			{
+				"id": 114,
+				"name": "Melissa",
+				"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_1fa7436301fea3f13fbcd4772051d22d.png",
+				"index": 3,
+				"win_rate": 0.533743,
+				"pick_rate": 0.005525,
+				"min_win_rate6": 0.6,
+				"min_win_rate20": 0.447533,
+				"min_win_rate6_8": 0.615635,
+				"min_win_rate8_10": 0.53136,
+				"increase_win_rate": -0.019784,
+				"min_win_rate10_12": 0.483865,
+				"min_win_rate12_14": 0.454153,
+				"min_win_rate14_16": 0.427824,
+				"min_win_rate16_18": 0.414586,
+				"min_win_rate18_20": 0.421305
+			},
+			{
+				"id": 4,
+				"name": "Alice",
+				"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_18300163a5a912a84adb52b8d59b4618.png",
+				"index": 4,
+				"win_rate": 0.506511,
+				"pick_rate": 0.007475,
+				"min_win_rate6": 1,
+				"min_win_rate20": 0.460047,
+				"min_win_rate6_8": 0.587819,
+				"min_win_rate8_10": 0.585168,
+				"increase_win_rate": -0.018571,
+				"min_win_rate10_12": 0.517866,
+				"min_win_rate12_14": 0.484172,
+				"min_win_rate14_16": 0.455971,
+				"min_win_rate16_18": 0.453586,
+				"min_win_rate18_20": 0.446176
+			},
+			{
+				"id": 22,
+				"name": "Freya",
+				"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_b9c34c88762ca8e66ccd4d84071bf0bc.png",
+				"index": 5,
+				"win_rate": 0.49414,
+				"pick_rate": 0.008508,
+				"min_win_rate6": 0.3125,
+				"min_win_rate20": 0.4743,
+				"min_win_rate6_8": 0.471568,
+				"min_win_rate8_10": 0.415414,
+				"increase_win_rate": -0.016399,
+				"min_win_rate10_12": 0.477525,
+				"min_win_rate12_14": 0.499966,
+				"min_win_rate14_16": 0.508303,
+				"min_win_rate16_18": 0.484205,
+				"min_win_rate18_20": 0.481177
+			}
+		],
+		"worst_counter": [
+			{
+				"id": 34,
+				"name": "Estes",
+				"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_ff4de3b0aabd1d2f6e184db1c831f6a9.png",
+				"index": 1,
+				"win_rate": 0.520037,
+				"pick_rate": 0.006027,
+				"min_win_rate6": 0.857143,
+				"min_win_rate20": 0.515198,
+				"min_win_rate6_8": 0.568892,
+				"min_win_rate8_10": 0.509411,
+				"increase_win_rate": 0.040441,
+				"min_win_rate10_12": 0.53282,
+				"min_win_rate12_14": 0.520541,
+				"min_win_rate14_16": 0.518882,
+				"min_win_rate16_18": 0.511641,
+				"min_win_rate18_20": 0.501606
+			},
+			{
+				"id": 14,
+				"name": "Rafaela",
+				"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_68277dce415742c4a98883151c693a07.png",
+				"index": 2,
+				"win_rate": 0.55646,
+				"pick_rate": 0.006569,
+				"min_win_rate6": 0.5,
+				"min_win_rate20": 0.457973,
+				"min_win_rate6_8": 0.647003,
+				"min_win_rate8_10": 0.536321,
+				"increase_win_rate": 0.02864,
+				"min_win_rate10_12": 0.502091,
+				"min_win_rate12_14": 0.473787,
+				"min_win_rate14_16": 0.463616,
+				"min_win_rate16_18": 0.454805,
+				"min_win_rate18_20": 0.440272
+			},
+			{
+				"id": 8,
+				"name": "Karina",
+				"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_f49394186dc0e55d545da8377be83280.png",
+				"index": 3,
+				"win_rate": 0.483141,
+				"pick_rate": 0.009607,
+				"min_win_rate6": 1,
+				"min_win_rate20": 0.451199,
+				"min_win_rate6_8": 0.700321,
+				"min_win_rate8_10": 0.7531,
+				"increase_win_rate": 0.022847,
+				"min_win_rate10_12": 0.697418,
+				"min_win_rate12_14": 0.575219,
+				"min_win_rate14_16": 0.517664,
+				"min_win_rate16_18": 0.463167,
+				"min_win_rate18_20": 0.448791
+			},
+			{
+				"id": 94,
+				"name": "Popol and Kupa",
+				"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_f37281ad588cf152cfafdd662f7edc9b.png",
+				"index": 4,
+				"win_rate": 0.551416,
+				"pick_rate": 0.004177,
+				"min_win_rate6": 0.833333,
+				"min_win_rate20": 0.441654,
+				"min_win_rate6_8": 0.622078,
+				"min_win_rate8_10": 0.469147,
+				"increase_win_rate": 0.022155,
+				"min_win_rate10_12": 0.480059,
+				"min_win_rate12_14": 0.482949,
+				"min_win_rate14_16": 0.481701,
+				"min_win_rate16_18": 0.452412,
+				"min_win_rate18_20": 0.447884
+			},
+			{
+				"id": 90,
+				"name": "Silvanna",
+				"image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_5e7b297af7c6e32a420b897aa4998071.png",
+				"index": 5,
+				"win_rate": 0.523175,
+				"pick_rate": 0.008948,
+				"min_win_rate6": 0.666667,
+				"min_win_rate20": 0.47396,
+				"min_win_rate6_8": 0.664666,
+				"min_win_rate8_10": 0.620383,
+				"increase_win_rate": 0.019574,
+				"min_win_rate10_12": 0.545317,
+				"min_win_rate12_14": 0.50279,
+				"min_win_rate14_16": 0.483112,
+				"min_win_rate16_18": 0.478584,
+				"min_win_rate18_20": 0.477548
+			}
+		],
+		"updatedAt": 1798486868433
+	},
+	"meta": {
+		"id": 131,
+		"name": "Sora",
+		"url_name": "sora",
+		"rank": "overall",
+		"pick_rate": 0.007369,
+		"ban_rate": 0.047226,
+		"win_rate": 0.49814,
+		"updatedAt": 1798488667060
+	},
+	"graph": {
+		"id": 131,
+		"name": "Sora",
+		"url_name": "sora",
+		"rank": "overall",
+		"trend_start": "2026-11-28",
+		"trend_end": "2026-12-27",
+		"points": [
+			{
+				"date": "2026-11-28",
+				"ban_rate": 0.046811,
+				"win_rate": 0.497578,
+				"pick_rate": 0.00727
+			},
+			{
+				"date": "2026-11-29",
+				"ban_rate": 0.046741,
+				"win_rate": 0.497708,
+				"pick_rate": 0.007279
+			},
+			{
+				"date": "2026-11-30",
+				"ban_rate": 0.046605,
+				"win_rate": 0.497834,
+				"pick_rate": 0.007298
+			},
+			{
+				"date": "2026-12-01",
+				"ban_rate": 0.046605,
+				"win_rate": 0.497958,
+				"pick_rate": 0.007314
+			},
+			{
+				"date": "2026-12-02",
+				"ban_rate": 0.046504,
+				"win_rate": 0.498083,
+				"pick_rate": 0.007329
+			},
+			{
+				"date": "2026-12-03",
+				"ban_rate": 0.046369,
+				"win_rate": 0.498211,
+				"pick_rate": 0.007347
+			},
+			{
+				"date": "2026-12-04",
+				"ban_rate": 0.046272,
+				"win_rate": 0.49836,
+				"pick_rate": 0.007362
+			},
+			{
+				"date": "2026-12-05",
+				"ban_rate": 0.046171,
+				"win_rate": 0.498518,
+				"pick_rate": 0.007372
+			},
+			{
+				"date": "2026-12-06",
+				"ban_rate": 0.046028,
+				"win_rate": 0.498675,
+				"pick_rate": 0.007385
+			},
+			{
+				"date": "2026-12-07",
+				"ban_rate": 0.045863,
+				"win_rate": 0.498857,
+				"pick_rate": 0.007406
+			},
+			{
+				"date": "2026-12-08",
+				"ban_rate": 0.045698,
+				"win_rate": 0.49904,
+				"pick_rate": 0.007426
+			},
+			{
+				"date": "2026-12-09",
+				"ban_rate": 0.045487,
+				"win_rate": 0.499272,
+				"pick_rate": 0.007444
+			},
+			{
+				"date": "2026-12-10",
+				"ban_rate": 0.045194,
+				"win_rate": 0.499425,
+				"pick_rate": 0.007458
+			},
+			{
+				"date": "2026-12-11",
+				"ban_rate": 0.044924,
+				"win_rate": 0.499681,
+				"pick_rate": 0.007471
+			},
+			{
+				"date": "2026-12-12",
+				"ban_rate": 0.044629,
+				"win_rate": 0.499941,
+				"pick_rate": 0.007486
+			},
+			{
+				"date": "2026-12-13",
+				"ban_rate": 0.044253,
+				"win_rate": 0.500168,
+				"pick_rate": 0.00751
+			},
+			{
+				"date": "2026-12-14",
+				"ban_rate": 0.043839,
+				"win_rate": 0.500386,
+				"pick_rate": 0.00754
+			},
+			{
+				"date": "2026-12-15",
+				"ban_rate": 0.043403,
+				"win_rate": 0.500585,
+				"pick_rate": 0.007573
+			},
+			{
+				"date": "2026-12-16",
+				"ban_rate": 0.042932,
+				"win_rate": 0.500776,
+				"pick_rate": 0.007605
+			},
+			{
+				"date": "2026-12-17",
+				"ban_rate": 0.043233,
+				"win_rate": 0.500352,
+				"pick_rate": 0.00756
+			},
+			{
+				"date": "2026-12-18",
+				"ban_rate": 0.043561,
+				"win_rate": 0.49992,
+				"pick_rate": 0.007532
+			},
+			{
+				"date": "2026-12-19",
+				"ban_rate": 0.043919,
+				"win_rate": 0.499384,
+				"pick_rate": 0.007506
+			},
+			{
+				"date": "2026-12-20",
+				"ban_rate": 0.044609,
+				"win_rate": 0.499066,
+				"pick_rate": 0.007485
+			},
+			{
+				"date": "2026-12-21",
+				"ban_rate": 0.044609,
+				"win_rate": 0.498755,
+				"pick_rate": 0.007473
+			},
+			{
+				"date": "2026-12-22",
+				"ban_rate": 0.04498,
+				"win_rate": 0.498551,
+				"pick_rate": 0.007458
+			},
+			{
+				"date": "2026-12-23",
+				"ban_rate": 0.045428,
+				"win_rate": 0.49847,
+				"pick_rate": 0.007447
+			},
+			{
+				"date": "2026-12-24",
+				"ban_rate": 0.045995,
+				"win_rate": 0.498301,
+				"pick_rate": 0.007436
+			},
+			{
+				"date": "2026-12-25",
+				"ban_rate": 0.046528,
+				"win_rate": 0.498571,
+				"pick_rate": 0.007442
+			},
+			{
+				"date": "2026-12-26",
+				"ban_rate": 0.04684,
+				"win_rate": 0.498616,
+				"pick_rate": 0.007416
+			},
+			{
+				"date": "2026-12-27",
+				"ban_rate": 0.047226,
+				"win_rate": 0.49814,
+				"pick_rate": 0.007369
+			}
+		],
+		"updatedAt": 1798501265108
+	}
+}

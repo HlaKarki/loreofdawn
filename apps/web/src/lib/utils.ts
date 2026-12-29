@@ -5,6 +5,9 @@ export function cn(...inputs: ClassValue[]) {
 	return twMerge(clsx(inputs));
 }
 
+// The form the API writes to `url_name`, for the payloads that only carry a hero's name.
+export const toUrlName = (name: string) => name.trim().toLowerCase().replaceAll(" ", "_");
+
 const LOCALE = "en-US";
 
 const MINOR_WORDS = new Set([

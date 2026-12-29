@@ -6,7 +6,7 @@ const BASE_URL = "https://loreofdawn.com";
 
 type SitemapEntry = {
 	url: string;
-	lastModified: string;
+	lastModified?: string;
 	changeFrequency: "daily" | "weekly" | "monthly";
 	priority: number;
 };
@@ -15,12 +15,24 @@ type HeroBasic = {
 	profile: {
 		name: string;
 		url_name: string;
+		updatedAt: number;
 	};
+	meta?: { updatedAt: number };
 };
 
 type WikiBasic = {
 	urlName: string;
+	lastUpdated: number | null;
+	metadata: { updatedAt?: number };
 };
+
+const latest = (times: Array<number | null | undefined>) => {
+	const newest = times.reduce<number>((max, time) => Math.max(max, time ?? 0), 0);
+	return newest ? new Date(newest).toISOString() : undefined;
+};
+
+const heroTimes = ({ profile, meta }: HeroBasic) => [profile.updatedAt, meta?.updatedAt];
+const wikiTimes = ({ lastUpdated, metadata }: WikiBasic) => [lastUpdated, metadata.updatedAt];
 
 const toXml = (entries: SitemapEntry[]) =>
 	`<?xml version="1.0" encoding="UTF-8"?>
@@ -28,8 +40,9 @@ const toXml = (entries: SitemapEntry[]) =>
 ${entries
 	.map(
 		(entry) => `<url>
-<loc>${escapeXml(entry.url)}</loc>
-<lastmod>${escapeXml(entry.lastModified)}</lastmod>
+<loc>${escapeXml(entry.url)}</loc>${
+			entry.lastModified ? `\n<lastmod>${escapeXml(entry.lastModified)}</lastmod>` : ""
+		}
 <changefreq>${escapeXml(entry.changeFrequency)}</changefreq>
 <priority>${escapeXml(String(entry.priority))}</priority>
 </url>`,
@@ -39,47 +52,66 @@ ${entries
 `;
 
 async function buildSitemap() {
-	const lastModified = new Date().toISOString();
-
-	const staticPages: SitemapEntry[] = [
-		{ url: BASE_URL, lastModified, changeFrequency: "daily", priority: 1 },
-		{ url: `${BASE_URL}/heroes`, lastModified, changeFrequency: "daily", priority: 0.9 },
-		{ url: `${BASE_URL}/lores`, lastModified, changeFrequency: "daily", priority: 0.9 },
-		{ url: `${BASE_URL}/meta`, lastModified, changeFrequency: "daily", priority: 0.9 },
-		{ url: `${BASE_URL}/stats`, lastModified, changeFrequency: "daily", priority: 0.8 },
-	];
-
-	let heroPages: SitemapEntry[] = [];
+	let heroes: HeroBasic[] = [];
 	try {
 		const heroResponse = await fetch(makeUrl(`/v1/heroes?limit=${ALL_HEROES_LIMIT}`));
-		if (heroResponse.ok) {
-			const heroes = (await heroResponse.json()) as HeroBasic[];
-			heroPages = heroes.map((hero) => ({
-				url: `${BASE_URL}/heroes/${hero.profile.url_name}`,
-				lastModified,
-				changeFrequency: "weekly" as const,
-				priority: 0.7,
-			}));
-		}
+		if (heroResponse.ok) heroes = (await heroResponse.json()) as HeroBasic[];
 	} catch (error) {
 		console.error("Failed to fetch heroes for sitemap:", error);
 	}
 
-	let lorePages: SitemapEntry[] = [];
+	let wikis: WikiBasic[] = [];
 	try {
 		const wikiResponse = await fetch(makeUrl("/v1/wikis"));
-		if (wikiResponse.ok) {
-			const wikis = (await wikiResponse.json()) as WikiBasic[];
-			lorePages = wikis.map((wiki) => ({
-				url: `${BASE_URL}/lores/${wiki.urlName}`,
-				lastModified,
-				changeFrequency: "monthly" as const,
-				priority: 0.6,
-			}));
-		}
+		if (wikiResponse.ok) wikis = (await wikiResponse.json()) as WikiBasic[];
 	} catch (error) {
 		console.error("Failed to fetch wikis for sitemap:", error);
 	}
+
+	const statsUpdated = latest(heroes.flatMap(heroTimes));
+	const loresUpdated = latest(wikis.flatMap(wikiTimes));
+
+	const staticPages: SitemapEntry[] = [
+		{ url: BASE_URL, lastModified: statsUpdated, changeFrequency: "daily", priority: 1 },
+		{
+			url: `${BASE_URL}/heroes`,
+			lastModified: statsUpdated,
+			changeFrequency: "daily",
+			priority: 0.9,
+		},
+		{
+			url: `${BASE_URL}/lores`,
+			lastModified: loresUpdated,
+			changeFrequency: "daily",
+			priority: 0.9,
+		},
+		{
+			url: `${BASE_URL}/meta`,
+			lastModified: statsUpdated,
+			changeFrequency: "daily",
+			priority: 0.9,
+		},
+		{
+			url: `${BASE_URL}/stats`,
+			lastModified: statsUpdated,
+			changeFrequency: "daily",
+			priority: 0.8,
+		},
+	];
+
+	const heroPages: SitemapEntry[] = heroes.map((hero) => ({
+		url: `${BASE_URL}/heroes/${hero.profile.url_name}`,
+		lastModified: latest(heroTimes(hero)),
+		changeFrequency: "weekly",
+		priority: 0.7,
+	}));
+
+	const lorePages: SitemapEntry[] = wikis.map((wiki) => ({
+		url: `${BASE_URL}/lores/${wiki.urlName}`,
+		lastModified: latest(wikiTimes(wiki)),
+		changeFrequency: "monthly",
+		priority: 0.6,
+	}));
 
 	return [...staticPages, ...heroPages, ...lorePages];
 }

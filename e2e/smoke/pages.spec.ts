@@ -73,6 +73,7 @@ test("home shows meta stats and finds a hero", async ({ page, expectApiRoutes },
 		"/v1/heroes?include=meta&limit=500",
 		"/v1/heroes?include=meta&limit=500&rank=glory",
 		"/v1/heroes/meta?name=all&rank=glory",
+		"/v1/wikis/names",
 	);
 	const heroes = fixture<Hero[]>("/v1/heroes", { limit: "500", include: "meta" });
 	const glory = fixture<Hero[]>("/v1/heroes", { limit: "500", include: "meta", rank: "glory" });
@@ -169,7 +170,7 @@ test("the manifest icons exist at their declared sizes", async ({ request, expec
 });
 
 test("hero detail shows every section", async ({ page, expectApiRoutes }, info) => {
-	expectApiRoutes("/v1/heroes/edith/overall");
+	expectApiRoutes("/v1/heroes/edith/overall", "/v1/wikis/names");
 	const hero = fixture<HeroDetail>("/v1/heroes/edith/overall");
 
 	await open(page, "/heroes/edith");
@@ -242,7 +243,12 @@ test("lores lists stories and searches them", async ({ page, expectApiRoutes }, 
 });
 
 test("lore detail shows every section", async ({ page, expectApiRoutes }, info) => {
-	expectApiRoutes("/v1/heroes/assets/edith", "/v1/wikis/edith");
+	expectApiRoutes(
+		"/v1/heroes/assets/edith",
+		"/v1/heroes/list",
+		"/v1/wikis/names",
+		"/v1/wikis/edith",
+	);
 	const wiki = fixture<WikiDetail>("/v1/wikis/edith");
 	const profileStart = wiki.sections.profile.markdown.split(",")[0];
 
@@ -265,7 +271,12 @@ test("lore detail shows every section", async ({ page, expectApiRoutes }, info) 
 });
 
 test("lore detail keeps the double quotes in the text", async ({ page, expectApiRoutes }) => {
-	expectApiRoutes("/v1/heroes/assets/edith", "/v1/wikis/edith");
+	expectApiRoutes(
+		"/v1/heroes/assets/edith",
+		"/v1/heroes/list",
+		"/v1/wikis/names",
+		"/v1/wikis/edith",
+	);
 	const { story, side_story, trivia } = fixture<WikiDetail>("/v1/wikis/edith").sections;
 
 	await open(page, "/lores/edith");

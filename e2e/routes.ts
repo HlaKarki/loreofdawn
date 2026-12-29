@@ -55,4 +55,11 @@ export const API_ROUTES: readonly ApiRoute[] = [
 	{ path: "/v1/heroes/assets/nobody", status: 404 },
 	{ path: "/v1/wikis" },
 	...LORES.map((lore) => ({ path: `/v1/wikis/${lore}` })),
+	// The API folds this spelling onto chang'e.
+	{ path: "/v1/heroes/assets/chang_e" },
+	{ path: "/v1/wikis/chang_e" },
+	{ path: "/v1/wikis/nobody", status: 404 },
+	{ path: "/v1/wikis/names" },
+	// Sora has a hero page and no lore.
+	{ path: "/v1/heroes/sora/overall" },
 ];

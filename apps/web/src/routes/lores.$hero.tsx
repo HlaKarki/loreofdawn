@@ -2,6 +2,8 @@ import type { WikiTableData } from "@repo/database";
 import { createFileRoute, notFound } from "@tanstack/react-router";
 import { ArticleJsonLd, BreadcrumbJsonLd } from "@/components/json-ld";
 import { LoreDetailClient } from "@/features/lores/lore-detail-client";
+import { fetchHeroNames, fetchLoreNames } from "@/features/lores/lore-names";
+import { linkRelated } from "@/features/lores/related-links";
 import { tidyLabel } from "@/lib/utils";
 import { makeUrl } from "@/lib/utils.api";
 
@@ -15,13 +17,18 @@ type HeroAssets = {
 
 const fallbackOgImage = "https://loreofdawn.com/og-image.png";
 
+// The API accepts several spellings of a name, so build URLs from the stored one.
+const loreUrl = (wiki: WikiTableData) => `https://loreofdawn.com/lores/${wiki.urlName}`;
+
 export const Route = createFileRoute("/lores/$hero")({
 	loader: async ({ params }) => {
 		const heroName = params.hero.toLowerCase();
 
-		const [wikiResponse, assetsResponse] = await Promise.all([
+		const [wikiResponse, assetsResponse, loreNames, heroNames] = await Promise.all([
 			fetch(makeUrl(`/v1/wikis/${heroName}`)),
 			fetch(makeUrl(`/v1/heroes/assets/${heroName}`)),
+			fetchLoreNames(),
+			fetchHeroNames(),
 		]);
 
 		if (!wikiResponse.ok) {
@@ -32,15 +39,15 @@ export const Route = createFileRoute("/lores/$hero")({
 		const assets = assetsResponse.ok ? ((await assetsResponse.json()) as HeroAssets) : null;
 
 		return {
-			heroName,
 			wiki,
 			heroImage: assets?.images?.painting || assets?.images?.head_big || null,
+			related: linkRelated(wiki.metadata.relationships, loreNames, heroNames),
 		};
 	},
 	head: ({ loaderData }) => {
-		if (!loaderData) return {};
+		if (!loaderData) return { meta: [{ title: "Lore not found | Lore of Dawn" }] };
 
-		const { heroName, wiki, heroImage } = loaderData;
+		const { wiki, heroImage } = loaderData;
 		const displayName = tidyLabel(wiki.hero);
 		const metadata = wiki.metadata;
 
@@ -57,7 +64,7 @@ export const Route = createFileRoute("/lores/$hero")({
 
 		return {
 			meta: [
-				{ title: `${displayName} - Lore & Backstory` },
+				{ title: `${displayName} - Lore & Backstory | Lore of Dawn` },
 				{ name: "description", content: description },
 				{
 					name: "keywords",
@@ -72,7 +79,7 @@ export const Route = createFileRoute("/lores/$hero")({
 				},
 				{ property: "og:title", content: socialTitle },
 				{ property: "og:description", content: description },
-				{ property: "og:url", content: `https://loreofdawn.com/lores/${heroName}` },
+				{ property: "og:url", content: loreUrl(wiki) },
 				{ property: "og:image", content: image },
 				{ property: "og:image:width", content: heroImage ? "800" : "1200" },
 				{ property: "og:image:height", content: heroImage ? "800" : "630" },
@@ -86,14 +93,14 @@ export const Route = createFileRoute("/lores/$hero")({
 				{ name: "twitter:description", content: description },
 				{ name: "twitter:image", content: image },
 			],
-			links: [{ rel: "canonical", href: `https://loreofdawn.com/lores/${heroName}` }],
+			links: [{ rel: "canonical", href: loreUrl(wiki) }],
 		};
 	},
 	component: LoreDetailPage,
 });
 
 function LoreDetailPage() {
-	const { heroName, wiki } = Route.useLoaderData();
+	const { wiki, related } = Route.useLoaderData();
 	const displayName = tidyLabel(wiki.hero);
 	const description =
 		wiki.metadata.teaser || wiki.metadata.hook || `Discover the epic backstory of ${displayName}`;
@@ -104,15 +111,15 @@ function LoreDetailPage() {
 				items={[
 					{ name: "Home", url: "https://loreofdawn.com" },
 					{ name: "Lores", url: "https://loreofdawn.com/lores" },
-					{ name: displayName, url: `https://loreofdawn.com/lores/${heroName}` },
+					{ name: displayName, url: loreUrl(wiki) },
 				]}
 			/>
 			<ArticleJsonLd
 				title={`${displayName} - Lore & Backstory`}
 				description={description}
-				url={`https://loreofdawn.com/lores/${heroName}`}
+				url={loreUrl(wiki)}
 			/>
-			<LoreDetailClient wiki={wiki} />
+			<LoreDetailClient wiki={wiki} related={related} />
 		</>
 	);
 }

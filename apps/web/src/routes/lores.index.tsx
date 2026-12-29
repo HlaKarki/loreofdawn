@@ -24,7 +24,8 @@ export const Route = createFileRoute("/lores/")({
 			throw new Error("Invalid response format from API");
 		}
 
-		return { wikis };
+		// Picked here so a browser on the other side of UTC midnight hydrates the server's choice.
+		return { wikis, day: Math.floor(Date.now() / (1000 * 60 * 60 * 24)) };
 	},
 	head: () => ({
 		meta: [
@@ -48,7 +49,7 @@ export const Route = createFileRoute("/lores/")({
 });
 
 function LorePage() {
-	const { wikis } = Route.useLoaderData();
+	const { wikis, day } = Route.useLoaderData();
 
-	return <LorePageClient wikis={wikis} />;
+	return <LorePageClient wikis={wikis} day={day} />;
 }

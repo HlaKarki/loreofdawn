@@ -17,12 +17,48 @@ import {
 	ChevronRightIcon,
 } from "lucide-react";
 import { cn, tidyLabel } from "@/lib/utils";
+import type { RelatedTarget } from "./related-links";
 
 type LoreDetailClientProps = {
 	wiki: WikiTableData;
+	related: Record<string, RelatedTarget>;
 };
 
-export const LoreDetailClient = ({ wiki }: LoreDetailClientProps) => {
+type RelatedBadgeProps = {
+	name: string;
+	target?: RelatedTarget;
+	variant: "secondary" | "outline";
+	linkClassName: string;
+};
+
+const RelatedBadge = ({ name, target, variant, linkClassName }: RelatedBadgeProps) => {
+	if (!target) {
+		return (
+			<Badge variant={variant} className={cn(variant === "outline" && "text-xs")}>
+				{tidyLabel(name)}
+			</Badge>
+		);
+	}
+
+	const badge = (
+		<Badge variant={variant} className={linkClassName}>
+			{tidyLabel(name)}
+			<ChevronRightIcon className="ml-1 h-3 w-3" />
+		</Badge>
+	);
+
+	return "lore" in target ? (
+		<Link to="/lores/$hero" params={{ hero: target.lore }}>
+			{badge}
+		</Link>
+	) : (
+		<Link to="/heroes/$hero" params={{ hero: target.hero }}>
+			{badge}
+		</Link>
+	);
+};
+
+export const LoreDetailClient = ({ wiki, related }: LoreDetailClientProps) => {
 	const [activeTab, setActiveTab] = useState<"story" | "chapters" | "abilities" | "trivia">(
 		"story",
 	);
@@ -84,7 +120,7 @@ export const LoreDetailClient = ({ wiki }: LoreDetailClientProps) => {
 					{metadata.wordCount > 0 && (
 						<span className="flex items-center gap-1.5">
 							<BookOpenIcon className="h-4 w-4" />
-							{metadata.wordCount.toLocaleString()} words
+							{metadata.wordCount.toLocaleString("en-US")} words
 						</span>
 					)}
 				</div>
@@ -290,15 +326,13 @@ export const LoreDetailClient = ({ wiki }: LoreDetailClientProps) => {
 								</h4>
 								<div className="flex flex-wrap gap-2">
 									{metadata.relationships.allies.map((ally) => (
-										<Link key={ally} to="/lores/$hero" params={{ hero: ally }}>
-											<Badge
-												variant="secondary"
-												className="cursor-pointer transition-colors hover:bg-emerald-500/20"
-											>
-												{tidyLabel(ally)}
-												<ChevronRightIcon className="ml-1 h-3 w-3" />
-											</Badge>
-										</Link>
+										<RelatedBadge
+											key={ally}
+											name={ally}
+											target={related[ally]}
+											variant="secondary"
+											linkClassName="cursor-pointer transition-colors hover:bg-emerald-500/20"
+										/>
 									))}
 								</div>
 							</div>
@@ -312,15 +346,13 @@ export const LoreDetailClient = ({ wiki }: LoreDetailClientProps) => {
 								</h4>
 								<div className="flex flex-wrap gap-2">
 									{metadata.relationships.rivals.map((rival) => (
-										<Link key={rival} to="/lores/$hero" params={{ hero: rival }}>
-											<Badge
-												variant="secondary"
-												className="cursor-pointer transition-colors hover:bg-red-500/20"
-											>
-												{tidyLabel(rival)}
-												<ChevronRightIcon className="ml-1 h-3 w-3" />
-											</Badge>
-										</Link>
+										<RelatedBadge
+											key={rival}
+											name={rival}
+											target={related[rival]}
+											variant="secondary"
+											linkClassName="cursor-pointer transition-colors hover:bg-red-500/20"
+										/>
 									))}
 								</div>
 							</div>
@@ -334,15 +366,13 @@ export const LoreDetailClient = ({ wiki }: LoreDetailClientProps) => {
 								</h4>
 								<div className="flex flex-wrap gap-2">
 									{metadata.relationships.family.map((member) => (
-										<Link key={member} to="/lores/$hero" params={{ hero: member }}>
-											<Badge
-												variant="secondary"
-												className="cursor-pointer transition-colors hover:bg-blue-500/20"
-											>
-												{tidyLabel(member)}
-												<ChevronRightIcon className="ml-1 h-3 w-3" />
-											</Badge>
-										</Link>
+										<RelatedBadge
+											key={member}
+											name={member}
+											target={related[member]}
+											variant="secondary"
+											linkClassName="cursor-pointer transition-colors hover:bg-blue-500/20"
+										/>
 									))}
 								</div>
 							</div>
@@ -356,15 +386,13 @@ export const LoreDetailClient = ({ wiki }: LoreDetailClientProps) => {
 								</h4>
 								<div className="flex flex-wrap gap-2">
 									{metadata.relationships.mentors.map((mentor) => (
-										<Link key={mentor} to="/lores/$hero" params={{ hero: mentor }}>
-											<Badge
-												variant="secondary"
-												className="cursor-pointer transition-colors hover:bg-purple-500/20"
-											>
-												{tidyLabel(mentor)}
-												<ChevronRightIcon className="ml-1 h-3 w-3" />
-											</Badge>
-										</Link>
+										<RelatedBadge
+											key={mentor}
+											name={mentor}
+											target={related[mentor]}
+											variant="secondary"
+											linkClassName="cursor-pointer transition-colors hover:bg-purple-500/20"
+										/>
 									))}
 								</div>
 							</div>
@@ -379,15 +407,13 @@ export const LoreDetailClient = ({ wiki }: LoreDetailClientProps) => {
 									</h4>
 									<div className="flex flex-wrap gap-2">
 										{metadata.relationships.relatedHeroes.slice(0, 12).map((hero) => (
-											<Link key={hero} to="/lores/$hero" params={{ hero }}>
-												<Badge
-													variant="outline"
-													className="cursor-pointer text-xs transition-colors hover:bg-amber-500/10"
-												>
-													{tidyLabel(hero)}
-													<ChevronRightIcon className="ml-1 h-3 w-3" />
-												</Badge>
-											</Link>
+											<RelatedBadge
+												key={hero}
+												name={hero}
+												target={related[hero]}
+												variant="outline"
+												linkClassName="cursor-pointer text-xs transition-colors hover:bg-amber-500/10"
+											/>
 										))}
 										{metadata.relationships.relatedHeroes.length > 12 && (
 											<Badge variant="outline" className="text-xs">

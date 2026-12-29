@@ -10,6 +10,8 @@ import { HeroRankSelector } from "@/features/heroes/rank-selector.hero";
 import { HeroRelationship } from "@/features/heroes/relationship.hero";
 import { HeroSkills } from "@/features/heroes/skills.hero";
 import { HeroTale } from "@/features/heroes/tale.hero";
+import { fetchLoreNames } from "@/features/lores/lore-names";
+import { loreSlugFor } from "@/features/lores/related-links";
 import { tidyLabel } from "@/lib/utils";
 import { makeUrl } from "@/lib/utils.api";
 
@@ -23,15 +25,18 @@ export const Route = createFileRoute("/heroes/$hero")({
 	loaderDeps: ({ search }) => ({ rank: rankSchema.parse(search.rank) }),
 	loader: async ({ params, deps }) => {
 		const hero_name = params.hero.trim().toLowerCase();
-		const response = await fetch(makeUrl(`/v1/heroes/${hero_name}/${deps.rank}`));
+		const [response, loreNames] = await Promise.all([
+			fetch(makeUrl(`/v1/heroes/${hero_name}/${deps.rank}`)),
+			fetchLoreNames(),
+		]);
 
 		if (!response.ok) throw notFound();
 
 		const data = (await response.json()) as ConsolidatedHero;
-		return { hero_name, ...data };
+		return { hero_name, loreSlug: loreSlugFor(loreNames, data.profile.url_name), ...data };
 	},
 	head: ({ loaderData }) => {
-		if (!loaderData) return { meta: [{ title: "Hero" }] };
+		if (!loaderData) return { meta: [{ title: "Hero not found | Lore of Dawn" }] };
 
 		const { profile, meta } = loaderData;
 		const displayName = tidyLabel(profile.name);
@@ -43,7 +48,7 @@ export const Route = createFileRoute("/heroes/$hero")({
 
 		return {
 			meta: [
-				{ title: `${displayName} - Stats, Abilities & Matchups` },
+				{ title: `${displayName} - Stats, Abilities & Matchups | Lore of Dawn` },
 				{ name: "description", content: description },
 				{
 					name: "keywords",
@@ -84,7 +89,8 @@ export const Route = createFileRoute("/heroes/$hero")({
 });
 
 function HeroPage() {
-	const { profile, matchups, meta, graph } = Route.useLoaderData();
+	const { profile, matchups, meta, graph, loreSlug } = Route.useLoaderData();
+	const { rank } = Route.useLoaderDeps();
 	const displayName = tidyLabel(profile.name);
 
 	return (
@@ -98,11 +104,11 @@ function HeroPage() {
 			/>
 			<div className="mx-auto w-full max-w-6xl px-4 pb-16 pt-6 sm:px-6 lg:px-8">
 				<HeroRankSelector />
-				<HeroHeader data={profile} metadata={meta} />
+				<HeroHeader data={profile} metadata={meta} loreSlug={loreSlug} />
 				<HeroTale data={profile} />
 				<HeroSkills data={profile} />
-				<HeroRelationship data={profile} />
-				<HeroMatchup data={matchups} />
+				<HeroRelationship data={profile} rank={rank} />
+				<HeroMatchup data={matchups} rank={rank} />
 				<HeroGraph data={graph} />
 			</div>
 		</>
