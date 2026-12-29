@@ -1,6 +1,7 @@
+import { Link } from "@tanstack/react-router";
 import type { MlMatchupSummary } from "@repo/database";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { tidyLabel } from "@/lib/utils";
+import { tidyLabel, toUrlName } from "@/lib/utils";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Img } from "@/components/img";
 import { resolveImageSrc } from "@/lib/images";
@@ -10,7 +11,7 @@ function StatLabel({ abbr, full, value }: { abbr: string; full: string; value: s
 		<>
 			<Popover>
 				<PopoverTrigger asChild>
-					<span className="cursor-help sm:hidden">
+					<span className="relative z-10 cursor-help sm:hidden">
 						<span className="text-muted-foreground">{abbr}</span>{" "}
 						<span className="font-medium text-foreground">{value}</span>
 					</span>
@@ -27,7 +28,21 @@ function StatLabel({ abbr, full, value }: { abbr: string; full: string; value: s
 	);
 }
 
-export const HeroMatchup = ({ data }: { data: MlMatchupSummary }) => {
+// The link stretches over the whole row, which leaves the stat popovers outside the anchor.
+function HeroName({ name, rank }: { name: string; rank: string }) {
+	return (
+		<Link
+			to="/heroes/$hero"
+			params={{ hero: toUrlName(name) }}
+			search={{ rank }}
+			className="font-medium after:absolute after:inset-0"
+		>
+			{tidyLabel(name)}
+		</Link>
+	);
+}
+
+export const HeroMatchup = ({ data, rank }: { data: MlMatchupSummary; rank: string }) => {
 	return (
 		<div className="grid gap-6 lg:grid-cols-2">
 			{data.most_compatible && data.most_compatible.length > 0 && (
@@ -41,7 +56,7 @@ export const HeroMatchup = ({ data }: { data: MlMatchupSummary }) => {
 							{data.most_compatible.slice(0, 5).map((teammate) => (
 								<div
 									key={teammate.id}
-									className="flex items-center gap-3 rounded-lg border bg-card/50 p-3"
+									className="relative flex items-center gap-3 rounded-lg border bg-card/50 p-3 transition-colors hover:bg-accent/30"
 								>
 									<div className="relative h-12 w-12 shrink-0">
 										<Img
@@ -52,7 +67,9 @@ export const HeroMatchup = ({ data }: { data: MlMatchupSummary }) => {
 										/>
 									</div>
 									<div className="flex-1">
-										<div className="font-medium">{tidyLabel(teammate.name)}</div>
+										<div>
+											<HeroName name={teammate.name} rank={rank} />
+										</div>
 										<div className="flex gap-2 text-xs">
 											<StatLabel
 												abbr="WR"
@@ -89,7 +106,7 @@ export const HeroMatchup = ({ data }: { data: MlMatchupSummary }) => {
 							{data.worst_counter.slice(0, 5).map((counter) => (
 								<div
 									key={counter.id}
-									className="flex items-center gap-3 rounded-lg border bg-card/50 p-3"
+									className="relative flex items-center gap-3 rounded-lg border bg-card/50 p-3 transition-colors hover:bg-accent/30"
 								>
 									<div className="relative h-12 w-12 shrink-0">
 										<Img
@@ -100,7 +117,9 @@ export const HeroMatchup = ({ data }: { data: MlMatchupSummary }) => {
 										/>
 									</div>
 									<div className="flex-1">
-										<div className="font-medium">{tidyLabel(counter.name)}</div>
+										<div>
+											<HeroName name={counter.name} rank={rank} />
+										</div>
 										<div className="flex gap-2 text-xs">
 											<StatLabel
 												abbr="WR"
@@ -137,7 +156,7 @@ export const HeroMatchup = ({ data }: { data: MlMatchupSummary }) => {
 							{data.least_compatible.slice(0, 5).map((teammate) => (
 								<div
 									key={teammate.id}
-									className="flex items-center gap-3 rounded-lg border bg-card/50 p-3"
+									className="relative flex items-center gap-3 rounded-lg border bg-card/50 p-3 transition-colors hover:bg-accent/30"
 								>
 									<div className="relative h-12 w-12 shrink-0">
 										<Img
@@ -148,7 +167,9 @@ export const HeroMatchup = ({ data }: { data: MlMatchupSummary }) => {
 										/>
 									</div>
 									<div className="flex-1">
-										<div className="font-medium">{tidyLabel(teammate.name)}</div>
+										<div>
+											<HeroName name={teammate.name} rank={rank} />
+										</div>
 										<div className="flex gap-2 text-xs">
 											<StatLabel
 												abbr="WR"
@@ -185,7 +206,7 @@ export const HeroMatchup = ({ data }: { data: MlMatchupSummary }) => {
 							{data.best_counter.slice(0, 5).map((counter) => (
 								<div
 									key={counter.id}
-									className="flex items-center gap-3 rounded-lg border bg-card/50 p-3"
+									className="relative flex items-center gap-3 rounded-lg border bg-card/50 p-3 transition-colors hover:bg-accent/30"
 								>
 									<div className="relative h-12 w-12 shrink-0">
 										<Img
@@ -196,7 +217,9 @@ export const HeroMatchup = ({ data }: { data: MlMatchupSummary }) => {
 										/>
 									</div>
 									<div className="flex-1">
-										<div className="font-medium">{tidyLabel(counter.name)}</div>
+										<div>
+											<HeroName name={counter.name} rank={rank} />
+										</div>
 										<div className="flex gap-2 text-xs">
 											<StatLabel
 												abbr="WR"

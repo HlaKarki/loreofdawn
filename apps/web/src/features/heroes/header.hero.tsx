@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { Img } from "@/components/img";
 import { resolveImageSrc } from "@/lib/images";
-import { tidyLabel } from "@/lib/utils";
+import { tidyLabel, toUrlName } from "@/lib/utils";
 import { Card, CardContent } from "@/components/ui/card";
 import { ArrowRight, BookOpen } from "lucide-react";
 import type { MlHeroProfile, MlMetaSummary } from "@repo/database";
@@ -23,8 +23,6 @@ export const HeroHeader = ({
 		data.images.head_big,
 		data.images.squarehead,
 	);
-
-	const wikiSlug = data.name.trim().toLowerCase().replaceAll(" ", "_");
 
 	return (
 		<div className="relative mb-8 overflow-hidden rounded-xl px-4 md:px-0">
@@ -144,7 +142,7 @@ export const HeroHeader = ({
 
 					<Link
 						to="/lores/$hero"
-						params={{ hero: wikiSlug }}
+						params={{ hero: toUrlName(data.name) }}
 						className="group inline-block "
 						aria-label={`Explore the complete wiki entry for ${tidyLabel(data.name)}`}
 					>

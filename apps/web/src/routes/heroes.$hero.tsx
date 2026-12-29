@@ -85,6 +85,7 @@ export const Route = createFileRoute("/heroes/$hero")({
 
 function HeroPage() {
 	const { profile, matchups, meta, graph } = Route.useLoaderData();
+	const { rank } = Route.useLoaderDeps();
 	const displayName = tidyLabel(profile.name);
 
 	return (
@@ -101,8 +102,8 @@ function HeroPage() {
 				<HeroHeader data={profile} metadata={meta} />
 				<HeroTale data={profile} />
 				<HeroSkills data={profile} />
-				<HeroRelationship data={profile} />
-				<HeroMatchup data={matchups} />
+				<HeroRelationship data={profile} rank={rank} />
+				<HeroMatchup data={matchups} rank={rank} />
 				<HeroGraph data={graph} />
 			</div>
 		</>
