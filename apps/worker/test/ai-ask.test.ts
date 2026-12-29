@@ -24,7 +24,7 @@ import {
 	toCreditColumns,
 } from "../src/services/credits";
 import { timeoutMessage } from "../src/services/timeout";
-import { BOARD_DEFAULT_RANK } from "@repo/utils";
+import { BOARD_DEFAULT_RANK, RANK_IDS } from "@repo/utils";
 import { createApi, DEEPSEEK_KEY } from "./helpers/api";
 import { serveClerkKeys, sessionToken } from "./helpers/clerk";
 import { resetDatabase, withDatabase } from "./helpers/database";
@@ -514,6 +514,17 @@ describe("POST /v1/ai/ask responses", () => {
 			key: `Bearer ${DEEPSEEK_KEY}`,
 		};
 		expect(sent).toEqual([expected, expected]);
+	});
+
+	it("tells the SQL model every rank it can filter on", async () => {
+		serveModel({ sql: goodSql, answer: streams(ANSWER) });
+		await ask({ question: "who?" });
+
+		const sqlStep = network.calls.find((request) => request.url === MODEL_URL)!;
+		const { messages } = (await sqlStep.json()) as { messages: { content: string }[] };
+		expect(messages.map((message) => message.content).join()).toContain(
+			`one of ${RANK_IDS.map((id) => `"${id}"`).join(", ")}`,
+		);
 	});
 
 	it("sends the temperature with the SQL step and the token cap with the answer", async () => {

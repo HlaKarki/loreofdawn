@@ -1,7 +1,7 @@
 import { generateObject, LanguageModel, LanguageModelUsage, streamText } from "ai";
 import { z } from "zod";
 import { createDeepSeek } from "@ai-sdk/deepseek";
-import { Logger } from "@repo/utils";
+import { BOARD_DEFAULT_RANK, Logger, RANK_IDS } from "@repo/utils";
 import { timeoutMessage } from "@/services/timeout";
 
 export const MODEL = {
@@ -122,7 +122,7 @@ export class AiService {
 			Columns:
 				- id (integer, part of composite primary key)
 				- name (text, indexed) - Hero name
-				- rank (text, part of composite primary key, indexed) - Rank tier (e.g., "overall", "glory")
+				- rank (text, part of composite primary key, indexed) - Rank tier, one of ${RANK_IDS.map((id) => `"${id}"`).join(", ")}
 				- most_compatible (jsonb array of objects):
 						[
 							{
@@ -236,7 +236,7 @@ export class AiService {
 			**CRITICAL: Using Hero Metadata for Role/Lane Queries:**
 			- When user asks about a ROLE (mage, mm, marksman, tank, fighter, assassin, support):
 			  * ✅ CORRECT: Use JOIN with hero_profiles and case-insensitive JSONB filter with EXISTS
-			  * Example: SELECT m.name, m.win_rate FROM hero_metas m JOIN hero_profiles p ON m.name = p.name WHERE EXISTS (SELECT 1 FROM jsonb_array_elements(p.roles) AS role WHERE role->>'title' ILIKE 'marksman') AND m.rank = 'glory'
+			  * Example: SELECT m.name, m.win_rate FROM hero_metas m JOIN hero_profiles p ON m.name = p.name WHERE EXISTS (SELECT 1 FROM jsonb_array_elements(p.roles) AS role WHERE role->>'title' ILIKE 'marksman') AND m.rank = '${BOARD_DEFAULT_RANK}'
 			  * ❌ WRONG: Do NOT use @> operator as it is case-sensitive
 			  * ❌ WRONG: Do NOT manually list hero names with ILIKE
 
@@ -287,7 +287,7 @@ export class AiService {
 			WITH expanded AS (
 				SELECT name, jsonb_array_elements(points) AS point
 				FROM hero_graphs
-				WHERE rank = 'glory'
+				WHERE rank = '${BOARD_DEFAULT_RANK}'
 			)
 			SELECT
 				name,
@@ -298,7 +298,7 @@ export class AiService {
 			**3. Find heroes with highest win rate in a specific rank:**
 			SELECT name, win_rate
 			FROM hero_metas
-			WHERE rank = 'glory'
+			WHERE rank = '${BOARD_DEFAULT_RANK}'
 			ORDER BY win_rate DESC
 			LIMIT 10;
 			
@@ -312,7 +312,7 @@ export class AiService {
 				name,
 				jsonb_array_elements(best_counter)->>'name' AS counters
 			FROM hero_matchups
-			WHERE name ILIKE 'Fanny' AND rank = 'glory';
+			WHERE name ILIKE 'Fanny' AND rank = '${BOARD_DEFAULT_RANK}';
 			
 			### Important Notes
 			- **CRITICAL**: ALWAYS use ILIKE for ANY name matching (hero names are stored with proper capitalization)

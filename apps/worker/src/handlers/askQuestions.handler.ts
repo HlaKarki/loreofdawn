@@ -1,6 +1,6 @@
 import { createTextStreamResponse } from "ai";
 import { Context } from "hono";
-import { Logger } from "@repo/utils";
+import { Logger, BOARD_DEFAULT_RANK, rankLabel } from "@repo/utils";
 import { QUESTION_MAX_LENGTH } from "@repo/database";
 import { HeroService } from "@/services/heroes.service";
 import { AiService, MODEL } from "@/services/ai.service";
@@ -21,7 +21,7 @@ import {
 } from "@/errors";
 import { createDb } from "@/db";
 
-const cV = "v1.0.3";
+const cV = "v1.0.4";
 const HERO_LIST_TTL_SECONDS = 60 * 60 * 24;
 const QUERY_RESULT_TTL_SECONDS = 60 * 60;
 export const QUERY_TIMEOUT_MS = 10_000;
@@ -153,7 +153,7 @@ Keep responses brief wherever possible. Do not be lengthier than 1000 words.
 ✅ GOOD: "Miya is the game's very first hero and appears on every MLBB app icon as the official mascot."
 
 ❌ BAD: "The database shows that Fanny's win rate is..."
-✅ GOOD: "Fanny has a 48.5% win rate in Glory rank."
+✅ GOOD: "Fanny has a 48.5% win rate in ${rankLabel(BOARD_DEFAULT_RANK)} rank."
 
 ### CONTEXT
 ${JSON.stringify(queryResults)}
