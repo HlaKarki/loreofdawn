@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { linkRelated } from "./related-links";
+import { linkRelated, loreSlugFor } from "./related-links";
 
 const relationships = {
 	allies: ["chang_e", "sora"],
@@ -23,5 +23,21 @@ describe("linkRelated", () => {
 
 	it("leaves a name with no page without a target", () => {
 		expect(targets).not.toHaveProperty("dr_rooney");
+	});
+});
+
+describe("with a lookup that failed", () => {
+	it("links every name to its lore when the lore names are unknown", () => {
+		const targets = linkRelated(relationships, null, null);
+
+		expect(targets.dr_rooney).toEqual({ lore: "dr_rooney" });
+		expect(targets.sora).toEqual({ lore: "sora" });
+		expect(loreSlugFor(null, "sora")).toBe("sora");
+	});
+
+	it("still drops dead links when only the hero names are unknown", () => {
+		const targets = linkRelated(relationships, ["chang'e"], null);
+
+		expect(targets).toEqual({ chang_e: { lore: "chang'e" } });
 	});
 });

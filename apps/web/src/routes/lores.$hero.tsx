@@ -2,6 +2,7 @@ import type { WikiTableData } from "@repo/database";
 import { createFileRoute, notFound } from "@tanstack/react-router";
 import { ArticleJsonLd, BreadcrumbJsonLd } from "@/components/json-ld";
 import { LoreDetailClient } from "@/features/lores/lore-detail-client";
+import { fetchHeroNames, fetchLoreNames } from "@/features/lores/lore-names";
 import { linkRelated } from "@/features/lores/related-links";
 import { tidyLabel } from "@/lib/utils";
 import { makeUrl } from "@/lib/utils.api";
@@ -23,11 +24,11 @@ export const Route = createFileRoute("/lores/$hero")({
 	loader: async ({ params }) => {
 		const heroName = params.hero.toLowerCase();
 
-		const [wikiResponse, assetsResponse, loresResponse, heroesResponse] = await Promise.all([
+		const [wikiResponse, assetsResponse, loreNames, heroNames] = await Promise.all([
 			fetch(makeUrl(`/v1/wikis/${heroName}`)),
 			fetch(makeUrl(`/v1/heroes/assets/${heroName}`)),
-			fetch(makeUrl("/v1/wikis")),
-			fetch(makeUrl("/v1/heroes/list")),
+			fetchLoreNames(),
+			fetchHeroNames(),
 		]);
 
 		if (!wikiResponse.ok) {
@@ -36,19 +37,11 @@ export const Route = createFileRoute("/lores/$hero")({
 
 		const wiki = (await wikiResponse.json()) as WikiTableData;
 		const assets = assetsResponse.ok ? ((await assetsResponse.json()) as HeroAssets) : null;
-		const lores = loresResponse.ok ? ((await loresResponse.json()) as { urlName: string }[]) : [];
-		const heroes = heroesResponse.ok
-			? ((await heroesResponse.json()) as { url_name: string }[])
-			: [];
 
 		return {
 			wiki,
 			heroImage: assets?.images?.painting || assets?.images?.head_big || null,
-			related: linkRelated(
-				wiki.metadata.relationships,
-				lores.map((lore) => lore.urlName),
-				heroes.map((hero) => hero.url_name),
-			),
+			related: linkRelated(wiki.metadata.relationships, loreNames, heroNames),
 		};
 	},
 	head: ({ loaderData }) => {
