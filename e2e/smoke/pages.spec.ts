@@ -242,7 +242,7 @@ test("lores lists stories and searches them", async ({ page, expectApiRoutes }, 
 });
 
 test("lore detail shows every section", async ({ page, expectApiRoutes }, info) => {
-	expectApiRoutes("/v1/heroes/assets/edith", "/v1/wikis/edith");
+	expectApiRoutes("/v1/heroes/assets/edith", "/v1/heroes/list", "/v1/wikis", "/v1/wikis/edith");
 	const wiki = fixture<WikiDetail>("/v1/wikis/edith");
 	const profileStart = wiki.sections.profile.markdown.split(",")[0];
 
@@ -265,7 +265,7 @@ test("lore detail shows every section", async ({ page, expectApiRoutes }, info) 
 });
 
 test("lore detail keeps the double quotes in the text", async ({ page, expectApiRoutes }) => {
-	expectApiRoutes("/v1/heroes/assets/edith", "/v1/wikis/edith");
+	expectApiRoutes("/v1/heroes/assets/edith", "/v1/heroes/list", "/v1/wikis", "/v1/wikis/edith");
 	const { story, side_story, trivia } = fixture<WikiDetail>("/v1/wikis/edith").sections;
 
 	await open(page, "/lores/edith");
