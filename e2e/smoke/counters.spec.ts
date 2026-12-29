@@ -437,6 +437,7 @@ test("a hero page opens the counter picker against that hero", async ({
 }) => {
 	expectApiRoutes(
 		`/v1/heroes/edith/${BOARD_DEFAULT_RANK}`,
+		`/v1/heroes/meta?name=all&rank=${BOARD_DEFAULT_RANK}`,
 		"/v1/wikis/names",
 		...BOTH(BOARD_DEFAULT_RANK),
 	);

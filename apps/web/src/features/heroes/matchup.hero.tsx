@@ -1,10 +1,17 @@
-import { Link } from "@tanstack/react-router";
 import type { MlMatchupSummary } from "@repo/database";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { tidyLabel, toUrlName } from "@/lib/utils";
-import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import { Link } from "@tanstack/react-router";
 import { Img } from "@/components/img";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import { formatPercentage } from "@/features/stats/table-styles";
 import { resolveImageSrc } from "@/lib/images";
+import { cn, tidyLabel, toUrlName } from "@/lib/utils";
+
+const LISTS = [
+	{ key: "best_counter", title: "Countered By" },
+	{ key: "worst_counter", title: "Best Against" },
+	{ key: "most_compatible", title: "Best Teammates" },
+	{ key: "least_compatible", title: "Worst Teammates" },
+] as const;
 
 function StatLabel({ abbr, full, value }: { abbr: string; full: string; value: string }) {
 	return (
@@ -28,222 +35,74 @@ function StatLabel({ abbr, full, value }: { abbr: string; full: string; value: s
 	);
 }
 
-// The link stretches over the whole row, which leaves the stat popovers outside the anchor.
-function HeroName({ name, rank }: { name: string; rank: string }) {
-	return (
-		<Link
-			to="/heroes/$hero"
-			params={{ hero: toUrlName(name) }}
-			search={{ rank }}
-			className="font-medium after:absolute after:inset-0"
-		>
-			{tidyLabel(name)}
-		</Link>
-	);
-}
-
-export const HeroMatchup = ({ data, rank }: { data: MlMatchupSummary; rank: string }) => {
-	return (
-		<div className="grid gap-6 lg:grid-cols-2">
-			{data.most_compatible && data.most_compatible.length > 0 && (
-				<Card>
-					<CardHeader>
-						<CardTitle>Best Teammates</CardTitle>
-						<CardDescription>Heroes with highest win rate together</CardDescription>
-					</CardHeader>
-					<CardContent>
-						<div className="space-y-2">
-							{data.most_compatible.slice(0, 5).map((teammate) => (
-								<div
-									key={teammate.id}
-									className="relative flex items-center gap-3 rounded-lg border bg-card/50 p-3 transition-colors hover:bg-accent/30"
-								>
-									<div className="relative h-12 w-12 shrink-0">
-										<Img
-											src={resolveImageSrc(teammate.image)}
-											alt={tidyLabel(teammate.name)}
-											sizes="256px"
-											className="absolute inset-0 h-full w-full object-cover"
-										/>
-									</div>
-									<div className="flex-1">
-										<div>
-											<HeroName name={teammate.name} rank={rank} />
-										</div>
+export const HeroMatchup = ({
+	data,
+	name,
+	rank,
+}: {
+	data: MlMatchupSummary;
+	name: string;
+	rank: string;
+}) => (
+	<div>
+		<p className="mb-3 text-sm text-muted-foreground">
+			The large number is how much each matchup or pairing changes {name}'s win rate.
+		</p>
+		<div className="grid gap-6 lg:grid-cols-2 lg:gap-x-8">
+			{LISTS.map(({ key, title }) =>
+				data[key]?.length ? (
+					<section key={key} aria-labelledby={key}>
+						<h2 id={key} className="mb-1 text-lg font-semibold">
+							{title}
+						</h2>
+						<ul className="divide-y border-y">
+							{data[key].slice(0, 5).map((hero) => (
+								<li key={hero.id} className="relative flex items-center gap-3 py-1.5">
+									<Img
+										src={resolveImageSrc(hero.image)}
+										alt=""
+										width={40}
+										height={40}
+										className="size-10 shrink-0 rounded-lg bg-muted object-cover"
+									/>
+									<div className="min-w-0 flex-1">
+										{/* The link stretches over the row, which leaves the stat popovers outside the anchor. */}
+										<Link
+											to="/heroes/$hero"
+											params={{ hero: toUrlName(hero.name) }}
+											search={{ rank }}
+											className="block truncate font-medium outline-none after:absolute after:inset-0 after:rounded-md hover:after:bg-accent/30 focus-visible:after:ring-2 focus-visible:after:ring-brand"
+										>
+											{tidyLabel(hero.name)}
+										</Link>
 										<div className="flex gap-2 text-xs">
 											<StatLabel
 												abbr="WR"
 												full="Win Rate"
-												value={`${(teammate.win_rate * 100).toFixed(1)}%`}
+												value={formatPercentage(hero.win_rate)}
 											/>
 											<StatLabel
 												abbr="PR"
 												full="Pick Rate"
-												value={`${(teammate.pick_rate * 100).toFixed(1)}%`}
+												value={formatPercentage(hero.pick_rate)}
 											/>
 										</div>
 									</div>
-									<div className="text-right">
-										<div className="text-sm font-semibold text-green-500">
-											+{(teammate.increase_win_rate * 100).toFixed(1)}%
-										</div>
-									</div>
-								</div>
+									<span
+										className={cn(
+											"text-lg font-bold tabular-nums",
+											hero.increase_win_rate < 0 ? "text-destructive" : "text-brand",
+										)}
+									>
+										{hero.increase_win_rate > 0 && "+"}
+										{formatPercentage(hero.increase_win_rate)}
+									</span>
+								</li>
 							))}
-						</div>
-					</CardContent>
-				</Card>
-			)}
-
-			{data.worst_counter && data.worst_counter.length > 0 && (
-				<Card>
-					<CardHeader>
-						<CardTitle>Best Against</CardTitle>
-						<CardDescription>Heroes this hero performs well against</CardDescription>
-					</CardHeader>
-					<CardContent>
-						<div className="space-y-2">
-							{data.worst_counter.slice(0, 5).map((counter) => (
-								<div
-									key={counter.id}
-									className="relative flex items-center gap-3 rounded-lg border bg-card/50 p-3 transition-colors hover:bg-accent/30"
-								>
-									<div className="relative h-12 w-12 shrink-0">
-										<Img
-											src={resolveImageSrc(counter.image)}
-											alt={tidyLabel(counter.name)}
-											sizes="256px"
-											className="absolute inset-0 h-full w-full object-cover"
-										/>
-									</div>
-									<div className="flex-1">
-										<div>
-											<HeroName name={counter.name} rank={rank} />
-										</div>
-										<div className="flex gap-2 text-xs">
-											<StatLabel
-												abbr="WR"
-												full="Win Rate"
-												value={`${(counter.win_rate * 100).toFixed(1)}%`}
-											/>
-											<StatLabel
-												abbr="PR"
-												full="Pick Rate"
-												value={`${(counter.pick_rate * 100).toFixed(1)}%`}
-											/>
-										</div>
-									</div>
-									<div className="text-right">
-										<div className="text-sm font-semibold text-green-500">
-											+{(counter.increase_win_rate * 100).toFixed(1)}%
-										</div>
-									</div>
-								</div>
-							))}
-						</div>
-					</CardContent>
-				</Card>
-			)}
-
-			{data.least_compatible && data.least_compatible.length > 0 && (
-				<Card>
-					<CardHeader>
-						<CardTitle>Worst Teammates</CardTitle>
-						<CardDescription>Heroes with lowest win rate together</CardDescription>
-					</CardHeader>
-					<CardContent>
-						<div className="space-y-2">
-							{data.least_compatible.slice(0, 5).map((teammate) => (
-								<div
-									key={teammate.id}
-									className="relative flex items-center gap-3 rounded-lg border bg-card/50 p-3 transition-colors hover:bg-accent/30"
-								>
-									<div className="relative h-12 w-12 shrink-0">
-										<Img
-											src={resolveImageSrc(teammate.image)}
-											alt={tidyLabel(teammate.name)}
-											sizes="256px"
-											className="absolute inset-0 h-full w-full object-cover"
-										/>
-									</div>
-									<div className="flex-1">
-										<div>
-											<HeroName name={teammate.name} rank={rank} />
-										</div>
-										<div className="flex gap-2 text-xs">
-											<StatLabel
-												abbr="WR"
-												full="Win Rate"
-												value={`${(teammate.win_rate * 100).toFixed(1)}%`}
-											/>
-											<StatLabel
-												abbr="PR"
-												full="Pick Rate"
-												value={`${(teammate.pick_rate * 100).toFixed(1)}%`}
-											/>
-										</div>
-									</div>
-									<div className="text-right">
-										<div className="text-sm font-semibold text-red-500">
-											{(teammate.increase_win_rate * 100).toFixed(1)}%
-										</div>
-									</div>
-								</div>
-							))}
-						</div>
-					</CardContent>
-				</Card>
-			)}
-
-			{data.best_counter && data.best_counter.length > 0 && (
-				<Card>
-					<CardHeader>
-						<CardTitle>Countered By</CardTitle>
-						<CardDescription>Heroes that counter this hero effectively</CardDescription>
-					</CardHeader>
-					<CardContent>
-						<div className="space-y-2">
-							{data.best_counter.slice(0, 5).map((counter) => (
-								<div
-									key={counter.id}
-									className="relative flex items-center gap-3 rounded-lg border bg-card/50 p-3 transition-colors hover:bg-accent/30"
-								>
-									<div className="relative h-12 w-12 shrink-0">
-										<Img
-											src={resolveImageSrc(counter.image)}
-											alt={tidyLabel(counter.name)}
-											sizes="256px"
-											className="absolute inset-0 h-full w-full object-cover"
-										/>
-									</div>
-									<div className="flex-1">
-										<div>
-											<HeroName name={counter.name} rank={rank} />
-										</div>
-										<div className="flex gap-2 text-xs">
-											<StatLabel
-												abbr="WR"
-												full="Win Rate"
-												value={`${(counter.win_rate * 100).toFixed(1)}%`}
-											/>
-											<StatLabel
-												abbr="PR"
-												full="Pick Rate"
-												value={`${(counter.pick_rate * 100).toFixed(1)}%`}
-											/>
-										</div>
-									</div>
-									<div className="text-right">
-										<div className="text-sm font-semibold text-red-500">
-											{(counter.increase_win_rate * 100).toFixed(1)}%
-										</div>
-									</div>
-								</div>
-							))}
-						</div>
-					</CardContent>
-				</Card>
+						</ul>
+					</section>
+				) : null,
 			)}
 		</div>
-	);
-};
+	</div>
+);

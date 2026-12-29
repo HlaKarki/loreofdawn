@@ -3,14 +3,15 @@ import { z } from "zod";
 import type { ConsolidatedHero } from "@repo/database";
 import { DEFAULT_RANK } from "@repo/utils";
 import { BreadcrumbJsonLd } from "@/components/json-ld";
+import { fetchRates } from "@/features/heroes/fetch-rates";
 import { HeroGraph } from "@/features/heroes/graph.hero";
 import { HeroHeader } from "@/features/heroes/header.hero";
 import Loading from "@/features/heroes/loading";
 import { HeroMatchup } from "@/features/heroes/matchup.hero";
-import { HeroRankSelector } from "@/features/heroes/rank-selector.hero";
 import { HeroRelationship } from "@/features/heroes/relationship.hero";
 import { HeroSkills } from "@/features/heroes/skills.hero";
 import { HeroTale } from "@/features/heroes/tale.hero";
+import { tierOf } from "@/features/heroes/tier";
 import { fetchLoreNames } from "@/features/lores/lore-names";
 import { loreSlugFor } from "@/features/lores/related-links";
 import { rankSchemaFor } from "@/features/stats/rank-selector";
@@ -27,15 +28,21 @@ export const Route = createFileRoute("/heroes/$hero")({
 	loaderDeps: ({ search }) => ({ rank: rankSchema.parse(search.rank) }),
 	loader: async ({ params, deps }) => {
 		const hero_name = params.hero.trim().toLowerCase();
-		const [response, loreNames] = await Promise.all([
+		const [response, loreNames, rates] = await Promise.all([
 			fetch(makeUrl(`/v1/heroes/${hero_name}/${deps.rank}`)),
 			fetchLoreNames(),
+			fetchRates(deps.rank),
 		]);
 
 		if (!response.ok) throw notFound();
 
 		const data = (await response.json()) as ConsolidatedHero;
-		return { hero_name, loreSlug: loreSlugFor(loreNames, data.profile.url_name), ...data };
+		return {
+			hero_name,
+			loreSlug: loreSlugFor(loreNames, data.profile.url_name),
+			tier: tierOf(rates, data.profile.url_name),
+			...data,
+		};
 	},
 	head: ({ loaderData }) => {
 		if (!loaderData) return { meta: [{ title: "Hero not found | Lore of Dawn" }] };
@@ -91,7 +98,7 @@ export const Route = createFileRoute("/heroes/$hero")({
 });
 
 function HeroPage() {
-	const { profile, matchups, meta, graph, loreSlug } = Route.useLoaderData();
+	const { profile, matchups, meta, graph, loreSlug, tier } = Route.useLoaderData();
 	const { rank } = Route.useLoaderDeps();
 	const displayName = tidyLabel(profile.name);
 
@@ -104,14 +111,15 @@ function HeroPage() {
 					{ name: displayName, url: `https://loreofdawn.com/heroes/${profile.url_name}` },
 				]}
 			/>
-			<div className="mx-auto w-full max-w-6xl px-4 pb-16 pt-6 sm:px-6 lg:px-8">
-				<HeroRankSelector rank={rank} />
-				<HeroHeader data={profile} metadata={meta} loreSlug={loreSlug} rank={rank} />
-				<HeroTale data={profile} />
-				<HeroSkills data={profile} />
-				<HeroRelationship data={profile} rank={rank} />
-				{matchups && <HeroMatchup data={matchups} rank={rank} />}
-				{graph?.points?.length ? <HeroGraph data={graph} /> : null}
+			<div className="mx-auto w-full max-w-6xl px-4 sm:px-6">
+				<HeroHeader data={profile} metadata={meta} tier={tier} loreSlug={loreSlug} rank={rank} />
+				<div className="mt-8 space-y-10">
+					{matchups && <HeroMatchup data={matchups} name={displayName} rank={rank} />}
+					<HeroSkills data={profile} />
+					<HeroRelationship data={profile} rank={rank} />
+					{graph?.points?.length ? <HeroGraph data={graph} /> : null}
+					<HeroTale data={profile} />
+				</div>
 			</div>
 		</>
 	);

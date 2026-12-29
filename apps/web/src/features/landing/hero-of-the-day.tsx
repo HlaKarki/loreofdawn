@@ -50,9 +50,9 @@ export const HeroOfTheDay = ({ hero, loreSlug }: HeroOfTheDayProps) => {
 			{meta && (
 				<dl className="mt-3 grid grid-cols-3 gap-2 border-y py-2">
 					{[
-						{ label: "Win rate", value: meta.win_rate },
-						{ label: "Pick rate", value: meta.pick_rate },
-						{ label: "Ban rate", value: meta.ban_rate },
+						{ label: "Win Rate", value: meta.win_rate },
+						{ label: "Pick Rate", value: meta.pick_rate },
+						{ label: "Ban Rate", value: meta.ban_rate },
 					].map(({ label, value }) => (
 						<div key={label}>
 							<dt className="text-xs text-muted-foreground">{label}</dt>
