@@ -75,6 +75,7 @@ interface DensityConfig {
 
 export const createColumns = (
 	densityConfig: DensityConfig,
+	rank: string,
 ): ColumnDef<ConsolidatedHeroOptional>[] => [
 	{
 		id: "index",
@@ -131,7 +132,7 @@ export const createColumns = (
 					<Link
 						to="/heroes/$hero"
 						params={{ hero: urlName }}
-						search={{ rank: "overall" }}
+						search={{ rank }}
 						className="flex items-center justify-center py-1 cursor-pointer transition-opacity hover:opacity-80 group"
 					>
 						<span
@@ -151,7 +152,7 @@ export const createColumns = (
 				<Link
 					to="/heroes/$hero"
 					params={{ hero: urlName }}
-					search={{ rank: "overall" }}
+					search={{ rank }}
 					className="flex flex-col items-center gap-1.5 py-1 cursor-pointer transition-opacity hover:opacity-80 group"
 				>
 					<div
