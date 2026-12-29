@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { Img } from "@/components/img";
 import { resolveImageSrc } from "@/lib/images";
-import { tidyLabel, toUrlName } from "@/lib/utils";
+import { tidyLabel } from "@/lib/utils";
 import { Card, CardContent } from "@/components/ui/card";
 import { ArrowRight, BookOpen } from "lucide-react";
 import type { MlHeroProfile, MlMetaSummary } from "@repo/database";
@@ -9,9 +9,11 @@ import type { MlHeroProfile, MlMetaSummary } from "@repo/database";
 export const HeroHeader = ({
 	data,
 	metadata,
+	loreSlug,
 }: {
 	data: MlHeroProfile;
 	metadata: MlMetaSummary;
+	loreSlug: string | null;
 }) => {
 	const primaryPortrait = resolveImageSrc(
 		data.images.painting,
@@ -140,28 +142,32 @@ export const HeroHeader = ({
 						</div>
 					</div>
 
-					<Link
-						to="/lores/$hero"
-						params={{ hero: toUrlName(data.name) }}
-						className="group inline-block "
-						aria-label={`Explore the complete wiki entry for ${tidyLabel(data.name)}`}
-					>
-						<Card className="border border-border/70 bg-muted/40 transition-colors hover:border-primary/40 hover:bg-primary/5">
-							<CardContent className="flex items-center gap-3 px-4 py-0 sm:gap-4 sm:px-5 sm:py-4">
-								<div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-primary/10 sm:h-12 sm:w-12">
-									<BookOpen className="h-5 w-5 text-primary sm:h-6 sm:w-6" />
-								</div>
-								<div className="flex-1">
-									<h3 className="text-sm font-semibold sm:text-base">Explore the complete wiki</h3>
-									<p className="text-xs text-muted-foreground sm:text-sm">
-										Dive deeper into {tidyLabel(data.name)}'s lore, strategies, builds, and
-										community notes.
-									</p>
-								</div>
-								<ArrowRight className="h-5 w-5 shrink-0 text-primary transition-transform group-hover:translate-x-1" />
-							</CardContent>
-						</Card>
-					</Link>
+					{loreSlug && (
+						<Link
+							to="/lores/$hero"
+							params={{ hero: loreSlug }}
+							className="group inline-block "
+							aria-label={`Explore the complete wiki entry for ${tidyLabel(data.name)}`}
+						>
+							<Card className="border border-border/70 bg-muted/40 transition-colors hover:border-primary/40 hover:bg-primary/5">
+								<CardContent className="flex items-center gap-3 px-4 py-0 sm:gap-4 sm:px-5 sm:py-4">
+									<div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-primary/10 sm:h-12 sm:w-12">
+										<BookOpen className="h-5 w-5 text-primary sm:h-6 sm:w-6" />
+									</div>
+									<div className="flex-1">
+										<h3 className="text-sm font-semibold sm:text-base">
+											Explore the complete wiki
+										</h3>
+										<p className="text-xs text-muted-foreground sm:text-sm">
+											Dive deeper into {tidyLabel(data.name)}'s lore, strategies, builds, and
+											community notes.
+										</p>
+									</div>
+									<ArrowRight className="h-5 w-5 shrink-0 text-primary transition-transform group-hover:translate-x-1" />
+								</CardContent>
+							</Card>
+						</Link>
+					)}
 				</div>
 			</div>
 		</div>

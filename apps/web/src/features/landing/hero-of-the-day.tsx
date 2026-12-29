@@ -8,12 +8,13 @@ import { resolveImageSrc } from "@/lib/images";
 
 type HeroOfTheDayProps = {
 	hero: ConsolidatedHeroOptional | null;
+	loreSlug: string | null;
 };
 
 const formatPercent = (value?: number, digits = 1) =>
 	value === undefined ? "—" : `${(value * 100).toFixed(digits)}%`;
 
-export const HeroOfTheDay = ({ hero }: HeroOfTheDayProps) => {
+export const HeroOfTheDay = ({ hero, loreSlug }: HeroOfTheDayProps) => {
 	if (!hero) return null;
 
 	const heroSlug = hero.profile.url_name;
@@ -79,16 +80,18 @@ export const HeroOfTheDay = ({ hero }: HeroOfTheDayProps) => {
 					</div>
 
 					<div className="flex flex-wrap gap-2">
-						<Button
-							asChild
-							size="sm"
-							className="gap-1.5 bg-amber-500 text-amber-950 hover:bg-amber-600"
-						>
-							<Link to="/lores/$hero" params={{ hero: heroSlug }}>
-								<BookOpen className="h-3.5 w-3.5" />
-								Read lore
-							</Link>
-						</Button>
+						{loreSlug && (
+							<Button
+								asChild
+								size="sm"
+								className="gap-1.5 bg-amber-500 text-amber-950 hover:bg-amber-600"
+							>
+								<Link to="/lores/$hero" params={{ hero: loreSlug }}>
+									<BookOpen className="h-3.5 w-3.5" />
+									Read lore
+								</Link>
+							</Button>
+						)}
 						<Button
 							asChild
 							variant="secondary"

@@ -6,6 +6,8 @@ import { HeroOfTheDay } from "@/features/landing/hero-of-the-day";
 import { HeroSearch } from "@/features/landing/heroSearch";
 import { QuickAccessCards } from "@/features/landing/quick-access-cards";
 import { QuickStats } from "@/features/landing/quick-stats";
+import { fetchLoreNames } from "@/features/lores/lore-names";
+import { loreSlugFor } from "@/features/lores/related-links";
 import { ALL_HEROES_LIMIT, makeUrl } from "@/lib/utils.api";
 
 const heroOfTheDayQuery = `/v1/heroes?limit=${ALL_HEROES_LIMIT}&include=meta`;
@@ -18,13 +20,18 @@ const pickHeroOfTheDay = (heroes: ConsolidatedHeroOptional[]) => {
 
 export const Route = createFileRoute("/")({
 	loader: async () => {
-		const allHeroes = await fetch(makeUrl(heroOfTheDayQuery)).then(
-			(r) => r.json() as Promise<ConsolidatedHeroOptional[]>,
-		);
+		const [allHeroes, loreNames] = await Promise.all([
+			fetch(makeUrl(heroOfTheDayQuery)).then(
+				(r) => r.json() as Promise<ConsolidatedHeroOptional[]>,
+			),
+			fetchLoreNames(),
+		]);
+		const heroOfTheDay = pickHeroOfTheDay(allHeroes);
 
 		return {
 			heroCount: allHeroes.length,
-			heroOfTheDay: pickHeroOfTheDay(allHeroes),
+			heroOfTheDay,
+			loreSlug: heroOfTheDay && loreSlugFor(loreNames, heroOfTheDay.profile.url_name),
 		};
 	},
 	head: () => ({
@@ -35,7 +42,7 @@ export const Route = createFileRoute("/")({
 });
 
 function Home() {
-	const { heroCount, heroOfTheDay } = Route.useLoaderData();
+	const { heroCount, heroOfTheDay, loreSlug } = Route.useLoaderData();
 
 	return (
 		<div className="min-h-screen">
@@ -86,7 +93,7 @@ function Home() {
 				</section>
 
 				<section className="mb-12 grid grid-cols-1 gap-6 lg:grid-cols-2">
-					<HeroOfTheDay hero={heroOfTheDay} />
+					<HeroOfTheDay hero={heroOfTheDay} loreSlug={loreSlug} />
 					<QuickStats />
 				</section>
 
