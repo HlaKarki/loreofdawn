@@ -77,12 +77,14 @@ test.describe("counters in the server HTML", () => {
 		const enemies = ["Miya", "Tigreal", "Layla"];
 
 		await page.goto("/counters?enemies=miya,tigreal,layla");
-		expect(await picked(page)).toEqual(removes(...enemies));
+		await expect.poll(() => picked(page)).toEqual(removes(...enemies));
 		await expect(page.getByText("The data holds only 5 counters per hero.")).toBeVisible();
-		expect(await suggestedNames(page)).toEqual(expected(enemies).map(({ name }) => name));
+		await expect
+			.poll(() => suggestedNames(page))
+			.toEqual(expected(enemies).map(({ name }) => name));
 
 		await removeSlot(page, "Tigreal").click();
-		expect(await picked(page)).toEqual(removes("Miya", "Layla"));
+		await expect.poll(() => picked(page)).toEqual(removes("Miya", "Layla"));
 		await expect(page).toHaveURL(/\/counters\?enemies=miya(,|%2C)layla$/);
 	});
 });
@@ -133,6 +135,24 @@ test("counters shows a recorded loss with a minus and lists only heroes who come
 	await expect(suggestions(page).filter({ hasText: "+0.0% total" })).toHaveCount(0);
 });
 
+test("counters keeps every value inside its own cell", async ({ page, expectApiRoutes }) => {
+	expectApiRoutes(...BOTH("glory"));
+	const enemies = ["Claude", "Yu Zhong", "Gloo", "Baxia", "Dori"];
+	const widest = expected(enemies)
+		.flatMap(({ against }) => against)
+		.reduce<number>((most, change) => Math.max(most, Math.abs(change ?? 0)), 0);
+	expect(widest, "the fixture has a two digit value").toBeGreaterThanOrEqual(0.1);
+
+	for (const query of ["claude,yu_zhong,gloo,baxia,dori", "claude,baxia,dori"]) {
+		await open(page, `/counters?enemies=${query}`);
+		const cells = suggestions(page).getByRole("listitem");
+		expect(
+			await cells.evaluateAll((all) => all.filter((c) => c.scrollWidth > c.clientWidth).length),
+			query,
+		).toBe(0);
+	}
+});
+
 test("counters marks the rarely picked suggestions", async ({ page, expectApiRoutes }) => {
 	expectApiRoutes(...BOTH("glory"));
 	const enemies = ["Miya", "Tigreal", "Layla"];
@@ -170,10 +190,10 @@ test("counters picks by tapping, removes a pick and refetches nothing", async ({
 	await press(tile(page, "X.Borg"), hasTouch);
 	await expect(search(page)).toHaveValue("");
 	await expect(heroes(page).getByRole("link")).toHaveCount(roster.length);
-	expect(await picked(page)).toEqual(removes("Balmond", "X.Borg"));
-	expect(await suggestedNames(page)).toEqual(
-		expected(["Balmond", "X.Borg"]).map(({ name }) => name),
-	);
+	await expect.poll(() => picked(page)).toEqual(removes("Balmond", "X.Borg"));
+	await expect
+		.poll(() => suggestedNames(page))
+		.toEqual(expected(["Balmond", "X.Borg"]).map(({ name }) => name));
 
 	await press(removeSlot(page, "Balmond"), hasTouch);
 	await expect(page).toHaveURL(/\?enemies=x\.borg$/);
@@ -195,13 +215,13 @@ test("counters picks the first match on Enter and says when nothing matches", as
 	await search(page).click();
 	await page.keyboard.type("lay");
 	await page.keyboard.press("Enter");
-	expect(await picked(page)).toEqual(removes("Layla"));
+	await expect.poll(() => picked(page)).toEqual(removes("Layla"));
 	await expect(search(page)).toHaveValue("");
 
 	await page.keyboard.type("zzz");
 	await expect(page.getByText('No hero matches "zzz".')).toBeVisible();
 	await page.keyboard.press("Enter");
-	expect(await picked(page)).toEqual(removes("Layla"));
+	await expect.poll(() => picked(page)).toEqual(removes("Layla"));
 });
 
 test("counters keeps the grid where it was scrolled to after a pick", async ({
@@ -233,7 +253,9 @@ test("counters drops unknown and repeated names and stops at 5", async ({
 	expectApiRoutes(...BOTH("glory"));
 
 	await open(page, "/counters?enemies=nobody,MIYA,miya,chang_e,x.borg,layla,tigreal,balmond");
-	expect(await picked(page)).toEqual(removes("Miya", "Chang'e", "X.Borg", "Layla", "Tigreal"));
+	await expect
+		.poll(() => picked(page))
+		.toEqual(removes("Miya", "Chang'e", "X.Borg", "Layla", "Tigreal"));
 	await expect(tile(page, "Balmond")).toHaveAttribute("aria-disabled", "true");
 	await expect(tile(page, "Balmond")).not.toHaveAttribute("href", /./);
 	await expect(tile(page, "Miya")).toHaveAttribute("href", /enemies=/);
@@ -252,10 +274,10 @@ test("counters changes rank and keeps the picks", async ({ page, expectApiRoutes
 		"href",
 		/rank=overall$/,
 	);
-	expect(await suggestedNames(page)).toEqual(
-		expected(["Miya", "Tigreal"], "overall").map(({ name }) => name),
-	);
-	expect(await picked(page)).toEqual(removes("Miya", "Tigreal"));
+	await expect
+		.poll(() => suggestedNames(page))
+		.toEqual(expected(["Miya", "Tigreal"], "overall").map(({ name }) => name));
+	await expect.poll(() => picked(page)).toEqual(removes("Miya", "Tigreal"));
 });
 
 test("counters uses the saved rank", async ({ page, expectApiRoutes }) => {
@@ -264,7 +286,7 @@ test("counters uses the saved rank", async ({ page, expectApiRoutes }) => {
 
 	await open(page, "/counters?enemies=miya");
 	await expect(page).toHaveURL(/rank=overall/);
-	expect(await picked(page)).toEqual(removes("Miya"));
+	await expect.poll(() => picked(page)).toEqual(removes("Miya"));
 });
 
 test("counters keeps the chat button off the picker and the last result", async ({
@@ -343,8 +365,10 @@ test("a hero page opens the counter picker against that hero", async ({
 	await open(page, "/heroes/edith?rank=glory");
 	await page.getByRole("main").getByRole("link", { name: "Counters", exact: true }).click();
 	await expect(page).toHaveURL(/\/counters\?enemies=edith&rank=glory$/);
-	expect(await picked(page)).toEqual(removes("Edith"));
-	expect(await suggestedNames(page)).toEqual(expected(["Edith"]).map(({ name }) => name));
+	await expect.poll(() => picked(page)).toEqual(removes("Edith"));
+	await expect
+		.poll(() => suggestedNames(page))
+		.toEqual(expected(["Edith"]).map(({ name }) => name));
 });
 
 for (const route of BOTH("glory")) {
