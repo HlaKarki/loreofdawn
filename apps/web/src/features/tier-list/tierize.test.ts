@@ -28,6 +28,25 @@ describe("tierize", () => {
 		expect(sizes(field(134))).toEqual([11, 23, 46, 34, 20]);
 	});
 
+	it.each([1, 2, 3, 4, 5, 6, 7])("starts the best of %i heroes in S", (count) => {
+		expect(tierize(field(count))[0].tier).toBe("S");
+	});
+
+	it("keeps a hero under a 50% win rate out of S without promoting another", () => {
+		const winners = Array.from({ length: 3 }, (_, i) => hero(`Winner ${i}`, { winRate: 0.6 }));
+		const losers = Array.from({ length: 97 }, (_, i) => hero(`Loser ${i}`, { winRate: 0.499 }));
+
+		expect(sizes([...winners, ...losers])).toEqual([3, 22, 35, 25, 15]);
+	});
+
+	it("puts a lone losing hero in A", () => {
+		expect(tierize([hero("Losing", { winRate: 0.4 })])[0].tier).toBe("A");
+	});
+
+	it("lets a hero at exactly 50% into S", () => {
+		expect(tierize([hero("Even")])[0].tier).toBe("S");
+	});
+
 	it("puts every hero in exactly one tier, best score first", () => {
 		const rows = field(134).reverse();
 		const names = tierize(rows).map((entry) => entry.hero.name);
