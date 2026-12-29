@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 import { cn, tidyLabel } from "@/lib/utils";
 import { pickFeaturedLores, pickLoreOfTheDay } from "./featured-lores";
+import { quoted } from "./quoted";
 
 export type WikiListing = {
 	hero: string;
@@ -376,7 +377,7 @@ const FeaturedLoreCard = ({ wiki }: { wiki: WikiListing }) => {
 
 					{wiki.metadata.hook && (
 						<blockquote className="border-l-4 border-amber-500 pl-4 italic text-foreground/80">
-							"{wiki.metadata.hook}"
+							{quoted(wiki.metadata.hook)}
 						</blockquote>
 					)}
 				</div>

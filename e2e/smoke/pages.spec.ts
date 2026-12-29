@@ -270,7 +270,7 @@ test("lore detail shows every section", async ({ page, expectApiRoutes }, info) 
 	await open(page, "/lores/edith");
 	await expect(page.getByRole("heading", { level: 1, name: exactly("Edith") })).toBeVisible();
 	await expect(sectionWith(page, 2, "Profile")).toContainText(profileStart);
-	await expect(sectionWith(page, 2, "Backstory")).toContainText(wiki.metadata.openingLine);
+	await expect(sectionWith(page, 2, "Backstory")).toContainText(`“${wiki.metadata.openingLine}”`);
 	await expect(
 		sectionWith(page, 2, "Relationships & Connections")
 			.getByRole("link", { name: slugName(wiki.metadata.relationships.allies[0]) })
