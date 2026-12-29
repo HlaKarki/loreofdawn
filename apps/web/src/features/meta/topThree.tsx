@@ -1,3 +1,4 @@
+import { Link } from "@tanstack/react-router";
 import { resolveImageSrc } from "@/lib/images";
 import { Badge } from "@/components/ui/badge";
 import type { ConsolidatedHeroOptional } from "@repo/database";
@@ -8,9 +9,10 @@ type TopThreeProps = {
 	data: ConsolidatedHeroOptional[];
 	title?: string;
 	description?: string;
+	rank: string;
 };
 
-export const TopThree = ({ data, title = "Top Heroes", description }: TopThreeProps) => {
+export const TopThree = ({ data, title = "Top Heroes", description, rank }: TopThreeProps) => {
 	const updatedAt = data.length > 0 ? data[0]?.meta?.updatedAt : undefined;
 
 	return (
@@ -34,9 +36,12 @@ export const TopThree = ({ data, title = "Top Heroes", description }: TopThreePr
 					);
 
 					return (
-						<div
+						<Link
 							key={hero.profile.id}
-							className="overflow-hidden rounded-2xl border border-border/60 bg-card"
+							to="/heroes/$hero"
+							params={{ hero: hero.profile.url_name }}
+							search={{ rank }}
+							className="block overflow-hidden rounded-2xl border border-border/60 bg-card transition-colors hover:border-border hover:bg-accent/30"
 						>
 							<div className="relative h-48">
 								<img
@@ -80,7 +85,7 @@ export const TopThree = ({ data, title = "Top Heroes", description }: TopThreePr
 									</div>
 								)}
 							</div>
-						</div>
+						</Link>
 					);
 				})}
 			</div>

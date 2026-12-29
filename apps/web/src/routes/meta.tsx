@@ -1,5 +1,5 @@
 import type { ConsolidatedHeroOptional, QuadrantDataType, StatsByRolesType } from "@repo/database";
-import { Await, createFileRoute } from "@tanstack/react-router";
+import { Await, Link, createFileRoute } from "@tanstack/react-router";
 import { Crown, Gem, Users } from "lucide-react";
 import { z } from "zod";
 import { QuadrantChart } from "@/features/meta/quadrantChart";
@@ -90,6 +90,7 @@ function MetaContent({
 	const overviewCards = [
 		{
 			label: "Meta King",
+			hero: metaKing?.profile.url_name,
 			value: metaKing?.profile.name ?? "—",
 			description: metaKing?.meta
 				? `${(metaKing.meta.ban_rate * 100).toFixed(1)}% ban rate`
@@ -100,6 +101,7 @@ function MetaContent({
 		},
 		{
 			label: "Hidden Gem",
+			hero: hiddenGem?.profile.url_name,
 			value: hiddenGem?.profile.name ?? "—",
 			description: hiddenGem?.meta
 				? `${(hiddenGem.meta.win_rate * 100).toFixed(1)}% win rate`
@@ -110,6 +112,7 @@ function MetaContent({
 		},
 		{
 			label: "Dominant Role",
+			hero: undefined,
 			value: topRole ? `${topRole.role}s` : "—",
 			description: topRole
 				? `${(topRole.averageWinRate * 100).toFixed(1)}% avg win rate`
@@ -140,28 +143,48 @@ function MetaContent({
 			</header>
 
 			<div className="mb-10 grid grid-cols-1 gap-4 sm:grid-cols-3">
-				{overviewCards.map((card) => (
-					<div
-						key={card.label}
-						className="rounded-2xl border border-border/60 bg-card p-4 transition-colors hover:bg-accent/5"
-					>
-						<div className="mb-3 flex items-center justify-between">
-							<span className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
-								{card.label}
-							</span>
-							<div className={`flex h-8 w-8 items-center justify-center rounded-lg ${card.iconBg}`}>
-								<card.icon className={`h-4 w-4 ${card.iconColor}`} />
+				{overviewCards.map((card) => {
+					const className =
+						"rounded-2xl border border-border/60 bg-card p-4 transition-colors hover:bg-accent/5";
+					const body = (
+						<>
+							<div className="mb-3 flex items-center justify-between">
+								<span className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
+									{card.label}
+								</span>
+								<div
+									className={`flex h-8 w-8 items-center justify-center rounded-lg ${card.iconBg}`}
+								>
+									<card.icon className={`h-4 w-4 ${card.iconColor}`} />
+								</div>
 							</div>
+							<div className="text-xl font-bold capitalize">{card.value}</div>
+							<p className="mt-1 text-sm text-muted-foreground">{card.description}</p>
+						</>
+					);
+
+					return card.hero ? (
+						<Link
+							key={card.label}
+							to="/heroes/$hero"
+							params={{ hero: card.hero }}
+							search={{ rank }}
+							className={className}
+						>
+							{body}
+						</Link>
+					) : (
+						<div key={card.label} className={className}>
+							{body}
 						</div>
-						<div className="text-xl font-bold capitalize">{card.value}</div>
-						<p className="mt-1 text-sm text-muted-foreground">{card.description}</p>
-					</div>
-				))}
+					);
+				})}
 			</div>
 
 			<TopThree
 				data={topThreeData}
 				title="Meta Picks"
+				rank={rank}
 				description="Heroes popping off in the current meta."
 			/>
 
@@ -174,6 +197,7 @@ function MetaContent({
 			<TopThree
 				data={hiddenGemData}
 				title="Hidden Gems"
+				rank={rank}
 				description="Underplayed heroes with standout win rates worth trying."
 			/>
 
