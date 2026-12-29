@@ -1,5 +1,12 @@
 import { formatPercentage } from "@/features/stats/table-styles";
-import { BAN_WEIGHT, EVEN_WIN_RATE, PICK_WEIGHT, RARE_PICK_RATE, TIER_PERCENTS } from "./tierize";
+import {
+	BAN_WEIGHT,
+	EVEN_WIN_RATE,
+	PICK_WEIGHT,
+	RARE_LABEL,
+	RARE_PICK_RATE,
+	TIER_PERCENTS,
+} from "./tierize";
 
 export function TierFormula() {
 	const { S, A, B, C } = TIER_PERCENTS;
@@ -23,7 +30,7 @@ export function TierFormula() {
 				the next {C}% are C and the rest are D.
 			</p>
 			<p>
-				A hero with a pick rate under {formatPercentage(RARE_PICK_RATE)} is marked rarely picked,
+				A hero with a pick rate under {formatPercentage(RARE_PICK_RATE)} is marked {RARE_LABEL},
 				because its win rate rests on few games.
 			</p>
 			<p>

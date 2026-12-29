@@ -1,7 +1,7 @@
 import { HeroTile } from "@/components/hero-tile";
 import { formatPercentage } from "@/features/stats/table-styles";
 import { cn } from "@/lib/utils";
-import { TIERS, type Rates, type TierEntry } from "./tierize";
+import { RARE_LABEL, TIERS, type Rates, type TierEntry } from "./tierize";
 
 type TileHero = Rates & { urlName: string; image: string };
 
@@ -39,7 +39,7 @@ export function TierGrid({ entries, rank }: { entries: TierEntry<TileHero>[]; ra
 									</span>
 									{rare && (
 										<span className="text-[0.6875rem] leading-tight whitespace-nowrap text-muted-foreground">
-											rarely picked
+											{RARE_LABEL}
 										</span>
 									)}
 								</HeroTile>
