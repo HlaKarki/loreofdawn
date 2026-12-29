@@ -1,13 +1,7 @@
 import type { WikiMetadata } from "@repo/database";
+import { foldName } from "@/lib/utils";
 
 export type RelatedTarget = { lore: string } | { hero: string };
-
-// The API folds a requested name this way, so `chang_e` and `chang'e` are one hero.
-const foldName = (name: string) =>
-	name
-		.trim()
-		.toLowerCase()
-		.replace(/[^a-z0-9]+/g, "_");
 
 const bySpelling = (slugs: readonly string[]) =>
 	new Map(slugs.map((slug) => [foldName(slug), slug]));
