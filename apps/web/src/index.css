@@ -125,14 +125,10 @@ body {
 	}
 }
 
-/* The counter picker docks to the bottom of a phone, so the footer and the chat button make room. */
+/* The counter picker docks to the bottom of a phone, so the footer makes room. */
 @media (width < 40rem) {
 	body:has(#counter-picker) footer {
 		padding-bottom: var(--counter-dock-height);
-	}
-
-	body:has(#counter-picker) [data-ask-dawn-halo] {
-		display: none;
 	}
 }
 
