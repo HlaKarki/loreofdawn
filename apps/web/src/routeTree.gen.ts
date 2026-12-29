@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as CountersRouteImport } from './routes/counters'
 import { Route as HeroesRouteImport } from './routes/heroes'
 import { Route as LoresRouteImport } from './routes/lores'
 import { Route as ManifestDotwebmanifestRouteImport } from './routes/manifest[.]webmanifest'
@@ -28,6 +29,11 @@ import { Route as SignUpSplatRouteImport } from './routes/sign-up.$'
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CountersRoute = CountersRouteImport.update({
+  id: '/counters',
+  path: '/counters',
   getParentRoute: () => rootRouteImport,
 } as any)
 const HeroesRoute = HeroesRouteImport.update({
@@ -103,6 +109,7 @@ const SignUpSplatRoute = SignUpSplatRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/counters': typeof CountersRoute
   '/heroes': typeof HeroesRouteWithChildren
   '/lores': typeof LoresRouteWithChildren
   '/manifest.webmanifest': typeof ManifestDotwebmanifestRoute
@@ -120,6 +127,7 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/counters': typeof CountersRoute
   '/manifest.webmanifest': typeof ManifestDotwebmanifestRoute
   '/meta': typeof MetaRoute
   '/robots.txt': typeof RobotsDottxtRoute
@@ -136,6 +144,7 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/counters': typeof CountersRoute
   '/heroes': typeof HeroesRouteWithChildren
   '/lores': typeof LoresRouteWithChildren
   '/manifest.webmanifest': typeof ManifestDotwebmanifestRoute
@@ -155,6 +164,7 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/counters'
     | '/heroes'
     | '/lores'
     | '/manifest.webmanifest'
@@ -172,6 +182,7 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/counters'
     | '/manifest.webmanifest'
     | '/meta'
     | '/robots.txt'
@@ -187,6 +198,7 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/counters'
     | '/heroes'
     | '/lores'
     | '/manifest.webmanifest'
@@ -205,6 +217,7 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  CountersRoute: typeof CountersRoute
   HeroesRoute: typeof HeroesRouteWithChildren
   LoresRoute: typeof LoresRouteWithChildren
   ManifestDotwebmanifestRoute: typeof ManifestDotwebmanifestRoute
@@ -224,6 +237,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/counters': {
+      id: '/counters'
+      path: '/counters'
+      fullPath: '/counters'
+      preLoaderRoute: typeof CountersRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/heroes': {
@@ -354,6 +374,7 @@ const LoresRouteWithChildren = LoresRoute._addFileChildren(LoresRouteChildren)
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  CountersRoute: CountersRoute,
   HeroesRoute: HeroesRouteWithChildren,
   LoresRoute: LoresRouteWithChildren,
   ManifestDotwebmanifestRoute: ManifestDotwebmanifestRoute,

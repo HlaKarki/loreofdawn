@@ -115,6 +115,7 @@ export const AiChat = ({ tokenTimeoutMs }: { tokenTimeoutMs: number }) => {
 				<DrawerTrigger asChild>
 					<div className="relative flex items-center justify-center group">
 						<motion.span
+							data-ask-dawn-halo
 							className="absolute h-[90px] w-[90px] rounded-full bg-primary/5 blur-xl"
 							animate={{ scale: [1, 1.08, 1] }}
 							transition={{
@@ -125,6 +126,7 @@ export const AiChat = ({ tokenTimeoutMs }: { tokenTimeoutMs: number }) => {
 						/>
 
 						<motion.span
+							data-ask-dawn-halo
 							className="absolute h-[65px] w-[65px] rounded-full border border-primary/30"
 							animate={{
 								opacity: [0.3, 0.7, 0.3],
@@ -138,6 +140,7 @@ export const AiChat = ({ tokenTimeoutMs }: { tokenTimeoutMs: number }) => {
 						/>
 
 						<motion.span
+							data-ask-dawn-halo
 							className="absolute h-[75px] w-[75px] rounded-full border border-primary/20"
 							animate={{
 								opacity: [0, 0.3, 0],
