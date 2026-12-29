@@ -1,5 +1,6 @@
 import { Link, createFileRoute } from "@tanstack/react-router";
-import { useState, useMemo, useEffect } from "react";
+import { useState, useMemo } from "react";
+import { z } from "zod";
 import type { ConsolidatedHeroOptional } from "@repo/database";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
@@ -23,50 +24,81 @@ type SortOption = (typeof SORT_OPTIONS)[number]["value"];
 const formatPercent = (value?: number, digits = 1) =>
 	value === undefined ? "—" : `${(value * 100).toFixed(digits)}%`;
 
+const toListedHero = ({ profile, meta }: ConsolidatedHeroOptional) => ({
+	id: profile.id,
+	name: profile.name,
+	urlName: profile.url_name,
+	difficulty: profile.difficulty,
+	roles: profile.roles.map((role) => role.title),
+	image: resolveImageSrc(
+		profile.images.squarehead_big,
+		profile.images.head_big,
+		profile.images.painting,
+	),
+	winRate: meta?.win_rate ?? 0,
+	pickRate: meta?.pick_rate ?? 0,
+	banRate: meta?.ban_rate ?? 0,
+});
+
 export const Route = createFileRoute("/heroes/")({
+	// The router parses `?search=1` as a number, and dropping unknown params here would 307 them away.
+	validateSearch: z.looseObject({ search: z.unknown().optional() }),
+	loader: async () => {
+		const response = await fetch(makeUrl(`/v1/heroes?limit=${ALL_HEROES_LIMIT}&include=meta`));
+
+		if (!response.ok) {
+			throw new Error(`Failed to load heroes: ${response.status} ${response.statusText}`);
+		}
+
+		const heroes = (await response.json()) as ConsolidatedHeroOptional[];
+
+		// Full profiles would put every hero's skills and tale into the HTML.
+		return { heroes: heroes.map(toListedHero) };
+	},
 	head: () => ({
 		meta: [{ property: "og:url", content: "https://loreofdawn.com/heroes" }],
 		links: [{ rel: "canonical", href: "https://loreofdawn.com/heroes" }],
 	}),
+	pendingComponent: HeroesPending,
 	component: HeroesPage,
 });
 
+function HeroesPending() {
+	return (
+		<div className="container mx-auto flex min-h-[60vh] max-w-6xl items-center justify-center px-4">
+			<Loader2 className="h-8 w-8 animate-spin text-muted-foreground" />
+		</div>
+	);
+}
+
 function HeroesPage() {
-	const [heroes, setHeroes] = useState<ConsolidatedHeroOptional[]>([]);
-	const [isLoading, setIsLoading] = useState(true);
-	const [search, setSearch] = useState("");
+	const { heroes } = Route.useLoaderData();
+	const searchParam = Route.useSearch().search;
+	const search = searchParam === undefined ? "" : String(searchParam);
+	const navigate = Route.useNavigate();
 	const [selectedRole, setSelectedRole] = useState<Role>("All");
 	const [sortBy, setSortBy] = useState<SortOption>("name");
 	const [sortDesc, setSortDesc] = useState(false);
 
-	useEffect(() => {
-		async function fetchHeroes() {
-			try {
-				const response = await fetch(makeUrl(`/v1/heroes?limit=${ALL_HEROES_LIMIT}&include=meta`));
-				if (response.ok) {
-					const data: ConsolidatedHeroOptional[] = await response.json();
-					setHeroes(data);
-				}
-			} catch (error) {
-				console.error("Failed to fetch heroes:", error);
-			} finally {
-				setIsLoading(false);
-			}
-		}
-		fetchHeroes();
-	}, []);
+	const setSearch = (value: string) => {
+		navigate({
+			search: (prev) => ({ ...prev, search: value || undefined }),
+			replace: true,
+			resetScroll: false,
+		});
+	};
 
 	const filteredHeroes = useMemo(() => {
 		let result = [...heroes];
 
 		if (search.trim()) {
 			const searchLower = search.toLowerCase();
-			result = result.filter((hero) => hero.profile.name.toLowerCase().includes(searchLower));
+			result = result.filter((hero) => hero.name.toLowerCase().includes(searchLower));
 		}
 
 		if (selectedRole !== "All") {
 			result = result.filter((hero) =>
-				hero.profile.roles.some((role) => role.title.toLowerCase() === selectedRole.toLowerCase()),
+				hero.roles.some((role) => role.toLowerCase() === selectedRole.toLowerCase()),
 			);
 		}
 
@@ -74,16 +106,16 @@ function HeroesPage() {
 			let comparison = 0;
 			switch (sortBy) {
 				case "name":
-					comparison = a.profile.name.localeCompare(b.profile.name);
+					comparison = a.name.localeCompare(b.name, "en-US");
 					break;
 				case "win_rate":
-					comparison = (a.meta?.win_rate ?? 0) - (b.meta?.win_rate ?? 0);
+					comparison = a.winRate - b.winRate;
 					break;
 				case "pick_rate":
-					comparison = (a.meta?.pick_rate ?? 0) - (b.meta?.pick_rate ?? 0);
+					comparison = a.pickRate - b.pickRate;
 					break;
 				case "ban_rate":
-					comparison = (a.meta?.ban_rate ?? 0) - (b.meta?.ban_rate ?? 0);
+					comparison = a.banRate - b.banRate;
 					break;
 			}
 			return sortDesc ? -comparison : comparison;
@@ -100,14 +132,6 @@ function HeroesPage() {
 			setSortDesc(option !== "name");
 		}
 	};
-
-	if (isLoading) {
-		return (
-			<div className="container mx-auto flex min-h-[60vh] max-w-6xl items-center justify-center px-4">
-				<Loader2 className="h-8 w-8 animate-spin text-muted-foreground" />
-			</div>
-		);
-	}
 
 	return (
 		<div className="container mx-auto max-w-6xl px-4 pb-16 pt-8">
@@ -177,49 +201,38 @@ function HeroesPage() {
 			{filteredHeroes.length > 0 ? (
 				<div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
 					{filteredHeroes.map((hero) => {
-						const image = resolveImageSrc(
-							hero.profile.images.squarehead_big,
-							hero.profile.images.head_big,
-							hero.profile.images.painting,
-						);
-						const winRate = hero.meta?.win_rate ?? 0;
-						const pickRate = hero.meta?.pick_rate ?? 0;
-						const banRate = hero.meta?.ban_rate ?? 0;
+						const { winRate, pickRate, banRate } = hero;
 						const isHighWinRate = winRate >= 0.52;
 						const isHighBanRate = banRate >= 0.15;
 
 						return (
 							<Link
-								key={hero.profile.id}
+								key={hero.id}
 								to="/heroes/$hero"
-								params={{ hero: hero.profile.url_name }}
+								params={{ hero: hero.urlName }}
 								search={{ rank: "overall" }}
 								className="group flex gap-4 rounded-xl border border-border/60 bg-card p-4 transition-colors hover:border-border hover:bg-accent/30"
 							>
 								<div className="h-16 w-16 shrink-0 overflow-hidden rounded-lg border border-border/60">
-									<img src={image} alt={hero.profile.name} className="h-full w-full object-cover" />
+									<img src={hero.image} alt={hero.name} className="h-full w-full object-cover" />
 								</div>
 
 								<div className="min-w-0 flex-1">
 									<div className="mb-1 flex items-start justify-between gap-2">
 										<h3 className="truncate font-semibold group-hover:text-amber-600">
-											{hero.profile.name}
+											{hero.name}
 										</h3>
-										{hero.profile.difficulty && (
+										{hero.difficulty && (
 											<span className="shrink-0 text-xs text-muted-foreground">
-												{hero.profile.difficulty}
+												{hero.difficulty}
 											</span>
 										)}
 									</div>
 
 									<div className="mb-2 flex flex-wrap gap-1">
-										{hero.profile.roles.slice(0, 2).map((role) => (
-											<Badge
-												key={role.title}
-												variant="secondary"
-												className="bg-background/60 text-xs"
-											>
-												{tidyLabel(role.title)}
+										{hero.roles.slice(0, 2).map((role) => (
+											<Badge key={role} variant="secondary" className="bg-background/60 text-xs">
+												{tidyLabel(role)}
 											</Badge>
 										))}
 									</div>
