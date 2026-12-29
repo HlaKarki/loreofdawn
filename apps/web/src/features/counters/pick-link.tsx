@@ -1,7 +1,13 @@
 import { Link } from "@tanstack/react-router";
 import { formatPicks, togglePick } from "./picks";
 
-export type PickableHero = { id: number; name: string; urlName: string; image: string };
+export type PickableHero = {
+	id: number;
+	name: string;
+	urlName: string;
+	image: string;
+	rare: boolean;
+};
 
 export const picksSearch =
 	(picks: readonly PickableHero[]) =>

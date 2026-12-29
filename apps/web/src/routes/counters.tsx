@@ -8,6 +8,7 @@ import { MAX_ENEMIES, parsePicks } from "@/features/counters/picks";
 import { suggest } from "@/features/counters/suggest";
 import { SuggestionList } from "@/features/counters/suggestion-list";
 import { RankSelector, rankSchema } from "@/features/stats/rank-selector";
+import { isRarelyPicked } from "@/features/tier-list/tierize";
 import { resolveImageSrc } from "@/lib/images";
 import { makeUrl } from "@/lib/utils.api";
 
@@ -27,11 +28,12 @@ const getJson = async <T,>(path: string) => {
 	return (await response.json()) as T;
 };
 
-const toPickable = ({ profile }: ConsolidatedHeroOptional): PickableHero => ({
+const toPickable = ({ profile, meta }: ConsolidatedHeroOptional): PickableHero => ({
 	id: profile.id,
 	name: profile.name,
 	urlName: profile.url_name,
 	image: resolveImageSrc(profile.images.head, profile.images.head_big),
+	rare: isRarelyPicked(meta.pick_rate),
 });
 
 export const Route = createFileRoute("/counters")({
@@ -106,13 +108,13 @@ function CountersPage() {
 					) : (
 						<>
 							<p className="mb-2 text-xs text-muted-foreground">
-								Numbers are win rate edge against each enemy. The data holds only 5 counters per
-								hero.
+								Plus means the hero beats that enemy, minus means it loses. The data holds only 5
+								counters per hero.
 							</p>
 							{suggestions.length > 0 ? (
 								<SuggestionList suggestions={suggestions} enemies={picks} rank={rank} />
 							) : (
-								<p className="py-8 text-sm">No hero has data against these picks.</p>
+								<p className="py-8 text-sm">No hero comes out ahead against these picks.</p>
 							)}
 						</>
 					)}

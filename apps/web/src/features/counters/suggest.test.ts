@@ -41,22 +41,55 @@ describe("suggest", () => {
 		]);
 	});
 
-	it("averages a pair found both ways", () => {
+	it("flips the sign of a number in the enemy's worst_counter", () => {
 		const rows = [
-			hero(1, "Enemy", { beatenBy: { 2: -0.04 } }),
-			hero(2, "Counter", { beats: { 1: 0.02 } }),
+			hero(1, "Winner", { beatenBy: { 3: -0.05 } }),
+			hero(2, "Loser", { beats: { 3: 0.02 } }),
+			hero(3, "Counter"),
 		];
 
-		expect(suggest(rows, [1])[0].against[0]).toBeCloseTo(0.03, 10);
+		expect(suggest(rows, [1, 2])[0].against).toEqual([0.05, -0.02]);
 	});
 
-	it("reads neither the enemy's worst_counter nor the candidate's best_counter", () => {
+	it("takes a number in the candidate's best_counter as it is", () => {
 		const rows = [
-			hero(1, "Enemy", { beats: { 2: 0.05 } }),
-			hero(2, "Beaten", { beatenBy: { 1: -0.05 } }),
+			hero(1, "Winner", { beatenBy: { 3: -0.05 } }),
+			hero(2, "Loser"),
+			hero(3, "Counter", { beatenBy: { 2: -0.02 } }),
+		];
+		const [counter] = suggest(rows, [1, 2]);
+
+		expect(counter).toMatchObject({ name: "Counter", known: 2, against: [0.05, -0.02] });
+		expect(counter.total).toBeCloseTo(0.03, 10);
+	});
+
+	it.each([
+		["the two wins", { 2: -0.04 }, {}, {}, { 1: 0.02 }, 0.03],
+		["the two losses", {}, { 2: 0.04 }, { 1: -0.02 }, {}, -0.03],
+		["all four", { 2: -0.04 }, { 2: 0.01 }, { 1: -0.03 }, { 1: 0.02 }, 0.005],
+	])("averages a pair found in %s", (_ways, enemyBest, enemyWorst, ownBest, ownWorst, change) => {
+		// The second enemy keeps the candidate ahead, so a losing average is still listed.
+		const rows = [
+			hero(1, "Enemy", { beatenBy: enemyBest, beats: enemyWorst }),
+			hero(2, "Candidate", { beatenBy: ownBest, beats: ownWorst }),
+			hero(3, "Other", { beatenBy: { 2: -0.1 } }),
 		];
 
-		expect(suggest(rows, [1])).toEqual([]);
+		expect(suggest(rows, [1, 3])[0].against[0]).toBeCloseTo(change, 10);
+	});
+
+	it.each([
+		["behind", 0.02, 0.03],
+		["even", 0.03, 0.03],
+		["ahead by less than shows", 0.0304, 0.03],
+	])("leaves out a hero who is %s overall", (_state, gain, loss) => {
+		const rows = [
+			hero(1, "First", { beatenBy: { 3: -gain } }),
+			hero(2, "Second", { beats: { 3: loss } }),
+			hero(3, "Candidate"),
+		];
+
+		expect(suggest(rows, [1, 2])).toEqual([]);
 	});
 
 	it("adds the numbers and leaves a missing pair as null in the enemy's place", () => {

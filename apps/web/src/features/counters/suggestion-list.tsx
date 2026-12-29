@@ -1,6 +1,8 @@
 import { Link } from "@tanstack/react-router";
 import { Img } from "@/components/img";
 import { formatPercentage } from "@/features/stats/table-styles";
+import { RARE_LABEL } from "@/features/tier-list/tierize";
+import { cn } from "@/lib/utils";
 import type { PickableHero } from "./pick-link";
 import type { Suggestion } from "./suggest";
 
@@ -33,7 +35,14 @@ export function SuggestionList({
 							height={40}
 							className="size-8 rounded-lg bg-muted object-cover min-[390px]:row-span-2 min-[390px]:size-10"
 						/>
-						<span className="truncate font-medium">{hero.name}</span>
+						<span className="flex min-w-0 items-baseline gap-2">
+							<span className="truncate font-medium">{hero.name}</span>
+							{hero.rare && (
+								<span className="shrink-0 text-[0.6875rem] text-muted-foreground">
+									{RARE_LABEL}
+								</span>
+							)}
+						</span>
 						<span className="text-lg leading-tight font-bold tabular-nums">
 							{signed(total)}
 							<span className="sr-only"> total</span>
@@ -53,7 +62,12 @@ export function SuggestionList({
 										{change === null ? (
 											<span className="text-[0.6875rem] text-muted-foreground">no data</span>
 										) : (
-											<span className="text-[0.6875rem] font-semibold text-brand tabular-nums sm:text-xs">
+											<span
+												className={cn(
+													"text-[0.6875rem] font-semibold tabular-nums sm:text-xs",
+													change < 0 ? "text-destructive" : "text-brand",
+												)}
+											>
 												{signed(change)}
 											</span>
 										)}
