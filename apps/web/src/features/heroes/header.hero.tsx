@@ -10,10 +10,12 @@ export const HeroHeader = ({
 	data,
 	metadata,
 	loreSlug,
+	rank,
 }: {
 	data: MlHeroProfile;
 	metadata: MlMetaSummary;
 	loreSlug: string | null;
+	rank: string;
 }) => {
 	const primaryPortrait = resolveImageSrc(
 		data.images.painting,
@@ -119,6 +121,13 @@ export const HeroHeader = ({
 								<span className="text-xs font-semibold ">{data.difficulty}/100</span>
 							</div>
 						)}
+						<Link
+							to="/counters"
+							search={{ enemies: data.url_name, rank }}
+							className="flex items-center rounded-lg bg-brand px-3 py-1.5 text-xs font-semibold text-brand-foreground outline-none hover:bg-brand/90 focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+						>
+							Counters
+						</Link>
 					</div>
 
 					<div className="grid grid-cols-3 gap-2 sm:gap-3">

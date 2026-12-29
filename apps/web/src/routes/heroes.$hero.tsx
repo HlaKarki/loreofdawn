@@ -104,7 +104,7 @@ function HeroPage() {
 			/>
 			<div className="mx-auto w-full max-w-6xl px-4 pb-16 pt-6 sm:px-6 lg:px-8">
 				<HeroRankSelector />
-				<HeroHeader data={profile} metadata={meta} loreSlug={loreSlug} />
+				<HeroHeader data={profile} metadata={meta} loreSlug={loreSlug} rank={rank} />
 				<HeroTale data={profile} />
 				<HeroSkills data={profile} />
 				<HeroRelationship data={profile} rank={rank} />
