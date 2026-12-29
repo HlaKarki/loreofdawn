@@ -3,7 +3,7 @@ import { createFileRoute, notFound } from "@tanstack/react-router";
 import { ArticleJsonLd, BreadcrumbJsonLd } from "@/components/json-ld";
 import { LoreDetailClient } from "@/features/lores/lore-detail-client";
 import { linkRelated } from "@/features/lores/related-links";
-import { notFoundMeta, tidyLabel } from "@/lib/utils";
+import { tidyLabel } from "@/lib/utils";
 import { makeUrl } from "@/lib/utils.api";
 
 type HeroAssets = {
@@ -52,7 +52,7 @@ export const Route = createFileRoute("/lores/$hero")({
 		};
 	},
 	head: ({ loaderData }) => {
-		if (!loaderData) return { meta: notFoundMeta("Lore not found") };
+		if (!loaderData) return { meta: [{ title: "Lore not found | Lore of Dawn" }] };
 
 		const { wiki, heroImage } = loaderData;
 		const displayName = tidyLabel(wiki.hero);

@@ -8,12 +8,6 @@ export function cn(...inputs: ClassValue[]) {
 // The form the API writes to `url_name`, for the payloads that only carry a hero's name.
 export const toUrlName = (name: string) => name.trim().toLowerCase().replaceAll(" ", "_");
 
-export const notFoundMeta = (title: string) => [
-	{ title: `${title} | Lore of Dawn` },
-	{ name: "robots", content: "noindex" },
-	{ name: "googlebot", content: "noindex" },
-];
-
 const LOCALE = "en-US";
 
 const MINOR_WORDS = new Set([
