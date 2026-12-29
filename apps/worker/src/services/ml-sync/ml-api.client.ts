@@ -7,11 +7,14 @@ import type {
 	MlMetaApiRecord,
 	MlRequestPayload,
 } from "@repo/database";
+import type { Rank } from "@repo/utils";
 import { MlApiError, type MlSyncEnv } from "./types";
 
-type MlRecordFilter = { hero_id?: number; counter: boolean; rank: 9 | 101 };
+type MlRecordFilter = { hero_id?: number; counter: boolean; rank: Rank["bigrank"] };
 
-type MlResponse<T> = { code: number; message: string; data: { records: T[] } };
+type MlResponse<T> = { code: number; message: string; data: { records: T[]; total?: number } };
+
+export type MlRecords<T> = { records: T[]; total: number | undefined };
 
 export class MlApiClient {
 	private readonly MAX_HERO_ASSUMPTION = 150;
@@ -30,7 +33,7 @@ export class MlApiClient {
 
 	private buildRequestPayload(
 		pageSize: number,
-		opts?: { filter?: Partial<MlRecordFilter>; fields?: string[] },
+		opts?: { filter?: MlRecordFilter; fields?: string[] },
 	) {
 		const body: MlRequestPayload = { pageSize };
 		const filter = opts?.filter;
@@ -44,12 +47,8 @@ export class MlApiClient {
 					value: filter.hero_id,
 				});
 			}
-			if ("counter" in filter) {
-				filters.push({ field: "match_type", operator: "eq", value: filter.counter ? 0 : 1 });
-			}
-			if ("rank" in filter) {
-				filters.push({ field: "bigrank", operator: "eq", value: filter.rank ?? 9 });
-			}
+			filters.push({ field: "match_type", operator: "eq", value: filter.counter ? 0 : 1 });
+			filters.push({ field: "bigrank", operator: "eq", value: filter.rank });
 		}
 
 		if (filters.length) body.filters = filters;
@@ -58,7 +57,7 @@ export class MlApiClient {
 		return JSON.stringify(body);
 	}
 
-	private async post<T>(type: MlFetchCategory, body: string): Promise<T[]> {
+	private async post<T>(type: MlFetchCategory, body: string): Promise<MlRecords<T>> {
 		const url = this.endpointUrl(type);
 		const response = await fetch(url, { method: "POST", body });
 		if (!response.ok) throw new MlApiError(type, response.status);
@@ -71,7 +70,7 @@ export class MlApiClient {
 		}
 		if (json.code !== 0) throw new MlApiError(type, response.status, json.code);
 
-		return json.data?.records ?? [];
+		return { records: json.data?.records ?? [], total: json.data?.total };
 	}
 
 	listHeroes() {

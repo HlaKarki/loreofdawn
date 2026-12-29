@@ -3,8 +3,9 @@ import { fileURLToPath } from "node:url";
 import { suggest } from "../../apps/web/src/features/counters/suggest";
 import { RARE_LABEL, RARE_PICK_RATE } from "../../apps/web/src/features/tier-list/tierize";
 import { FIXTURE_PORT } from "../lib/ports";
-import { exactly, fixture } from "./fixtures";
+import { exactly, fixture, DEFAULT_LABEL, RANK_NAME } from "./fixtures";
 import { expect, test } from "./test";
+import { BOARD_DEFAULT_RANK, DEFAULT_RANK } from "../../packages/utils/src/ranks";
 
 type Matchups = Parameters<typeof suggest>[0];
 type Row = {
@@ -16,11 +17,13 @@ const MATCHUPS = (rank: string) => `/v1/heroes/matchups?rank=${rank}`;
 const TABLE = (rank: string) => `/v1/heroes/table?rank=${rank}`;
 const BOTH = (rank: string) => [MATCHUPS(rank), TABLE(rank)];
 
-const roster = fixture<Row[]>("/v1/heroes/table", { rank: "glory" }).map((row) => row.profile);
+const roster = fixture<Row[]>("/v1/heroes/table", { rank: BOARD_DEFAULT_RANK }).map(
+	(row) => row.profile,
+);
 
 const idOf = (name: string) => roster.find((hero) => hero.name === name)!.id;
 
-const expected = (enemies: string[], rank = "glory") =>
+const expected = (enemies: string[], rank = BOARD_DEFAULT_RANK) =>
 	suggest(fixture<Matchups>("/v1/heroes/matchups", { rank }), enemies.map(idOf));
 
 const signed = (change: number) => `${change > 0 ? "+" : ""}${(change * 100).toFixed(1)}%`;
@@ -56,7 +59,7 @@ test.describe("counters in the server HTML", () => {
 	test.use({ javaScriptEnabled: false });
 
 	test("shows only the picker and one line with no picks", async ({ page, expectApiRoutes }) => {
-		expectApiRoutes(...BOTH("glory"));
+		expectApiRoutes(...BOTH(BOARD_DEFAULT_RANK));
 
 		await page.goto("/counters");
 		await expect(
@@ -73,7 +76,7 @@ test.describe("counters in the server HTML", () => {
 		page,
 		expectApiRoutes,
 	}) => {
-		expectApiRoutes(...BOTH("glory"));
+		expectApiRoutes(...BOTH(BOARD_DEFAULT_RANK));
 		const enemies = ["Miya", "Tigreal", "Layla"];
 
 		await page.goto("/counters?enemies=miya,tigreal,layla");
@@ -93,7 +96,7 @@ test("counters shows each suggestion with its total and every enemy", async ({
 	page,
 	expectApiRoutes,
 }) => {
-	expectApiRoutes(...BOTH("glory"));
+	expectApiRoutes(...BOTH(BOARD_DEFAULT_RANK));
 	const enemies = ["Miya", "Tigreal", "Layla"];
 	const [first] = expected(enemies);
 	const hero = roster.find(({ id }) => id === first.id)!;
@@ -102,7 +105,7 @@ test("counters shows each suggestion with its total and every enemy", async ({
 	const row = suggestions(page).first();
 	await expect(row.getByRole("link")).toHaveAttribute(
 		"href",
-		`/heroes/${hero.url_name}?rank=glory`,
+		`/heroes/${hero.url_name}?rank=${BOARD_DEFAULT_RANK}`,
 	);
 	await expect(row).toContainText(`${signed(first.total)} total`);
 	for (const [place, enemy] of enemies.entries()) {
@@ -118,7 +121,7 @@ test("counters shows a recorded loss with a minus and lists only heroes who come
 	page,
 	expectApiRoutes,
 }) => {
-	expectApiRoutes(...BOTH("glory"));
+	expectApiRoutes(...BOTH(BOARD_DEFAULT_RANK));
 	const enemies = ["Miya", "Tigreal", "Layla", "Fanny", "Estes"];
 	const all = expected(enemies);
 	const place = all.findIndex(({ against }) => against.some((change) => (change ?? 0) < 0));
@@ -136,7 +139,7 @@ test("counters shows a recorded loss with a minus and lists only heroes who come
 });
 
 test("counters keeps every value inside its own cell", async ({ page, expectApiRoutes }) => {
-	expectApiRoutes(...BOTH("glory"));
+	expectApiRoutes(...BOTH(BOARD_DEFAULT_RANK));
 	const enemies = ["Claude", "Yu Zhong", "Gloo", "Baxia", "Dori"];
 	const widest = expected(enemies)
 		.flatMap(({ against }) => against)
@@ -154,9 +157,9 @@ test("counters keeps every value inside its own cell", async ({ page, expectApiR
 });
 
 test("counters marks the rarely picked suggestions", async ({ page, expectApiRoutes }) => {
-	expectApiRoutes(...BOTH("glory"));
+	expectApiRoutes(...BOTH(BOARD_DEFAULT_RANK));
 	const enemies = ["Miya", "Tigreal", "Layla"];
-	const rows = fixture<Row[]>("/v1/heroes/table", { rank: "glory" });
+	const rows = fixture<Row[]>("/v1/heroes/table", { rank: BOARD_DEFAULT_RANK });
 	const rare = expected(enemies)
 		.filter(({ id }) => rows.find((row) => row.profile.id === id)!.meta.pick_rate < RARE_PICK_RATE)
 		.map(({ name }) => name);
@@ -176,7 +179,7 @@ test("counters picks by tapping, removes a pick and refetches nothing", async ({
 	expectApiRoutes,
 	hasTouch,
 }) => {
-	expectApiRoutes(...BOTH("glory"));
+	expectApiRoutes(...BOTH(BOARD_DEFAULT_RANK));
 
 	await open(page, "/counters");
 	await press(tile(page, "Balmond"), hasTouch);
@@ -202,14 +205,14 @@ test("counters picks by tapping, removes a pick and refetches nothing", async ({
 	await expect(slots(page)).toHaveCount(0);
 
 	const served = await request.get(`http://127.0.0.1:${FIXTURE_PORT}/__served`);
-	expect(((await served.json()) as string[]).sort()).toEqual(BOTH("glory"));
+	expect(((await served.json()) as string[]).sort()).toEqual(BOTH(BOARD_DEFAULT_RANK));
 });
 
 test("counters picks the first match on Enter and says when nothing matches", async ({
 	page,
 	expectApiRoutes,
 }) => {
-	expectApiRoutes(...BOTH("glory"));
+	expectApiRoutes(...BOTH(BOARD_DEFAULT_RANK));
 
 	await open(page, "/counters");
 	await search(page).click();
@@ -229,7 +232,7 @@ test("counters keeps the grid where it was scrolled to after a pick", async ({
 	expectApiRoutes,
 	hasTouch,
 }) => {
-	expectApiRoutes(...BOTH("glory"));
+	expectApiRoutes(...BOTH(BOARD_DEFAULT_RANK));
 
 	await open(page, "/counters");
 	await heroes(page).evaluate((grid) => grid.scrollTo(0, 300));
@@ -251,7 +254,7 @@ test("counters stays where the page was scrolled to after a pick or a removal", 
 	expectApiRoutes,
 	hasTouch,
 }) => {
-	expectApiRoutes(...BOTH("glory"));
+	expectApiRoutes(...BOTH(BOARD_DEFAULT_RANK));
 	const scrolled = () => page.evaluate(() => Math.round(scrollY));
 	const settled = async (picks: number) => {
 		await expect(slots(page)).toHaveCount(picks);
@@ -281,13 +284,13 @@ test("counters tabs through the page in the order it shows", async ({
 	page,
 	expectApiRoutes,
 }, info) => {
-	expectApiRoutes(...BOTH("glory"));
+	expectApiRoutes(...BOTH(BOARD_DEFAULT_RANK));
 	const onPhone = info.project.name === "mobile";
 	const rank = page.getByRole("combobox");
 	const result = suggestions(page).getByRole("link");
 	const tiles = heroes(page).getByRole("link");
 	// Focusing a hero link preloads its page, and no fixture holds that data.
-	await page.route(/\/v1\/(heroes\/\w+\/glory|wikis\/names)$/, (route) =>
+	await page.route(new RegExp(`/v1/(heroes/\\w+/${BOARD_DEFAULT_RANK}|wikis/names)$`), (route) =>
 		route.fulfill({ json: {} }),
 	);
 	const tabFrom = async (from: Locator, to: Locator) => {
@@ -314,7 +317,7 @@ test("counters drops unknown and repeated names and stops at 5", async ({
 	page,
 	expectApiRoutes,
 }) => {
-	expectApiRoutes(...BOTH("glory"));
+	expectApiRoutes(...BOTH(BOARD_DEFAULT_RANK));
 
 	await open(page, "/counters?enemies=nobody,MIYA,miya,chang_e,x.borg,layla,tigreal,balmond");
 	await expect
@@ -326,30 +329,33 @@ test("counters drops unknown and repeated names and stops at 5", async ({
 });
 
 test("counters changes rank and keeps the picks", async ({ page, expectApiRoutes }) => {
-	expectApiRoutes(...BOTH("glory"), ...BOTH("overall"));
-	const rankSelector = page.getByRole("combobox").filter({ hasText: /^(Overall|Glory)$/ });
+	expectApiRoutes(...BOTH(BOARD_DEFAULT_RANK), ...BOTH(DEFAULT_RANK));
+	const rankSelector = page.getByRole("combobox").filter({ hasText: RANK_NAME });
 
 	await open(page, "/counters?enemies=miya,tigreal");
 	await rankSelector.click();
-	await page.getByRole("option", { name: "Overall" }).click();
-	await expect(page).toHaveURL(/rank=overall/);
+	await page.getByRole("option", { name: DEFAULT_LABEL }).click();
+	await expect(page).toHaveURL(new RegExp(`rank=${DEFAULT_RANK}`));
 	await expect(page).toHaveURL(/enemies=miya(,|%2C)tigreal/);
 	await expect(suggestions(page).first().getByRole("link")).toHaveAttribute(
 		"href",
-		/rank=overall$/,
+		new RegExp(`rank=${DEFAULT_RANK}$`),
 	);
 	await expect
 		.poll(() => suggestedNames(page))
-		.toEqual(expected(["Miya", "Tigreal"], "overall").map(({ name }) => name));
+		.toEqual(expected(["Miya", "Tigreal"], DEFAULT_RANK).map(({ name }) => name));
 	await expect.poll(() => picked(page)).toEqual(removes("Miya", "Tigreal"));
 });
 
 test("counters uses the saved rank", async ({ page, expectApiRoutes }) => {
-	expectApiRoutes(...BOTH("glory"), ...BOTH("overall"));
-	await page.addInitScript(() => localStorage.setItem("stats-rank-preference", "overall"));
+	expectApiRoutes(...BOTH(BOARD_DEFAULT_RANK), ...BOTH(DEFAULT_RANK));
+	await page.addInitScript(
+		(rank) => localStorage.setItem("stats-rank-preference", rank),
+		DEFAULT_RANK,
+	);
 
 	await open(page, "/counters?enemies=miya");
-	await expect(page).toHaveURL(/rank=overall/);
+	await expect(page).toHaveURL(new RegExp(`rank=${DEFAULT_RANK}`));
 	await expect.poll(() => picked(page)).toEqual(removes("Miya"));
 });
 
@@ -358,7 +364,7 @@ test("counters keeps the chat button off the picker and the last result", async 
 	expectApiRoutes,
 }, info) => {
 	const onPhone = info.project.name === "mobile";
-	expectApiRoutes(...(onPhone ? BOTH("glory") : []));
+	expectApiRoutes(...(onPhone ? BOTH(BOARD_DEFAULT_RANK) : []));
 	test.skip(!onPhone, "the picker docks only on a phone");
 
 	await open(page, "/counters?enemies=miya,tigreal,layla,balmond,x.borg");
@@ -388,11 +394,16 @@ test("counters keeps the chat button off the picker and the last result", async 
 });
 
 test("counters names itself and keeps one canonical url", async ({ request, expectApiRoutes }) => {
-	expectApiRoutes(...BOTH("glory"), ...BOTH("overall"), "/v1/heroes?limit=500", "/v1/wikis");
+	expectApiRoutes(
+		...BOTH(BOARD_DEFAULT_RANK),
+		...BOTH(DEFAULT_RANK),
+		"/v1/heroes?limit=500",
+		"/v1/wikis",
+	);
 
 	for (const path of [
 		"/counters",
-		"/counters?enemies=miya,tigreal&rank=overall",
+		`/counters?enemies=miya,tigreal&rank=${DEFAULT_RANK}`,
 		"/counters?enemies=1&rank=2&utm_source=x",
 	]) {
 		const response = await request.get(path, { maxRedirects: 0 });
@@ -407,7 +418,7 @@ test("counters names itself and keeps one canonical url", async ({ request, expe
 });
 
 test("counters opens from the header", async ({ page, expectApiRoutes }) => {
-	expectApiRoutes("/v1/wikis", ...BOTH("glory"));
+	expectApiRoutes("/v1/wikis", ...BOTH(BOARD_DEFAULT_RANK));
 
 	await open(page, "/lores");
 	const toggle = page.getByRole("button", { name: "Toggle navigation" });
@@ -424,23 +435,27 @@ test("a hero page opens the counter picker against that hero", async ({
 	page,
 	expectApiRoutes,
 }) => {
-	expectApiRoutes("/v1/heroes/edith/glory", "/v1/wikis/names", ...BOTH("glory"));
+	expectApiRoutes(
+		`/v1/heroes/edith/${BOARD_DEFAULT_RANK}`,
+		"/v1/wikis/names",
+		...BOTH(BOARD_DEFAULT_RANK),
+	);
 
-	await open(page, "/heroes/edith?rank=glory");
+	await open(page, `/heroes/edith?rank=${BOARD_DEFAULT_RANK}`);
 	await page.getByRole("main").getByRole("link", { name: "Counters", exact: true }).click();
-	await expect(page).toHaveURL(/\/counters\?enemies=edith&rank=glory$/);
+	await expect(page).toHaveURL(new RegExp(`/counters\\?enemies=edith&rank=${BOARD_DEFAULT_RANK}$`));
 	await expect.poll(() => picked(page)).toEqual(removes("Edith"));
 	await expect
 		.poll(() => suggestedNames(page))
 		.toEqual(expected(["Edith"]).map(({ name }) => name));
 });
 
-for (const route of BOTH("glory")) {
+for (const route of BOTH(BOARD_DEFAULT_RANK)) {
 	test(`counters shows the error page when ${route} fails`, async ({
 		request,
 		expectApiRoutes,
 	}) => {
-		expectApiRoutes(...BOTH("glory"));
+		expectApiRoutes(...BOTH(BOARD_DEFAULT_RANK));
 		await request.get(`http://127.0.0.1:${FIXTURE_PORT}/__answer`, {
 			params: { route, with: "500" },
 		});
@@ -454,7 +469,7 @@ for (const route of BOTH("glory")) {
 }
 
 test("counters screenshots", async ({ page, expectApiRoutes }, info) => {
-	expectApiRoutes(...BOTH("glory"));
+	expectApiRoutes(...BOTH(BOARD_DEFAULT_RANK));
 	const shot = (name: string) =>
 		page.screenshot({
 			path: fileURLToPath(

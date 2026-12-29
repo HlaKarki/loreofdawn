@@ -2,6 +2,7 @@ import type { APIRequestContext, Locator, Page } from "@playwright/test";
 import { FIXTURE_PORT } from "../lib/ports";
 import { exactly, fixture, today } from "./fixtures";
 import { expect, test } from "./test";
+import { BOARD_DEFAULT_RANK, DEFAULT_RANK } from "../../packages/utils/src/ranks";
 
 type Hero = {
 	profile: { name: string; url_name: string; updatedAt: number };
@@ -29,8 +30,8 @@ const answerWith = (request: APIRequestContext, route: string, answer: string) =
 
 const HOME_ROUTES = [
 	"/v1/heroes?include=meta&limit=500",
-	"/v1/heroes?include=meta&limit=500&rank=glory",
-	"/v1/heroes/meta?name=all&rank=glory",
+	`/v1/heroes?include=meta&limit=500&rank=${BOARD_DEFAULT_RANK}`,
+	`/v1/heroes/meta?name=all&rank=${BOARD_DEFAULT_RANK}`,
 	"/v1/wikis/names",
 ];
 
@@ -69,7 +70,7 @@ test.describe("in the server HTML", () => {
 		await page.goto("/heroes");
 		await expect(page.getByRole("heading", { level: 1, name: "Heroes" })).toBeVisible();
 		expect((await hrefs(heroLinks(page))).sort()).toEqual(
-			heroes.map((hero) => `/heroes/${hero.profile.url_name}?rank=overall`).sort(),
+			heroes.map((hero) => `/heroes/${hero.profile.url_name}?rank=${DEFAULT_RANK}`).sort(),
 		);
 	});
 
@@ -78,7 +79,7 @@ test.describe("in the server HTML", () => {
 
 		await page.goto("/heroes?search=edith");
 		await expect(page.getByPlaceholder("Search heroes...")).toHaveValue("edith");
-		expect(await hrefs(heroLinks(page))).toEqual(["/heroes/edith?rank=overall"]);
+		expect(await hrefs(heroLinks(page))).toEqual([`/heroes/edith?rank=${DEFAULT_RANK}`]);
 	});
 
 	test("lores links every lore and shows the first page of them", async ({
@@ -102,8 +103,8 @@ test.describe("in the server HTML", () => {
 		page,
 		expectApiRoutes,
 	}) => {
-		expectApiRoutes("/v1/heroes/edith/glory", "/v1/wikis/names");
-		const { profile, matchups } = fixture<HeroDetail>("/v1/heroes/edith/glory");
+		expectApiRoutes(`/v1/heroes/edith/${BOARD_DEFAULT_RANK}`, "/v1/wikis/names");
+		const { profile, matchups } = fixture<HeroDetail>(`/v1/heroes/edith/${BOARD_DEFAULT_RANK}`);
 		const related = Object.values(profile.relation).flatMap((groups) =>
 			groups.flatMap((group) => group.heroes),
 		);
@@ -111,10 +112,11 @@ test.describe("in the server HTML", () => {
 			(matchups[list] as { name: string }[]).slice(0, 5),
 		);
 		const expected = [...related, ...matched].map(
-			(hero) => `/heroes/${hero.name.toLowerCase().replaceAll(" ", "_")}?rank=glory`,
+			(hero) =>
+				`/heroes/${hero.name.toLowerCase().replaceAll(" ", "_")}?rank=${BOARD_DEFAULT_RANK}`,
 		);
 
-		await page.goto("/heroes/edith?rank=glory");
+		await page.goto(`/heroes/edith?rank=${BOARD_DEFAULT_RANK}`);
 		expect((await hrefs(heroLinks(page))).sort()).toEqual(expected.sort());
 	});
 
@@ -153,7 +155,7 @@ test("every spelling of a lore names one canonical url", async ({ request, expec
 });
 
 test("hero titles name the site", async ({ request, expectApiRoutes }) => {
-	expectApiRoutes("/v1/heroes/edith/overall", "/v1/wikis/names");
+	expectApiRoutes(`/v1/heroes/edith/${DEFAULT_RANK}`, "/v1/wikis/names");
 	const page = await head(request, "/heroes/edith");
 	expect(page.title).toEqual(["Edith - Stats, Abilities & Matchups | Lore of Dawn"]);
 	expect(page.robots.join()).not.toContain("noindex");
@@ -163,7 +165,7 @@ test("unknown hero and lore pages ask not to be indexed", async ({ request, expe
 	expectApiRoutes(
 		"/v1/heroes/assets/nobody",
 		"/v1/heroes/list",
-		"/v1/heroes/nobody/overall",
+		`/v1/heroes/nobody/${DEFAULT_RANK}`,
 		"/v1/wikis/names",
 		"/v1/wikis/nobody",
 	);
@@ -223,7 +225,7 @@ test("meta links its hero cards at the shown rank", async ({ page, expectApiRout
 		limit: "3",
 		sort: "-ban_rate,-win_rate,-pick_rate",
 		include: "meta",
-		rank: "glory",
+		rank: BOARD_DEFAULT_RANK,
 	};
 	const gemsQuery = {
 		limit: "3",
@@ -233,18 +235,18 @@ test("meta links its hero cards at the shown rank", async ({ page, expectApiRout
 		"filter.max_pick_rate": "0.05",
 		"filter.min_win_rate": "0.52",
 		include: "meta",
-		rank: "glory",
+		rank: BOARD_DEFAULT_RANK,
 	};
 	expectApiRoutes(
-		"/v1/heroes?filter.max_ban_rate=0.08&filter.max_pick_rate=0.05&filter.min_ban_rate=0.01&filter.min_win_rate=0.52&include=meta&limit=3&rank=glory&sort=-win_rate,pick_rate",
-		"/v1/heroes?include=meta&limit=3&rank=glory&sort=-ban_rate,-win_rate,-pick_rate",
-		"/v1/heroes/quadrant_data?rank=glory",
-		"/v1/heroes/stats_by_role?rank=glory",
+		`/v1/heroes?filter.max_ban_rate=0.08&filter.max_pick_rate=0.05&filter.min_ban_rate=0.01&filter.min_win_rate=0.52&include=meta&limit=3&rank=${BOARD_DEFAULT_RANK}&sort=-win_rate,pick_rate`,
+		`/v1/heroes?include=meta&limit=3&rank=${BOARD_DEFAULT_RANK}&sort=-ban_rate,-win_rate,-pick_rate`,
+		`/v1/heroes/quadrant_data?rank=${BOARD_DEFAULT_RANK}`,
+		`/v1/heroes/stats_by_role?rank=${BOARD_DEFAULT_RANK}`,
 	);
 	const picks = fixture<Hero[]>("/v1/heroes", picksQuery);
 	const gems = fixture<Hero[]>("/v1/heroes", gemsQuery);
 	const expected = [picks[0], gems[0], ...picks, ...gems].map(
-		(hero) => `/heroes/${hero.profile.url_name}?rank=glory`,
+		(hero) => `/heroes/${hero.profile.url_name}?rank=${BOARD_DEFAULT_RANK}`,
 	);
 
 	await page.goto("/meta");
@@ -253,15 +255,17 @@ test("meta links its hero cards at the shown rank", async ({ page, expectApiRout
 });
 
 test("stats links heroes at the shown rank", async ({ page, expectApiRoutes }) => {
-	expectApiRoutes("/v1/heroes/table?rank=glory");
+	expectApiRoutes(`/v1/heroes/table?rank=${BOARD_DEFAULT_RANK}`);
 
 	await page.goto("/stats");
-	await expect(page.getByRole("table").locator('a[href$="?rank=glory"]')).toHaveCount(10);
+	await expect(
+		page.getByRole("table").locator(`a[href$="?rank=${BOARD_DEFAULT_RANK}"]`),
+	).toHaveCount(10);
 });
 
 test("hero cards show their names without a pointer", async ({ page, expectApiRoutes }, info) => {
-	expectApiRoutes("/v1/heroes/edith/overall", "/v1/wikis/names");
-	const { profile } = fixture<HeroDetail>("/v1/heroes/edith/overall");
+	expectApiRoutes(`/v1/heroes/edith/${DEFAULT_RANK}`, "/v1/wikis/names");
+	const { profile } = fixture<HeroDetail>(`/v1/heroes/edith/${DEFAULT_RANK}`);
 	const name = profile.relation.strong_against[0].heroes[0].name;
 
 	await page.goto("/heroes/edith");
@@ -278,7 +282,7 @@ test("a stat label opens its popover without leaving the page", async ({
 	expectApiRoutes,
 }, info) => {
 	const onPhone = info.project.name === "mobile";
-	expectApiRoutes(...(onPhone ? ["/v1/heroes/edith/overall", "/v1/wikis/names"] : []));
+	expectApiRoutes(...(onPhone ? [`/v1/heroes/edith/${DEFAULT_RANK}`, "/v1/wikis/names"] : []));
 	test.skip(!onPhone, "the popover exists only on a phone");
 
 	await page.goto("/heroes/edith");
@@ -295,13 +299,13 @@ test.describe("in a German browser outside UTC", () => {
 		[
 			"/meta",
 			[
-				"/v1/heroes?filter.max_ban_rate=0.08&filter.max_pick_rate=0.05&filter.min_ban_rate=0.01&filter.min_win_rate=0.52&include=meta&limit=3&rank=glory&sort=-win_rate,pick_rate",
-				"/v1/heroes?include=meta&limit=3&rank=glory&sort=-ban_rate,-win_rate,-pick_rate",
-				"/v1/heroes/quadrant_data?rank=glory",
-				"/v1/heroes/stats_by_role?rank=glory",
+				`/v1/heroes?filter.max_ban_rate=0.08&filter.max_pick_rate=0.05&filter.min_ban_rate=0.01&filter.min_win_rate=0.52&include=meta&limit=3&rank=${BOARD_DEFAULT_RANK}&sort=-win_rate,pick_rate`,
+				`/v1/heroes?include=meta&limit=3&rank=${BOARD_DEFAULT_RANK}&sort=-ban_rate,-win_rate,-pick_rate`,
+				`/v1/heroes/quadrant_data?rank=${BOARD_DEFAULT_RANK}`,
+				`/v1/heroes/stats_by_role?rank=${BOARD_DEFAULT_RANK}`,
 			],
 		],
-		["/stats", ["/v1/heroes/table?rank=glory"]],
+		["/stats", [`/v1/heroes/table?rank=${BOARD_DEFAULT_RANK}`]],
 	] as const) {
 		test(`${path} serves a UTC time and the browser shows local time`, async ({
 			page,
@@ -333,7 +337,11 @@ test.describe("in a German browser outside UTC", () => {
 });
 
 test("a hero with no lore gets no lore link", async ({ page, expectApiRoutes }) => {
-	expectApiRoutes("/v1/heroes/edith/overall", "/v1/heroes/sora/overall", "/v1/wikis/names");
+	expectApiRoutes(
+		`/v1/heroes/edith/${DEFAULT_RANK}`,
+		`/v1/heroes/sora/${DEFAULT_RANK}`,
+		"/v1/wikis/names",
+	);
 
 	await page.goto("/heroes/sora");
 	await expect(page.getByRole("heading", { level: 1, name: exactly("Sora") })).toBeVisible();
@@ -349,7 +357,7 @@ for (const answer of ["404", "drop"]) {
 		request,
 		expectApiRoutes,
 	}) => {
-		expectApiRoutes("/v1/heroes/sora/overall", "/v1/wikis/names");
+		expectApiRoutes(`/v1/heroes/sora/${DEFAULT_RANK}`, "/v1/wikis/names");
 		await answerWith(request, "/v1/wikis/names", answer);
 
 		expect((await page.goto("/heroes/sora"))?.status()).toBe(200);

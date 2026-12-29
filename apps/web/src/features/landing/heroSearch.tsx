@@ -1,3 +1,4 @@
+import { BOARD_DEFAULT_RANK, DEFAULT_RANK } from "@repo/utils";
 import { useState, useEffect, useRef, useMemo } from "react";
 import { useNavigate } from "@tanstack/react-router";
 import type { MlMetaSummary } from "@repo/database";
@@ -36,7 +37,9 @@ export function HeroSearch() {
 		async function fetchHeroes() {
 			setIsLoading(true);
 			try {
-				const response = await fetch(makeUrl("/v1/heroes/meta?name=all&rank=glory"));
+				const response = await fetch(
+					makeUrl(`/v1/heroes/meta?name=all&rank=${BOARD_DEFAULT_RANK}`),
+				);
 				if (response.ok) {
 					const data: MlMetaSummary[] = await response.json();
 					setHeroes(data.sort((a, b) => a.name.localeCompare(b.name)));
@@ -79,7 +82,11 @@ export function HeroSearch() {
 	}, [searchQuery]);
 
 	const navigateToHero = (hero: MlMetaSummary) => {
-		navigate({ to: "/heroes/$hero", params: { hero: hero.url_name }, search: { rank: "overall" } });
+		navigate({
+			to: "/heroes/$hero",
+			params: { hero: hero.url_name },
+			search: { rank: DEFAULT_RANK },
+		});
 		setSearchQuery("");
 		setIsOpen(false);
 		inputRef.current?.blur();

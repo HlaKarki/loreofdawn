@@ -1,5 +1,6 @@
 import { inspect } from "node:util";
-import { QUESTION_MAX_LENGTH, usersTable } from "@repo/database";
+import { heroMetaDataTable, QUESTION_MAX_LENGTH, usersTable } from "@repo/database";
+import { eq } from "drizzle-orm";
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { ASK_RATE_LIMIT } from "../src/durable-objects/rateLimitBucket";
 import {
@@ -24,6 +25,7 @@ import {
 	toCreditColumns,
 } from "../src/services/credits";
 import { timeoutMessage } from "../src/services/timeout";
+import { BOARD_DEFAULT_RANK, RANK_IDS } from "@repo/utils";
 import { createApi, DEEPSEEK_KEY } from "./helpers/api";
 import { serveClerkKeys, sessionToken } from "./helpers/clerk";
 import { resetDatabase, withDatabase } from "./helpers/database";
@@ -39,11 +41,11 @@ import {
 	UPSTREAM_DETAIL,
 } from "./helpers/model";
 import { network } from "./helpers/network";
-import { GLORY, userRow } from "./helpers/seed";
+import { HEROES, metaRow, userRow } from "./helpers/seed";
 
 const USER = "user_test";
 const FUNDED = newUserCredits(Date.now());
-const SQL = `SELECT name, win_rate FROM hero_metas WHERE rank = '${GLORY}' ORDER BY name LIMIT 1`;
+const SQL = `SELECT name, win_rate FROM hero_metas WHERE rank = '${BOARD_DEFAULT_RANK}' ORDER BY name LIMIT 1`;
 const FORBIDDEN_SQL = "SELECT email FROM users";
 const goodSql = says(JSON.stringify({ sql: SQL, explanation: "top hero" }));
 const CHUNKS = ["Luo ", "Yi", "."];
@@ -281,6 +283,39 @@ describe("POST /v1/ai/ask after a failure", () => {
 	});
 });
 
+describe("POST /v1/ai/ask about a rank with no rows yet", () => {
+	const rank = RANK_IDS[1];
+	const rows = HEROES.map((hero) => metaRow(hero, rank));
+	const [{ name }] = rows;
+	const clear = () =>
+		withDatabase((db) => db.delete(heroMetaDataTable).where(eq(heroMetaDataTable.rank, rank)));
+	const fill = () => withDatabase((db) => db.insert(heroMetaDataTable).values(rows));
+	beforeAll(clear);
+	afterAll(async () => {
+		await clear();
+		await fill();
+		await setCredits(FUNDED);
+	});
+
+	it("reads the database again once the rank has rows", async () => {
+		const sql = `SELECT name FROM hero_metas WHERE rank = '${rank}'`;
+		serveModel({
+			sql: says(JSON.stringify({ sql, explanation: "x" })),
+			answer: streams(ANSWER),
+		});
+		const api = createApi();
+		const prompt = async () => (await answerCall().clone().text()) as string;
+
+		await ask({ question: "who is in epic?" }, undefined, api);
+		expect(await prompt()).not.toContain(name);
+
+		await fill();
+		await ask({ question: "who is in epic?" }, undefined, api);
+
+		expect(await prompt()).toContain(name);
+	});
+});
+
 describe("POST /v1/ai/ask when the database fails", () => {
 	it("hides the database error and logs it in full", async () => {
 		serveModel({ sql: says(JSON.stringify({ sql: FORBIDDEN_SQL, explanation: "x" })) });
@@ -513,6 +548,17 @@ describe("POST /v1/ai/ask responses", () => {
 			key: `Bearer ${DEEPSEEK_KEY}`,
 		};
 		expect(sent).toEqual([expected, expected]);
+	});
+
+	it("tells the SQL model every rank it can filter on", async () => {
+		serveModel({ sql: goodSql, answer: streams(ANSWER) });
+		await ask({ question: "who?" });
+
+		const sqlStep = network.calls.find((request) => request.url === MODEL_URL)!;
+		const { messages } = (await sqlStep.json()) as { messages: { content: string }[] };
+		expect(messages.map((message) => message.content).join()).toContain(
+			`one of ${RANK_IDS.map((id) => `"${id}"`).join(", ")}`,
+		);
 	});
 
 	it("sends the temperature with the SQL step and the token cap with the answer", async () => {

@@ -1,5 +1,7 @@
+import type { RankId } from "@repo/utils";
 import { Link } from "@tanstack/react-router";
 import { Img } from "@/components/img";
+import { NoRankStats } from "@/components/no-rank-stats";
 import { resolveImageSrc } from "@/lib/images";
 import { tidyLabel } from "@/lib/utils";
 import { Card, CardContent } from "@/components/ui/card";
@@ -13,9 +15,9 @@ export const HeroHeader = ({
 	rank,
 }: {
 	data: MlHeroProfile;
-	metadata: MlMetaSummary;
+	metadata: MlMetaSummary | null;
 	loreSlug: string | null;
-	rank: string;
+	rank: RankId;
 }) => {
 	const primaryPortrait = resolveImageSrc(
 		data.images.painting,
@@ -130,26 +132,30 @@ export const HeroHeader = ({
 						</Link>
 					</div>
 
-					<div className="grid grid-cols-3 gap-2 sm:gap-3">
-						<div className="rounded-lg border bg-card p-2 sm:p-4">
-							<div className="text-xs text-muted-foreground sm:text-sm">Win Rate</div>
-							<div className="mt-1 text-lg font-bold text-green-500 sm:text-2xl">
-								{((metadata.win_rate ?? 0) * 100).toFixed(1)}%
+					{metadata ? (
+						<div className="grid grid-cols-3 gap-2 sm:gap-3">
+							<div className="rounded-lg border bg-card p-2 sm:p-4">
+								<div className="text-xs text-muted-foreground sm:text-sm">Win Rate</div>
+								<div className="mt-1 text-lg font-bold text-green-500 sm:text-2xl">
+									{((metadata.win_rate ?? 0) * 100).toFixed(1)}%
+								</div>
+							</div>
+							<div className="rounded-lg border bg-card p-2 sm:p-4">
+								<div className="text-xs text-muted-foreground sm:text-sm">Pick Rate</div>
+								<div className="mt-1 text-lg font-bold text-blue-500 sm:text-2xl">
+									{((metadata.pick_rate ?? 0) * 100).toFixed(1)}%
+								</div>
+							</div>
+							<div className="rounded-lg border bg-card p-2 sm:p-4">
+								<div className="text-xs text-muted-foreground sm:text-sm">Ban Rate</div>
+								<div className="mt-1 text-lg font-bold text-red-500 sm:text-2xl">
+									{((metadata.ban_rate ?? 0) * 100).toFixed(1)}%
+								</div>
 							</div>
 						</div>
-						<div className="rounded-lg border bg-card p-2 sm:p-4">
-							<div className="text-xs text-muted-foreground sm:text-sm">Pick Rate</div>
-							<div className="mt-1 text-lg font-bold text-blue-500 sm:text-2xl">
-								{((metadata.pick_rate ?? 0) * 100).toFixed(1)}%
-							</div>
-						</div>
-						<div className="rounded-lg border bg-card p-2 sm:p-4">
-							<div className="text-xs text-muted-foreground sm:text-sm">Ban Rate</div>
-							<div className="mt-1 text-lg font-bold text-red-500 sm:text-2xl">
-								{((metadata.ban_rate ?? 0) * 100).toFixed(1)}%
-							</div>
-						</div>
-					</div>
+					) : (
+						<NoRankStats rank={rank} className="rounded-lg border bg-card p-4" />
+					)}
 
 					{loreSlug && (
 						<Link

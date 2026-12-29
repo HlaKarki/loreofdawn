@@ -1,6 +1,7 @@
 import type { ConsolidatedHeroOptional, MlHeroCounters } from "@repo/database";
 import { createFileRoute } from "@tanstack/react-router";
 import { z } from "zod";
+import { NoRankStats } from "@/components/no-rank-stats";
 import { UpdatedAtLabel } from "@/components/updated-at-label";
 import { CounterPicker } from "@/features/counters/picker";
 import type { PickableHero } from "@/features/counters/pick-link";
@@ -54,7 +55,7 @@ export const Route = createFileRoute("/counters")({
 		return {
 			rank,
 			matchups,
-			updatedAt: Math.max(...matchups.map((row) => row.updatedAt)),
+			updatedAt: matchups.length ? Math.max(...matchups.map((row) => row.updatedAt)) : undefined,
 			// Full profiles would put every hero's skills and tale into the HTML.
 			heroes: table.map(toPickable).sort((a, b) => a.name.localeCompare(b.name, "en-US")),
 		};
@@ -78,6 +79,8 @@ function CountersPage() {
 	const { rank, matchups, updatedAt, heroes } = Route.useLoaderData();
 	const picks = parsePicks(heroes, Route.useSearch().enemies);
 	const isPhone = useIsPhone();
+	// A sync writes the matchups before the hero rates, so either one can be missing for a while.
+	const hasStats = matchups.length > 0 && heroes.length > 0;
 
 	const heroById = new Map(heroes.map((hero) => [hero.id, hero]));
 	const suggestions = suggest(
@@ -116,15 +119,19 @@ function CountersPage() {
 
 			<div className="mt-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
 				<RankSelector />
-				<UpdatedAtLabel date={updatedAt} prefix="Updated" />
+				{hasStats && updatedAt && <UpdatedAtLabel date={updatedAt} prefix="Updated" />}
 			</div>
 
-			<div className="mt-3 flex flex-col gap-4 lg:grid lg:grid-cols-[minmax(0,26rem)_minmax(0,1fr)] lg:items-start lg:gap-8">
-				{/* The picker shows last on a phone. It never moves in the tree, so it keeps its state. */}
-				{isPhone && results}
-				<CounterPicker heroes={heroes} picks={picks} />
-				{!isPhone && results}
-			</div>
+			{hasStats ? (
+				<div className="mt-3 flex flex-col gap-4 lg:grid lg:grid-cols-[minmax(0,26rem)_minmax(0,1fr)] lg:items-start lg:gap-8">
+					{/* The picker shows last on a phone. It never moves in the tree, so it keeps its state. */}
+					{isPhone && results}
+					<CounterPicker heroes={heroes} picks={picks} />
+					{!isPhone && results}
+				</div>
+			) : (
+				<NoRankStats rank={rank} className="py-8" />
+			)}
 		</div>
 	);
 }

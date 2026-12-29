@@ -11,6 +11,7 @@ import {
 	MlHeroCounters,
 	MlMatchupSubHeroSummary,
 } from "@repo/database";
+import { DEFAULT_RANK, isRankId } from "@repo/utils";
 import { and, eq, ilike, or, sql, desc, asc } from "drizzle-orm";
 import { HTTPException } from "hono/http-exception";
 import { PostgresJsDatabase } from "drizzle-orm/postgres-js";
@@ -55,7 +56,7 @@ export class HeroService {
 			roles,
 			limit = 10,
 			sort,
-			rank = "overall",
+			rank = DEFAULT_RANK,
 			include = [],
 			minBanRate,
 			minWinRate,
@@ -200,11 +201,12 @@ export class HeroService {
 		return formatted.join(", ");
 	}
 
+	// A listed rank can have no rows until the next sync, so only an unknown hero or rank is a 404.
 	async getHeroProfile(name: string, rank: string) {
 		const result = await this.db
 			.select()
 			.from(heroProfileTable)
-			.innerJoin(
+			.leftJoin(
 				heroMetaDataTable,
 				and(ilike(heroProfileTable.name, heroMetaDataTable.name), eq(heroMetaDataTable.rank, rank)),
 			)
@@ -222,7 +224,7 @@ export class HeroService {
 			.where(matchesName(heroProfileTable.url_name, name))
 			.limit(1);
 
-		if (!result[0]) {
+		if (!result[0] || !isRankId(rank)) {
 			throw new HTTPException(404, { message: "Hero not found" });
 		}
 
@@ -234,13 +236,12 @@ export class HeroService {
 		};
 	}
 
-	async getStatsByRoles(rank: string = "overall"): Promise<{ data: StatsByRolesType[] }> {
-		const resolvedRank = rank ?? "overall";
+	async getStatsByRoles(rank: string = DEFAULT_RANK): Promise<{ data: StatsByRolesType[] }> {
 		const role = sql<string>`jsonb_array_elements(roles)->>'title'`;
 
 		const stats: StatsByRolesType[] = await this.db
 			.select({
-				rank: sql<string>`${resolvedRank}`,
+				rank: sql<string>`${rank}`,
 				role,
 				averageWinRate: sql<number>`AVG(win_rate)`,
 				averageBanRate: sql<number>`AVG(ban_rate)`,
@@ -250,10 +251,7 @@ export class HeroService {
 			.from(heroProfileTable)
 			.innerJoin(
 				heroMetaDataTable,
-				and(
-					ilike(heroProfileTable.name, heroMetaDataTable.name),
-					eq(heroMetaDataTable.rank, resolvedRank),
-				),
+				and(ilike(heroProfileTable.name, heroMetaDataTable.name), eq(heroMetaDataTable.rank, rank)),
 			)
 			.groupBy(role)
 			.orderBy(asc(role));
@@ -285,7 +283,7 @@ export class HeroService {
 		return assets;
 	}
 
-	async getQuadrantData(rank: string = "overall") {
+	async getQuadrantData(rank: string = DEFAULT_RANK) {
 		return await this.db
 			.select({
 				name: heroProfileTable.name,
@@ -322,6 +320,10 @@ export class HeroService {
 	}
 
 	async getMatchups(rank: string): Promise<MlHeroCounters[]> {
+		if (!isRankId(rank)) {
+			throw new HTTPException(404, { message: "Rank not found" });
+		}
+
 		const rows = await this.db
 			.select({
 				id: heroMatchupTable.id,
@@ -334,10 +336,6 @@ export class HeroService {
 			.where(eq(heroMatchupTable.rank, rank))
 			.orderBy(asc(heroMatchupTable.id));
 
-		if (rows.length === 0) {
-			throw new HTTPException(404, { message: "Rank not found" });
-		}
-
 		return rows.map((row) => ({
 			...row,
 			best_counter: toCounterEntries(row.best_counter),
@@ -345,7 +343,7 @@ export class HeroService {
 		}));
 	}
 
-	async getTableData(rank: string = "overall") {
+	async getTableData(rank: string = DEFAULT_RANK) {
 		return await this.db
 			.select({
 				profile: heroProfileTable,

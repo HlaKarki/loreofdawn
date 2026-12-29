@@ -7,8 +7,8 @@ import type {
 	usersTable,
 	wikisTable,
 } from "@repo/database";
+import { RANK_IDS, type RankId } from "@repo/utils";
 import { type Credits, toCreditColumns } from "../../src/services/credits";
-import { RANK_LABEL } from "../../src/services/ml-sync/run";
 import { NEW_USER_TIER } from "../../src/services/users.service";
 
 export function userRow(clerkUserId: string, credits: Credits): typeof usersTable.$inferInsert {
@@ -23,11 +23,6 @@ export function userRow(clerkUserId: string, credits: Credits): typeof usersTabl
 		updatedAt: 0,
 	};
 }
-
-export const GLORY = RANK_LABEL[9];
-export const OVERALL = RANK_LABEL[101];
-export const RANKS = Object.values(RANK_LABEL);
-export type Rank = (typeof RANKS)[number];
 
 // Listed out of id and name order so a query without ORDER BY cannot look sorted by luck.
 export const HEROES = [
@@ -54,6 +49,17 @@ export const HEROES = [
 
 export type SeedHero = (typeof HEROES)[number];
 
+export type HeroSeed = {
+	id: number;
+	name: string;
+	urlName: string;
+	roles: readonly string[];
+	rates: readonly [number, number, number];
+};
+
+// Gives each rank its own numbers, so a response from the wrong rank shows up.
+const rankStep = (rank: RankId) => RANK_IDS.indexOf(rank);
+
 // Typed by hand, so the expected order never depends on a JS sort agreeing with the database.
 export const NAMES_IN_ORDER: readonly SeedHero["name"][] = [
 	"Chang'e",
@@ -73,11 +79,11 @@ export function heroByUrlName(urlName: string): SeedHero {
 	return hero;
 }
 
-export function listRow(hero: SeedHero): typeof heroesListTable.$inferInsert {
+export function listRow(hero: HeroSeed): typeof heroesListTable.$inferInsert {
 	return { id: hero.id, url_name: hero.urlName, display_name: hero.name, updatedAt: 1000 };
 }
 
-export function profileRow(hero: SeedHero) {
+export function profileRow(hero: HeroSeed) {
 	return {
 		id: hero.id,
 		name: hero.name,
@@ -106,8 +112,8 @@ export function profileRow(hero: SeedHero) {
 	} satisfies typeof heroProfileTable.$inferInsert;
 }
 
-export function metaRow(hero: SeedHero, rank: Rank) {
-	const bump = rank === GLORY ? 1 : 0;
+export function metaRow(hero: HeroSeed, rank: RankId) {
+	const bump = rankStep(rank);
 	const [pick, ban, win] = hero.rates;
 	return {
 		id: hero.id,
@@ -121,7 +127,7 @@ export function metaRow(hero: SeedHero, rank: Rank) {
 	} satisfies typeof heroMetaDataTable.$inferInsert;
 }
 
-export function matchupRow(hero: SeedHero, rank: Rank) {
+export function matchupRow(hero: HeroSeed, rank: RankId) {
 	return {
 		id: hero.id,
 		name: hero.name,
@@ -131,11 +137,11 @@ export function matchupRow(hero: SeedHero, rank: Rank) {
 		least_compatible: [],
 		best_counter: [],
 		worst_counter: [],
-		updatedAt: rank === GLORY ? 2000 : 1000,
+		updatedAt: 1000 * (1 + rankStep(rank)),
 	} satisfies typeof heroMatchupTable.$inferInsert;
 }
 
-export function graphRow(hero: SeedHero, rank: Rank) {
+export function graphRow(hero: HeroSeed, rank: RankId) {
 	const [pick, ban, win] = hero.rates;
 	return {
 		id: hero.id,
@@ -147,7 +153,7 @@ export function graphRow(hero: SeedHero, rank: Rank) {
 		points: [
 			{ date: "2026-01-01", pick_rate: pick / 100, ban_rate: ban / 100, win_rate: win / 100 },
 		],
-		updatedAt: rank === GLORY ? 2000 : 1000,
+		updatedAt: 1000 * (1 + rankStep(rank)),
 	} satisfies typeof heroGraphDataTable.$inferInsert;
 }
 

@@ -1,9 +1,11 @@
 import { afterAll, afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { RANK_IDS } from "@repo/utils";
 import worker from "../src/index";
+import { DEFAULT_RANK } from "@repo/utils";
 import { createApi, createContext, ML_URL_PREFIX } from "./helpers/api";
 import { resetDatabase } from "./helpers/database";
 import { network } from "./helpers/network";
-import { HEROES, OVERALL } from "./helpers/seed";
+import { HEROES } from "./helpers/seed";
 
 // Only the hero list asks for `fields`, so every other stage gets no records and writes no rows.
 beforeEach(() => {
@@ -34,7 +36,8 @@ describe("the scheduled handler", () => {
 
 		const { kv } = await runCron();
 
-		expect(network.calls).toHaveLength(10);
+		// The list, the profiles, and 2 matchup, 1 meta and 1 graph call for each rank.
+		expect(network.calls).toHaveLength(2 + 4 * RANK_IDS.length);
 		expect(log).toHaveBeenCalledWith(
 			expect.stringMatching(/^\[ml-sync\] ok in \d+ms$/),
 			expect.stringContaining(`{"name":"heroList","rows":${HEROES.length}}`),
@@ -45,7 +48,7 @@ describe("the scheduled handler", () => {
 	it("leaves nothing that a display name request would be answered with", async () => {
 		const { get } = await runCron();
 
-		const { body } = await get(`/v1/heroes/Edith/${OVERALL}`);
+		const { body } = await get(`/v1/heroes/Edith/${DEFAULT_RANK}`);
 
 		expect(Object.keys(body as object).sort()).toEqual(["graph", "matchups", "meta", "profile"]);
 	});

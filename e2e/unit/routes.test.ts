@@ -4,33 +4,34 @@ import { describe, expect, it } from "vitest";
 import { FIXTURE_DIR, fixtureFile } from "../lib/fixture-path";
 import { routeKey, routeLabel } from "../lib/route-url";
 import { API_ROUTES } from "../routes";
+import { BOARD_DEFAULT_RANK, DEFAULT_RANK } from "../../packages/utils/src/ranks";
 
 const labels = API_ROUTES.map(routeLabel);
 
 describe("API_ROUTES", () => {
-	it("has every list route for the glory rank", () => {
+	it(`has every list route for the ${BOARD_DEFAULT_RANK} rank`, () => {
 		const lists = labels.filter(
-			(label) => label.includes("rank=glory") && !/name=(?!all&)/.test(label),
+			(label) => label.includes(`rank=${BOARD_DEFAULT_RANK}`) && !/name=(?!all&)/.test(label),
 		);
 		expect(lists.sort()).toEqual([
-			"/v1/heroes/matchups?rank=glory",
-			"/v1/heroes/meta?name=all&rank=glory",
-			"/v1/heroes/quadrant_data?rank=glory",
-			"/v1/heroes/stats_by_role?rank=glory",
-			"/v1/heroes/table?rank=glory",
-			"/v1/heroes?filter.max_ban_rate=0.08&filter.max_pick_rate=0.05&filter.min_ban_rate=0.01&filter.min_win_rate=0.52&include=meta&limit=3&rank=glory&sort=-win_rate,pick_rate",
-			"/v1/heroes?include=meta&limit=3&rank=glory&sort=-ban_rate,-win_rate,-pick_rate",
-			"/v1/heroes?include=meta&limit=500&rank=glory",
+			`/v1/heroes/matchups?rank=${BOARD_DEFAULT_RANK}`,
+			`/v1/heroes/meta?name=all&rank=${BOARD_DEFAULT_RANK}`,
+			`/v1/heroes/quadrant_data?rank=${BOARD_DEFAULT_RANK}`,
+			`/v1/heroes/stats_by_role?rank=${BOARD_DEFAULT_RANK}`,
+			`/v1/heroes/table?rank=${BOARD_DEFAULT_RANK}`,
+			`/v1/heroes?filter.max_ban_rate=0.08&filter.max_pick_rate=0.05&filter.min_ban_rate=0.01&filter.min_win_rate=0.52&include=meta&limit=3&rank=${BOARD_DEFAULT_RANK}&sort=-win_rate,pick_rate`,
+			`/v1/heroes?include=meta&limit=3&rank=${BOARD_DEFAULT_RANK}&sort=-ban_rate,-win_rate,-pick_rate`,
+			`/v1/heroes?include=meta&limit=500&rank=${BOARD_DEFAULT_RANK}`,
 		]);
 	});
 
 	it("has every route for one hero", () => {
 		expect(labels.filter((label) => label.includes("edith")).sort()).toEqual([
 			"/v1/heroes/assets/edith",
-			"/v1/heroes/edith/glory",
-			"/v1/heroes/edith/overall",
-			"/v1/heroes/meta?name=edith&rank=glory",
-			"/v1/heroes/meta?name=edith&rank=overall",
+			`/v1/heroes/edith/${BOARD_DEFAULT_RANK}`,
+			`/v1/heroes/edith/${DEFAULT_RANK}`,
+			`/v1/heroes/meta?name=edith&rank=${BOARD_DEFAULT_RANK}`,
+			`/v1/heroes/meta?name=edith&rank=${DEFAULT_RANK}`,
 			"/v1/heroes?include=matchups,graph&name=edith",
 			"/v1/wikis/edith",
 		]);

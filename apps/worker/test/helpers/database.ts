@@ -6,6 +6,7 @@ import {
 	heroProfileTable,
 	wikisTable,
 } from "@repo/database";
+import { RANK_IDS, type RankId } from "@repo/utils";
 import type { Logger } from "drizzle-orm/logger";
 import { drizzle, type PostgresJsDatabase } from "drizzle-orm/postgres-js";
 import postgres from "postgres";
@@ -18,8 +19,6 @@ import {
 	matchupRow,
 	metaRow,
 	profileRow,
-	type Rank,
-	RANKS,
 	type SeedHero,
 } from "./seed";
 
@@ -65,8 +64,8 @@ export async function resetDatabase() {
 			END $$;
 		`);
 
-		const perRank = <Row>(build: (hero: SeedHero, rank: Rank) => Row) =>
-			HEROES.flatMap((hero) => RANKS.map((rank) => build(hero, rank)));
+		const perRank = <Row>(build: (hero: SeedHero, rank: RankId) => Row) =>
+			HEROES.flatMap((hero) => RANK_IDS.map((rank) => build(hero, rank)));
 
 		await db.insert(heroesListTable).values(HEROES.map(listRow));
 		await db.insert(heroProfileTable).values(HEROES.map(profileRow));

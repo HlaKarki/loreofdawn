@@ -1,3 +1,4 @@
+import { BOARD_DEFAULT_RANK, RANKS, type RankId } from "@repo/utils";
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { formatDistanceToNow } from "date-fns";
@@ -13,14 +14,8 @@ import {
 	SelectTrigger,
 	SelectValue,
 } from "@/components/ui/select";
+import { NoRankStats } from "@/components/no-rank-stats";
 import { Users, ChevronRight, Flame, Target } from "lucide-react";
-
-const RANKS = [
-	{ value: "overall", label: "Overall" },
-	{ value: "glory", label: "Glory" },
-] as const;
-
-type Rank = (typeof RANKS)[number]["value"];
 
 type StatKey = "ban_rate" | "pick_rate" | "win_rate";
 
@@ -43,28 +38,34 @@ const resolveImageSrc = (...sources: (string | undefined | null)[]) =>
 	sources.find((s) => s && s.trim() !== "") || null;
 
 export function QuickStats() {
-	const [rank, setRank] = useState<Rank>("glory");
-	const [heroes, setHeroes] = useState<ConsolidatedHeroOptional[]>([]);
+	const [rank, setRank] = useState<RankId>(BOARD_DEFAULT_RANK);
+	// Null means the fetch failed, so an empty list can only mean the rank has no stats.
+	const [fetched, setHeroes] = useState<ConsolidatedHeroOptional[] | null>([]);
+	const heroes = useMemo(() => fetched ?? [], [fetched]);
 	const [isLoading, setIsLoading] = useState(true);
 
 	useEffect(() => {
+		// A slow answer for the rank picked before must not land under this one.
+		let current = true;
 		async function fetchHeroes() {
 			setIsLoading(true);
 			try {
 				const response = await fetch(
 					makeUrl(`/v1/heroes?limit=${ALL_HEROES_LIMIT}&include=meta&rank=${rank}`),
 				);
-				if (response.ok) {
-					const data = (await response.json()) as ConsolidatedHeroOptional[];
-					setHeroes(data);
-				}
+				const data = response.ok ? ((await response.json()) as ConsolidatedHeroOptional[]) : null;
+				if (current) setHeroes(data);
 			} catch (error) {
+				if (current) setHeroes(null);
 				console.error("Failed to fetch heroes:", error);
 			} finally {
-				setIsLoading(false);
+				if (current) setIsLoading(false);
 			}
 		}
 		fetchHeroes();
+		return () => {
+			current = false;
+		};
 	}, [rank]);
 
 	const latestUpdatedAt = useMemo(
@@ -172,13 +173,13 @@ export function QuickStats() {
 					</div>
 				</div>
 
-				<Select value={rank} onValueChange={(value) => setRank(value as Rank)}>
+				<Select value={rank} onValueChange={(value) => setRank(value as RankId)}>
 					<SelectTrigger className="h-9 w-[112px] border-border/60 text-xs">
 						<SelectValue />
 					</SelectTrigger>
 					<SelectContent>
 						{RANKS.map((r) => (
-							<SelectItem key={r.value} value={r.value} className="text-xs">
+							<SelectItem key={r.id} value={r.id} className="text-xs">
 								{r.label}
 							</SelectItem>
 						))}
@@ -282,7 +283,7 @@ export function QuickStats() {
 					</div>
 				) : (
 					<div className="flex flex-1 items-center justify-center px-5 py-8 text-sm text-muted-foreground">
-						No meta data available right now.
+						{fetched ? <NoRankStats rank={rank} /> : "No meta data available right now."}
 					</div>
 				)}
 			</div>

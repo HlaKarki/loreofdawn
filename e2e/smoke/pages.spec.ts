@@ -1,8 +1,19 @@
 import type { Page, TestInfo } from "@playwright/test";
 import { fileURLToPath } from "node:url";
 import { TABLE_CONFIG } from "../../apps/web/src/features/stats/table-styles";
-import { exactly, fixture, monthDay, percent, slugName, today } from "./fixtures";
+import {
+	exactly,
+	fixture,
+	monthDay,
+	percent,
+	slugName,
+	today,
+	BOARD_LABEL,
+	DEFAULT_LABEL,
+	RANK_NAME,
+} from "./fixtures";
 import { expect, test } from "./test";
+import { BOARD_DEFAULT_RANK, DEFAULT_RANK } from "../../packages/utils/src/ranks";
 
 type Hero = {
 	profile: { name: string; url_name: string };
@@ -71,17 +82,21 @@ const statValue = (page: Page, label: string) =>
 test("home shows meta stats and finds a hero", async ({ page, expectApiRoutes }, info) => {
 	expectApiRoutes(
 		"/v1/heroes?include=meta&limit=500",
-		"/v1/heroes?include=meta&limit=500&rank=glory",
-		"/v1/heroes/meta?name=all&rank=glory",
+		`/v1/heroes?include=meta&limit=500&rank=${BOARD_DEFAULT_RANK}`,
+		`/v1/heroes/meta?name=all&rank=${BOARD_DEFAULT_RANK}`,
 		"/v1/wikis/names",
 	);
 	const heroes = fixture<Hero[]>("/v1/heroes", { limit: "500", include: "meta" });
-	const glory = fixture<Hero[]>("/v1/heroes", { limit: "500", include: "meta", rank: "glory" });
+	const board = fixture<Hero[]>("/v1/heroes", {
+		limit: "500",
+		include: "meta",
+		rank: BOARD_DEFAULT_RANK,
+	});
 	const heroOfTheDay = heroes[today() % heroes.length];
 
 	await open(page, "/");
 	await expect(page.getByText(`Explore ${heroes.length}+ heroes`)).toBeVisible();
-	await expect(page.getByRole("link", { name: /Most Banned/ })).toContainText(topBanned(glory), {
+	await expect(page.getByRole("link", { name: /Most Banned/ })).toContainText(topBanned(board), {
 		ignoreCase: true,
 	});
 
@@ -170,8 +185,8 @@ test("the manifest icons exist at their declared sizes", async ({ request, expec
 });
 
 test("hero detail shows every section", async ({ page, expectApiRoutes }, info) => {
-	expectApiRoutes("/v1/heroes/edith/overall", "/v1/wikis/names");
-	const hero = fixture<HeroDetail>("/v1/heroes/edith/overall");
+	expectApiRoutes(`/v1/heroes/edith/${DEFAULT_RANK}`, "/v1/wikis/names");
+	const hero = fixture<HeroDetail>(`/v1/heroes/edith/${DEFAULT_RANK}`);
 
 	await open(page, "/heroes/edith");
 	await expect(page.getByRole("heading", { level: 1, name: exactly("Edith") })).toBeVisible();
@@ -305,16 +320,16 @@ test("lore detail keeps the double quotes in the text", async ({ page, expectApi
 
 test("meta shows every section", async ({ page, expectApiRoutes }, info) => {
 	expectApiRoutes(
-		"/v1/heroes?filter.max_ban_rate=0.08&filter.max_pick_rate=0.05&filter.min_ban_rate=0.01&filter.min_win_rate=0.52&include=meta&limit=3&rank=glory&sort=-win_rate,pick_rate",
-		"/v1/heroes?include=meta&limit=3&rank=glory&sort=-ban_rate,-win_rate,-pick_rate",
-		"/v1/heroes/quadrant_data?rank=glory",
-		"/v1/heroes/stats_by_role?rank=glory",
+		`/v1/heroes?filter.max_ban_rate=0.08&filter.max_pick_rate=0.05&filter.min_ban_rate=0.01&filter.min_win_rate=0.52&include=meta&limit=3&rank=${BOARD_DEFAULT_RANK}&sort=-win_rate,pick_rate`,
+		`/v1/heroes?include=meta&limit=3&rank=${BOARD_DEFAULT_RANK}&sort=-ban_rate,-win_rate,-pick_rate`,
+		`/v1/heroes/quadrant_data?rank=${BOARD_DEFAULT_RANK}`,
+		`/v1/heroes/stats_by_role?rank=${BOARD_DEFAULT_RANK}`,
 	);
 	const picks = fixture<Hero[]>("/v1/heroes", {
 		limit: "3",
 		sort: "-ban_rate,-win_rate,-pick_rate",
 		include: "meta",
-		rank: "glory",
+		rank: BOARD_DEFAULT_RANK,
 	});
 	const gems = fixture<Hero[]>("/v1/heroes", {
 		limit: "3",
@@ -324,14 +339,14 @@ test("meta shows every section", async ({ page, expectApiRoutes }, info) => {
 		"filter.max_pick_rate": "0.05",
 		"filter.min_win_rate": "0.52",
 		include: "meta",
-		rank: "glory",
+		rank: BOARD_DEFAULT_RANK,
 	});
-	const roles = fixture<RoleStats>("/v1/heroes/stats_by_role", { rank: "glory" }).data;
+	const roles = fixture<RoleStats>("/v1/heroes/stats_by_role", { rank: BOARD_DEFAULT_RANK }).data;
 	const topRole = [...roles].sort((a, b) => b.averageWinRate - a.averageWinRate)[0];
 	const heroCount = roles.reduce((sum, role) => sum + Number(role.heroCount), 0);
-	const points = fixture<QuadrantPoint[]>("/v1/heroes/quadrant_data", { rank: "glory" }).filter(
-		(point) => point.winRate !== null && point.pickRate !== null,
-	);
+	const points = fixture<QuadrantPoint[]>("/v1/heroes/quadrant_data", {
+		rank: BOARD_DEFAULT_RANK,
+	}).filter((point) => point.winRate !== null && point.pickRate !== null);
 
 	await open(page, "/meta");
 	await expect(statValue(page, "Meta King")).toHaveText(picks[0].profile.name);
@@ -375,8 +390,8 @@ test("meta shows every section", async ({ page, expectApiRoutes }, info) => {
 });
 
 test("stats ranks heroes by ban rate", async ({ page, expectApiRoutes }, info) => {
-	expectApiRoutes("/v1/heroes/table?rank=glory");
-	const rows = fixture<Hero[]>("/v1/heroes/table", { rank: "glory" });
+	expectApiRoutes(`/v1/heroes/table?rank=${BOARD_DEFAULT_RANK}`);
+	const rows = fixture<Hero[]>("/v1/heroes/table", { rank: BOARD_DEFAULT_RANK });
 	const { balancedHeroes, metaKings, forgottenHeroes } = TABLE_CONFIG.overview;
 	const counts = {
 		"Total Heroes": rows.length,
@@ -402,28 +417,30 @@ test("stats ranks heroes by ban rate", async ({ page, expectApiRoutes }, info) =
 });
 
 test("stats restores the rank picked on an earlier visit", async ({ page, expectApiRoutes }) => {
-	expectApiRoutes("/v1/heroes/table?rank=glory", "/v1/heroes/table?rank=overall");
-	const leader = topBanned(fixture<Hero[]>("/v1/heroes/table", { rank: "overall" }));
-	const selector = page.getByRole("combobox").filter({ hasText: /^(Overall|Glory)$/ });
+	expectApiRoutes(
+		`/v1/heroes/table?rank=${BOARD_DEFAULT_RANK}`,
+		`/v1/heroes/table?rank=${DEFAULT_RANK}`,
+	);
+	const leader = topBanned(fixture<Hero[]>("/v1/heroes/table", { rank: DEFAULT_RANK }));
+	const selector = page.getByRole("combobox").filter({ hasText: RANK_NAME });
 	const firstRow = page.getByRole("table").locator("tbody tr").first();
 
 	await open(page, "/stats");
 	await page.waitForLoadState("networkidle");
 	await selector.click();
-	await page.getByRole("option", { name: "Overall" }).click();
-	await expect(page).toHaveURL(/\/stats\?rank=overall$/);
+	await page.getByRole("option", { name: DEFAULT_LABEL }).click();
+	await expect(page).toHaveURL(new RegExp(`/stats\\?rank=${DEFAULT_RANK}$`));
 	await expect(firstRow).toContainText(leader, { ignoreCase: true });
 
 	await open(page, "/stats");
-	await expect(selector).toHaveText("Overall");
-	await expect(page).toHaveURL(/\/stats\?rank=overall$/);
+	await expect(selector).toHaveText(DEFAULT_LABEL);
+	await expect(page).toHaveURL(new RegExp(`/stats\\?rank=${DEFAULT_RANK}$`));
 	await expect(firstRow).toContainText(leader, { ignoreCase: true });
 });
 
-const rankSelector = (page: Page) =>
-	page.getByRole("combobox").filter({ hasText: /^(Overall|Glory)$/ });
+const rankSelector = (page: Page) => page.getByRole("combobox").filter({ hasText: RANK_NAME });
 
-const pickRank = async (page: Page, name: "Overall" | "Glory") => {
+const pickRank = async (page: Page, name: string) => {
 	await rankSelector(page).click();
 	await page.getByRole("option", { name }).click();
 	await expect(page).toHaveURL(new RegExp(`rank=${name.toLowerCase()}$`));
@@ -446,18 +463,22 @@ test("stats restores the saved rank when a header link arrives without one", asy
 	page,
 	expectApiRoutes,
 }) => {
-	expectApiRoutes("/v1/heroes/table?rank=glory", "/v1/heroes/table?rank=overall", "/v1/wikis");
-	const leader = topBanned(fixture<Hero[]>("/v1/heroes/table", { rank: "overall" }));
+	expectApiRoutes(
+		`/v1/heroes/table?rank=${BOARD_DEFAULT_RANK}`,
+		`/v1/heroes/table?rank=${DEFAULT_RANK}`,
+		"/v1/wikis",
+	);
+	const leader = topBanned(fixture<Hero[]>("/v1/heroes/table", { rank: DEFAULT_RANK }));
 	const firstRow = page.getByRole("table").locator("tbody tr").first();
 	const lores = page.getByRole("heading", { level: 1, name: /Explore epic/ });
 
 	await open(page, "/stats");
 	await page.waitForLoadState("networkidle");
-	await pickRank(page, "Overall");
+	await pickRank(page, DEFAULT_LABEL);
 
 	await clickHeaderLink(page, "Stats");
-	await expect(page).toHaveURL(/\/stats\?rank=overall$/);
-	await expect(rankSelector(page)).toHaveText("Overall");
+	await expect(page).toHaveURL(new RegExp(`/stats\\?rank=${DEFAULT_RANK}$`));
+	await expect(rankSelector(page)).toHaveText(DEFAULT_LABEL);
 	await expect(firstRow).toContainText(leader, { ignoreCase: true });
 
 	await clickHeaderLink(page, "Lores");
@@ -466,46 +487,52 @@ test("stats restores the saved rank when a header link arrives without one", asy
 	await expect(page).toHaveURL(/\/lores$/);
 
 	await clickHeaderLink(page, "Stats");
-	await expect(page).toHaveURL(/\/stats\?rank=overall$/);
-	await expect(rankSelector(page)).toHaveText("Overall");
+	await expect(page).toHaveURL(new RegExp(`/stats\\?rank=${DEFAULT_RANK}$`));
+	await expect(rankSelector(page)).toHaveText(DEFAULT_LABEL);
 	await page.goBack();
 	await expect(page).toHaveURL(/\/lores$/);
 	await expect(lores).toBeVisible();
 });
 
 test("stats keeps the rank in the URL over the saved one", async ({ page, expectApiRoutes }) => {
-	expectApiRoutes("/v1/heroes/table?rank=glory", "/v1/heroes/table?rank=overall");
-	const leader = topBanned(fixture<Hero[]>("/v1/heroes/table", { rank: "glory" }));
+	expectApiRoutes(
+		`/v1/heroes/table?rank=${BOARD_DEFAULT_RANK}`,
+		`/v1/heroes/table?rank=${DEFAULT_RANK}`,
+	);
+	const leader = topBanned(fixture<Hero[]>("/v1/heroes/table", { rank: BOARD_DEFAULT_RANK }));
 
 	await open(page, "/stats");
 	await page.waitForLoadState("networkidle");
-	await pickRank(page, "Overall");
+	await pickRank(page, DEFAULT_LABEL);
 
-	await open(page, "/stats?rank=glory");
+	await open(page, `/stats?rank=${BOARD_DEFAULT_RANK}`);
 	await page.waitForLoadState("networkidle");
-	await expect(rankSelector(page)).toHaveText("Glory");
-	await expect(page).toHaveURL(/\/stats\?rank=glory$/);
+	await expect(rankSelector(page)).toHaveText(BOARD_LABEL);
+	await expect(page).toHaveURL(new RegExp(`/stats\\?rank=${BOARD_DEFAULT_RANK}$`));
 	await expect(page.getByRole("table").locator("tbody tr").first()).toContainText(leader, {
 		ignoreCase: true,
 	});
-	expect(await savedRank(page)).toBe("overall");
+	expect(await savedRank(page)).toBe(DEFAULT_RANK);
 });
 
 test("stats lets the back button return to the default rank", async ({ page, expectApiRoutes }) => {
-	expectApiRoutes("/v1/heroes/table?rank=glory", "/v1/heroes/table?rank=overall");
+	expectApiRoutes(
+		`/v1/heroes/table?rank=${BOARD_DEFAULT_RANK}`,
+		`/v1/heroes/table?rank=${DEFAULT_RANK}`,
+	);
 
 	await open(page, "/stats");
 	await page.waitForLoadState("networkidle");
-	await pickRank(page, "Overall");
+	await pickRank(page, DEFAULT_LABEL);
 
 	await page.goBack();
-	await expect(rankSelector(page)).toHaveText("Glory");
+	await expect(rankSelector(page)).toHaveText(BOARD_LABEL);
 	await page.waitForLoadState("networkidle");
 	await expect(page).toHaveURL(/\/stats$/);
 });
 
 test("meta shows the rank picked on stats", async ({ page, expectApiRoutes }) => {
-	const bothRanks = ["glory", "overall"].flatMap((rank) => [
+	const bothRanks = [BOARD_DEFAULT_RANK, DEFAULT_RANK].flatMap((rank) => [
 		`/v1/heroes/table?rank=${rank}`,
 		`/v1/heroes/quadrant_data?rank=${rank}`,
 		`/v1/heroes/stats_by_role?rank=${rank}`,
@@ -516,10 +543,10 @@ test("meta shows the rank picked on stats", async ({ page, expectApiRoutes }) =>
 
 	await open(page, "/stats");
 	await page.waitForLoadState("networkidle");
-	await pickRank(page, "Overall");
+	await pickRank(page, DEFAULT_LABEL);
 
 	await clickHeaderLink(page, "Meta");
-	await expect(page).toHaveURL(/\/meta\?rank=overall$/);
-	await expect(rankSelector(page)).toHaveText("Overall");
-	await expect(page.getByText(/^Rank: overall$/i)).toBeVisible();
+	await expect(page).toHaveURL(new RegExp(`/meta\\?rank=${DEFAULT_RANK}$`));
+	await expect(rankSelector(page)).toHaveText(DEFAULT_LABEL);
+	await expect(page.getByText(new RegExp(`^Rank: ${DEFAULT_RANK}$`, "i"))).toBeVisible();
 });

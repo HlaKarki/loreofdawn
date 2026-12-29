@@ -14,6 +14,7 @@ export type MlSyncStage = {
 	name: string;
 	rows: number;
 	error?: string;
+	kept?: string;
 };
 
 export type MlSyncSummary = {

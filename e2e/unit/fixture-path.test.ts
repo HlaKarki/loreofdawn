@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { fixtureFile } from "../lib/fixture-path";
 import { requestKey, routeKey, routeLabel, routeUrl } from "../lib/route-url";
+import { BOARD_DEFAULT_RANK, DEFAULT_RANK } from "../../packages/utils/src/ranks";
 
 describe("fixtureFile", () => {
 	it("names the root route", () => {
@@ -8,14 +9,17 @@ describe("fixtureFile", () => {
 	});
 
 	it("nests by path and sorts the query", () => {
-		const route = { path: "/v1/heroes/table", query: { rank: "glory", limit: "3" } };
-		expect(fixtureFile(route)).toBe("v1/heroes/table@limit=3&rank=glory.json");
+		const route = { path: "/v1/heroes/table", query: { rank: BOARD_DEFAULT_RANK, limit: "3" } };
+		expect(fixtureFile(route)).toBe(`v1/heroes/table@limit=3&rank=${BOARD_DEFAULT_RANK}.json`);
 	});
 
 	it("escapes spaces and commas", () => {
-		const route = { path: "/v1/heroes/Yi Sun-shin/glory", query: { sort: "-win_rate,pick_rate" } };
+		const route = {
+			path: `/v1/heroes/Yi Sun-shin/${BOARD_DEFAULT_RANK}`,
+			query: { sort: "-win_rate,pick_rate" },
+		};
 		expect(fixtureFile(route)).toBe(
-			"v1/heroes/Yi%20Sun-shin/glory@sort=-win_rate%2Cpick_rate.json",
+			`v1/heroes/Yi%20Sun-shin/${BOARD_DEFAULT_RANK}@sort=-win_rate%2Cpick_rate.json`,
 		);
 	});
 });
@@ -24,14 +28,14 @@ describe("requestKey", () => {
 	const fromSite = (url: string) => requestKey(new URL(url, "http://127.0.0.1:4311"));
 
 	it("matches the URL a browser builds from the site's template strings", () => {
-		expect(fromSite("/v1/heroes/chang'e/overall")).toBe(
-			routeKey({ path: "/v1/heroes/chang'e/overall" }),
+		expect(fromSite(`/v1/heroes/chang'e/${DEFAULT_RANK}`)).toBe(
+			routeKey({ path: `/v1/heroes/chang'e/${DEFAULT_RANK}` }),
 		);
-		expect(fromSite("/v1/heroes/meta?rank=glory&name=chang%27e")).toBe(
-			routeKey({ path: "/v1/heroes/meta", query: { name: "chang'e", rank: "glory" } }),
+		expect(fromSite(`/v1/heroes/meta?rank=${BOARD_DEFAULT_RANK}&name=chang%27e`)).toBe(
+			routeKey({ path: "/v1/heroes/meta", query: { name: "chang'e", rank: BOARD_DEFAULT_RANK } }),
 		);
-		expect(fromSite("/v1/heroes/Popol%20and%20Kupa/glory")).toBe(
-			routeKey({ path: "/v1/heroes/Popol and Kupa/glory" }),
+		expect(fromSite(`/v1/heroes/Popol%20and%20Kupa/${BOARD_DEFAULT_RANK}`)).toBe(
+			routeKey({ path: `/v1/heroes/Popol and Kupa/${BOARD_DEFAULT_RANK}` }),
 		);
 	});
 
@@ -54,8 +58,8 @@ describe("routeUrl", () => {
 	});
 
 	it("labels a route with its sorted query", () => {
-		expect(routeLabel({ path: "/v1/heroes", query: { rank: "glory", limit: "3" } })).toBe(
-			"/v1/heroes?limit=3&rank=glory",
-		);
+		expect(
+			routeLabel({ path: "/v1/heroes", query: { rank: BOARD_DEFAULT_RANK, limit: "3" } }),
+		).toBe(`/v1/heroes?limit=3&rank=${BOARD_DEFAULT_RANK}`);
 	});
 });

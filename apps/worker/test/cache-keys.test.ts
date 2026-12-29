@@ -2,9 +2,10 @@ import { wikisTable } from "@repo/database";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { heroAssetsKey, heroKey, heroMetaKey } from "../src/routes/v1/heroes";
 import { loreKey } from "../src/routes/v1/wikis";
+import { DEFAULT_RANK } from "@repo/utils";
 import { createApi } from "./helpers/api";
 import { resetDatabase, withDatabase } from "./helpers/database";
-import { HEROES, listRow, loreRow, OVERALL } from "./helpers/seed";
+import { HEROES, listRow, loreRow } from "./helpers/seed";
 
 const LORE = loreRow(9, "list:all");
 const HERO_LIST = expect.arrayContaining(HEROES.map(listRow));
@@ -37,7 +38,7 @@ describe("the spellings of one name", () => {
 		const { get, kv } = createApi();
 
 		for (const name of ["chang'e", "chang_e"]) {
-			await get(`/v1/heroes/${name}/${OVERALL}`);
+			await get(`/v1/heroes/${name}/${DEFAULT_RANK}`);
 			await get(`/v1/heroes/assets/${name}`);
 			await get(`/v1/heroes/meta?name=${name}`);
 			await get(`/v1/wikis/${name}`);
@@ -45,9 +46,9 @@ describe("the spellings of one name", () => {
 
 		expect([...kv.entries.keys()].sort()).toEqual(
 			[
-				heroKey("chang_e", OVERALL),
+				heroKey("chang_e", DEFAULT_RANK),
 				heroAssetsKey("chang_e"),
-				heroMetaKey("chang_e", OVERALL),
+				heroMetaKey("chang_e", DEFAULT_RANK),
 				loreKey("chang_e"),
 			].sort(),
 		);

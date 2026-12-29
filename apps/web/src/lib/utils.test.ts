@@ -1,3 +1,4 @@
+import { RANKS } from "@repo/utils";
 import { describe, expect, it } from "vitest";
 import { tidyLabel } from "./utils";
 
@@ -23,7 +24,7 @@ describe("tidyLabel", () => {
 		["gold lane", "Gold Lane"],
 		["mid_lane", "Mid Lane"],
 		["jungle", "Jungle"],
-		["glory", "Glory"],
+		...RANKS.map(({ id, label }): [string, string] => [id, label]),
 	])("writes the role, lane or rank %s as %s", (input, label) => {
 		expect(tidyLabel(input)).toBe(label);
 	});

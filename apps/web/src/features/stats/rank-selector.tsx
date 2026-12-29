@@ -1,3 +1,4 @@
+import { BOARD_DEFAULT_RANK, isRankId, RANK_IDS, RANKS, type RankId } from "@repo/utils";
 import { useMatch, useNavigate, useRouter, useSearch } from "@tanstack/react-router";
 import { useCallback, useEffect } from "react";
 import { z } from "zod";
@@ -9,23 +10,10 @@ import {
 	SelectValue,
 } from "@/components/ui/select";
 
-const RANK_OPTIONS = [
-	{ value: "overall", label: "Overall" },
-	{ value: "glory", label: "Glory" },
-] as const;
+export const rankSchemaFor = (fallback: RankId) =>
+	z.string().toLowerCase().pipe(z.enum(RANK_IDS)).catch(fallback);
 
-type Rank = (typeof RANK_OPTIONS)[number]["value"];
-
-const DEFAULT_RANK: Rank = "glory";
-
-export const rankSchemaFor = (fallback: Rank) =>
-	z
-		.string()
-		.toLowerCase()
-		.pipe(z.enum(["overall", "glory"]))
-		.catch(fallback);
-
-export const rankSchema = rankSchemaFor(DEFAULT_RANK);
+export const rankSchema = rankSchemaFor(BOARD_DEFAULT_RANK);
 
 const STORAGE_KEY = "stats-rank-preference";
 
@@ -37,7 +25,7 @@ export function RankSelector() {
 	const rank = rankSchema.parse(search.rank);
 
 	const setRank = useCallback(
-		(value: Rank, replace = false) => {
+		(value: RankId, replace = false) => {
 			navigate({
 				to: ".",
 				search: (prev) => ({ ...prev, rank: value }),
@@ -48,7 +36,7 @@ export function RankSelector() {
 		[navigate],
 	);
 
-	const pickRank = (value: Rank) => {
+	const pickRank = (value: RankId) => {
 		localStorage.setItem(STORAGE_KEY, value);
 		setRank(value);
 	};
@@ -58,8 +46,8 @@ export function RankSelector() {
 			// A link away updates history while this page is still up, so only act on its own path.
 			if (pathname !== pagePath || new URLSearchParams(search).has("rank")) return;
 			const savedRank = localStorage.getItem(STORAGE_KEY);
-			if (savedRank !== DEFAULT_RANK && RANK_OPTIONS.some((opt) => opt.value === savedRank)) {
-				setRank(savedRank as Rank, true);
+			if (savedRank && savedRank !== BOARD_DEFAULT_RANK && isRankId(savedRank)) {
+				setRank(savedRank, true);
 			}
 		};
 
@@ -73,13 +61,13 @@ export function RankSelector() {
 	return (
 		<div className="flex items-center gap-2">
 			<span className="text-sm text-muted-foreground">Rank:</span>
-			<Select value={rank} onValueChange={(value) => pickRank(value as Rank)}>
+			<Select value={rank} onValueChange={(value) => pickRank(value as RankId)}>
 				<SelectTrigger className="w-[120px] border-amber-500/30 bg-amber-500/5 font-medium">
 					<SelectValue />
 				</SelectTrigger>
 				<SelectContent>
-					{RANK_OPTIONS.map((option) => (
-						<SelectItem key={option.value} value={option.value}>
+					{RANKS.map((option) => (
+						<SelectItem key={option.id} value={option.id}>
 							{option.label}
 						</SelectItem>
 					))}

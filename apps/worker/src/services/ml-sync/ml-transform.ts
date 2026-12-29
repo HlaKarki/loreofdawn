@@ -11,6 +11,7 @@ import type {
 	MlMetaApiRecord,
 	MlMetaSummary,
 } from "@repo/database";
+import { rankByBigrank } from "@repo/utils";
 import { toUrlName } from "@/services/name-match";
 
 export type HeroMap = Map<number, MlHeroList>;
@@ -20,13 +21,6 @@ function parseCooldownAndMana(s: string) {
 	const cd = text.match(/CD:\s*(\d+)/i);
 	const mana = text.match(/Mana\s*Cost:\s*(\d+)/i);
 	return { cd: cd ? parseInt(cd[1], 10) : 0, mana: mana ? parseInt(mana[1], 10) : 0 };
-}
-
-function parseRankNumber(n: string): string {
-	const parsed = parseInt(n);
-	if (parsed === 101) return "overall";
-	if (parsed === 9) return "glory";
-	return "undefined";
 }
 
 const stripFontTags = (s: string) =>
@@ -160,8 +154,10 @@ export function normalizeMatchupSummaries(
 	isCounter: boolean,
 	heroMap: HeroMap,
 ): MlMatchupSummary[] {
-	return raw.map((matchup) => {
+	return raw.flatMap((matchup) => {
 		const data = matchup.data;
+		const rank = rankByBigrank(Number(data.bigrank))?.id;
+		if (!rank) return [];
 		const primary = normalizeSubHeroSummaries(data.sub_hero, heroMap);
 		const secondary = normalizeSubHeroSummaries(data.sub_hero_last, heroMap);
 		const name = data.main_hero?.data?.name ?? "";
@@ -170,7 +166,7 @@ export function normalizeMatchupSummaries(
 			id: data.main_heroid,
 			name,
 			url_name: toUrlName(name),
-			rank: parseRankNumber(data.bigrank),
+			rank,
 			updatedAt: matchup._updatedAt,
 			most_compatible: isCounter ? [] : primary,
 			least_compatible: isCounter ? [] : secondary,
@@ -181,13 +177,15 @@ export function normalizeMatchupSummaries(
 }
 
 export function normalizeMetaSummaries(raw: MlMetaApiRecord[], heroMap: HeroMap): MlMetaSummary[] {
-	return raw.map((meta) => {
+	return raw.flatMap((meta) => {
 		const data = meta.data;
+		const rank = rankByBigrank(Number(data.bigrank))?.id;
+		if (!rank) return [];
 		return {
 			id: data.main_heroid,
 			name: heroMap.get(data.main_heroid)?.display_name ?? "",
 			url_name: toUrlName(data.main_hero.data.name),
-			rank: parseRankNumber(data.bigrank),
+			rank,
 			updatedAt: meta._updatedAt,
 			pick_rate: data.main_hero_appearance_rate,
 			ban_rate: data.main_hero_ban_rate,
@@ -197,8 +195,10 @@ export function normalizeMetaSummaries(raw: MlMetaApiRecord[], heroMap: HeroMap)
 }
 
 export function normalizeGraphData(raw: MlGraphApiRecord[], heroMap: HeroMap): MlGraphData[] {
-	return raw.map((record) => {
+	return raw.flatMap((record) => {
 		const data = record.data;
+		const rank = rankByBigrank(Number(data.bigrank))?.id;
+		if (!rank) return [];
 		const hero = heroMap.get(data.main_heroid);
 		const points: MlGraphPoint[] = (data.win_rate ?? [])
 			.map((point) => ({
@@ -213,7 +213,7 @@ export function normalizeGraphData(raw: MlGraphApiRecord[], heroMap: HeroMap): M
 			id: data.main_heroid,
 			name: hero?.display_name ?? "",
 			url_name: hero?.url_name ?? "",
-			rank: parseRankNumber(data.bigrank),
+			rank,
 			updatedAt: record._updatedAt,
 			trend_start: points[0]?.date ?? null,
 			trend_end: points.at(-1)?.date ?? null,

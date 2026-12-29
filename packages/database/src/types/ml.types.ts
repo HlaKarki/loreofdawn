@@ -336,11 +336,12 @@ export interface MlGraphData {
 	points: MlGraphPoint[];
 }
 
+// Each part is null until a sync has stored it for the rank asked for.
 export type ConsolidatedHero = {
 	profile: MlHeroProfile;
-	matchups: MlMatchupSummary;
-	meta: MlMetaSummary;
-	graph: MlGraphData;
+	matchups: MlMatchupSummary | null;
+	meta: MlMetaSummary | null;
+	graph: MlGraphData | null;
 };
 
 export interface HeroAssets {

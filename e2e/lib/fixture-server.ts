@@ -1,12 +1,17 @@
+import { readFileSync } from "node:fs";
 import { readFile } from "node:fs/promises";
 import { createServer, type Server } from "node:http";
 import { join } from "node:path";
-import { API_ROUTES } from "../routes";
+import { API_ROUTES, EMPTY_RANK_ROUTES, type ApiRoute } from "../routes";
 import { fixtureFile } from "./fixture-path";
 import { requestKey, routeKey, routeLabel } from "./route-url";
 
 export const createFixtureServer = (dir: string): Server => {
-	const routes = new Map(API_ROUTES.map((route) => [routeKey(route), route]));
+	const all: readonly ApiRoute[] = [...API_ROUTES, ...EMPTY_RANK_ROUTES];
+	const routes = new Map(all.map((route) => [routeKey(route), route]));
+	const built = new Map(EMPTY_RANK_ROUTES.map((route) => [routeKey(route), route.answer]));
+	const saved = (path: string) =>
+		JSON.parse(readFileSync(join(dir, fixtureFile({ path })), "utf8")) as object;
 	const served: string[] = [];
 	const unmatched: string[] = [];
 	const overrides = new Map<string, string>();
@@ -38,7 +43,10 @@ export const createFixtureServer = (dir: string): Server => {
 		try {
 			const route = request.method === "GET" ? routes.get(requestKey(url)) : undefined;
 			if (route) {
-				const body = await readFile(join(dir, fixtureFile(route)), "utf8");
+				const answer = built.get(routeKey(route));
+				const body = answer
+					? JSON.stringify(answer(saved))
+					: await readFile(join(dir, fixtureFile(route)), "utf8");
 				served.push(routeLabel(route));
 				const override = overrides.get(routeLabel(route));
 				if (override === "hang") return;

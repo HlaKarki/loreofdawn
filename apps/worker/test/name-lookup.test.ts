@@ -1,9 +1,10 @@
 import { wikisTable } from "@repo/database";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { foldName } from "../src/services/name-match";
+import { DEFAULT_RANK } from "@repo/utils";
 import { createApi, HERO_NOT_FOUND } from "./helpers/api";
 import { resetDatabase, withDatabase } from "./helpers/database";
-import { HEROES, loreRow, LORES, OVERALL } from "./helpers/seed";
+import { HEROES, loreRow, LORES } from "./helpers/seed";
 
 const EXTRA_LORES = [
 	loreRow(4, "luo_yi"),
@@ -21,7 +22,7 @@ async function lookUp(name: string) {
 	const { get } = createApi();
 	const encoded = encodeURIComponent(name);
 	return {
-		detail: await get(`/v1/heroes/${encoded}/${OVERALL}`),
+		detail: await get(`/v1/heroes/${encoded}/${DEFAULT_RANK}`),
 		assets: await get(`/v1/heroes/assets/${encoded}`),
 		lore: await get(`/v1/wikis/${encoded}`),
 		meta: await get(`/v1/heroes/meta?name=${encoded}`),
