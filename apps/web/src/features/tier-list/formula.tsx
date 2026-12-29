@@ -1,0 +1,32 @@
+import { formatPercentage } from "@/features/stats/table-styles";
+import { BAN_WEIGHT, PICK_WEIGHT, RARE_PICK_RATE, TIER_PERCENTS } from "./tierize";
+
+export function TierFormula() {
+	const { S, A, B, C } = TIER_PERCENTS;
+
+	return (
+		<section
+			id="formula"
+			aria-labelledby="formula-title"
+			className="mt-8 max-w-prose scroll-mt-20 space-y-2 text-sm text-muted-foreground"
+		>
+			<h2 id="formula-title" className="text-base font-semibold text-foreground">
+				How the tiers are worked out
+			</h2>
+			<p>
+				A hero's score at a rank is its win rate minus 50%, plus {BAN_WEIGHT} times its ban rate,
+				plus {PICK_WEIGHT} times its pick rate.
+			</p>
+			<p>
+				Heroes are sorted by score. The top {S}% are S, the next {A}% are A, the next {B}% are B,
+				the next {C}% are C and the rest are D.
+			</p>
+			<p>
+				A hero with a pick rate under {formatPercentage(RARE_PICK_RATE)} is marked rarely picked,
+				because its win rate rests on few games. It cannot be in S, so one that places there is
+				listed in A.
+			</p>
+			<p>Each hero's page shows all three rates.</p>
+		</section>
+	);
+}

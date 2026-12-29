@@ -17,6 +17,7 @@ import { Route as MetaRouteImport } from './routes/meta'
 import { Route as RobotsDottxtRouteImport } from './routes/robots[.]txt'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as StatsRouteImport } from './routes/stats'
+import { Route as TierListRouteImport } from './routes/tier-list'
 import { Route as HeroesIndexRouteImport } from './routes/heroes.index'
 import { Route as HeroesHeroRouteImport } from './routes/heroes.$hero'
 import { Route as LoresIndexRouteImport } from './routes/lores.index'
@@ -64,6 +65,11 @@ const StatsRoute = StatsRouteImport.update({
   path: '/stats',
   getParentRoute: () => rootRouteImport,
 } as any)
+const TierListRoute = TierListRouteImport.update({
+  id: '/tier-list',
+  path: '/tier-list',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const HeroesIndexRoute = HeroesIndexRouteImport.update({
   id: '/',
   path: '/',
@@ -104,6 +110,7 @@ export interface FileRoutesByFullPath {
   '/robots.txt': typeof RobotsDottxtRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/stats': typeof StatsRoute
+  '/tier-list': typeof TierListRoute
   '/heroes/$hero': typeof HeroesHeroRoute
   '/lores/$hero': typeof LoresHeroRoute
   '/sign-in/$': typeof SignInSplatRoute
@@ -118,6 +125,7 @@ export interface FileRoutesByTo {
   '/robots.txt': typeof RobotsDottxtRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/stats': typeof StatsRoute
+  '/tier-list': typeof TierListRoute
   '/heroes/$hero': typeof HeroesHeroRoute
   '/lores/$hero': typeof LoresHeroRoute
   '/sign-in/$': typeof SignInSplatRoute
@@ -135,6 +143,7 @@ export interface FileRoutesById {
   '/robots.txt': typeof RobotsDottxtRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/stats': typeof StatsRoute
+  '/tier-list': typeof TierListRoute
   '/heroes/$hero': typeof HeroesHeroRoute
   '/lores/$hero': typeof LoresHeroRoute
   '/sign-in/$': typeof SignInSplatRoute
@@ -153,6 +162,7 @@ export interface FileRouteTypes {
     | '/robots.txt'
     | '/sitemap.xml'
     | '/stats'
+    | '/tier-list'
     | '/heroes/$hero'
     | '/lores/$hero'
     | '/sign-in/$'
@@ -167,6 +177,7 @@ export interface FileRouteTypes {
     | '/robots.txt'
     | '/sitemap.xml'
     | '/stats'
+    | '/tier-list'
     | '/heroes/$hero'
     | '/lores/$hero'
     | '/sign-in/$'
@@ -183,6 +194,7 @@ export interface FileRouteTypes {
     | '/robots.txt'
     | '/sitemap.xml'
     | '/stats'
+    | '/tier-list'
     | '/heroes/$hero'
     | '/lores/$hero'
     | '/sign-in/$'
@@ -200,6 +212,7 @@ export interface RootRouteChildren {
   RobotsDottxtRoute: typeof RobotsDottxtRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   StatsRoute: typeof StatsRoute
+  TierListRoute: typeof TierListRoute
   SignInSplatRoute: typeof SignInSplatRoute
   SignUpSplatRoute: typeof SignUpSplatRoute
 }
@@ -260,6 +273,13 @@ declare module '@tanstack/react-router' {
       path: '/stats'
       fullPath: '/stats'
       preLoaderRoute: typeof StatsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tier-list': {
+      id: '/tier-list'
+      path: '/tier-list'
+      fullPath: '/tier-list'
+      preLoaderRoute: typeof TierListRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/heroes/': {
@@ -341,6 +361,7 @@ const rootRouteChildren: RootRouteChildren = {
   RobotsDottxtRoute: RobotsDottxtRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   StatsRoute: StatsRoute,
+  TierListRoute: TierListRoute,
   SignInSplatRoute: SignInSplatRoute,
   SignUpSplatRoute: SignUpSplatRoute,
 }
