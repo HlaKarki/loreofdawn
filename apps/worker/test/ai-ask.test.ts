@@ -24,6 +24,7 @@ import {
 	toCreditColumns,
 } from "../src/services/credits";
 import { timeoutMessage } from "../src/services/timeout";
+import { BOARD_DEFAULT_RANK } from "@repo/utils";
 import { createApi, DEEPSEEK_KEY } from "./helpers/api";
 import { serveClerkKeys, sessionToken } from "./helpers/clerk";
 import { resetDatabase, withDatabase } from "./helpers/database";
@@ -39,11 +40,11 @@ import {
 	UPSTREAM_DETAIL,
 } from "./helpers/model";
 import { network } from "./helpers/network";
-import { GLORY, userRow } from "./helpers/seed";
+import { userRow } from "./helpers/seed";
 
 const USER = "user_test";
 const FUNDED = newUserCredits(Date.now());
-const SQL = `SELECT name, win_rate FROM hero_metas WHERE rank = '${GLORY}' ORDER BY name LIMIT 1`;
+const SQL = `SELECT name, win_rate FROM hero_metas WHERE rank = '${BOARD_DEFAULT_RANK}' ORDER BY name LIMIT 1`;
 const FORBIDDEN_SQL = "SELECT email FROM users";
 const goodSql = says(JSON.stringify({ sql: SQL, explanation: "top hero" }));
 const CHUNKS = ["Luo ", "Yi", "."];

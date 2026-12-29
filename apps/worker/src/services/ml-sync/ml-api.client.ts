@@ -7,9 +7,10 @@ import type {
 	MlMetaApiRecord,
 	MlRequestPayload,
 } from "@repo/database";
+import type { Rank } from "@repo/utils";
 import { MlApiError, type MlSyncEnv } from "./types";
 
-type MlRecordFilter = { hero_id?: number; counter: boolean; rank: 9 | 101 };
+type MlRecordFilter = { hero_id?: number; counter: boolean; rank: Rank["bigrank"] };
 
 type MlResponse<T> = { code: number; message: string; data: { records: T[] } };
 
@@ -30,7 +31,7 @@ export class MlApiClient {
 
 	private buildRequestPayload(
 		pageSize: number,
-		opts?: { filter?: Partial<MlRecordFilter>; fields?: string[] },
+		opts?: { filter?: MlRecordFilter; fields?: string[] },
 	) {
 		const body: MlRequestPayload = { pageSize };
 		const filter = opts?.filter;
@@ -44,12 +45,8 @@ export class MlApiClient {
 					value: filter.hero_id,
 				});
 			}
-			if ("counter" in filter) {
-				filters.push({ field: "match_type", operator: "eq", value: filter.counter ? 0 : 1 });
-			}
-			if ("rank" in filter) {
-				filters.push({ field: "bigrank", operator: "eq", value: filter.rank ?? 9 });
-			}
+			filters.push({ field: "match_type", operator: "eq", value: filter.counter ? 0 : 1 });
+			filters.push({ field: "bigrank", operator: "eq", value: filter.rank });
 		}
 
 		if (filters.length) body.filters = filters;

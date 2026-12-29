@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
+import { BOARD_DEFAULT_RANK, DEFAULT_RANK, RANK_IDS } from "@repo/utils";
 import { createApi, HERO_NOT_FOUND } from "./helpers/api";
 import {
-	GLORY,
 	graphRow,
 	heroByUrlName,
 	HEROES,
@@ -10,9 +10,7 @@ import {
 	matchupRow,
 	metaRow,
 	NAMES_IN_ORDER,
-	OVERALL,
 	profileRow,
-	RANKS,
 } from "./helpers/seed";
 
 const AWKWARD = [
@@ -58,19 +56,21 @@ describe("GET /v1/heroes", () => {
 		expect(names(body)).toEqual(NAMES_IN_ORDER);
 		expect((body as unknown[])[1]).toEqual({
 			profile: profileRow(heroByUrlName("edith")),
-			meta: metaRow(heroByUrlName("edith"), OVERALL),
+			meta: metaRow(heroByUrlName("edith"), DEFAULT_RANK),
 		});
 	});
 
 	it("searches by part of a name and includes matchups and graph on request", async () => {
 		const { get } = createApi();
 		const edith = heroByUrlName("edith");
-		expect((await get(`/v1/heroes?name=edi&include=matchups,graph&rank=${GLORY}`)).body).toEqual([
+		expect(
+			(await get(`/v1/heroes?name=edi&include=matchups,graph&rank=${BOARD_DEFAULT_RANK}`)).body,
+		).toEqual([
 			{
 				profile: profileRow(edith),
-				meta: metaRow(edith, GLORY),
-				matchups: matchupRow(edith, GLORY),
-				graph: graphRow(edith, GLORY),
+				meta: metaRow(edith, BOARD_DEFAULT_RANK),
+				matchups: matchupRow(edith, BOARD_DEFAULT_RANK),
+				graph: graphRow(edith, BOARD_DEFAULT_RANK),
 			},
 		]);
 		expect(names((await get("/v1/heroes?name=yi")).body)).toEqual(["Luo Yi", "Yi Sun-shin"]);
@@ -91,7 +91,7 @@ describe("GET /v1/heroes", () => {
 });
 
 describe("GET /v1/heroes/:name/:rank", () => {
-	it.each(AWKWARD.flatMap((name) => RANKS.map((rank) => [name, rank] as const)))(
+	it.each(AWKWARD.flatMap((name) => RANK_IDS.map((rank) => [name, rank] as const)))(
 		"returns %s at %s",
 		async (name, rank) => {
 			const { get } = createApi();
@@ -110,14 +110,14 @@ describe("GET /v1/heroes/:name/:rank", () => {
 
 	it("accepts the display name", async () => {
 		const { get } = createApi();
-		const { status, body } = await get(`/v1/heroes/Popol%20and%20Kupa/${OVERALL}`);
+		const { status, body } = await get(`/v1/heroes/Popol%20and%20Kupa/${DEFAULT_RANK}`);
 		expect(status).toBe(200);
 		expect(body).toMatchObject({ profile: { id: 94 } });
 	});
 
 	it("returns 404 for an unknown hero", async () => {
 		const { get } = createApi();
-		expect(await get(`/v1/heroes/nobody/${OVERALL}`)).toEqual(HERO_NOT_FOUND);
+		expect(await get(`/v1/heroes/nobody/${DEFAULT_RANK}`)).toEqual(HERO_NOT_FOUND);
 	});
 });
 
@@ -138,7 +138,7 @@ describe("GET /v1/heroes/assets/:name", () => {
 });
 
 describe("GET /v1/heroes/meta", () => {
-	it.each(RANKS)("returns every hero at %s", async (rank) => {
+	it.each(RANK_IDS)("returns every hero at %s", async (rank) => {
 		const { get } = createApi();
 		const { status, body } = await get(`/v1/heroes/meta?name=all&rank=${rank}`);
 		expect(status).toBe(200);
@@ -149,7 +149,7 @@ describe("GET /v1/heroes/meta", () => {
 		const { get } = createApi();
 		expect(await get(`/v1/heroes/meta?name=${encodeURIComponent(name)}`)).toEqual({
 			status: 200,
-			body: [metaRow(heroByUrlName(name), OVERALL)],
+			body: [metaRow(heroByUrlName(name), DEFAULT_RANK)],
 		});
 	});
 
@@ -164,7 +164,7 @@ describe("GET /v1/heroes/meta", () => {
 });
 
 describe("GET /v1/heroes/table", () => {
-	it.each(RANKS)("returns every profile with its %s meta", async (rank) => {
+	it.each(RANK_IDS)("returns every profile with its %s meta", async (rank) => {
 		const { get } = createApi();
 		const { status, body } = await get(`/v1/heroes/table?rank=${rank}`);
 		expect(status).toBe(200);
@@ -179,7 +179,7 @@ describe("GET /v1/heroes/table", () => {
 });
 
 describe("GET /v1/heroes/quadrant_data", () => {
-	it.each(RANKS)("returns one point per hero at %s", async (rank) => {
+	it.each(RANK_IDS)("returns one point per hero at %s", async (rank) => {
 		const { get } = createApi();
 		const { status, body } = await get(`/v1/heroes/quadrant_data?rank=${rank}`);
 		expect(status).toBe(200);
@@ -206,18 +206,18 @@ describe("GET /v1/heroes/quadrant_data", () => {
 describe("GET /v1/heroes/stats_by_role", () => {
 	it("averages the rates of each role", async () => {
 		const { get } = createApi();
-		const { status, body } = await get(`/v1/heroes/stats_by_role?rank=${OVERALL}`);
+		const { status, body } = await get(`/v1/heroes/stats_by_role?rank=${DEFAULT_RANK}`);
 		expect(status).toBe(200);
 		const rows = (body as { data: { role: string }[] }).data;
 		const roles = [...new Set<string>(HEROES.flatMap((hero) => hero.roles))].sort();
 		const expected = roles.map((role) => {
 			const metas = HEROES.filter((hero) => (hero.roles as readonly string[]).includes(role)).map(
-				(hero) => metaRow(hero, OVERALL),
+				(hero) => metaRow(hero, DEFAULT_RANK),
 			);
 			const average = (rate: "pick_rate" | "ban_rate" | "win_rate") =>
 				expect.closeTo(metas.reduce((sum, meta) => sum + meta[rate], 0) / metas.length, 5);
 			return {
-				rank: OVERALL,
+				rank: DEFAULT_RANK,
 				role,
 				averageWinRate: average("win_rate"),
 				averageBanRate: average("ban_rate"),

@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
+import { BOARD_DEFAULT_RANK, RANK_IDS } from "@repo/utils";
 import { createApi, HERO_NOT_FOUND } from "./helpers/api";
-import { GLORY, HEROES, metaRow, RANKS, type SeedHero } from "./helpers/seed";
+import { HEROES, metaRow, type SeedHero } from "./helpers/seed";
 
 type Rated = { win_rate: number };
 type Joined = { meta: Rated };
@@ -79,17 +80,17 @@ describe.each(ROUTES)("the rank on $route", ({ path, heroes, winRates, unknownRa
 		expect(await get(path(wildcard))).toEqual(unknownRank);
 	});
 
-	it.each([...RANKS.map((rank) => [rank, rank] as const), [GLORY.toUpperCase(), GLORY] as const])(
-		"returns the %s stats",
-		async (rank, stored) => {
-			const { get } = createApi();
+	it.each([
+		...RANK_IDS.map((rank) => [rank, rank] as const),
+		[BOARD_DEFAULT_RANK.toUpperCase(), BOARD_DEFAULT_RANK] as const,
+	])("returns the %s stats", async (rank, stored) => {
+		const { get } = createApi();
 
-			const { status, body } = await get(path(rank));
+		const { status, body } = await get(path(rank));
 
-			expect(status).toBe(200);
-			expect(percent(winRates(body))).toEqual(
-				percent(heroes.map((hero) => metaRow(hero, stored).win_rate)),
-			);
-		},
-	);
+		expect(status).toBe(200);
+		expect(percent(winRates(body))).toEqual(
+			percent(heroes.map((hero) => metaRow(hero, stored).win_rate)),
+		);
+	});
 });

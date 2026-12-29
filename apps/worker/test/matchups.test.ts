@@ -1,17 +1,10 @@
 import { heroMatchupTable, type MlMatchupSubHeroSummary } from "@repo/database";
 import { and, eq } from "drizzle-orm";
 import { afterEach, describe, expect, it } from "vitest";
+import { BOARD_DEFAULT_RANK, DEFAULT_RANK, RANK_IDS, type RankId } from "@repo/utils";
 import { createApi } from "./helpers/api";
 import { resetDatabase, withDatabase } from "./helpers/database";
-import {
-	GLORY,
-	HEROES,
-	heroByUrlName,
-	matchupRow,
-	OVERALL,
-	RANKS,
-	type Rank,
-} from "./helpers/seed";
+import { HEROES, heroByUrlName, matchupRow } from "./helpers/seed";
 
 const byId = [...HEROES].sort((a, b) => a.id - b.id);
 const edith = heroByUrlName("edith");
@@ -40,7 +33,7 @@ const entry = (id: number, change: number): MlMatchupSubHeroSummary => ({
 
 const setCounters = (
 	id: number,
-	rank: Rank,
+	rank: RankId,
 	values: Partial<typeof heroMatchupTable.$inferInsert>,
 ) =>
 	withDatabase((db) =>
@@ -50,7 +43,7 @@ const setCounters = (
 			.where(and(eq(heroMatchupTable.id, id), eq(heroMatchupTable.rank, rank))),
 	);
 
-const emptyRows = (rank: Rank) =>
+const emptyRows = (rank: RankId) =>
 	byId.map((hero) => ({
 		id: hero.id,
 		name: hero.name,
@@ -62,7 +55,7 @@ const emptyRows = (rank: Rank) =>
 afterEach(resetDatabase);
 
 describe("GET /v1/heroes/matchups", () => {
-	it.each(RANKS)("returns every %s row in hero id order", async (rank) => {
+	it.each(RANK_IDS)("returns every %s row in hero id order", async (rank) => {
 		const { get } = createApi();
 
 		expect(await get(`/v1/heroes/matchups?rank=${rank}`)).toEqual({
@@ -72,7 +65,7 @@ describe("GET /v1/heroes/matchups", () => {
 	});
 
 	it("keeps only the hero id and win rate change of each counter", async () => {
-		await setCounters(edith.id, GLORY, {
+		await setCounters(edith.id, BOARD_DEFAULT_RANK, {
 			best_counter: [entry(luoYi.id, -0.04)],
 			worst_counter: [entry(30, 0.02), entry(94, 0.01)],
 			most_compatible: [entry(25, 0.03)],
@@ -80,12 +73,12 @@ describe("GET /v1/heroes/matchups", () => {
 		});
 		const { get } = createApi();
 
-		const { body } = await get(`/v1/heroes/matchups?rank=${GLORY}`);
+		const { body } = await get(`/v1/heroes/matchups?rank=${BOARD_DEFAULT_RANK}`);
 
 		expect((body as { id: number }[]).find((row) => row.id === edith.id)).toStrictEqual({
 			id: edith.id,
 			name: edith.name,
-			updatedAt: matchupRow(edith, GLORY).updatedAt,
+			updatedAt: matchupRow(edith, BOARD_DEFAULT_RANK).updatedAt,
 			best_counter: [{ id: luoYi.id, increase_win_rate: -0.04 }],
 			worst_counter: [
 				{ id: 30, increase_win_rate: 0.02 },
@@ -95,25 +88,25 @@ describe("GET /v1/heroes/matchups", () => {
 	});
 
 	it("returns an empty list for a counter column that holds nothing", async () => {
-		await setCounters(edith.id, OVERALL, { best_counter: null, worst_counter: null });
+		await setCounters(edith.id, DEFAULT_RANK, { best_counter: null, worst_counter: null });
 		const { get } = createApi();
 
-		expect(await get(`/v1/heroes/matchups?rank=${OVERALL}`)).toEqual({
+		expect(await get(`/v1/heroes/matchups?rank=${DEFAULT_RANK}`)).toEqual({
 			status: 200,
-			body: emptyRows(OVERALL),
+			body: emptyRows(DEFAULT_RANK),
 		});
 	});
 
 	it("reads the rank in any case and defaults to overall", async () => {
 		const { get } = createApi();
 
-		expect((await get(`/v1/heroes/matchups?rank=${GLORY.toUpperCase()}`)).body).toEqual(
-			emptyRows(GLORY),
-		);
-		expect((await get("/v1/heroes/matchups")).body).toEqual(emptyRows(OVERALL));
+		expect(
+			(await get(`/v1/heroes/matchups?rank=${BOARD_DEFAULT_RANK.toUpperCase()}`)).body,
+		).toEqual(emptyRows(BOARD_DEFAULT_RANK));
+		expect((await get("/v1/heroes/matchups")).body).toEqual(emptyRows(DEFAULT_RANK));
 	});
 
-	it.each(["epic", "%25", "_lory"])("answers 404 for the unknown rank %s", async (rank) => {
+	it.each(["immortal", "%25", "_lory"])("answers 404 for the unknown rank %s", async (rank) => {
 		const { get, kv } = createApi();
 
 		expect(await get(`/v1/heroes/matchups?rank=${rank}`)).toEqual(RANK_NOT_FOUND);
@@ -122,13 +115,13 @@ describe("GET /v1/heroes/matchups", () => {
 
 	it("serves each rank from its own cache entry", async () => {
 		const { get, kv } = createApi();
-		const read = (rank: Rank) => get(`/v1/heroes/matchups?rank=${rank}`);
-		await read(GLORY);
-		await read(OVERALL);
-		await setCounters(edith.id, GLORY, { best_counter: [entry(luoYi.id, -0.04)] });
+		const read = (rank: RankId) => get(`/v1/heroes/matchups?rank=${rank}`);
+		await read(BOARD_DEFAULT_RANK);
+		await read(DEFAULT_RANK);
+		await setCounters(edith.id, BOARD_DEFAULT_RANK, { best_counter: [entry(luoYi.id, -0.04)] });
 
-		expect((await read(GLORY)).body).toEqual(emptyRows(GLORY));
-		expect((await read(OVERALL)).body).toEqual(emptyRows(OVERALL));
+		expect((await read(BOARD_DEFAULT_RANK)).body).toEqual(emptyRows(BOARD_DEFAULT_RANK));
+		expect((await read(DEFAULT_RANK)).body).toEqual(emptyRows(DEFAULT_RANK));
 		expect(kv.puts).toHaveLength(2);
 	});
 });

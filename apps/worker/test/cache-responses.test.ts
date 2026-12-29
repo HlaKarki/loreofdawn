@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
+import { RANK_IDS } from "@repo/utils";
 import { createApi } from "./helpers/api";
-import { HEROES, profileRow, RANKS } from "./helpers/seed";
+import { HEROES, profileRow } from "./helpers/seed";
 
 const BY_ID = [...HEROES].sort((a, b) => a.id - b.id);
 const ROLES = [...new Set(HEROES.flatMap((hero) => hero.roles))].sort();
@@ -21,7 +22,7 @@ describe("the cached hero routes", () => {
 				meta: expect.objectContaining({ id, rank }),
 			});
 
-		for (const rank of RANKS) {
+		for (const rank of RANK_IDS) {
 			for (const hero of HEROES) {
 				const name = encodeURIComponent(hero.urlName);
 				await readTwice(`/v1/heroes/${name}/${rank}`, owned(hero.id, rank));

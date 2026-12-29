@@ -1,3 +1,4 @@
+import { RANKS } from "@repo/utils";
 import type { PostgresJsDatabase } from "drizzle-orm/postgres-js";
 import { MlApiClient } from "./ml-api.client";
 import { MlSyncRepo } from "./ml-sync.repo";
@@ -11,15 +12,12 @@ import {
 } from "./ml-transform";
 import type { MlSyncEnv, MlSyncStage, MlSyncSummary } from "./types";
 
-const RANKS = [9, 101] as const;
-
 function describeError(error: unknown): string {
 	if (!(error instanceof Error)) return String(error);
 	const cause = error.cause instanceof Error ? error.cause.message : undefined;
 	const head = error.message.split("\n")[0].slice(0, 200);
 	return cause ? `${head}, cause: ${cause}` : head;
 }
-export const RANK_LABEL = { 9: "glory", 101: "overall" } as const;
 
 export async function runMlSync(db: PostgresJsDatabase, env: MlSyncEnv): Promise<MlSyncSummary> {
 	const startedAt = new Date();
@@ -54,12 +52,12 @@ export async function runMlSync(db: PostgresJsDatabase, env: MlSyncEnv): Promise
 			repo.upsertHeroProfiles(normalizeHeroProfiles(await api.fetchAllHeroRecords(), heroMap)),
 		);
 
-		for (const rank of RANKS) {
+		for (const { id, bigrank } of RANKS) {
 			for (const counter of [true, false]) {
-				await stage(`matchups:${RANK_LABEL[rank]}:${counter ? "counter" : "compat"}`, async () =>
+				await stage(`matchups:${id}:${counter ? "counter" : "compat"}`, async () =>
 					repo.upsertMatchups(
 						normalizeMatchupSummaries(
-							await api.fetchMatchupRecords({ rank, counter }),
+							await api.fetchMatchupRecords({ rank: bigrank, counter }),
 							counter,
 							heroMap,
 						),
@@ -69,18 +67,24 @@ export async function runMlSync(db: PostgresJsDatabase, env: MlSyncEnv): Promise
 			}
 		}
 
-		for (const rank of RANKS) {
-			await stage(`metas:${RANK_LABEL[rank]}`, async () =>
+		for (const { id, bigrank } of RANKS) {
+			await stage(`metas:${id}`, async () =>
 				repo.upsertMetas(
-					normalizeMetaSummaries(await api.fetchMetaRecords({ rank, counter: true }), heroMap),
+					normalizeMetaSummaries(
+						await api.fetchMetaRecords({ rank: bigrank, counter: true }),
+						heroMap,
+					),
 				),
 			);
 		}
 
-		for (const rank of RANKS) {
-			await stage(`graphs:${RANK_LABEL[rank]}`, async () =>
+		for (const { id, bigrank } of RANKS) {
+			await stage(`graphs:${id}`, async () =>
 				repo.upsertGraphs(
-					normalizeGraphData(await api.fetchGraphRecords({ rank, counter: true }), heroMap),
+					normalizeGraphData(
+						await api.fetchGraphRecords({ rank: bigrank, counter: true }),
+						heroMap,
+					),
 				),
 			);
 		}

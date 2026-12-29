@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
+import { RANK_IDS } from "@repo/utils";
 import { createApi } from "./helpers/api";
-import { HEROES, LORES, NAMES_IN_ORDER, RANKS } from "./helpers/seed";
+import { HEROES, LORES, NAMES_IN_ORDER } from "./helpers/seed";
 
 // The seed inserts heroes and lores out of order, so these pass only if the query sorts.
 const byId = [...HEROES].sort((a, b) => a.id - b.id);
@@ -14,19 +15,19 @@ async function rows<Row>(path: string) {
 }
 
 describe("list order", () => {
-	it.each(RANKS)("orders the %s hero table by hero id", async (rank) => {
+	it.each(RANK_IDS)("orders the %s hero table by hero id", async (rank) => {
 		const table = await rows<{ profile: { id: number } }>(`/v1/heroes/table?rank=${rank}`);
 
 		expect(table.map((row) => row.profile.id)).toEqual(ids);
 	});
 
-	it.each(RANKS)("orders the %s quadrant data by hero id", async (rank) => {
+	it.each(RANK_IDS)("orders the %s quadrant data by hero id", async (rank) => {
 		const points = await rows<{ name: string }>(`/v1/heroes/quadrant_data?rank=${rank}`);
 
 		expect(points.map((point) => point.name)).toEqual(byId.map((hero) => hero.name));
 	});
 
-	it.each(RANKS)("orders the %s meta list by hero id", async (rank) => {
+	it.each(RANK_IDS)("orders the %s meta list by hero id", async (rank) => {
 		const metas = await rows<{ id: number }>(`/v1/heroes/meta?name=all&rank=${rank}`);
 
 		expect(metas.map((meta) => meta.id)).toEqual(ids);
@@ -38,7 +39,7 @@ describe("list order", () => {
 		expect(heroes.map((hero) => hero.id)).toEqual(ids);
 	});
 
-	it.each(RANKS)("orders the %s role stats by role", async (rank) => {
+	it.each(RANK_IDS)("orders the %s role stats by role", async (rank) => {
 		const { get } = createApi();
 
 		const { body } = await get(`/v1/heroes/stats_by_role?rank=${rank}`);
