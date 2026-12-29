@@ -10,7 +10,7 @@ import { HeroRankSelector } from "@/features/heroes/rank-selector.hero";
 import { HeroRelationship } from "@/features/heroes/relationship.hero";
 import { HeroSkills } from "@/features/heroes/skills.hero";
 import { HeroTale } from "@/features/heroes/tale.hero";
-import { tidyLabel } from "@/lib/utils";
+import { notFoundMeta, tidyLabel } from "@/lib/utils";
 import { makeUrl } from "@/lib/utils.api";
 
 const rankSchema = z.enum(["overall", "glory"]).catch("overall");
@@ -31,7 +31,7 @@ export const Route = createFileRoute("/heroes/$hero")({
 		return { hero_name, ...data };
 	},
 	head: ({ loaderData }) => {
-		if (!loaderData) return { meta: [{ title: "Hero" }] };
+		if (!loaderData) return { meta: notFoundMeta("Hero not found") };
 
 		const { profile, meta } = loaderData;
 		const displayName = tidyLabel(profile.name);
@@ -43,7 +43,7 @@ export const Route = createFileRoute("/heroes/$hero")({
 
 		return {
 			meta: [
-				{ title: `${displayName} - Stats, Abilities & Matchups` },
+				{ title: `${displayName} - Stats, Abilities & Matchups | Lore of Dawn` },
 				{ name: "description", content: description },
 				{
 					name: "keywords",
