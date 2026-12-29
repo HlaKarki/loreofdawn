@@ -277,6 +277,35 @@ test("counters stays where the page was scrolled to after a pick or a removal", 
 	expect(await scrolled(), "after Enter").toBe(120);
 });
 
+test("counters tabs through the page in the order it shows", async ({
+	page,
+	expectApiRoutes,
+}, info) => {
+	expectApiRoutes(...BOTH("glory"));
+	const onPhone = info.project.name === "mobile";
+	const rank = page.getByRole("combobox");
+	const result = suggestions(page).getByRole("link");
+	const tiles = heroes(page).getByRole("link");
+	const tabFrom = async (from: Locator, to: Locator) => {
+		await from.focus();
+		await page.keyboard.press("Tab");
+		await expect(to).toBeFocused();
+	};
+
+	await open(page, "/counters?enemies=miya");
+	if (onPhone) {
+		await tabFrom(rank, result.first());
+		await tabFrom(result.last(), removeSlot(page, "Miya"));
+		await tabFrom(removeSlot(page, "Miya"), tiles.first());
+		await tabFrom(tiles.last(), search(page));
+	} else {
+		await tabFrom(rank, removeSlot(page, "Miya"));
+		await tabFrom(removeSlot(page, "Miya"), search(page));
+		await tabFrom(search(page), tiles.first());
+		await tabFrom(tiles.last(), result.first());
+	}
+});
+
 test("counters drops unknown and repeated names and stops at 5", async ({
 	page,
 	expectApiRoutes,

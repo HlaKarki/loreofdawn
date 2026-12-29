@@ -7,6 +7,7 @@ import type { PickableHero } from "@/features/counters/pick-link";
 import { MAX_ENEMIES, parsePicks } from "@/features/counters/picks";
 import { suggest } from "@/features/counters/suggest";
 import { SuggestionList } from "@/features/counters/suggestion-list";
+import { useIsPhone } from "@/features/counters/use-is-phone";
 import { RankSelector, rankSchema } from "@/features/stats/rank-selector";
 import { isRarelyPicked } from "@/features/tier-list/tierize";
 import { resolveImageSrc } from "@/lib/images";
@@ -76,6 +77,7 @@ export const Route = createFileRoute("/counters")({
 function CountersPage() {
 	const { rank, matchups, updatedAt, heroes } = Route.useLoaderData();
 	const picks = parsePicks(heroes, Route.useSearch().enemies);
+	const isPhone = useIsPhone();
 
 	const heroById = new Map(heroes.map((hero) => [hero.id, hero]));
 	const suggestions = suggest(
@@ -85,6 +87,26 @@ function CountersPage() {
 		const hero = heroById.get(suggestion.id);
 		return hero ? [{ ...suggestion, hero }] : [];
 	});
+
+	const results = (
+		<div className="min-w-0">
+			{picks.length === 0 ? (
+				<p className="text-sm">Pick up to {MAX_ENEMIES} enemy heroes to see who counters them.</p>
+			) : (
+				<>
+					<p className="mb-2 text-xs text-muted-foreground">
+						Plus means the hero beats that enemy, minus means it loses. The data holds only 5
+						counters per hero.
+					</p>
+					{suggestions.length > 0 ? (
+						<SuggestionList suggestions={suggestions} enemies={picks} rank={rank} />
+					) : (
+						<p className="py-8 text-sm">No hero comes out ahead against these picks.</p>
+					)}
+				</>
+			)}
+		</div>
+	);
 
 	return (
 		<div className="mx-auto w-full max-w-6xl px-4 max-sm:-mt-5 max-sm:min-h-[calc(100svh-5rem)] sm:px-6">
@@ -98,27 +120,10 @@ function CountersPage() {
 			</div>
 
 			<div className="mt-3 flex flex-col gap-4 lg:grid lg:grid-cols-[minmax(0,26rem)_minmax(0,1fr)] lg:items-start lg:gap-8">
+				{/* The picker shows last on a phone. It never moves in the tree, so it keeps its state. */}
+				{isPhone && results}
 				<CounterPicker heroes={heroes} picks={picks} />
-
-				<div className="min-w-0">
-					{picks.length === 0 ? (
-						<p className="text-sm">
-							Pick up to {MAX_ENEMIES} enemy heroes to see who counters them.
-						</p>
-					) : (
-						<>
-							<p className="mb-2 text-xs text-muted-foreground">
-								Plus means the hero beats that enemy, minus means it loses. The data holds only 5
-								counters per hero.
-							</p>
-							{suggestions.length > 0 ? (
-								<SuggestionList suggestions={suggestions} enemies={picks} rank={rank} />
-							) : (
-								<p className="py-8 text-sm">No hero comes out ahead against these picks.</p>
-							)}
-						</>
-					)}
-				</div>
+				{!isPhone && results}
 			</div>
 		</div>
 	);

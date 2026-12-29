@@ -1,6 +1,6 @@
 import { useNavigate } from "@tanstack/react-router";
 import { X } from "lucide-react";
-import { useRef, useState } from "react";
+import { useState } from "react";
 import { Img } from "@/components/img";
 import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
@@ -17,7 +17,6 @@ export function CounterPicker({
 	picks: PickableHero[];
 }) {
 	const navigate = useNavigate();
-	const searchBox = useRef<HTMLInputElement>(null);
 	const [query, setQuery] = useState("");
 	const matches = searchHeroes(heroes, query);
 	const full = picks.length === MAX_ENEMIES;
@@ -37,8 +36,24 @@ export function CounterPicker({
 	// Closing the phone keyboard after a tap brings the suggestions back into view.
 	const afterTap = () => {
 		setQuery("");
-		searchBox.current?.blur();
+		if (document.activeElement instanceof HTMLInputElement) document.activeElement.blur();
 	};
+
+	const searchBox = (className: string) => (
+		<div className={cn("flex items-center", className)}>
+			<Input
+				type="search"
+				aria-label="Search heroes"
+				placeholder="Search heroes"
+				autoComplete="off"
+				enterKeyHint="go"
+				value={query}
+				onChange={(event) => setQuery(event.target.value)}
+				onKeyDown={(event) => event.key === "Enter" && pickFirstMatch()}
+				className="h-11"
+			/>
+		</div>
+	);
 
 	return (
 		<section
@@ -81,21 +96,8 @@ export function CounterPicker({
 				})}
 			</ol>
 
-			{/* The right padding on a phone leaves room for the floating chat button. */}
-			<div className="flex items-center max-sm:order-last max-sm:h-15 max-sm:pr-18">
-				<Input
-					ref={searchBox}
-					type="search"
-					aria-label="Search heroes"
-					placeholder="Search heroes"
-					autoComplete="off"
-					enterKeyHint="go"
-					value={query}
-					onChange={(event) => setQuery(event.target.value)}
-					onKeyDown={(event) => event.key === "Enter" && pickFirstMatch()}
-					className="h-11"
-				/>
-			</div>
+			{/* One copy per width keeps tab order on what shows, since the hidden one is skipped. */}
+			{searchBox("max-sm:hidden")}
 
 			{matches.length > 0 ? (
 				<ul
@@ -144,6 +146,9 @@ export function CounterPicker({
 					No hero matches "{query.trim()}".
 				</p>
 			)}
+
+			{/* The right padding leaves room for the floating chat button. */}
+			{searchBox("h-15 pr-18 sm:hidden")}
 		</section>
 	);
 }
