@@ -44,7 +44,13 @@ type Call = {
 	rank?: RankId;
 	counter?: boolean;
 };
-type Reply = { ids?: number[]; total?: number; code?: number; status?: number; bigrank?: number };
+type Reply = {
+	ids?: number[];
+	total?: number | null;
+	code?: number;
+	status?: number;
+	bigrank?: number;
+};
 
 function record({ endpoint }: Call, id: number, bigrank: string) {
 	const { name } = hero(id);
@@ -202,6 +208,7 @@ const PARTIAL = LISTED.slice(0, -1);
 const GAPS: { when: string; reply: Reply; kept: string }[] = [
 	{ when: "is empty", reply: { ids: [] }, kept: "the game sent no records" },
 	{ when: "has no total", reply: { total: undefined }, kept: "the game sent no total" },
+	{ when: "has a null total", reply: { total: null }, kept: "the game sent no total" },
 	{
 		when: "is one page of more",
 		reply: { total: LISTED.length + 1 },
@@ -307,6 +314,7 @@ describe("a hero list", () => {
 	it.each([
 		{ when: "is empty", reply: { ids: [] }, kept: "the game sent no records" },
 		{ when: "has no total", reply: { total: undefined }, kept: "the game sent no total" },
+		{ when: "has a null total", reply: { total: null }, kept: "the game sent no total" },
 		{
 			when: "is one page of more",
 			reply: { total: 61 },
