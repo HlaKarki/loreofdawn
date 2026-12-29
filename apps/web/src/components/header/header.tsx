@@ -9,6 +9,7 @@ const links = [
 	{ to: "/heroes", label: "Heroes" },
 	{ to: "/stats", label: "Stats" },
 	{ to: "/meta", label: "Meta" },
+	{ to: "/tier-list", label: "Tier List" },
 ] as const;
 
 export default function Header() {
