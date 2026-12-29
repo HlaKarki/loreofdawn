@@ -13,6 +13,7 @@ describe("API_ROUTES", () => {
 			(label) => label.includes("rank=glory") && !/name=(?!all&)/.test(label),
 		);
 		expect(lists.sort()).toEqual([
+			"/v1/heroes/matchups?rank=glory",
 			"/v1/heroes/meta?name=all&rank=glory",
 			"/v1/heroes/quadrant_data?rank=glory",
 			"/v1/heroes/stats_by_role?rank=glory",

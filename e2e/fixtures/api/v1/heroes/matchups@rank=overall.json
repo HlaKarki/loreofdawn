@@ -1,0 +1,6568 @@
+[
+	{
+		"id": 1,
+		"name": "Miya",
+		"updatedAt": 1798486868433,
+		"best_counter": [
+			{
+				"id": 70,
+				"increase_win_rate": -0.037689
+			},
+			{
+				"id": 41,
+				"increase_win_rate": -0.022172
+			},
+			{
+				"id": 59,
+				"increase_win_rate": -0.017237
+			},
+			{
+				"id": 98,
+				"increase_win_rate": -0.016882
+			},
+			{
+				"id": 2,
+				"increase_win_rate": -0.015729
+			}
+		],
+		"worst_counter": [
+			{
+				"id": 3,
+				"increase_win_rate": 0.028441
+			},
+			{
+				"id": 43,
+				"increase_win_rate": 0.021402
+			},
+			{
+				"id": 128,
+				"increase_win_rate": 0.019226
+			},
+			{
+				"id": 31,
+				"increase_win_rate": 0.01922
+			},
+			{
+				"id": 73,
+				"increase_win_rate": 0.018686
+			}
+		]
+	},
+	{
+		"id": 2,
+		"name": "Balmond",
+		"updatedAt": 1798486868433,
+		"best_counter": [
+			{
+				"id": 55,
+				"increase_win_rate": -0.03805
+			},
+			{
+				"id": 83,
+				"increase_win_rate": -0.036226
+			},
+			{
+				"id": 123,
+				"increase_win_rate": -0.035088
+			},
+			{
+				"id": 57,
+				"increase_win_rate": -0.033272
+			},
+			{
+				"id": 40,
+				"increase_win_rate": -0.028544
+			}
+		],
+		"worst_counter": [
+			{
+				"id": 3,
+				"increase_win_rate": 0.034289
+			},
+			{
+				"id": 99,
+				"increase_win_rate": 0.025344
+			},
+			{
+				"id": 127,
+				"increase_win_rate": 0.025172
+			},
+			{
+				"id": 117,
+				"increase_win_rate": 0.022719
+			},
+			{
+				"id": 58,
+				"increase_win_rate": 0.021654
+			}
+		]
+	},
+	{
+		"id": 3,
+		"name": "Saber",
+		"updatedAt": 1798486868433,
+		"best_counter": [
+			{
+				"id": 2,
+				"increase_win_rate": -0.034289
+			},
+			{
+				"id": 27,
+				"increase_win_rate": -0.034085
+			},
+			{
+				"id": 1,
+				"increase_win_rate": -0.028441
+			},
+			{
+				"id": 60,
+				"increase_win_rate": -0.028372
+			},
+			{
+				"id": 28,
+				"increase_win_rate": -0.028226
+			}
+		],
+		"worst_counter": [
+			{
+				"id": 84,
+				"increase_win_rate": 0.040527
+			},
+			{
+				"id": 24,
+				"increase_win_rate": 0.036555
+			},
+			{
+				"id": 68,
+				"increase_win_rate": 0.02951
+			},
+			{
+				"id": 21,
+				"increase_win_rate": 0.028493
+			},
+			{
+				"id": 133,
+				"increase_win_rate": 0.028145
+			}
+		]
+	},
+	{
+		"id": 4,
+		"name": "Alice",
+		"updatedAt": 1798486868433,
+		"best_counter": [
+			{
+				"id": 55,
+				"increase_win_rate": -0.04857
+			},
+			{
+				"id": 40,
+				"increase_win_rate": -0.044595
+			},
+			{
+				"id": 57,
+				"increase_win_rate": -0.040965
+			},
+			{
+				"id": 34,
+				"increase_win_rate": -0.038373
+			},
+			{
+				"id": 48,
+				"increase_win_rate": -0.038195
+			}
+		],
+		"worst_counter": [
+			{
+				"id": 124,
+				"increase_win_rate": 0.038262
+			},
+			{
+				"id": 104,
+				"increase_win_rate": 0.035947
+			},
+			{
+				"id": 99,
+				"increase_win_rate": 0.035635
+			},
+			{
+				"id": 6,
+				"increase_win_rate": 0.035581
+			},
+			{
+				"id": 78,
+				"increase_win_rate": 0.031728
+			}
+		]
+	},
+	{
+		"id": 5,
+		"name": "Nana",
+		"updatedAt": 1798486868433,
+		"best_counter": [
+			{
+				"id": 93,
+				"increase_win_rate": -0.023036
+			},
+			{
+				"id": 104,
+				"increase_win_rate": -0.022228
+			},
+			{
+				"id": 81,
+				"increase_win_rate": -0.020211
+			},
+			{
+				"id": 88,
+				"increase_win_rate": -0.017907
+			},
+			{
+				"id": 27,
+				"increase_win_rate": -0.017734
+			}
+		],
+		"worst_counter": [
+			{
+				"id": 46,
+				"increase_win_rate": 0.026336
+			},
+			{
+				"id": 22,
+				"increase_win_rate": 0.022275
+			},
+			{
+				"id": 3,
+				"increase_win_rate": 0.019939
+			},
+			{
+				"id": 20,
+				"increase_win_rate": 0.019664
+			},
+			{
+				"id": 85,
+				"increase_win_rate": 0.016807
+			}
+		]
+	},
+	{
+		"id": 6,
+		"name": "Tigreal",
+		"updatedAt": 1798486868433,
+		"best_counter": [
+			{
+				"id": 4,
+				"increase_win_rate": -0.035581
+			},
+			{
+				"id": 57,
+				"increase_win_rate": -0.027451
+			},
+			{
+				"id": 129,
+				"increase_win_rate": -0.027216
+			},
+			{
+				"id": 83,
+				"increase_win_rate": -0.025502
+			},
+			{
+				"id": 37,
+				"increase_win_rate": -0.024718
+			}
+		],
+		"worst_counter": [
+			{
+				"id": 34,
+				"increase_win_rate": 0.029892
+			},
+			{
+				"id": 16,
+				"increase_win_rate": 0.023482
+			},
+			{
+				"id": 10,
+				"increase_win_rate": 0.023246
+			},
+			{
+				"id": 7,
+				"increase_win_rate": 0.021719
+			},
+			{
+				"id": 85,
+				"increase_win_rate": 0.019596
+			}
+		]
+	},
+	{
+		"id": 7,
+		"name": "Alucard",
+		"updatedAt": 1798486868433,
+		"best_counter": [
+			{
+				"id": 117,
+				"increase_win_rate": -0.029031
+			},
+			{
+				"id": 106,
+				"increase_win_rate": -0.02834
+			},
+			{
+				"id": 78,
+				"increase_win_rate": -0.027192
+			},
+			{
+				"id": 114,
+				"increase_win_rate": -0.026989
+			},
+			{
+				"id": 74,
+				"increase_win_rate": -0.026282
+			}
+		],
+		"worst_counter": [
+			{
+				"id": 27,
+				"increase_win_rate": 0.030682
+			},
+			{
+				"id": 24,
+				"increase_win_rate": 0.029984
+			},
+			{
+				"id": 102,
+				"increase_win_rate": 0.029064
+			},
+			{
+				"id": 73,
+				"increase_win_rate": 0.023898
+			},
+			{
+				"id": 3,
+				"increase_win_rate": 0.023763
+			}
+		]
+	},
+	{
+		"id": 8,
+		"name": "Karina",
+		"updatedAt": 1798486868433,
+		"best_counter": [
+			{
+				"id": 79,
+				"increase_win_rate": -0.058128
+			},
+			{
+				"id": 100,
+				"increase_win_rate": -0.040334
+			},
+			{
+				"id": 13,
+				"increase_win_rate": -0.033198
+			},
+			{
+				"id": 73,
+				"increase_win_rate": -0.030496
+			},
+			{
+				"id": 68,
+				"increase_win_rate": -0.029087
+			}
+		],
+		"worst_counter": [
+			{
+				"id": 24,
+				"increase_win_rate": 0.045731
+			},
+			{
+				"id": 71,
+				"increase_win_rate": 0.030605
+			},
+			{
+				"id": 51,
+				"increase_win_rate": 0.029548
+			},
+			{
+				"id": 84,
+				"increase_win_rate": 0.029069
+			},
+			{
+				"id": 27,
+				"increase_win_rate": 0.027076
+			}
+		]
+	},
+	{
+		"id": 9,
+		"name": "Akai",
+		"updatedAt": 1798486868433,
+		"best_counter": [
+			{
+				"id": 132,
+				"increase_win_rate": -0.028967
+			},
+			{
+				"id": 4,
+				"increase_win_rate": -0.028717
+			},
+			{
+				"id": 33,
+				"increase_win_rate": -0.026292
+			},
+			{
+				"id": 81,
+				"increase_win_rate": -0.026129
+			},
+			{
+				"id": 101,
+				"increase_win_rate": -0.026004
+			}
+		],
+		"worst_counter": [
+			{
+				"id": 79,
+				"increase_win_rate": 0.022251
+			},
+			{
+				"id": 73,
+				"increase_win_rate": 0.019117
+			},
+			{
+				"id": 105,
+				"increase_win_rate": 0.019032
+			},
+			{
+				"id": 87,
+				"increase_win_rate": 0.017627
+			},
+			{
+				"id": 121,
+				"increase_win_rate": 0.017608
+			}
+		]
+	},
+	{
+		"id": 10,
+		"name": "Franco",
+		"updatedAt": 1798486868433,
+		"best_counter": [
+			{
+				"id": 27,
+				"increase_win_rate": -0.025865
+			},
+			{
+				"id": 69,
+				"increase_win_rate": -0.02354
+			},
+			{
+				"id": 6,
+				"increase_win_rate": -0.023246
+			},
+			{
+				"id": 32,
+				"increase_win_rate": -0.021532
+			},
+			{
+				"id": 93,
+				"increase_win_rate": -0.0183
+			}
+		],
+		"worst_counter": [
+			{
+				"id": 48,
+				"increase_win_rate": 0.033456
+			},
+			{
+				"id": 17,
+				"increase_win_rate": 0.026637
+			},
+			{
+				"id": 55,
+				"increase_win_rate": 0.025719
+			},
+			{
+				"id": 112,
+				"increase_win_rate": 0.023557
+			},
+			{
+				"id": 34,
+				"increase_win_rate": 0.018286
+			}
+		]
+	},
+	{
+		"id": 11,
+		"name": "Bane",
+		"updatedAt": 1798486868433,
+		"best_counter": [
+			{
+				"id": 20,
+				"increase_win_rate": -0.054329
+			},
+			{
+				"id": 69,
+				"increase_win_rate": -0.021912
+			},
+			{
+				"id": 121,
+				"increase_win_rate": -0.020596
+			},
+			{
+				"id": 51,
+				"increase_win_rate": -0.019717
+			},
+			{
+				"id": 93,
+				"increase_win_rate": -0.018299
+			}
+		],
+		"worst_counter": [
+			{
+				"id": 106,
+				"increase_win_rate": 0.031318
+			},
+			{
+				"id": 78,
+				"increase_win_rate": 0.025556
+			},
+			{
+				"id": 46,
+				"increase_win_rate": 0.020289
+			},
+			{
+				"id": 87,
+				"increase_win_rate": 0.019011
+			},
+			{
+				"id": 76,
+				"increase_win_rate": 0.018601
+			}
+		]
+	},
+	{
+		"id": 12,
+		"name": "Bruno",
+		"updatedAt": 1798486868433,
+		"best_counter": [
+			{
+				"id": 20,
+				"increase_win_rate": -0.030837
+			},
+			{
+				"id": 53,
+				"increase_win_rate": -0.028865
+			},
+			{
+				"id": 109,
+				"increase_win_rate": -0.02388
+			},
+			{
+				"id": 8,
+				"increase_win_rate": -0.020781
+			},
+			{
+				"id": 46,
+				"increase_win_rate": -0.02077
+			}
+		],
+		"worst_counter": [
+			{
+				"id": 89,
+				"increase_win_rate": 0.033117
+			},
+			{
+				"id": 84,
+				"increase_win_rate": 0.031432
+			},
+			{
+				"id": 88,
+				"increase_win_rate": 0.030209
+			},
+			{
+				"id": 97,
+				"increase_win_rate": 0.02615
+			},
+			{
+				"id": 17,
+				"increase_win_rate": 0.025716
+			}
+		]
+	},
+	{
+		"id": 13,
+		"name": "Clint",
+		"updatedAt": 1798486868433,
+		"best_counter": [
+			{
+				"id": 17,
+				"increase_win_rate": -0.028343
+			},
+			{
+				"id": 4,
+				"increase_win_rate": -0.021617
+			},
+			{
+				"id": 18,
+				"increase_win_rate": -0.014601
+			},
+			{
+				"id": 31,
+				"increase_win_rate": -0.012897
+			},
+			{
+				"id": 73,
+				"increase_win_rate": -0.012709
+			}
+		],
+		"worst_counter": [
+			{
+				"id": 20,
+				"increase_win_rate": 0.040369
+			},
+			{
+				"id": 8,
+				"increase_win_rate": 0.033198
+			},
+			{
+				"id": 24,
+				"increase_win_rate": 0.017157
+			},
+			{
+				"id": 70,
+				"increase_win_rate": 0.016777
+			},
+			{
+				"id": 68,
+				"increase_win_rate": 0.01376
+			}
+		]
+	},
+	{
+		"id": 14,
+		"name": "Rafaela",
+		"updatedAt": 1798486868433,
+		"best_counter": [
+			{
+				"id": 131,
+				"increase_win_rate": -0.02864
+			},
+			{
+				"id": 121,
+				"increase_win_rate": -0.024512
+			},
+			{
+				"id": 46,
+				"increase_win_rate": -0.024103
+			},
+			{
+				"id": 79,
+				"increase_win_rate": -0.022735
+			},
+			{
+				"id": 124,
+				"increase_win_rate": -0.020986
+			}
+		],
+		"worst_counter": [
+			{
+				"id": 24,
+				"increase_win_rate": 0.038978
+			},
+			{
+				"id": 57,
+				"increase_win_rate": 0.038809
+			},
+			{
+				"id": 132,
+				"increase_win_rate": 0.028159
+			},
+			{
+				"id": 28,
+				"increase_win_rate": 0.023113
+			},
+			{
+				"id": 4,
+				"increase_win_rate": 0.022214
+			}
+		]
+	},
+	{
+		"id": 15,
+		"name": "Eudora",
+		"updatedAt": 1798486868433,
+		"best_counter": [
+			{
+				"id": 93,
+				"increase_win_rate": -0.03028
+			},
+			{
+				"id": 88,
+				"increase_win_rate": -0.026344
+			},
+			{
+				"id": 99,
+				"increase_win_rate": -0.026175
+			},
+			{
+				"id": 67,
+				"increase_win_rate": -0.023307
+			},
+			{
+				"id": 108,
+				"increase_win_rate": -0.019344
+			}
+		],
+		"worst_counter": [
+			{
+				"id": 16,
+				"increase_win_rate": 0.025105
+			},
+			{
+				"id": 51,
+				"increase_win_rate": 0.022448
+			},
+			{
+				"id": 24,
+				"increase_win_rate": 0.021045
+			},
+			{
+				"id": 112,
+				"increase_win_rate": 0.020795
+			},
+			{
+				"id": 43,
+				"increase_win_rate": 0.020737
+			}
+		]
+	},
+	{
+		"id": 16,
+		"name": "Zilong",
+		"updatedAt": 1798486868433,
+		"best_counter": [
+			{
+				"id": 15,
+				"increase_win_rate": -0.025105
+			},
+			{
+				"id": 8,
+				"increase_win_rate": -0.023625
+			},
+			{
+				"id": 6,
+				"increase_win_rate": -0.023482
+			},
+			{
+				"id": 32,
+				"increase_win_rate": -0.021321
+			},
+			{
+				"id": 93,
+				"increase_win_rate": -0.019908
+			}
+		],
+		"worst_counter": [
+			{
+				"id": 83,
+				"increase_win_rate": 0.035722
+			},
+			{
+				"id": 123,
+				"increase_win_rate": 0.026939
+			},
+			{
+				"id": 17,
+				"increase_win_rate": 0.026802
+			},
+			{
+				"id": 48,
+				"increase_win_rate": 0.026213
+			},
+			{
+				"id": 55,
+				"increase_win_rate": 0.019489
+			}
+		]
+	},
+	{
+		"id": 17,
+		"name": "Fanny",
+		"updatedAt": 1798486868433,
+		"best_counter": [
+			{
+				"id": 31,
+				"increase_win_rate": -0.029852
+			},
+			{
+				"id": 16,
+				"increase_win_rate": -0.026802
+			},
+			{
+				"id": 10,
+				"increase_win_rate": -0.026637
+			},
+			{
+				"id": 128,
+				"increase_win_rate": -0.026468
+			},
+			{
+				"id": 12,
+				"increase_win_rate": -0.025716
+			}
+		],
+		"worst_counter": [
+			{
+				"id": 79,
+				"increase_win_rate": 0.03406
+			},
+			{
+				"id": 101,
+				"increase_win_rate": 0.03389
+			},
+			{
+				"id": 104,
+				"increase_win_rate": 0.033099
+			},
+			{
+				"id": 13,
+				"increase_win_rate": 0.028343
+			},
+			{
+				"id": 93,
+				"increase_win_rate": 0.027608
+			}
+		]
+	},
+	{
+		"id": 18,
+		"name": "Layla",
+		"updatedAt": 1798486868433,
+		"best_counter": [
+			{
+				"id": 93,
+				"increase_win_rate": -0.036758
+			},
+			{
+				"id": 27,
+				"increase_win_rate": -0.033469
+			},
+			{
+				"id": 32,
+				"increase_win_rate": -0.029031
+			},
+			{
+				"id": 49,
+				"increase_win_rate": -0.021281
+			},
+			{
+				"id": 69,
+				"increase_win_rate": -0.020169
+			}
+		],
+		"worst_counter": [
+			{
+				"id": 48,
+				"increase_win_rate": 0.033205
+			},
+			{
+				"id": 12,
+				"increase_win_rate": 0.019467
+			},
+			{
+				"id": 14,
+				"increase_win_rate": 0.018603
+			},
+			{
+				"id": 111,
+				"increase_win_rate": 0.018241
+			},
+			{
+				"id": 76,
+				"increase_win_rate": 0.018084
+			}
+		]
+	},
+	{
+		"id": 19,
+		"name": "Minotaur",
+		"updatedAt": 1798486868433,
+		"best_counter": [
+			{
+				"id": 4,
+				"increase_win_rate": -0.021852
+			},
+			{
+				"id": 105,
+				"increase_win_rate": -0.021822
+			},
+			{
+				"id": 101,
+				"increase_win_rate": -0.021366
+			},
+			{
+				"id": 121,
+				"increase_win_rate": -0.019607
+			},
+			{
+				"id": 115,
+				"increase_win_rate": -0.018348
+			}
+		],
+		"worst_counter": [
+			{
+				"id": 20,
+				"increase_win_rate": 0.028472
+			},
+			{
+				"id": 90,
+				"increase_win_rate": 0.024622
+			},
+			{
+				"id": 33,
+				"increase_win_rate": 0.023677
+			},
+			{
+				"id": 78,
+				"increase_win_rate": 0.023078
+			},
+			{
+				"id": 46,
+				"increase_win_rate": 0.021898
+			}
+		]
+	},
+	{
+		"id": 20,
+		"name": "Lolita",
+		"updatedAt": 1798486868433,
+		"best_counter": [
+			{
+				"id": 125,
+				"increase_win_rate": -0.059224
+			},
+			{
+				"id": 101,
+				"increase_win_rate": -0.056369
+			},
+			{
+				"id": 36,
+				"increase_win_rate": -0.055783
+			},
+			{
+				"id": 91,
+				"increase_win_rate": -0.048152
+			},
+			{
+				"id": 81,
+				"increase_win_rate": -0.047518
+			}
+		],
+		"worst_counter": [
+			{
+				"id": 33,
+				"increase_win_rate": 0.088532
+			},
+			{
+				"id": 111,
+				"increase_win_rate": 0.05499
+			},
+			{
+				"id": 11,
+				"increase_win_rate": 0.054329
+			},
+			{
+				"id": 61,
+				"increase_win_rate": 0.050867
+			},
+			{
+				"id": 42,
+				"increase_win_rate": 0.045275
+			}
+		]
+	},
+	{
+		"id": 21,
+		"name": "Hayabusa",
+		"updatedAt": 1798486868433,
+		"best_counter": [
+			{
+				"id": 3,
+				"increase_win_rate": -0.028493
+			},
+			{
+				"id": 117,
+				"increase_win_rate": -0.017926
+			},
+			{
+				"id": 15,
+				"increase_win_rate": -0.017254
+			},
+			{
+				"id": 50,
+				"increase_win_rate": -0.016686
+			},
+			{
+				"id": 20,
+				"increase_win_rate": -0.015953
+			}
+		],
+		"worst_counter": [
+			{
+				"id": 109,
+				"increase_win_rate": 0.026165
+			},
+			{
+				"id": 125,
+				"increase_win_rate": 0.024041
+			},
+			{
+				"id": 83,
+				"increase_win_rate": 0.020372
+			},
+			{
+				"id": 79,
+				"increase_win_rate": 0.019185
+			},
+			{
+				"id": 8,
+				"increase_win_rate": 0.018526
+			}
+		]
+	},
+	{
+		"id": 22,
+		"name": "Freya",
+		"updatedAt": 1798486868433,
+		"best_counter": [
+			{
+				"id": 106,
+				"increase_win_rate": -0.039236
+			},
+			{
+				"id": 74,
+				"increase_win_rate": -0.03629
+			},
+			{
+				"id": 28,
+				"increase_win_rate": -0.023816
+			},
+			{
+				"id": 5,
+				"increase_win_rate": -0.022275
+			},
+			{
+				"id": 41,
+				"increase_win_rate": -0.02009
+			}
+		],
+		"worst_counter": [
+			{
+				"id": 88,
+				"increase_win_rate": 0.042295
+			},
+			{
+				"id": 101,
+				"increase_win_rate": 0.029356
+			},
+			{
+				"id": 20,
+				"increase_win_rate": 0.025846
+			},
+			{
+				"id": 73,
+				"increase_win_rate": 0.024509
+			},
+			{
+				"id": 84,
+				"increase_win_rate": 0.02399
+			}
+		]
+	},
+	{
+		"id": 23,
+		"name": "Gord",
+		"updatedAt": 1798486868433,
+		"best_counter": [
+			{
+				"id": 24,
+				"increase_win_rate": -0.032195
+			},
+			{
+				"id": 84,
+				"increase_win_rate": -0.02469
+			},
+			{
+				"id": 51,
+				"increase_win_rate": -0.023566
+			},
+			{
+				"id": 97,
+				"increase_win_rate": -0.023027
+			},
+			{
+				"id": 17,
+				"increase_win_rate": -0.018582
+			}
+		],
+		"worst_counter": [
+			{
+				"id": 99,
+				"increase_win_rate": 0.032179
+			},
+			{
+				"id": 20,
+				"increase_win_rate": 0.027664
+			},
+			{
+				"id": 117,
+				"increase_win_rate": 0.026642
+			},
+			{
+				"id": 4,
+				"increase_win_rate": 0.023621
+			},
+			{
+				"id": 106,
+				"increase_win_rate": 0.021576
+			}
+		]
+	},
+	{
+		"id": 24,
+		"name": "Natalia",
+		"updatedAt": 1798486868433,
+		"best_counter": [
+			{
+				"id": 33,
+				"increase_win_rate": -0.048234
+			},
+			{
+				"id": 8,
+				"increase_win_rate": -0.045731
+			},
+			{
+				"id": 102,
+				"increase_win_rate": -0.041856
+			},
+			{
+				"id": 14,
+				"increase_win_rate": -0.038978
+			},
+			{
+				"id": 103,
+				"increase_win_rate": -0.038051
+			}
+		],
+		"worst_counter": [
+			{
+				"id": 69,
+				"increase_win_rate": 0.053965
+			},
+			{
+				"id": 84,
+				"increase_win_rate": 0.052643
+			},
+			{
+				"id": 115,
+				"increase_win_rate": 0.040969
+			},
+			{
+				"id": 74,
+				"increase_win_rate": 0.038865
+			},
+			{
+				"id": 122,
+				"increase_win_rate": 0.034621
+			}
+		]
+	},
+	{
+		"id": 25,
+		"name": "Kagura",
+		"updatedAt": 1798486868433,
+		"best_counter": [
+			{
+				"id": 73,
+				"increase_win_rate": -0.024347
+			},
+			{
+				"id": 106,
+				"increase_win_rate": -0.023635
+			},
+			{
+				"id": 22,
+				"increase_win_rate": -0.020876
+			},
+			{
+				"id": 124,
+				"increase_win_rate": -0.020023
+			},
+			{
+				"id": 81,
+				"increase_win_rate": -0.018804
+			}
+		],
+		"worst_counter": [
+			{
+				"id": 20,
+				"increase_win_rate": 0.033161
+			},
+			{
+				"id": 90,
+				"increase_win_rate": 0.020072
+			},
+			{
+				"id": 57,
+				"increase_win_rate": 0.019904
+			},
+			{
+				"id": 60,
+				"increase_win_rate": 0.018636
+			},
+			{
+				"id": 27,
+				"increase_win_rate": 0.018108
+			}
+		]
+	},
+	{
+		"id": 26,
+		"name": "Chou",
+		"updatedAt": 1798486868433,
+		"best_counter": [
+			{
+				"id": 33,
+				"increase_win_rate": -0.021965
+			},
+			{
+				"id": 81,
+				"increase_win_rate": -0.020418
+			},
+			{
+				"id": 106,
+				"increase_win_rate": -0.020364
+			},
+			{
+				"id": 27,
+				"increase_win_rate": -0.014566
+			},
+			{
+				"id": 108,
+				"increase_win_rate": -0.014336
+			}
+		],
+		"worst_counter": [
+			{
+				"id": 83,
+				"increase_win_rate": 0.029993
+			},
+			{
+				"id": 17,
+				"increase_win_rate": 0.024158
+			},
+			{
+				"id": 105,
+				"increase_win_rate": 0.019959
+			},
+			{
+				"id": 24,
+				"increase_win_rate": 0.01788
+			},
+			{
+				"id": 121,
+				"increase_win_rate": 0.016044
+			}
+		]
+	},
+	{
+		"id": 27,
+		"name": "Sun",
+		"updatedAt": 1798486868433,
+		"best_counter": [
+			{
+				"id": 107,
+				"increase_win_rate": -0.055296
+			},
+			{
+				"id": 118,
+				"increase_win_rate": -0.04507
+			},
+			{
+				"id": 132,
+				"increase_win_rate": -0.037005
+			},
+			{
+				"id": 29,
+				"increase_win_rate": -0.034334
+			},
+			{
+				"id": 71,
+				"increase_win_rate": -0.031489
+			}
+		],
+		"worst_counter": [
+			{
+				"id": 54,
+				"increase_win_rate": 0.038039
+			},
+			{
+				"id": 3,
+				"increase_win_rate": 0.034085
+			},
+			{
+				"id": 18,
+				"increase_win_rate": 0.033469
+			},
+			{
+				"id": 42,
+				"increase_win_rate": 0.030144
+			},
+			{
+				"id": 40,
+				"increase_win_rate": 0.028975
+			}
+		]
+	},
+	{
+		"id": 28,
+		"name": "Alpha",
+		"updatedAt": 1798486868433,
+		"best_counter": [
+			{
+				"id": 97,
+				"increase_win_rate": -0.045975
+			},
+			{
+				"id": 83,
+				"increase_win_rate": -0.035781
+			},
+			{
+				"id": 102,
+				"increase_win_rate": -0.031008
+			},
+			{
+				"id": 84,
+				"increase_win_rate": -0.03045
+			},
+			{
+				"id": 89,
+				"increase_win_rate": -0.030081
+			}
+		],
+		"worst_counter": [
+			{
+				"id": 106,
+				"increase_win_rate": 0.030303
+			},
+			{
+				"id": 3,
+				"increase_win_rate": 0.028226
+			},
+			{
+				"id": 46,
+				"increase_win_rate": 0.028036
+			},
+			{
+				"id": 117,
+				"increase_win_rate": 0.026482
+			},
+			{
+				"id": 99,
+				"increase_win_rate": 0.024409
+			}
+		]
+	},
+	{
+		"id": 29,
+		"name": "Ruby",
+		"updatedAt": 1798486868433,
+		"best_counter": [
+			{
+				"id": 83,
+				"increase_win_rate": -0.033346
+			},
+			{
+				"id": 106,
+				"increase_win_rate": -0.027142
+			},
+			{
+				"id": 48,
+				"increase_win_rate": -0.019862
+			},
+			{
+				"id": 120,
+				"increase_win_rate": -0.017623
+			},
+			{
+				"id": 20,
+				"increase_win_rate": -0.017495
+			}
+		],
+		"worst_counter": [
+			{
+				"id": 104,
+				"increase_win_rate": 0.037401
+			},
+			{
+				"id": 27,
+				"increase_win_rate": 0.034334
+			},
+			{
+				"id": 8,
+				"increase_win_rate": 0.025362
+			},
+			{
+				"id": 118,
+				"increase_win_rate": 0.020481
+			},
+			{
+				"id": 89,
+				"increase_win_rate": 0.019699
+			}
+		]
+	},
+	{
+		"id": 30,
+		"name": "Yi Sun-shin",
+		"updatedAt": 1798486868433,
+		"best_counter": [
+			{
+				"id": 20,
+				"increase_win_rate": -0.021187
+			},
+			{
+				"id": 59,
+				"increase_win_rate": -0.02052
+			},
+			{
+				"id": 8,
+				"increase_win_rate": -0.0173
+			},
+			{
+				"id": 124,
+				"increase_win_rate": -0.014977
+			},
+			{
+				"id": 115,
+				"increase_win_rate": -0.014768
+			}
+		],
+		"worst_counter": [
+			{
+				"id": 72,
+				"increase_win_rate": 0.018762
+			},
+			{
+				"id": 113,
+				"increase_win_rate": 0.017104
+			},
+			{
+				"id": 5,
+				"increase_win_rate": 0.015828
+			},
+			{
+				"id": 97,
+				"increase_win_rate": 0.015564
+			},
+			{
+				"id": 58,
+				"increase_win_rate": 0.015312
+			}
+		]
+	},
+	{
+		"id": 31,
+		"name": "Moskov",
+		"updatedAt": 1798486868433,
+		"best_counter": [
+			{
+				"id": 28,
+				"increase_win_rate": -0.021402
+			},
+			{
+				"id": 85,
+				"increase_win_rate": -0.020568
+			},
+			{
+				"id": 60,
+				"increase_win_rate": -0.020052
+			},
+			{
+				"id": 1,
+				"increase_win_rate": -0.01922
+			},
+			{
+				"id": 58,
+				"increase_win_rate": -0.019054
+			}
+		],
+		"worst_counter": [
+			{
+				"id": 104,
+				"increase_win_rate": 0.045093
+			},
+			{
+				"id": 118,
+				"increase_win_rate": 0.038406
+			},
+			{
+				"id": 17,
+				"increase_win_rate": 0.029852
+			},
+			{
+				"id": 89,
+				"increase_win_rate": 0.025878
+			},
+			{
+				"id": 105,
+				"increase_win_rate": 0.021446
+			}
+		]
+	},
+	{
+		"id": 32,
+		"name": "Johnson",
+		"updatedAt": 1798486868433,
+		"best_counter": [
+			{
+				"id": 104,
+				"increase_win_rate": -0.035377
+			},
+			{
+				"id": 4,
+				"increase_win_rate": -0.029324
+			},
+			{
+				"id": 75,
+				"increase_win_rate": -0.028233
+			},
+			{
+				"id": 107,
+				"increase_win_rate": -0.028105
+			},
+			{
+				"id": 132,
+				"increase_win_rate": -0.025018
+			}
+		],
+		"worst_counter": [
+			{
+				"id": 18,
+				"increase_win_rate": 0.029031
+			},
+			{
+				"id": 3,
+				"increase_win_rate": 0.022497
+			},
+			{
+				"id": 10,
+				"increase_win_rate": 0.021532
+			},
+			{
+				"id": 16,
+				"increase_win_rate": 0.021321
+			},
+			{
+				"id": 85,
+				"increase_win_rate": 0.018856
+			}
+		]
+	},
+	{
+		"id": 33,
+		"name": "Cyclops",
+		"updatedAt": 1798486868433,
+		"best_counter": [
+			{
+				"id": 20,
+				"increase_win_rate": -0.088532
+			},
+			{
+				"id": 34,
+				"increase_win_rate": -0.035893
+			},
+			{
+				"id": 93,
+				"increase_win_rate": -0.024468
+			},
+			{
+				"id": 19,
+				"increase_win_rate": -0.023677
+			},
+			{
+				"id": 121,
+				"increase_win_rate": -0.021914
+			}
+		],
+		"worst_counter": [
+			{
+				"id": 24,
+				"increase_win_rate": 0.048234
+			},
+			{
+				"id": 102,
+				"increase_win_rate": 0.030103
+			},
+			{
+				"id": 89,
+				"increase_win_rate": 0.029078
+			},
+			{
+				"id": 118,
+				"increase_win_rate": 0.027109
+			},
+			{
+				"id": 9,
+				"increase_win_rate": 0.026292
+			}
+		]
+	},
+	{
+		"id": 34,
+		"name": "Estes",
+		"updatedAt": 1798486868433,
+		"best_counter": [
+			{
+				"id": 121,
+				"increase_win_rate": -0.052421
+			},
+			{
+				"id": 105,
+				"increase_win_rate": -0.050765
+			},
+			{
+				"id": 131,
+				"increase_win_rate": -0.040441
+			},
+			{
+				"id": 96,
+				"increase_win_rate": -0.035678
+			},
+			{
+				"id": 122,
+				"increase_win_rate": -0.033443
+			}
+		],
+		"worst_counter": [
+			{
+				"id": 76,
+				"increase_win_rate": 0.039852
+			},
+			{
+				"id": 4,
+				"increase_win_rate": 0.038373
+			},
+			{
+				"id": 48,
+				"increase_win_rate": 0.03729
+			},
+			{
+				"id": 123,
+				"increase_win_rate": 0.036177
+			},
+			{
+				"id": 33,
+				"increase_win_rate": 0.035893
+			}
+		]
+	},
+	{
+		"id": 35,
+		"name": "Hilda",
+		"updatedAt": 1798486868433,
+		"best_counter": [
+			{
+				"id": 40,
+				"increase_win_rate": -0.027784
+			},
+			{
+				"id": 81,
+				"increase_win_rate": -0.026843
+			},
+			{
+				"id": 93,
+				"increase_win_rate": -0.022796
+			},
+			{
+				"id": 125,
+				"increase_win_rate": -0.021766
+			},
+			{
+				"id": 80,
+				"increase_win_rate": -0.021493
+			}
+		],
+		"worst_counter": [
+			{
+				"id": 79,
+				"increase_win_rate": 0.033087
+			},
+			{
+				"id": 48,
+				"increase_win_rate": 0.023416
+			},
+			{
+				"id": 51,
+				"increase_win_rate": 0.022634
+			},
+			{
+				"id": 41,
+				"increase_win_rate": 0.02255
+			},
+			{
+				"id": 113,
+				"increase_win_rate": 0.021882
+			}
+		]
+	},
+	{
+		"id": 36,
+		"name": "Aurora",
+		"updatedAt": 1798486868433,
+		"best_counter": [
+			{
+				"id": 113,
+				"increase_win_rate": -0.01988
+			},
+			{
+				"id": 97,
+				"increase_win_rate": -0.019819
+			},
+			{
+				"id": 70,
+				"increase_win_rate": -0.015299
+			},
+			{
+				"id": 93,
+				"increase_win_rate": -0.014201
+			},
+			{
+				"id": 83,
+				"increase_win_rate": -0.014045
+			}
+		],
+		"worst_counter": [
+			{
+				"id": 20,
+				"increase_win_rate": 0.055783
+			},
+			{
+				"id": 46,
+				"increase_win_rate": 0.0173
+			},
+			{
+				"id": 117,
+				"increase_win_rate": 0.01512
+			},
+			{
+				"id": 78,
+				"increase_win_rate": 0.013742
+			},
+			{
+				"id": 34,
+				"increase_win_rate": 0.013469
+			}
+		]
+	},
+	{
+		"id": 37,
+		"name": "Lapu-Lapu",
+		"updatedAt": 1798486868433,
+		"best_counter": [
+			{
+				"id": 81,
+				"increase_win_rate": -0.032463
+			},
+			{
+				"id": 73,
+				"increase_win_rate": -0.031002
+			},
+			{
+				"id": 101,
+				"increase_win_rate": -0.022192
+			},
+			{
+				"id": 118,
+				"increase_win_rate": -0.019583
+			},
+			{
+				"id": 125,
+				"increase_win_rate": -0.01841
+			}
+		],
+		"worst_counter": [
+			{
+				"id": 90,
+				"increase_win_rate": 0.026931
+			},
+			{
+				"id": 6,
+				"increase_win_rate": 0.024718
+			},
+			{
+				"id": 60,
+				"increase_win_rate": 0.024486
+			},
+			{
+				"id": 93,
+				"increase_win_rate": 0.021868
+			},
+			{
+				"id": 66,
+				"increase_win_rate": 0.021506
+			}
+		]
+	},
+	{
+		"id": 38,
+		"name": "Vexana",
+		"updatedAt": 1798486868433,
+		"best_counter": [
+			{
+				"id": 4,
+				"increase_win_rate": -0.027281
+			},
+			{
+				"id": 97,
+				"increase_win_rate": -0.024061
+			},
+			{
+				"id": 83,
+				"increase_win_rate": -0.020601
+			},
+			{
+				"id": 132,
+				"increase_win_rate": -0.019451
+			},
+			{
+				"id": 92,
+				"increase_win_rate": -0.019346
+			}
+		],
+		"worst_counter": [
+			{
+				"id": 104,
+				"increase_win_rate": 0.032293
+			},
+			{
+				"id": 46,
+				"increase_win_rate": 0.01876
+			},
+			{
+				"id": 50,
+				"increase_win_rate": 0.01851
+			},
+			{
+				"id": 22,
+				"increase_win_rate": 0.017275
+			},
+			{
+				"id": 124,
+				"increase_win_rate": 0.014667
+			}
+		]
+	},
+	{
+		"id": 39,
+		"name": "Roger",
+		"updatedAt": 1798486868433,
+		"best_counter": [
+			{
+				"id": 101,
+				"increase_win_rate": -0.020828
+			},
+			{
+				"id": 81,
+				"increase_win_rate": -0.020037
+			},
+			{
+				"id": 94,
+				"increase_win_rate": -0.018562
+			},
+			{
+				"id": 99,
+				"increase_win_rate": -0.018537
+			},
+			{
+				"id": 98,
+				"increase_win_rate": -0.014732
+			}
+		],
+		"worst_counter": [
+			{
+				"id": 42,
+				"increase_win_rate": 0.019343
+			},
+			{
+				"id": 56,
+				"increase_win_rate": 0.019071
+			},
+			{
+				"id": 2,
+				"increase_win_rate": 0.016511
+			},
+			{
+				"id": 90,
+				"increase_win_rate": 0.014608
+			},
+			{
+				"id": 3,
+				"increase_win_rate": 0.014246
+			}
+		]
+	},
+	{
+		"id": 40,
+		"name": "Karrie",
+		"updatedAt": 1798486868433,
+		"best_counter": [
+			{
+				"id": 45,
+				"increase_win_rate": -0.029054
+			},
+			{
+				"id": 27,
+				"increase_win_rate": -0.028975
+			},
+			{
+				"id": 20,
+				"increase_win_rate": -0.027563
+			},
+			{
+				"id": 74,
+				"increase_win_rate": -0.025216
+			},
+			{
+				"id": 80,
+				"increase_win_rate": -0.021643
+			}
+		],
+		"worst_counter": [
+			{
+				"id": 4,
+				"increase_win_rate": 0.044595
+			},
+			{
+				"id": 81,
+				"increase_win_rate": 0.03295
+			},
+			{
+				"id": 87,
+				"increase_win_rate": 0.032324
+			},
+			{
+				"id": 117,
+				"increase_win_rate": 0.030341
+			},
+			{
+				"id": 2,
+				"increase_win_rate": 0.028544
+			}
+		]
+	},
+	{
+		"id": 41,
+		"name": "Gatotkaca",
+		"updatedAt": 1798486868433,
+		"best_counter": [
+			{
+				"id": 83,
+				"increase_win_rate": -0.035512
+			},
+			{
+				"id": 53,
+				"increase_win_rate": -0.029469
+			},
+			{
+				"id": 87,
+				"increase_win_rate": -0.028774
+			},
+			{
+				"id": 64,
+				"increase_win_rate": -0.027654
+			},
+			{
+				"id": 59,
+				"increase_win_rate": -0.027533
+			}
+		],
+		"worst_counter": [
+			{
+				"id": 46,
+				"increase_win_rate": 0.026189
+			},
+			{
+				"id": 1,
+				"increase_win_rate": 0.022172
+			},
+			{
+				"id": 22,
+				"increase_win_rate": 0.02009
+			},
+			{
+				"id": 3,
+				"increase_win_rate": 0.019876
+			},
+			{
+				"id": 7,
+				"increase_win_rate": 0.016759
+			}
+		]
+	},
+	{
+		"id": 42,
+		"name": "Harley",
+		"updatedAt": 1798486868433,
+		"best_counter": [
+			{
+				"id": 20,
+				"increase_win_rate": -0.045275
+			},
+			{
+				"id": 27,
+				"increase_win_rate": -0.030144
+			},
+			{
+				"id": 104,
+				"increase_win_rate": -0.02369
+			},
+			{
+				"id": 35,
+				"increase_win_rate": -0.02182
+			},
+			{
+				"id": 94,
+				"increase_win_rate": -0.020252
+			}
+		],
+		"worst_counter": [
+			{
+				"id": 57,
+				"increase_win_rate": 0.021362
+			},
+			{
+				"id": 4,
+				"increase_win_rate": 0.021033
+			},
+			{
+				"id": 114,
+				"increase_win_rate": 0.018819
+			},
+			{
+				"id": 118,
+				"increase_win_rate": 0.017814
+			},
+			{
+				"id": 126,
+				"increase_win_rate": 0.017293
+			}
+		]
+	},
+	{
+		"id": 43,
+		"name": "Irithel",
+		"updatedAt": 1798486868433,
+		"best_counter": [
+			{
+				"id": 100,
+				"increase_win_rate": -0.028103
+			},
+			{
+				"id": 3,
+				"increase_win_rate": -0.026207
+			},
+			{
+				"id": 59,
+				"increase_win_rate": -0.023721
+			},
+			{
+				"id": 73,
+				"increase_win_rate": -0.022537
+			},
+			{
+				"id": 1,
+				"increase_win_rate": -0.021402
+			}
+		],
+		"worst_counter": [
+			{
+				"id": 89,
+				"increase_win_rate": 0.035368
+			},
+			{
+				"id": 113,
+				"increase_win_rate": 0.025518
+			},
+			{
+				"id": 97,
+				"increase_win_rate": 0.022884
+			},
+			{
+				"id": 83,
+				"increase_win_rate": 0.019521
+			},
+			{
+				"id": 27,
+				"increase_win_rate": 0.018049
+			}
+		]
+	},
+	{
+		"id": 44,
+		"name": "Grock",
+		"updatedAt": 1798486868433,
+		"best_counter": [
+			{
+				"id": 81,
+				"increase_win_rate": -0.023933
+			},
+			{
+				"id": 62,
+				"increase_win_rate": -0.023733
+			},
+			{
+				"id": 4,
+				"increase_win_rate": -0.023312
+			},
+			{
+				"id": 132,
+				"increase_win_rate": -0.021385
+			},
+			{
+				"id": 55,
+				"increase_win_rate": -0.020127
+			}
+		],
+		"worst_counter": [
+			{
+				"id": 32,
+				"increase_win_rate": 0.020478
+			},
+			{
+				"id": 46,
+				"increase_win_rate": 0.017461
+			},
+			{
+				"id": 18,
+				"increase_win_rate": 0.015919
+			},
+			{
+				"id": 113,
+				"increase_win_rate": 0.0151
+			},
+			{
+				"id": 9,
+				"increase_win_rate": 0.014715
+			}
+		]
+	},
+	{
+		"id": 45,
+		"name": "Argus",
+		"updatedAt": 1798486868433,
+		"best_counter": [
+			{
+				"id": 99,
+				"increase_win_rate": -0.032181
+			},
+			{
+				"id": 82,
+				"increase_win_rate": -0.024929
+			},
+			{
+				"id": 117,
+				"increase_win_rate": -0.022989
+			},
+			{
+				"id": 64,
+				"increase_win_rate": -0.02125
+			},
+			{
+				"id": 112,
+				"increase_win_rate": -0.020238
+			}
+		],
+		"worst_counter": [
+			{
+				"id": 40,
+				"increase_win_rate": 0.029054
+			},
+			{
+				"id": 68,
+				"increase_win_rate": 0.025475
+			},
+			{
+				"id": 51,
+				"increase_win_rate": 0.022639
+			},
+			{
+				"id": 80,
+				"increase_win_rate": 0.021205
+			},
+			{
+				"id": 120,
+				"increase_win_rate": 0.018836
+			}
+		]
+	},
+	{
+		"id": 46,
+		"name": "Odette",
+		"updatedAt": 1798486868433,
+		"best_counter": [
+			{
+				"id": 66,
+				"increase_win_rate": -0.028903
+			},
+			{
+				"id": 28,
+				"increase_win_rate": -0.028036
+			},
+			{
+				"id": 5,
+				"increase_win_rate": -0.026336
+			},
+			{
+				"id": 41,
+				"increase_win_rate": -0.026189
+			},
+			{
+				"id": 93,
+				"increase_win_rate": -0.025053
+			}
+		],
+		"worst_counter": [
+			{
+				"id": 62,
+				"increase_win_rate": 0.037637
+			},
+			{
+				"id": 102,
+				"increase_win_rate": 0.028481
+			},
+			{
+				"id": 124,
+				"increase_win_rate": 0.028032
+			},
+			{
+				"id": 73,
+				"increase_win_rate": 0.025629
+			},
+			{
+				"id": 14,
+				"increase_win_rate": 0.024103
+			}
+		]
+	},
+	{
+		"id": 47,
+		"name": "Lancelot",
+		"updatedAt": 1798486868433,
+		"best_counter": [
+			{
+				"id": 132,
+				"increase_win_rate": -0.023488
+			},
+			{
+				"id": 55,
+				"increase_win_rate": -0.020987
+			},
+			{
+				"id": 12,
+				"increase_win_rate": -0.018949
+			},
+			{
+				"id": 112,
+				"increase_win_rate": -0.017164
+			},
+			{
+				"id": 7,
+				"increase_win_rate": -0.01532
+			}
+		],
+		"worst_counter": [
+			{
+				"id": 93,
+				"increase_win_rate": 0.027721
+			},
+			{
+				"id": 113,
+				"increase_win_rate": 0.025429
+			},
+			{
+				"id": 28,
+				"increase_win_rate": 0.024523
+			},
+			{
+				"id": 83,
+				"increase_win_rate": 0.019921
+			},
+			{
+				"id": 32,
+				"increase_win_rate": 0.018859
+			}
+		]
+	},
+	{
+		"id": 48,
+		"name": "Diggie",
+		"updatedAt": 1798486868433,
+		"best_counter": [
+			{
+				"id": 50,
+				"increase_win_rate": -0.03923
+			},
+			{
+				"id": 34,
+				"increase_win_rate": -0.03729
+			},
+			{
+				"id": 10,
+				"increase_win_rate": -0.033456
+			},
+			{
+				"id": 18,
+				"increase_win_rate": -0.033205
+			},
+			{
+				"id": 69,
+				"increase_win_rate": -0.03044
+			}
+		],
+		"worst_counter": [
+			{
+				"id": 4,
+				"increase_win_rate": 0.038195
+			},
+			{
+				"id": 80,
+				"increase_win_rate": 0.035778
+			},
+			{
+				"id": 125,
+				"increase_win_rate": 0.024203
+			},
+			{
+				"id": 57,
+				"increase_win_rate": 0.023776
+			},
+			{
+				"id": 130,
+				"increase_win_rate": 0.023468
+			}
+		]
+	},
+	{
+		"id": 49,
+		"name": "Hylos",
+		"updatedAt": 1798486868433,
+		"best_counter": [
+			{
+				"id": 83,
+				"increase_win_rate": -0.039656
+			},
+			{
+				"id": 57,
+				"increase_win_rate": -0.026284
+			},
+			{
+				"id": 40,
+				"increase_win_rate": -0.025487
+			},
+			{
+				"id": 123,
+				"increase_win_rate": -0.023735
+			},
+			{
+				"id": 14,
+				"increase_win_rate": -0.021777
+			}
+		],
+		"worst_counter": [
+			{
+				"id": 18,
+				"increase_win_rate": 0.021281
+			},
+			{
+				"id": 66,
+				"increase_win_rate": 0.018512
+			},
+			{
+				"id": 3,
+				"increase_win_rate": 0.018268
+			},
+			{
+				"id": 110,
+				"increase_win_rate": 0.017824
+			},
+			{
+				"id": 5,
+				"increase_win_rate": 0.017629
+			}
+		]
+	},
+	{
+		"id": 50,
+		"name": "Zhask",
+		"updatedAt": 1798486868433,
+		"best_counter": [
+			{
+				"id": 107,
+				"increase_win_rate": -0.034174
+			},
+			{
+				"id": 4,
+				"increase_win_rate": -0.027397
+			},
+			{
+				"id": 70,
+				"increase_win_rate": -0.023707
+			},
+			{
+				"id": 27,
+				"increase_win_rate": -0.021289
+			},
+			{
+				"id": 59,
+				"increase_win_rate": -0.021224
+			}
+		],
+		"worst_counter": [
+			{
+				"id": 48,
+				"increase_win_rate": 0.03923
+			},
+			{
+				"id": 20,
+				"increase_win_rate": 0.030755
+			},
+			{
+				"id": 62,
+				"increase_win_rate": 0.025676
+			},
+			{
+				"id": 21,
+				"increase_win_rate": 0.016686
+			},
+			{
+				"id": 89,
+				"increase_win_rate": 0.016435
+			}
+		]
+	},
+	{
+		"id": 51,
+		"name": "Helcurt",
+		"updatedAt": 1798486868433,
+		"best_counter": [
+			{
+				"id": 130,
+				"increase_win_rate": -0.031196
+			},
+			{
+				"id": 8,
+				"increase_win_rate": -0.029548
+			},
+			{
+				"id": 64,
+				"increase_win_rate": -0.026542
+			},
+			{
+				"id": 88,
+				"increase_win_rate": -0.026169
+			},
+			{
+				"id": 98,
+				"increase_win_rate": -0.025031
+			}
+		],
+		"worst_counter": [
+			{
+				"id": 83,
+				"increase_win_rate": 0.032234
+			},
+			{
+				"id": 57,
+				"increase_win_rate": 0.031495
+			},
+			{
+				"id": 48,
+				"increase_win_rate": 0.026527
+			},
+			{
+				"id": 115,
+				"increase_win_rate": 0.026176
+			},
+			{
+				"id": 69,
+				"increase_win_rate": 0.025343
+			}
+		]
+	},
+	{
+		"id": 52,
+		"name": "Pharsa",
+		"updatedAt": 1798486868433,
+		"best_counter": [
+			{
+				"id": 88,
+				"increase_win_rate": -0.02105
+			},
+			{
+				"id": 24,
+				"increase_win_rate": -0.018083
+			},
+			{
+				"id": 129,
+				"increase_win_rate": -0.015496
+			},
+			{
+				"id": 133,
+				"increase_win_rate": -0.013863
+			},
+			{
+				"id": 65,
+				"increase_win_rate": -0.013507
+			}
+		],
+		"worst_counter": [
+			{
+				"id": 20,
+				"increase_win_rate": 0.031396
+			},
+			{
+				"id": 114,
+				"increase_win_rate": 0.013215
+			},
+			{
+				"id": 48,
+				"increase_win_rate": 0.0127
+			},
+			{
+				"id": 112,
+				"increase_win_rate": 0.012384
+			},
+			{
+				"id": 57,
+				"increase_win_rate": 0.011829
+			}
+		]
+	},
+	{
+		"id": 53,
+		"name": "Lesley",
+		"updatedAt": 1798486868433,
+		"best_counter": [
+			{
+				"id": 104,
+				"increase_win_rate": -0.028207
+			},
+			{
+				"id": 88,
+				"increase_win_rate": -0.025791
+			},
+			{
+				"id": 34,
+				"increase_win_rate": -0.024689
+			},
+			{
+				"id": 27,
+				"increase_win_rate": -0.023079
+			},
+			{
+				"id": 94,
+				"increase_win_rate": -0.020285
+			}
+		],
+		"worst_counter": [
+			{
+				"id": 65,
+				"increase_win_rate": 0.034724
+			},
+			{
+				"id": 132,
+				"increase_win_rate": 0.030305
+			},
+			{
+				"id": 41,
+				"increase_win_rate": 0.029469
+			},
+			{
+				"id": 12,
+				"increase_win_rate": 0.028865
+			},
+			{
+				"id": 70,
+				"increase_win_rate": 0.027143
+			}
+		]
+	},
+	{
+		"id": 54,
+		"name": "Jawhead",
+		"updatedAt": 1798486868433,
+		"best_counter": [
+			{
+				"id": 27,
+				"increase_win_rate": -0.038039
+			},
+			{
+				"id": 81,
+				"increase_win_rate": -0.032127
+			},
+			{
+				"id": 104,
+				"increase_win_rate": -0.026515
+			},
+			{
+				"id": 94,
+				"increase_win_rate": -0.023392
+			},
+			{
+				"id": 20,
+				"increase_win_rate": -0.018449
+			}
+		],
+		"worst_counter": [
+			{
+				"id": 120,
+				"increase_win_rate": 0.016462
+			},
+			{
+				"id": 16,
+				"increase_win_rate": 0.016323
+			},
+			{
+				"id": 51,
+				"increase_win_rate": 0.016067
+			},
+			{
+				"id": 24,
+				"increase_win_rate": 0.015063
+			},
+			{
+				"id": 122,
+				"increase_win_rate": 0.014056
+			}
+		]
+	},
+	{
+		"id": 55,
+		"name": "Angela",
+		"updatedAt": 1798486868433,
+		"best_counter": [
+			{
+				"id": 20,
+				"increase_win_rate": -0.036104
+			},
+			{
+				"id": 10,
+				"increase_win_rate": -0.025719
+			},
+			{
+				"id": 90,
+				"increase_win_rate": -0.021873
+			},
+			{
+				"id": 74,
+				"increase_win_rate": -0.020385
+			},
+			{
+				"id": 7,
+				"increase_win_rate": -0.019951
+			}
+		],
+		"worst_counter": [
+			{
+				"id": 4,
+				"increase_win_rate": 0.04857
+			},
+			{
+				"id": 132,
+				"increase_win_rate": 0.042525
+			},
+			{
+				"id": 2,
+				"increase_win_rate": 0.03805
+			},
+			{
+				"id": 83,
+				"increase_win_rate": 0.032773
+			},
+			{
+				"id": 59,
+				"increase_win_rate": 0.030175
+			}
+		]
+	},
+	{
+		"id": 56,
+		"name": "Gusion",
+		"updatedAt": 1798486868433,
+		"best_counter": [
+			{
+				"id": 20,
+				"increase_win_rate": -0.031164
+			},
+			{
+				"id": 124,
+				"increase_win_rate": -0.021344
+			},
+			{
+				"id": 39,
+				"increase_win_rate": -0.019071
+			},
+			{
+				"id": 15,
+				"increase_win_rate": -0.018618
+			},
+			{
+				"id": 78,
+				"increase_win_rate": -0.01739
+			}
+		],
+		"worst_counter": [
+			{
+				"id": 109,
+				"increase_win_rate": 0.023663
+			},
+			{
+				"id": 57,
+				"increase_win_rate": 0.022597
+			},
+			{
+				"id": 24,
+				"increase_win_rate": 0.022458
+			},
+			{
+				"id": 83,
+				"increase_win_rate": 0.017852
+			},
+			{
+				"id": 101,
+				"increase_win_rate": 0.015958
+			}
+		]
+	},
+	{
+		"id": 57,
+		"name": "Valir",
+		"updatedAt": 1798486868433,
+		"best_counter": [
+			{
+				"id": 14,
+				"increase_win_rate": -0.038809
+			},
+			{
+				"id": 62,
+				"increase_win_rate": -0.034922
+			},
+			{
+				"id": 102,
+				"increase_win_rate": -0.03305
+			},
+			{
+				"id": 20,
+				"increase_win_rate": -0.031703
+			},
+			{
+				"id": 51,
+				"increase_win_rate": -0.031495
+			}
+		],
+		"worst_counter": [
+			{
+				"id": 117,
+				"increase_win_rate": 0.051794
+			},
+			{
+				"id": 4,
+				"increase_win_rate": 0.040965
+			},
+			{
+				"id": 67,
+				"increase_win_rate": 0.033305
+			},
+			{
+				"id": 2,
+				"increase_win_rate": 0.033272
+			},
+			{
+				"id": 99,
+				"increase_win_rate": 0.030898
+			}
+		]
+	},
+	{
+		"id": 58,
+		"name": "Martis",
+		"updatedAt": 1798486868433,
+		"best_counter": [
+			{
+				"id": 83,
+				"increase_win_rate": -0.040464
+			},
+			{
+				"id": 74,
+				"increase_win_rate": -0.028362
+			},
+			{
+				"id": 2,
+				"increase_win_rate": -0.021654
+			},
+			{
+				"id": 132,
+				"increase_win_rate": -0.019113
+			},
+			{
+				"id": 61,
+				"increase_win_rate": -0.016406
+			}
+		],
+		"worst_counter": [
+			{
+				"id": 124,
+				"increase_win_rate": 0.030461
+			},
+			{
+				"id": 3,
+				"increase_win_rate": 0.025092
+			},
+			{
+				"id": 31,
+				"increase_win_rate": 0.019054
+			},
+			{
+				"id": 78,
+				"increase_win_rate": 0.018157
+			},
+			{
+				"id": 73,
+				"increase_win_rate": 0.017561
+			}
+		]
+	},
+	{
+		"id": 59,
+		"name": "Uranus",
+		"updatedAt": 1798486868433,
+		"best_counter": [
+			{
+				"id": 85,
+				"increase_win_rate": -0.030925
+			},
+			{
+				"id": 55,
+				"increase_win_rate": -0.030175
+			},
+			{
+				"id": 64,
+				"increase_win_rate": -0.029197
+			},
+			{
+				"id": 40,
+				"increase_win_rate": -0.025666
+			},
+			{
+				"id": 115,
+				"increase_win_rate": -0.025104
+			}
+		],
+		"worst_counter": [
+			{
+				"id": 41,
+				"increase_win_rate": 0.027533
+			},
+			{
+				"id": 79,
+				"increase_win_rate": 0.024219
+			},
+			{
+				"id": 43,
+				"increase_win_rate": 0.023721
+			},
+			{
+				"id": 113,
+				"increase_win_rate": 0.022863
+			},
+			{
+				"id": 99,
+				"increase_win_rate": 0.021675
+			}
+		]
+	},
+	{
+		"id": 60,
+		"name": "Hanabi",
+		"updatedAt": 1798486868433,
+		"best_counter": [
+			{
+				"id": 20,
+				"increase_win_rate": -0.033861
+			},
+			{
+				"id": 105,
+				"increase_win_rate": -0.029486
+			},
+			{
+				"id": 89,
+				"increase_win_rate": -0.028464
+			},
+			{
+				"id": 97,
+				"increase_win_rate": -0.027769
+			},
+			{
+				"id": 55,
+				"increase_win_rate": -0.025081
+			}
+		],
+		"worst_counter": [
+			{
+				"id": 3,
+				"increase_win_rate": 0.028372
+			},
+			{
+				"id": 94,
+				"increase_win_rate": 0.025111
+			},
+			{
+				"id": 128,
+				"increase_win_rate": 0.023481
+			},
+			{
+				"id": 124,
+				"increase_win_rate": 0.021421
+			},
+			{
+				"id": 2,
+				"increase_win_rate": 0.020216
+			}
+		]
+	},
+	{
+		"id": 61,
+		"name": "Chang'e",
+		"updatedAt": 1798486868433,
+		"best_counter": [
+			{
+				"id": 20,
+				"increase_win_rate": -0.050867
+			},
+			{
+				"id": 81,
+				"increase_win_rate": -0.029517
+			},
+			{
+				"id": 94,
+				"increase_win_rate": -0.024767
+			},
+			{
+				"id": 65,
+				"increase_win_rate": -0.023348
+			},
+			{
+				"id": 104,
+				"increase_win_rate": -0.022129
+			}
+		],
+		"worst_counter": [
+			{
+				"id": 48,
+				"increase_win_rate": 0.030357
+			},
+			{
+				"id": 58,
+				"increase_win_rate": 0.016406
+			},
+			{
+				"id": 28,
+				"increase_win_rate": 0.013898
+			},
+			{
+				"id": 2,
+				"increase_win_rate": 0.013804
+			},
+			{
+				"id": 1,
+				"increase_win_rate": 0.013799
+			}
+		]
+	},
+	{
+		"id": 62,
+		"name": "Kaja",
+		"updatedAt": 1798486868433,
+		"best_counter": [
+			{
+				"id": 46,
+				"increase_win_rate": -0.037637
+			},
+			{
+				"id": 68,
+				"increase_win_rate": -0.031745
+			},
+			{
+				"id": 50,
+				"increase_win_rate": -0.025676
+			},
+			{
+				"id": 101,
+				"increase_win_rate": -0.01945
+			},
+			{
+				"id": 132,
+				"increase_win_rate": -0.018241
+			}
+		],
+		"worst_counter": [
+			{
+				"id": 57,
+				"increase_win_rate": 0.034922
+			},
+			{
+				"id": 28,
+				"increase_win_rate": 0.026822
+			},
+			{
+				"id": 44,
+				"increase_win_rate": 0.023733
+			},
+			{
+				"id": 9,
+				"increase_win_rate": 0.023346
+			},
+			{
+				"id": 87,
+				"increase_win_rate": 0.019943
+			}
+		]
+	},
+	{
+		"id": 63,
+		"name": "Selena",
+		"updatedAt": 1798486868433,
+		"best_counter": [
+			{
+				"id": 124,
+				"increase_win_rate": -0.031989
+			},
+			{
+				"id": 104,
+				"increase_win_rate": -0.022852
+			},
+			{
+				"id": 106,
+				"increase_win_rate": -0.020966
+			},
+			{
+				"id": 117,
+				"increase_win_rate": -0.018909
+			},
+			{
+				"id": 78,
+				"increase_win_rate": -0.018826
+			}
+		],
+		"worst_counter": [
+			{
+				"id": 83,
+				"increase_win_rate": 0.018161
+			},
+			{
+				"id": 97,
+				"increase_win_rate": 0.017117
+			},
+			{
+				"id": 66,
+				"increase_win_rate": 0.015743
+			},
+			{
+				"id": 18,
+				"increase_win_rate": 0.015606
+			},
+			{
+				"id": 113,
+				"increase_win_rate": 0.015549
+			}
+		]
+	},
+	{
+		"id": 64,
+		"name": "Aldous",
+		"updatedAt": 1798486868433,
+		"best_counter": [
+			{
+				"id": 81,
+				"increase_win_rate": -0.033555
+			},
+			{
+				"id": 73,
+				"increase_win_rate": -0.024106
+			},
+			{
+				"id": 114,
+				"increase_win_rate": -0.023591
+			},
+			{
+				"id": 55,
+				"increase_win_rate": -0.023303
+			},
+			{
+				"id": 33,
+				"increase_win_rate": -0.022287
+			}
+		],
+		"worst_counter": [
+			{
+				"id": 59,
+				"increase_win_rate": 0.029197
+			},
+			{
+				"id": 41,
+				"increase_win_rate": 0.027654
+			},
+			{
+				"id": 51,
+				"increase_win_rate": 0.026542
+			},
+			{
+				"id": 27,
+				"increase_win_rate": 0.024271
+			},
+			{
+				"id": 69,
+				"increase_win_rate": 0.023904
+			}
+		]
+	},
+	{
+		"id": 65,
+		"name": "Claude",
+		"updatedAt": 1798486868433,
+		"best_counter": [
+			{
+				"id": 53,
+				"increase_win_rate": -0.034724
+			},
+			{
+				"id": 111,
+				"increase_win_rate": -0.023163
+			},
+			{
+				"id": 109,
+				"increase_win_rate": -0.021127
+			},
+			{
+				"id": 24,
+				"increase_win_rate": -0.01994
+			},
+			{
+				"id": 48,
+				"increase_win_rate": -0.018944
+			}
+		],
+		"worst_counter": [
+			{
+				"id": 121,
+				"increase_win_rate": 0.026723
+			},
+			{
+				"id": 20,
+				"increase_win_rate": 0.02359
+			},
+			{
+				"id": 61,
+				"increase_win_rate": 0.023348
+			},
+			{
+				"id": 32,
+				"increase_win_rate": 0.019305
+			},
+			{
+				"id": 18,
+				"increase_win_rate": 0.019032
+			}
+		]
+	},
+	{
+		"id": 66,
+		"name": "Vale",
+		"updatedAt": 1798486868433,
+		"best_counter": [
+			{
+				"id": 104,
+				"increase_win_rate": -0.023133
+			},
+			{
+				"id": 37,
+				"increase_win_rate": -0.021506
+			},
+			{
+				"id": 93,
+				"increase_win_rate": -0.019961
+			},
+			{
+				"id": 97,
+				"increase_win_rate": -0.018585
+			},
+			{
+				"id": 49,
+				"increase_win_rate": -0.018512
+			}
+		],
+		"worst_counter": [
+			{
+				"id": 46,
+				"increase_win_rate": 0.028903
+			},
+			{
+				"id": 34,
+				"increase_win_rate": 0.023183
+			},
+			{
+				"id": 14,
+				"increase_win_rate": 0.017439
+			},
+			{
+				"id": 112,
+				"increase_win_rate": 0.016008
+			},
+			{
+				"id": 114,
+				"increase_win_rate": 0.015685
+			}
+		]
+	},
+	{
+		"id": 67,
+		"name": "Leomord",
+		"updatedAt": 1798486868433,
+		"best_counter": [
+			{
+				"id": 57,
+				"increase_win_rate": -0.033305
+			},
+			{
+				"id": 125,
+				"increase_win_rate": -0.026677
+			},
+			{
+				"id": 40,
+				"increase_win_rate": -0.023265
+			},
+			{
+				"id": 114,
+				"increase_win_rate": -0.021679
+			},
+			{
+				"id": 74,
+				"increase_win_rate": -0.018183
+			}
+		],
+		"worst_counter": [
+			{
+				"id": 3,
+				"increase_win_rate": 0.027796
+			},
+			{
+				"id": 15,
+				"increase_win_rate": 0.023307
+			},
+			{
+				"id": 20,
+				"increase_win_rate": 0.023089
+			},
+			{
+				"id": 70,
+				"increase_win_rate": 0.02276
+			},
+			{
+				"id": 88,
+				"increase_win_rate": 0.019509
+			}
+		]
+	},
+	{
+		"id": 68,
+		"name": "Lunox",
+		"updatedAt": 1798486868433,
+		"best_counter": [
+			{
+				"id": 3,
+				"increase_win_rate": -0.02951
+			},
+			{
+				"id": 45,
+				"increase_win_rate": -0.025475
+			},
+			{
+				"id": 117,
+				"increase_win_rate": -0.019954
+			},
+			{
+				"id": 29,
+				"increase_win_rate": -0.018585
+			},
+			{
+				"id": 11,
+				"increase_win_rate": -0.017589
+			}
+		],
+		"worst_counter": [
+			{
+				"id": 89,
+				"increase_win_rate": 0.037621
+			},
+			{
+				"id": 81,
+				"increase_win_rate": 0.036919
+			},
+			{
+				"id": 104,
+				"increase_win_rate": 0.034854
+			},
+			{
+				"id": 62,
+				"increase_win_rate": 0.031745
+			},
+			{
+				"id": 8,
+				"increase_win_rate": 0.029087
+			}
+		]
+	},
+	{
+		"id": 69,
+		"name": "Hanzo",
+		"updatedAt": 1798486868433,
+		"best_counter": [
+			{
+				"id": 24,
+				"increase_win_rate": -0.053965
+			},
+			{
+				"id": 84,
+				"increase_win_rate": -0.033432
+			},
+			{
+				"id": 113,
+				"increase_win_rate": -0.027167
+			},
+			{
+				"id": 51,
+				"increase_win_rate": -0.025343
+			},
+			{
+				"id": 27,
+				"increase_win_rate": -0.025326
+			}
+		],
+		"worst_counter": [
+			{
+				"id": 48,
+				"increase_win_rate": 0.03044
+			},
+			{
+				"id": 121,
+				"increase_win_rate": 0.030139
+			},
+			{
+				"id": 2,
+				"increase_win_rate": 0.026111
+			},
+			{
+				"id": 10,
+				"increase_win_rate": 0.02354
+			},
+			{
+				"id": 117,
+				"increase_win_rate": 0.022477
+			}
+		]
+	},
+	{
+		"id": 70,
+		"name": "Belerick",
+		"updatedAt": 1798486868433,
+		"best_counter": [
+			{
+				"id": 100,
+				"increase_win_rate": -0.029776
+			},
+			{
+				"id": 115,
+				"increase_win_rate": -0.02827
+			},
+			{
+				"id": 132,
+				"increase_win_rate": -0.02747
+			},
+			{
+				"id": 53,
+				"increase_win_rate": -0.027143
+			},
+			{
+				"id": 105,
+				"increase_win_rate": -0.026858
+			}
+		],
+		"worst_counter": [
+			{
+				"id": 1,
+				"increase_win_rate": 0.037689
+			},
+			{
+				"id": 50,
+				"increase_win_rate": 0.023707
+			},
+			{
+				"id": 3,
+				"increase_win_rate": 0.022329
+			},
+			{
+				"id": 32,
+				"increase_win_rate": 0.022182
+			},
+			{
+				"id": 90,
+				"increase_win_rate": 0.020963
+			}
+		]
+	},
+	{
+		"id": 71,
+		"name": "Kimmy",
+		"updatedAt": 1798486868433,
+		"best_counter": [
+			{
+				"id": 20,
+				"increase_win_rate": -0.035311
+			},
+			{
+				"id": 8,
+				"increase_win_rate": -0.030605
+			},
+			{
+				"id": 17,
+				"increase_win_rate": -0.023189
+			},
+			{
+				"id": 120,
+				"increase_win_rate": -0.021194
+			},
+			{
+				"id": 62,
+				"increase_win_rate": -0.01881
+			}
+		],
+		"worst_counter": [
+			{
+				"id": 27,
+				"increase_win_rate": 0.031489
+			},
+			{
+				"id": 113,
+				"increase_win_rate": 0.026544
+			},
+			{
+				"id": 4,
+				"increase_win_rate": 0.020322
+			},
+			{
+				"id": 69,
+				"increase_win_rate": 0.020092
+			},
+			{
+				"id": 49,
+				"increase_win_rate": 0.018584
+			}
+		]
+	},
+	{
+		"id": 72,
+		"name": "Thamuz",
+		"updatedAt": 1798486868433,
+		"best_counter": [
+			{
+				"id": 123,
+				"increase_win_rate": -0.048674
+			},
+			{
+				"id": 57,
+				"increase_win_rate": -0.030355
+			},
+			{
+				"id": 40,
+				"increase_win_rate": -0.024035
+			},
+			{
+				"id": 83,
+				"increase_win_rate": -0.023591
+			},
+			{
+				"id": 97,
+				"increase_win_rate": -0.022939
+			}
+		],
+		"worst_counter": [
+			{
+				"id": 7,
+				"increase_win_rate": 0.025571
+			},
+			{
+				"id": 4,
+				"increase_win_rate": 0.020688
+			},
+			{
+				"id": 48,
+				"increase_win_rate": 0.020189
+			},
+			{
+				"id": 25,
+				"increase_win_rate": 0.017568
+			},
+			{
+				"id": 3,
+				"increase_win_rate": 0.017116
+			}
+		]
+	},
+	{
+		"id": 73,
+		"name": "Harith",
+		"updatedAt": 1798486868433,
+		"best_counter": [
+			{
+				"id": 106,
+				"increase_win_rate": -0.054547
+			},
+			{
+				"id": 111,
+				"increase_win_rate": -0.031787
+			},
+			{
+				"id": 74,
+				"increase_win_rate": -0.030868
+			},
+			{
+				"id": 46,
+				"increase_win_rate": -0.025629
+			},
+			{
+				"id": 124,
+				"increase_win_rate": -0.025457
+			}
+		],
+		"worst_counter": [
+			{
+				"id": 20,
+				"increase_win_rate": 0.033234
+			},
+			{
+				"id": 37,
+				"increase_win_rate": 0.031002
+			},
+			{
+				"id": 8,
+				"increase_win_rate": 0.030496
+			},
+			{
+				"id": 25,
+				"increase_win_rate": 0.024347
+			},
+			{
+				"id": 126,
+				"increase_win_rate": 0.024153
+			}
+		]
+	},
+	{
+		"id": 74,
+		"name": "Minsitthar",
+		"updatedAt": 1798486868433,
+		"best_counter": [
+			{
+				"id": 24,
+				"increase_win_rate": -0.038865
+			},
+			{
+				"id": 113,
+				"increase_win_rate": -0.03288
+			},
+			{
+				"id": 108,
+				"increase_win_rate": -0.030013
+			},
+			{
+				"id": 83,
+				"increase_win_rate": -0.024045
+			},
+			{
+				"id": 87,
+				"increase_win_rate": -0.020167
+			}
+		],
+		"worst_counter": [
+			{
+				"id": 106,
+				"increase_win_rate": 0.044425
+			},
+			{
+				"id": 22,
+				"increase_win_rate": 0.03629
+			},
+			{
+				"id": 73,
+				"increase_win_rate": 0.030868
+			},
+			{
+				"id": 127,
+				"increase_win_rate": 0.02879
+			},
+			{
+				"id": 58,
+				"increase_win_rate": 0.028362
+			}
+		]
+	},
+	{
+		"id": 75,
+		"name": "Kadita",
+		"updatedAt": 1798486868433,
+		"best_counter": [
+			{
+				"id": 132,
+				"increase_win_rate": -0.0261
+			},
+			{
+				"id": 4,
+				"increase_win_rate": -0.023334
+			},
+			{
+				"id": 106,
+				"increase_win_rate": -0.017523
+			},
+			{
+				"id": 76,
+				"increase_win_rate": -0.017015
+			},
+			{
+				"id": 125,
+				"increase_win_rate": -0.016205
+			}
+		],
+		"worst_counter": [
+			{
+				"id": 20,
+				"increase_win_rate": 0.044733
+			},
+			{
+				"id": 32,
+				"increase_win_rate": 0.028233
+			},
+			{
+				"id": 121,
+				"increase_win_rate": 0.024068
+			},
+			{
+				"id": 90,
+				"increase_win_rate": 0.020212
+			},
+			{
+				"id": 46,
+				"increase_win_rate": 0.017923
+			}
+		]
+	},
+	{
+		"id": 76,
+		"name": "Faramis",
+		"updatedAt": 1798486868433,
+		"best_counter": [
+			{
+				"id": 34,
+				"increase_win_rate": -0.039852
+			},
+			{
+				"id": 111,
+				"increase_win_rate": -0.036164
+			},
+			{
+				"id": 116,
+				"increase_win_rate": -0.02711
+			},
+			{
+				"id": 4,
+				"increase_win_rate": -0.026719
+			},
+			{
+				"id": 55,
+				"increase_win_rate": -0.023274
+			}
+		],
+		"worst_counter": [
+			{
+				"id": 104,
+				"increase_win_rate": 0.06241
+			},
+			{
+				"id": 27,
+				"increase_win_rate": 0.030866
+			},
+			{
+				"id": 89,
+				"increase_win_rate": 0.023697
+			},
+			{
+				"id": 84,
+				"increase_win_rate": 0.02181
+			},
+			{
+				"id": 80,
+				"increase_win_rate": 0.019398
+			}
+		]
+	},
+	{
+		"id": 77,
+		"name": "Badang",
+		"updatedAt": 1798486868433,
+		"best_counter": [
+			{
+				"id": 8,
+				"increase_win_rate": -0.02368
+			},
+			{
+				"id": 81,
+				"increase_win_rate": -0.017612
+			},
+			{
+				"id": 106,
+				"increase_win_rate": -0.016747
+			},
+			{
+				"id": 78,
+				"increase_win_rate": -0.016409
+			},
+			{
+				"id": 4,
+				"increase_win_rate": -0.016024
+			}
+		],
+		"worst_counter": [
+			{
+				"id": 17,
+				"increase_win_rate": 0.025001
+			},
+			{
+				"id": 27,
+				"increase_win_rate": 0.017647
+			},
+			{
+				"id": 118,
+				"increase_win_rate": 0.012281
+			},
+			{
+				"id": 16,
+				"increase_win_rate": 0.011838
+			},
+			{
+				"id": 94,
+				"increase_win_rate": 0.011436
+			}
+		]
+	},
+	{
+		"id": 78,
+		"name": "Khufra",
+		"updatedAt": 1798486868433,
+		"best_counter": [
+			{
+				"id": 4,
+				"increase_win_rate": -0.031728
+			},
+			{
+				"id": 125,
+				"increase_win_rate": -0.031401
+			},
+			{
+				"id": 11,
+				"increase_win_rate": -0.025556
+			},
+			{
+				"id": 19,
+				"increase_win_rate": -0.023078
+			},
+			{
+				"id": 124,
+				"increase_win_rate": -0.021844
+			}
+		],
+		"worst_counter": [
+			{
+				"id": 110,
+				"increase_win_rate": 0.027783
+			},
+			{
+				"id": 90,
+				"increase_win_rate": 0.027519
+			},
+			{
+				"id": 7,
+				"increase_win_rate": 0.027192
+			},
+			{
+				"id": 103,
+				"increase_win_rate": 0.026975
+			},
+			{
+				"id": 89,
+				"increase_win_rate": 0.025917
+			}
+		]
+	},
+	{
+		"id": 79,
+		"name": "Granger",
+		"updatedAt": 1798486868433,
+		"best_counter": [
+			{
+				"id": 17,
+				"increase_win_rate": -0.03406
+			},
+			{
+				"id": 35,
+				"increase_win_rate": -0.033087
+			},
+			{
+				"id": 59,
+				"increase_win_rate": -0.024219
+			},
+			{
+				"id": 123,
+				"increase_win_rate": -0.02381
+			},
+			{
+				"id": 9,
+				"increase_win_rate": -0.022251
+			}
+		],
+		"worst_counter": [
+			{
+				"id": 8,
+				"increase_win_rate": 0.058128
+			},
+			{
+				"id": 105,
+				"increase_win_rate": 0.023593
+			},
+			{
+				"id": 14,
+				"increase_win_rate": 0.022735
+			},
+			{
+				"id": 107,
+				"increase_win_rate": 0.019318
+			},
+			{
+				"id": 121,
+				"increase_win_rate": 0.018646
+			}
+		]
+	},
+	{
+		"id": 80,
+		"name": "Guinevere",
+		"updatedAt": 1798486868433,
+		"best_counter": [
+			{
+				"id": 48,
+				"increase_win_rate": -0.035778
+			},
+			{
+				"id": 88,
+				"increase_win_rate": -0.02797
+			},
+			{
+				"id": 89,
+				"increase_win_rate": -0.025157
+			},
+			{
+				"id": 78,
+				"increase_win_rate": -0.024971
+			},
+			{
+				"id": 118,
+				"increase_win_rate": -0.023548
+			}
+		],
+		"worst_counter": [
+			{
+				"id": 40,
+				"increase_win_rate": 0.021643
+			},
+			{
+				"id": 35,
+				"increase_win_rate": 0.021493
+			},
+			{
+				"id": 81,
+				"increase_win_rate": 0.020969
+			},
+			{
+				"id": 86,
+				"increase_win_rate": 0.017509
+			},
+			{
+				"id": 116,
+				"increase_win_rate": 0.017504
+			}
+		]
+	},
+	{
+		"id": 81,
+		"name": "Esmeralda",
+		"updatedAt": 1798486868433,
+		"best_counter": [
+			{
+				"id": 68,
+				"increase_win_rate": -0.036919
+			},
+			{
+				"id": 85,
+				"increase_win_rate": -0.033635
+			},
+			{
+				"id": 40,
+				"increase_win_rate": -0.03295
+			},
+			{
+				"id": 107,
+				"increase_win_rate": -0.031962
+			},
+			{
+				"id": 117,
+				"increase_win_rate": -0.027843
+			}
+		],
+		"worst_counter": [
+			{
+				"id": 20,
+				"increase_win_rate": 0.047518
+			},
+			{
+				"id": 102,
+				"increase_win_rate": 0.041621
+			},
+			{
+				"id": 113,
+				"increase_win_rate": 0.034103
+			},
+			{
+				"id": 64,
+				"increase_win_rate": 0.033555
+			},
+			{
+				"id": 37,
+				"increase_win_rate": 0.032463
+			}
+		]
+	},
+	{
+		"id": 82,
+		"name": "Terizla",
+		"updatedAt": 1798486868433,
+		"best_counter": [
+			{
+				"id": 83,
+				"increase_win_rate": -0.048834
+			},
+			{
+				"id": 57,
+				"increase_win_rate": -0.023224
+			},
+			{
+				"id": 101,
+				"increase_win_rate": -0.023049
+			},
+			{
+				"id": 55,
+				"increase_win_rate": -0.022251
+			},
+			{
+				"id": 40,
+				"increase_win_rate": -0.021669
+			}
+		],
+		"worst_counter": [
+			{
+				"id": 45,
+				"increase_win_rate": 0.024929
+			},
+			{
+				"id": 106,
+				"increase_win_rate": 0.022911
+			},
+			{
+				"id": 90,
+				"increase_win_rate": 0.017842
+			},
+			{
+				"id": 6,
+				"increase_win_rate": 0.017588
+			},
+			{
+				"id": 29,
+				"increase_win_rate": 0.017036
+			}
+		]
+	},
+	{
+		"id": 83,
+		"name": "X.Borg",
+		"updatedAt": 1798486868433,
+		"best_counter": [
+			{
+				"id": 102,
+				"increase_win_rate": -0.041381
+			},
+			{
+				"id": 97,
+				"increase_win_rate": -0.039528
+			},
+			{
+				"id": 112,
+				"increase_win_rate": -0.036934
+			},
+			{
+				"id": 16,
+				"increase_win_rate": -0.035722
+			},
+			{
+				"id": 84,
+				"increase_win_rate": -0.034242
+			}
+		],
+		"worst_counter": [
+			{
+				"id": 99,
+				"increase_win_rate": 0.061838
+			},
+			{
+				"id": 87,
+				"increase_win_rate": 0.060043
+			},
+			{
+				"id": 82,
+				"increase_win_rate": 0.048834
+			},
+			{
+				"id": 106,
+				"increase_win_rate": 0.040925
+			},
+			{
+				"id": 58,
+				"increase_win_rate": 0.040464
+			}
+		]
+	},
+	{
+		"id": 84,
+		"name": "Ling",
+		"updatedAt": 1798486868433,
+		"best_counter": [
+			{
+				"id": 24,
+				"increase_win_rate": -0.052643
+			},
+			{
+				"id": 3,
+				"increase_win_rate": -0.040527
+			},
+			{
+				"id": 12,
+				"increase_win_rate": -0.031432
+			},
+			{
+				"id": 8,
+				"increase_win_rate": -0.029069
+			},
+			{
+				"id": 127,
+				"increase_win_rate": -0.028837
+			}
+		],
+		"worst_counter": [
+			{
+				"id": 104,
+				"increase_win_rate": 0.034613
+			},
+			{
+				"id": 83,
+				"increase_win_rate": 0.034242
+			},
+			{
+				"id": 69,
+				"increase_win_rate": 0.033432
+			},
+			{
+				"id": 93,
+				"increase_win_rate": 0.030751
+			},
+			{
+				"id": 28,
+				"increase_win_rate": 0.03045
+			}
+		]
+	},
+	{
+		"id": 85,
+		"name": "Dyrroth",
+		"updatedAt": 1798486868433,
+		"best_counter": [
+			{
+				"id": 27,
+				"increase_win_rate": -0.022784
+			},
+			{
+				"id": 6,
+				"increase_win_rate": -0.019596
+			},
+			{
+				"id": 97,
+				"increase_win_rate": -0.01897
+			},
+			{
+				"id": 74,
+				"increase_win_rate": -0.018919
+			},
+			{
+				"id": 32,
+				"increase_win_rate": -0.018856
+			}
+		],
+		"worst_counter": [
+			{
+				"id": 81,
+				"increase_win_rate": 0.033635
+			},
+			{
+				"id": 59,
+				"increase_win_rate": 0.030925
+			},
+			{
+				"id": 31,
+				"increase_win_rate": 0.020568
+			},
+			{
+				"id": 4,
+				"increase_win_rate": 0.019633
+			},
+			{
+				"id": 125,
+				"increase_win_rate": 0.019401
+			}
+		]
+	},
+	{
+		"id": 86,
+		"name": "Lylia",
+		"updatedAt": 1798486868433,
+		"best_counter": [
+			{
+				"id": 101,
+				"increase_win_rate": -0.021794
+			},
+			{
+				"id": 102,
+				"increase_win_rate": -0.020609
+			},
+			{
+				"id": 118,
+				"increase_win_rate": -0.019165
+			},
+			{
+				"id": 80,
+				"increase_win_rate": -0.017509
+			},
+			{
+				"id": 14,
+				"increase_win_rate": -0.016835
+			}
+		],
+		"worst_counter": [
+			{
+				"id": 99,
+				"increase_win_rate": 0.02187
+			},
+			{
+				"id": 28,
+				"increase_win_rate": 0.021495
+			},
+			{
+				"id": 32,
+				"increase_win_rate": 0.02116
+			},
+			{
+				"id": 60,
+				"increase_win_rate": 0.020284
+			},
+			{
+				"id": 4,
+				"increase_win_rate": 0.018859
+			}
+		]
+	},
+	{
+		"id": 87,
+		"name": "Baxia",
+		"updatedAt": 1798486868433,
+		"best_counter": [
+			{
+				"id": 83,
+				"increase_win_rate": -0.060043
+			},
+			{
+				"id": 40,
+				"increase_win_rate": -0.032324
+			},
+			{
+				"id": 20,
+				"increase_win_rate": -0.03223
+			},
+			{
+				"id": 123,
+				"increase_win_rate": -0.029504
+			},
+			{
+				"id": 94,
+				"increase_win_rate": -0.026711
+			}
+		],
+		"worst_counter": [
+			{
+				"id": 130,
+				"increase_win_rate": 0.037018
+			},
+			{
+				"id": 106,
+				"increase_win_rate": 0.02946
+			},
+			{
+				"id": 41,
+				"increase_win_rate": 0.028774
+			},
+			{
+				"id": 3,
+				"increase_win_rate": 0.027171
+			},
+			{
+				"id": 4,
+				"increase_win_rate": 0.026289
+			}
+		]
+	},
+	{
+		"id": 88,
+		"name": "Masha",
+		"updatedAt": 1798486868433,
+		"best_counter": [
+			{
+				"id": 22,
+				"increase_win_rate": -0.042295
+			},
+			{
+				"id": 12,
+				"increase_win_rate": -0.030209
+			},
+			{
+				"id": 108,
+				"increase_win_rate": -0.02569
+			},
+			{
+				"id": 101,
+				"increase_win_rate": -0.025304
+			},
+			{
+				"id": 34,
+				"increase_win_rate": -0.025094
+			}
+		],
+		"worst_counter": [
+			{
+				"id": 123,
+				"increase_win_rate": 0.034476
+			},
+			{
+				"id": 80,
+				"increase_win_rate": 0.02797
+			},
+			{
+				"id": 15,
+				"increase_win_rate": 0.026344
+			},
+			{
+				"id": 51,
+				"increase_win_rate": 0.026169
+			},
+			{
+				"id": 53,
+				"increase_win_rate": 0.025791
+			}
+		]
+	},
+	{
+		"id": 89,
+		"name": "Wanwan",
+		"updatedAt": 1798486868433,
+		"best_counter": [
+			{
+				"id": 106,
+				"increase_win_rate": -0.075902
+			},
+			{
+				"id": 68,
+				"increase_win_rate": -0.037621
+			},
+			{
+				"id": 43,
+				"increase_win_rate": -0.035368
+			},
+			{
+				"id": 12,
+				"increase_win_rate": -0.033117
+			},
+			{
+				"id": 33,
+				"increase_win_rate": -0.029078
+			}
+		],
+		"worst_counter": [
+			{
+				"id": 113,
+				"increase_win_rate": 0.050361
+			},
+			{
+				"id": 93,
+				"increase_win_rate": 0.037838
+			},
+			{
+				"id": 121,
+				"increase_win_rate": 0.033504
+			},
+			{
+				"id": 104,
+				"increase_win_rate": 0.031426
+			},
+			{
+				"id": 28,
+				"increase_win_rate": 0.030081
+			}
+		]
+	},
+	{
+		"id": 90,
+		"name": "Silvanna",
+		"updatedAt": 1798486868433,
+		"best_counter": [
+			{
+				"id": 111,
+				"increase_win_rate": -0.036648
+			},
+			{
+				"id": 97,
+				"increase_win_rate": -0.034685
+			},
+			{
+				"id": 99,
+				"increase_win_rate": -0.03157
+			},
+			{
+				"id": 84,
+				"increase_win_rate": -0.029031
+			},
+			{
+				"id": 78,
+				"increase_win_rate": -0.027519
+			}
+		],
+		"worst_counter": [
+			{
+				"id": 109,
+				"increase_win_rate": 0.025992
+			},
+			{
+				"id": 112,
+				"increase_win_rate": 0.022079
+			},
+			{
+				"id": 55,
+				"increase_win_rate": 0.021873
+			},
+			{
+				"id": 123,
+				"increase_win_rate": 0.020075
+			},
+			{
+				"id": 33,
+				"increase_win_rate": 0.018831
+			}
+		]
+	},
+	{
+		"id": 91,
+		"name": "Cecilion",
+		"updatedAt": 1798486868433,
+		"best_counter": [
+			{
+				"id": 21,
+				"increase_win_rate": -0.016408
+			},
+			{
+				"id": 121,
+				"increase_win_rate": -0.014209
+			},
+			{
+				"id": 69,
+				"increase_win_rate": -0.013552
+			},
+			{
+				"id": 51,
+				"increase_win_rate": -0.011963
+			},
+			{
+				"id": 118,
+				"increase_win_rate": -0.011924
+			}
+		],
+		"worst_counter": [
+			{
+				"id": 20,
+				"increase_win_rate": 0.048152
+			},
+			{
+				"id": 108,
+				"increase_win_rate": 0.015341
+			},
+			{
+				"id": 117,
+				"increase_win_rate": 0.014453
+			},
+			{
+				"id": 99,
+				"increase_win_rate": 0.014393
+			},
+			{
+				"id": 106,
+				"increase_win_rate": 0.013688
+			}
+		]
+	},
+	{
+		"id": 92,
+		"name": "Carmilla",
+		"updatedAt": 1798486868433,
+		"best_counter": [
+			{
+				"id": 110,
+				"increase_win_rate": -0.044279
+			},
+			{
+				"id": 83,
+				"increase_win_rate": -0.026957
+			},
+			{
+				"id": 102,
+				"increase_win_rate": -0.024851
+			},
+			{
+				"id": 84,
+				"increase_win_rate": -0.021827
+			},
+			{
+				"id": 97,
+				"increase_win_rate": -0.020876
+			}
+		],
+		"worst_counter": [
+			{
+				"id": 124,
+				"increase_win_rate": 0.025246
+			},
+			{
+				"id": 35,
+				"increase_win_rate": 0.020934
+			},
+			{
+				"id": 94,
+				"increase_win_rate": 0.020799
+			},
+			{
+				"id": 32,
+				"increase_win_rate": 0.02056
+			},
+			{
+				"id": 104,
+				"increase_win_rate": 0.01991
+			}
+		]
+	},
+	{
+		"id": 93,
+		"name": "Atlas",
+		"updatedAt": 1798486868433,
+		"best_counter": [
+			{
+				"id": 132,
+				"increase_win_rate": -0.056134
+			},
+			{
+				"id": 89,
+				"increase_win_rate": -0.037838
+			},
+			{
+				"id": 110,
+				"increase_win_rate": -0.037502
+			},
+			{
+				"id": 84,
+				"increase_win_rate": -0.030751
+			},
+			{
+				"id": 4,
+				"increase_win_rate": -0.030744
+			}
+		],
+		"worst_counter": [
+			{
+				"id": 18,
+				"increase_win_rate": 0.036758
+			},
+			{
+				"id": 15,
+				"increase_win_rate": 0.03028
+			},
+			{
+				"id": 34,
+				"increase_win_rate": 0.030267
+			},
+			{
+				"id": 20,
+				"increase_win_rate": 0.029041
+			},
+			{
+				"id": 94,
+				"increase_win_rate": 0.026177
+			}
+		]
+	},
+	{
+		"id": 94,
+		"name": "Popol and Kupa",
+		"updatedAt": 1798486868433,
+		"best_counter": [
+			{
+				"id": 93,
+				"increase_win_rate": -0.026177
+			},
+			{
+				"id": 60,
+				"increase_win_rate": -0.025111
+			},
+			{
+				"id": 4,
+				"increase_win_rate": -0.022978
+			},
+			{
+				"id": 131,
+				"increase_win_rate": -0.022155
+			},
+			{
+				"id": 107,
+				"increase_win_rate": -0.02192
+			}
+		],
+		"worst_counter": [
+			{
+				"id": 20,
+				"increase_win_rate": 0.031857
+			},
+			{
+				"id": 87,
+				"increase_win_rate": 0.026711
+			},
+			{
+				"id": 61,
+				"increase_win_rate": 0.024767
+			},
+			{
+				"id": 54,
+				"increase_win_rate": 0.023392
+			},
+			{
+				"id": 33,
+				"increase_win_rate": 0.021716
+			}
+		]
+	},
+	{
+		"id": 95,
+		"name": "Yu Zhong",
+		"updatedAt": 1798486868433,
+		"best_counter": [
+			{
+				"id": 88,
+				"increase_win_rate": -0.022058
+			},
+			{
+				"id": 68,
+				"increase_win_rate": -0.020841
+			},
+			{
+				"id": 65,
+				"increase_win_rate": -0.018915
+			},
+			{
+				"id": 89,
+				"increase_win_rate": -0.018542
+			},
+			{
+				"id": 40,
+				"increase_win_rate": -0.016768
+			}
+		],
+		"worst_counter": [
+			{
+				"id": 104,
+				"increase_win_rate": 0.023585
+			},
+			{
+				"id": 90,
+				"increase_win_rate": 0.021432
+			},
+			{
+				"id": 94,
+				"increase_win_rate": 0.020288
+			},
+			{
+				"id": 74,
+				"increase_win_rate": 0.020091
+			},
+			{
+				"id": 93,
+				"increase_win_rate": 0.017363
+			}
+		]
+	},
+	{
+		"id": 96,
+		"name": "Luo Yi",
+		"updatedAt": 1798486868433,
+		"best_counter": [
+			{
+				"id": 97,
+				"increase_win_rate": -0.02439
+			},
+			{
+				"id": 118,
+				"increase_win_rate": -0.024167
+			},
+			{
+				"id": 105,
+				"increase_win_rate": -0.021537
+			},
+			{
+				"id": 51,
+				"increase_win_rate": -0.017817
+			},
+			{
+				"id": 20,
+				"increase_win_rate": -0.016722
+			}
+		],
+		"worst_counter": [
+			{
+				"id": 34,
+				"increase_win_rate": 0.035678
+			},
+			{
+				"id": 124,
+				"increase_win_rate": 0.027335
+			},
+			{
+				"id": 7,
+				"increase_win_rate": 0.021699
+			},
+			{
+				"id": 94,
+				"increase_win_rate": 0.01984
+			},
+			{
+				"id": 117,
+				"increase_win_rate": 0.017141
+			}
+		]
+	},
+	{
+		"id": 97,
+		"name": "Benedetta",
+		"updatedAt": 1798486868433,
+		"best_counter": [
+			{
+				"id": 106,
+				"increase_win_rate": -0.032566
+			},
+			{
+				"id": 102,
+				"increase_win_rate": -0.026977
+			},
+			{
+				"id": 12,
+				"increase_win_rate": -0.02615
+			},
+			{
+				"id": 130,
+				"increase_win_rate": -0.02585
+			},
+			{
+				"id": 3,
+				"increase_win_rate": -0.023619
+			}
+		],
+		"worst_counter": [
+			{
+				"id": 28,
+				"increase_win_rate": 0.045975
+			},
+			{
+				"id": 83,
+				"increase_win_rate": 0.039528
+			},
+			{
+				"id": 90,
+				"increase_win_rate": 0.034685
+			},
+			{
+				"id": 60,
+				"increase_win_rate": 0.027769
+			},
+			{
+				"id": 57,
+				"increase_win_rate": 0.027079
+			}
+		]
+	},
+	{
+		"id": 98,
+		"name": "Khaleed",
+		"updatedAt": 1798486868433,
+		"best_counter": [
+			{
+				"id": 106,
+				"increase_win_rate": -0.033791
+			},
+			{
+				"id": 117,
+				"increase_win_rate": -0.021998
+			},
+			{
+				"id": 53,
+				"increase_win_rate": -0.020967
+			},
+			{
+				"id": 67,
+				"increase_win_rate": -0.019428
+			},
+			{
+				"id": 73,
+				"increase_win_rate": -0.019147
+			}
+		],
+		"worst_counter": [
+			{
+				"id": 51,
+				"increase_win_rate": 0.025031
+			},
+			{
+				"id": 113,
+				"increase_win_rate": 0.018863
+			},
+			{
+				"id": 42,
+				"increase_win_rate": 0.017279
+			},
+			{
+				"id": 60,
+				"increase_win_rate": 0.01697
+			},
+			{
+				"id": 16,
+				"increase_win_rate": 0.016945
+			}
+		]
+	},
+	{
+		"id": 99,
+		"name": "Barats",
+		"updatedAt": 1798486868433,
+		"best_counter": [
+			{
+				"id": 83,
+				"increase_win_rate": -0.061838
+			},
+			{
+				"id": 101,
+				"increase_win_rate": -0.037946
+			},
+			{
+				"id": 4,
+				"increase_win_rate": -0.035635
+			},
+			{
+				"id": 23,
+				"increase_win_rate": -0.032179
+			},
+			{
+				"id": 57,
+				"increase_win_rate": -0.030898
+			}
+		],
+		"worst_counter": [
+			{
+				"id": 45,
+				"increase_win_rate": 0.032181
+			},
+			{
+				"id": 90,
+				"increase_win_rate": 0.03157
+			},
+			{
+				"id": 15,
+				"increase_win_rate": 0.026175
+			},
+			{
+				"id": 7,
+				"increase_win_rate": 0.026032
+			},
+			{
+				"id": 100,
+				"increase_win_rate": 0.022245
+			}
+		]
+	},
+	{
+		"id": 100,
+		"name": "Brody",
+		"updatedAt": 1798486868433,
+		"best_counter": [
+			{
+				"id": 78,
+				"increase_win_rate": -0.022372
+			},
+			{
+				"id": 99,
+				"increase_win_rate": -0.022245
+			},
+			{
+				"id": 48,
+				"increase_win_rate": -0.01879
+			},
+			{
+				"id": 3,
+				"increase_win_rate": -0.016506
+			},
+			{
+				"id": 117,
+				"increase_win_rate": -0.01616
+			}
+		],
+		"worst_counter": [
+			{
+				"id": 8,
+				"increase_win_rate": 0.040334
+			},
+			{
+				"id": 70,
+				"increase_win_rate": 0.029776
+			},
+			{
+				"id": 43,
+				"increase_win_rate": 0.028103
+			},
+			{
+				"id": 24,
+				"increase_win_rate": 0.026259
+			},
+			{
+				"id": 51,
+				"increase_win_rate": 0.023079
+			}
+		]
+	},
+	{
+		"id": 101,
+		"name": "Yve",
+		"updatedAt": 1798486868433,
+		"best_counter": [
+			{
+				"id": 17,
+				"increase_win_rate": -0.03389
+			},
+			{
+				"id": 22,
+				"increase_win_rate": -0.029356
+			},
+			{
+				"id": 3,
+				"increase_win_rate": -0.02566
+			},
+			{
+				"id": 128,
+				"increase_win_rate": -0.021396
+			},
+			{
+				"id": 7,
+				"increase_win_rate": -0.020075
+			}
+		],
+		"worst_counter": [
+			{
+				"id": 20,
+				"increase_win_rate": 0.056369
+			},
+			{
+				"id": 99,
+				"increase_win_rate": 0.037946
+			},
+			{
+				"id": 4,
+				"increase_win_rate": 0.030218
+			},
+			{
+				"id": 83,
+				"increase_win_rate": 0.02891
+			},
+			{
+				"id": 106,
+				"increase_win_rate": 0.028663
+			}
+		]
+	},
+	{
+		"id": 102,
+		"name": "Mathilda",
+		"updatedAt": 1798486868433,
+		"best_counter": [
+			{
+				"id": 81,
+				"increase_win_rate": -0.041621
+			},
+			{
+				"id": 33,
+				"increase_win_rate": -0.030103
+			},
+			{
+				"id": 7,
+				"increase_win_rate": -0.029064
+			},
+			{
+				"id": 46,
+				"increase_win_rate": -0.028481
+			},
+			{
+				"id": 34,
+				"increase_win_rate": -0.028259
+			}
+		],
+		"worst_counter": [
+			{
+				"id": 24,
+				"increase_win_rate": 0.041856
+			},
+			{
+				"id": 83,
+				"increase_win_rate": 0.041381
+			},
+			{
+				"id": 57,
+				"increase_win_rate": 0.03305
+			},
+			{
+				"id": 28,
+				"increase_win_rate": 0.031008
+			},
+			{
+				"id": 97,
+				"increase_win_rate": 0.026977
+			}
+		]
+	},
+	{
+		"id": 103,
+		"name": "Paquito",
+		"updatedAt": 1798486868433,
+		"best_counter": [
+			{
+				"id": 81,
+				"increase_win_rate": -0.028192
+			},
+			{
+				"id": 78,
+				"increase_win_rate": -0.026975
+			},
+			{
+				"id": 124,
+				"increase_win_rate": -0.022107
+			},
+			{
+				"id": 106,
+				"increase_win_rate": -0.02156
+			},
+			{
+				"id": 114,
+				"increase_win_rate": -0.020704
+			}
+		],
+		"worst_counter": [
+			{
+				"id": 24,
+				"increase_win_rate": 0.038051
+			},
+			{
+				"id": 83,
+				"increase_win_rate": 0.02952
+			},
+			{
+				"id": 8,
+				"increase_win_rate": 0.024265
+			},
+			{
+				"id": 97,
+				"increase_win_rate": 0.017333
+			},
+			{
+				"id": 27,
+				"increase_win_rate": 0.016145
+			}
+		]
+	},
+	{
+		"id": 104,
+		"name": "Gloo",
+		"updatedAt": 1798486868433,
+		"best_counter": [
+			{
+				"id": 76,
+				"increase_win_rate": -0.06241
+			},
+			{
+				"id": 31,
+				"increase_win_rate": -0.045093
+			},
+			{
+				"id": 107,
+				"increase_win_rate": -0.038204
+			},
+			{
+				"id": 29,
+				"increase_win_rate": -0.037401
+			},
+			{
+				"id": 4,
+				"increase_win_rate": -0.035947
+			}
+		],
+		"worst_counter": [
+			{
+				"id": 109,
+				"increase_win_rate": 0.043544
+			},
+			{
+				"id": 32,
+				"increase_win_rate": 0.035377
+			},
+			{
+				"id": 113,
+				"increase_win_rate": 0.028298
+			},
+			{
+				"id": 53,
+				"increase_win_rate": 0.028207
+			},
+			{
+				"id": 54,
+				"increase_win_rate": 0.026515
+			}
+		]
+	},
+	{
+		"id": 105,
+		"name": "Beatrix",
+		"updatedAt": 1798486868433,
+		"best_counter": [
+			{
+				"id": 79,
+				"increase_win_rate": -0.023593
+			},
+			{
+				"id": 118,
+				"increase_win_rate": -0.021478
+			},
+			{
+				"id": 31,
+				"increase_win_rate": -0.021446
+			},
+			{
+				"id": 3,
+				"increase_win_rate": -0.020103
+			},
+			{
+				"id": 26,
+				"increase_win_rate": -0.019959
+			}
+		],
+		"worst_counter": [
+			{
+				"id": 34,
+				"increase_win_rate": 0.050765
+			},
+			{
+				"id": 111,
+				"increase_win_rate": 0.030995
+			},
+			{
+				"id": 60,
+				"increase_win_rate": 0.029486
+			},
+			{
+				"id": 70,
+				"increase_win_rate": 0.026858
+			},
+			{
+				"id": 87,
+				"increase_win_rate": 0.022957
+			}
+		]
+	},
+	{
+		"id": 106,
+		"name": "Phoveus",
+		"updatedAt": 1798486868433,
+		"best_counter": [
+			{
+				"id": 74,
+				"increase_win_rate": -0.044425
+			},
+			{
+				"id": 83,
+				"increase_win_rate": -0.040925
+			},
+			{
+				"id": 81,
+				"increase_win_rate": -0.032129
+			},
+			{
+				"id": 11,
+				"increase_win_rate": -0.031318
+			},
+			{
+				"id": 4,
+				"increase_win_rate": -0.030672
+			}
+		],
+		"worst_counter": [
+			{
+				"id": 89,
+				"increase_win_rate": 0.075902
+			},
+			{
+				"id": 73,
+				"increase_win_rate": 0.054547
+			},
+			{
+				"id": 22,
+				"increase_win_rate": 0.039236
+			},
+			{
+				"id": 98,
+				"increase_win_rate": 0.033791
+			},
+			{
+				"id": 127,
+				"increase_win_rate": 0.033225
+			}
+		]
+	},
+	{
+		"id": 107,
+		"name": "Natan",
+		"updatedAt": 1798486868433,
+		"best_counter": [
+			{
+				"id": 20,
+				"increase_win_rate": -0.031665
+			},
+			{
+				"id": 120,
+				"increase_win_rate": -0.021551
+			},
+			{
+				"id": 17,
+				"increase_win_rate": -0.020599
+			},
+			{
+				"id": 97,
+				"increase_win_rate": -0.019545
+			},
+			{
+				"id": 79,
+				"increase_win_rate": -0.019318
+			}
+		],
+		"worst_counter": [
+			{
+				"id": 27,
+				"increase_win_rate": 0.055296
+			},
+			{
+				"id": 104,
+				"increase_win_rate": 0.038204
+			},
+			{
+				"id": 50,
+				"increase_win_rate": 0.034174
+			},
+			{
+				"id": 81,
+				"increase_win_rate": 0.031962
+			},
+			{
+				"id": 32,
+				"increase_win_rate": 0.028105
+			}
+		]
+	},
+	{
+		"id": 108,
+		"name": "Aulus",
+		"updatedAt": 1798486868433,
+		"best_counter": [
+			{
+				"id": 4,
+				"increase_win_rate": -0.022639
+			},
+			{
+				"id": 34,
+				"increase_win_rate": -0.022328
+			},
+			{
+				"id": 112,
+				"increase_win_rate": -0.018768
+			},
+			{
+				"id": 40,
+				"increase_win_rate": -0.017983
+			},
+			{
+				"id": 2,
+				"increase_win_rate": -0.016519
+			}
+		],
+		"worst_counter": [
+			{
+				"id": 104,
+				"increase_win_rate": 0.031781
+			},
+			{
+				"id": 74,
+				"increase_win_rate": 0.030013
+			},
+			{
+				"id": 88,
+				"increase_win_rate": 0.02569
+			},
+			{
+				"id": 3,
+				"increase_win_rate": 0.021773
+			},
+			{
+				"id": 24,
+				"increase_win_rate": 0.020404
+			}
+		]
+	},
+	{
+		"id": 109,
+		"name": "Aamon",
+		"updatedAt": 1798486868433,
+		"best_counter": [
+			{
+				"id": 104,
+				"increase_win_rate": -0.043544
+			},
+			{
+				"id": 20,
+				"increase_win_rate": -0.032446
+			},
+			{
+				"id": 21,
+				"increase_win_rate": -0.026165
+			},
+			{
+				"id": 90,
+				"increase_win_rate": -0.025992
+			},
+			{
+				"id": 93,
+				"increase_win_rate": -0.024939
+			}
+		],
+		"worst_counter": [
+			{
+				"id": 123,
+				"increase_win_rate": 0.036896
+			},
+			{
+				"id": 132,
+				"increase_win_rate": 0.025225
+			},
+			{
+				"id": 12,
+				"increase_win_rate": 0.02388
+			},
+			{
+				"id": 65,
+				"increase_win_rate": 0.021127
+			},
+			{
+				"id": 124,
+				"increase_win_rate": 0.017989
+			}
+		]
+	},
+	{
+		"id": 110,
+		"name": "Valentina",
+		"updatedAt": 1798486868433,
+		"best_counter": [
+			{
+				"id": 106,
+				"increase_win_rate": -0.030786
+			},
+			{
+				"id": 78,
+				"increase_win_rate": -0.027783
+			},
+			{
+				"id": 74,
+				"increase_win_rate": -0.021891
+			},
+			{
+				"id": 46,
+				"increase_win_rate": -0.021192
+			},
+			{
+				"id": 132,
+				"increase_win_rate": -0.020924
+			}
+		],
+		"worst_counter": [
+			{
+				"id": 92,
+				"increase_win_rate": 0.044279
+			},
+			{
+				"id": 93,
+				"increase_win_rate": 0.037502
+			},
+			{
+				"id": 127,
+				"increase_win_rate": 0.02914
+			},
+			{
+				"id": 83,
+				"increase_win_rate": 0.027608
+			},
+			{
+				"id": 129,
+				"increase_win_rate": 0.024323
+			}
+		]
+	},
+	{
+		"id": 111,
+		"name": "Edith",
+		"updatedAt": 1798486868433,
+		"best_counter": [
+			{
+				"id": 20,
+				"increase_win_rate": -0.05499
+			},
+			{
+				"id": 105,
+				"increase_win_rate": -0.030995
+			},
+			{
+				"id": 27,
+				"increase_win_rate": -0.021001
+			},
+			{
+				"id": 74,
+				"increase_win_rate": -0.01979
+			},
+			{
+				"id": 57,
+				"increase_win_rate": -0.018746
+			}
+		],
+		"worst_counter": [
+			{
+				"id": 90,
+				"increase_win_rate": 0.036648
+			},
+			{
+				"id": 76,
+				"increase_win_rate": 0.036164
+			},
+			{
+				"id": 4,
+				"increase_win_rate": 0.034828
+			},
+			{
+				"id": 73,
+				"increase_win_rate": 0.031787
+			},
+			{
+				"id": 102,
+				"increase_win_rate": 0.027975
+			}
+		]
+	},
+	{
+		"id": 112,
+		"name": "Floryn",
+		"updatedAt": 1798486868433,
+		"best_counter": [
+			{
+				"id": 20,
+				"increase_win_rate": -0.035248
+			},
+			{
+				"id": 121,
+				"increase_win_rate": -0.027114
+			},
+			{
+				"id": 113,
+				"increase_win_rate": -0.023773
+			},
+			{
+				"id": 10,
+				"increase_win_rate": -0.023557
+			},
+			{
+				"id": 124,
+				"increase_win_rate": -0.022944
+			}
+		],
+		"worst_counter": [
+			{
+				"id": 132,
+				"increase_win_rate": 0.040931
+			},
+			{
+				"id": 83,
+				"increase_win_rate": 0.036934
+			},
+			{
+				"id": 4,
+				"increase_win_rate": 0.036249
+			},
+			{
+				"id": 84,
+				"increase_win_rate": 0.027846
+			},
+			{
+				"id": 88,
+				"increase_win_rate": 0.024608
+			}
+		]
+	},
+	{
+		"id": 113,
+		"name": "Yin",
+		"updatedAt": 1798486868433,
+		"best_counter": [
+			{
+				"id": 89,
+				"increase_win_rate": -0.050361
+			},
+			{
+				"id": 81,
+				"increase_win_rate": -0.034103
+			},
+			{
+				"id": 104,
+				"increase_win_rate": -0.028298
+			},
+			{
+				"id": 130,
+				"increase_win_rate": -0.027226
+			},
+			{
+				"id": 71,
+				"increase_win_rate": -0.026544
+			}
+		],
+		"worst_counter": [
+			{
+				"id": 74,
+				"increase_win_rate": 0.03288
+			},
+			{
+				"id": 34,
+				"increase_win_rate": 0.030862
+			},
+			{
+				"id": 48,
+				"increase_win_rate": 0.029861
+			},
+			{
+				"id": 69,
+				"increase_win_rate": 0.027167
+			},
+			{
+				"id": 7,
+				"increase_win_rate": 0.024133
+			}
+		]
+	},
+	{
+		"id": 114,
+		"name": "Melissa",
+		"updatedAt": 1798486868433,
+		"best_counter": [
+			{
+				"id": 42,
+				"increase_win_rate": -0.018819
+			},
+			{
+				"id": 70,
+				"increase_win_rate": -0.018689
+			},
+			{
+				"id": 83,
+				"increase_win_rate": -0.017059
+			},
+			{
+				"id": 82,
+				"increase_win_rate": -0.016788
+			},
+			{
+				"id": 121,
+				"increase_win_rate": -0.016536
+			}
+		],
+		"worst_counter": [
+			{
+				"id": 20,
+				"increase_win_rate": 0.037223
+			},
+			{
+				"id": 7,
+				"increase_win_rate": 0.026989
+			},
+			{
+				"id": 118,
+				"increase_win_rate": 0.026495
+			},
+			{
+				"id": 124,
+				"increase_win_rate": 0.026405
+			},
+			{
+				"id": 64,
+				"increase_win_rate": 0.023591
+			}
+		]
+	},
+	{
+		"id": 115,
+		"name": "Xavier",
+		"updatedAt": 1798486868433,
+		"best_counter": [
+			{
+				"id": 24,
+				"increase_win_rate": -0.040969
+			},
+			{
+				"id": 51,
+				"increase_win_rate": -0.026176
+			},
+			{
+				"id": 20,
+				"increase_win_rate": -0.022591
+			},
+			{
+				"id": 17,
+				"increase_win_rate": -0.020661
+			},
+			{
+				"id": 64,
+				"increase_win_rate": -0.018692
+			}
+		],
+		"worst_counter": [
+			{
+				"id": 70,
+				"increase_win_rate": 0.02827
+			},
+			{
+				"id": 59,
+				"increase_win_rate": 0.025104
+			},
+			{
+				"id": 99,
+				"increase_win_rate": 0.021908
+			},
+			{
+				"id": 93,
+				"increase_win_rate": 0.02086
+			},
+			{
+				"id": 82,
+				"increase_win_rate": 0.020091
+			}
+		]
+	},
+	{
+		"id": 116,
+		"name": "Julian",
+		"updatedAt": 1798486868433,
+		"best_counter": [
+			{
+				"id": 105,
+				"increase_win_rate": -0.017525
+			},
+			{
+				"id": 80,
+				"increase_win_rate": -0.017504
+			},
+			{
+				"id": 74,
+				"increase_win_rate": -0.017411
+			},
+			{
+				"id": 87,
+				"increase_win_rate": -0.016667
+			},
+			{
+				"id": 6,
+				"increase_win_rate": -0.015274
+			}
+		],
+		"worst_counter": [
+			{
+				"id": 76,
+				"increase_win_rate": 0.02711
+			},
+			{
+				"id": 81,
+				"increase_win_rate": 0.024006
+			},
+			{
+				"id": 4,
+				"increase_win_rate": 0.021522
+			},
+			{
+				"id": 106,
+				"increase_win_rate": 0.019687
+			},
+			{
+				"id": 48,
+				"increase_win_rate": 0.016798
+			}
+		]
+	},
+	{
+		"id": 117,
+		"name": "Fredrinn",
+		"updatedAt": 1798486868433,
+		"best_counter": [
+			{
+				"id": 57,
+				"increase_win_rate": -0.051794
+			},
+			{
+				"id": 40,
+				"increase_win_rate": -0.030341
+			},
+			{
+				"id": 123,
+				"increase_win_rate": -0.029197
+			},
+			{
+				"id": 23,
+				"increase_win_rate": -0.026642
+			},
+			{
+				"id": 28,
+				"increase_win_rate": -0.026482
+			}
+		],
+		"worst_counter": [
+			{
+				"id": 7,
+				"increase_win_rate": 0.029031
+			},
+			{
+				"id": 104,
+				"increase_win_rate": 0.02844
+			},
+			{
+				"id": 81,
+				"increase_win_rate": 0.027843
+			},
+			{
+				"id": 45,
+				"increase_win_rate": 0.022989
+			},
+			{
+				"id": 118,
+				"increase_win_rate": 0.022699
+			}
+		]
+	},
+	{
+		"id": 118,
+		"name": "Joy",
+		"updatedAt": 1798486868433,
+		"best_counter": [
+			{
+				"id": 31,
+				"increase_win_rate": -0.038406
+			},
+			{
+				"id": 33,
+				"increase_win_rate": -0.027109
+			},
+			{
+				"id": 114,
+				"increase_win_rate": -0.026495
+			},
+			{
+				"id": 12,
+				"increase_win_rate": -0.024878
+			},
+			{
+				"id": 22,
+				"increase_win_rate": -0.023161
+			}
+		],
+		"worst_counter": [
+			{
+				"id": 27,
+				"increase_win_rate": 0.04507
+			},
+			{
+				"id": 83,
+				"increase_win_rate": 0.025916
+			},
+			{
+				"id": 93,
+				"increase_win_rate": 0.024229
+			},
+			{
+				"id": 96,
+				"increase_win_rate": 0.024167
+			},
+			{
+				"id": 8,
+				"increase_win_rate": 0.023828
+			}
+		]
+	},
+	{
+		"id": 119,
+		"name": "Novaria",
+		"updatedAt": 1798486868433,
+		"best_counter": [
+			{
+				"id": 84,
+				"increase_win_rate": -0.029948
+			},
+			{
+				"id": 24,
+				"increase_win_rate": -0.02552
+			},
+			{
+				"id": 64,
+				"increase_win_rate": -0.019713
+			},
+			{
+				"id": 104,
+				"increase_win_rate": -0.018388
+			},
+			{
+				"id": 73,
+				"increase_win_rate": -0.016788
+			}
+		],
+		"worst_counter": [
+			{
+				"id": 48,
+				"increase_win_rate": 0.023688
+			},
+			{
+				"id": 57,
+				"increase_win_rate": 0.020289
+			},
+			{
+				"id": 60,
+				"increase_win_rate": 0.019131
+			},
+			{
+				"id": 28,
+				"increase_win_rate": 0.016732
+			},
+			{
+				"id": 41,
+				"increase_win_rate": 0.016248
+			}
+		]
+	},
+	{
+		"id": 120,
+		"name": "Arlott",
+		"updatedAt": 1798486868433,
+		"best_counter": [
+			{
+				"id": 106,
+				"increase_win_rate": -0.02428
+			},
+			{
+				"id": 127,
+				"increase_win_rate": -0.01953
+			},
+			{
+				"id": 45,
+				"increase_win_rate": -0.018836
+			},
+			{
+				"id": 128,
+				"increase_win_rate": -0.018744
+			},
+			{
+				"id": 124,
+				"increase_win_rate": -0.017147
+			}
+		],
+		"worst_counter": [
+			{
+				"id": 83,
+				"increase_win_rate": 0.02812
+			},
+			{
+				"id": 107,
+				"increase_win_rate": 0.021551
+			},
+			{
+				"id": 71,
+				"increase_win_rate": 0.021194
+			},
+			{
+				"id": 78,
+				"increase_win_rate": 0.020281
+			},
+			{
+				"id": 123,
+				"increase_win_rate": 0.019877
+			}
+		]
+	},
+	{
+		"id": 121,
+		"name": "Ixia",
+		"updatedAt": 1798486868433,
+		"best_counter": [
+			{
+				"id": 89,
+				"increase_win_rate": -0.033504
+			},
+			{
+				"id": 69,
+				"increase_win_rate": -0.030139
+			},
+			{
+				"id": 24,
+				"increase_win_rate": -0.026856
+			},
+			{
+				"id": 65,
+				"increase_win_rate": -0.026723
+			},
+			{
+				"id": 93,
+				"increase_win_rate": -0.026001
+			}
+		],
+		"worst_counter": [
+			{
+				"id": 34,
+				"increase_win_rate": 0.052421
+			},
+			{
+				"id": 20,
+				"increase_win_rate": 0.027525
+			},
+			{
+				"id": 112,
+				"increase_win_rate": 0.027114
+			},
+			{
+				"id": 14,
+				"increase_win_rate": 0.024512
+			},
+			{
+				"id": 7,
+				"increase_win_rate": 0.021981
+			}
+		]
+	},
+	{
+		"id": 122,
+		"name": "Nolan",
+		"updatedAt": 1798486868433,
+		"best_counter": [
+			{
+				"id": 24,
+				"increase_win_rate": -0.034621
+			},
+			{
+				"id": 3,
+				"increase_win_rate": -0.027361
+			},
+			{
+				"id": 21,
+				"increase_win_rate": -0.014493
+			},
+			{
+				"id": 35,
+				"increase_win_rate": -0.014382
+			},
+			{
+				"id": 54,
+				"increase_win_rate": -0.014056
+			}
+		],
+		"worst_counter": [
+			{
+				"id": 34,
+				"increase_win_rate": 0.033443
+			},
+			{
+				"id": 83,
+				"increase_win_rate": 0.020328
+			},
+			{
+				"id": 11,
+				"increase_win_rate": 0.018254
+			},
+			{
+				"id": 57,
+				"increase_win_rate": 0.017774
+			},
+			{
+				"id": 20,
+				"increase_win_rate": 0.017171
+			}
+		]
+	},
+	{
+		"id": 123,
+		"name": "Cici",
+		"updatedAt": 1798486868433,
+		"best_counter": [
+			{
+				"id": 109,
+				"increase_win_rate": -0.036896
+			},
+			{
+				"id": 34,
+				"increase_win_rate": -0.036177
+			},
+			{
+				"id": 88,
+				"increase_win_rate": -0.034476
+			},
+			{
+				"id": 83,
+				"increase_win_rate": -0.031372
+			},
+			{
+				"id": 16,
+				"increase_win_rate": -0.026939
+			}
+		],
+		"worst_counter": [
+			{
+				"id": 72,
+				"increase_win_rate": 0.048674
+			},
+			{
+				"id": 4,
+				"increase_win_rate": 0.035434
+			},
+			{
+				"id": 2,
+				"increase_win_rate": 0.035088
+			},
+			{
+				"id": 87,
+				"increase_win_rate": 0.029504
+			},
+			{
+				"id": 117,
+				"increase_win_rate": 0.029197
+			}
+		]
+	},
+	{
+		"id": 124,
+		"name": "Chip",
+		"updatedAt": 1798486868433,
+		"best_counter": [
+			{
+				"id": 4,
+				"increase_win_rate": -0.038262
+			},
+			{
+				"id": 58,
+				"increase_win_rate": -0.030461
+			},
+			{
+				"id": 46,
+				"increase_win_rate": -0.028032
+			},
+			{
+				"id": 96,
+				"increase_win_rate": -0.027335
+			},
+			{
+				"id": 114,
+				"increase_win_rate": -0.026405
+			}
+		],
+		"worst_counter": [
+			{
+				"id": 63,
+				"increase_win_rate": 0.031989
+			},
+			{
+				"id": 20,
+				"increase_win_rate": 0.027258
+			},
+			{
+				"id": 73,
+				"increase_win_rate": 0.025457
+			},
+			{
+				"id": 9,
+				"increase_win_rate": 0.024253
+			},
+			{
+				"id": 24,
+				"increase_win_rate": 0.024172
+			}
+		]
+	},
+	{
+		"id": 125,
+		"name": "Zhuxin",
+		"updatedAt": 1798486868433,
+		"best_counter": [
+			{
+				"id": 48,
+				"increase_win_rate": -0.024203
+			},
+			{
+				"id": 21,
+				"increase_win_rate": -0.024041
+			},
+			{
+				"id": 3,
+				"increase_win_rate": -0.021142
+			},
+			{
+				"id": 85,
+				"increase_win_rate": -0.019401
+			},
+			{
+				"id": 114,
+				"increase_win_rate": -0.018857
+			}
+		],
+		"worst_counter": [
+			{
+				"id": 20,
+				"increase_win_rate": 0.059224
+			},
+			{
+				"id": 78,
+				"increase_win_rate": 0.031401
+			},
+			{
+				"id": 67,
+				"increase_win_rate": 0.026677
+			},
+			{
+				"id": 24,
+				"increase_win_rate": 0.026216
+			},
+			{
+				"id": 104,
+				"increase_win_rate": 0.024693
+			}
+		]
+	},
+	{
+		"id": 126,
+		"name": "Suyou",
+		"updatedAt": 1798486868433,
+		"best_counter": [
+			{
+				"id": 73,
+				"increase_win_rate": -0.024153
+			},
+			{
+				"id": 118,
+				"increase_win_rate": -0.019972
+			},
+			{
+				"id": 42,
+				"increase_win_rate": -0.017293
+			},
+			{
+				"id": 134,
+				"increase_win_rate": -0.014611
+			},
+			{
+				"id": 115,
+				"increase_win_rate": -0.014518
+			}
+		],
+		"worst_counter": [
+			{
+				"id": 27,
+				"increase_win_rate": 0.026639
+			},
+			{
+				"id": 113,
+				"increase_win_rate": 0.023491
+			},
+			{
+				"id": 24,
+				"increase_win_rate": 0.023081
+			},
+			{
+				"id": 83,
+				"increase_win_rate": 0.014714
+			},
+			{
+				"id": 37,
+				"increase_win_rate": 0.014069
+			}
+		]
+	},
+	{
+		"id": 127,
+		"name": "Lukas",
+		"updatedAt": 1798486868433,
+		"best_counter": [
+			{
+				"id": 106,
+				"increase_win_rate": -0.033225
+			},
+			{
+				"id": 110,
+				"increase_win_rate": -0.02914
+			},
+			{
+				"id": 74,
+				"increase_win_rate": -0.02879
+			},
+			{
+				"id": 2,
+				"increase_win_rate": -0.025172
+			},
+			{
+				"id": 4,
+				"increase_win_rate": -0.024914
+			}
+		],
+		"worst_counter": [
+			{
+				"id": 84,
+				"increase_win_rate": 0.028837
+			},
+			{
+				"id": 24,
+				"increase_win_rate": 0.022329
+			},
+			{
+				"id": 14,
+				"increase_win_rate": 0.020641
+			},
+			{
+				"id": 120,
+				"increase_win_rate": 0.01953
+			},
+			{
+				"id": 51,
+				"increase_win_rate": 0.017656
+			}
+		]
+	},
+	{
+		"id": 128,
+		"name": "Kalea",
+		"updatedAt": 1798486868433,
+		"best_counter": [
+			{
+				"id": 60,
+				"increase_win_rate": -0.023481
+			},
+			{
+				"id": 1,
+				"increase_win_rate": -0.019226
+			},
+			{
+				"id": 2,
+				"increase_win_rate": -0.018005
+			},
+			{
+				"id": 106,
+				"increase_win_rate": -0.017769
+			},
+			{
+				"id": 6,
+				"increase_win_rate": -0.017007
+			}
+		],
+		"worst_counter": [
+			{
+				"id": 17,
+				"increase_win_rate": 0.026468
+			},
+			{
+				"id": 101,
+				"increase_win_rate": 0.021396
+			},
+			{
+				"id": 73,
+				"increase_win_rate": 0.020126
+			},
+			{
+				"id": 97,
+				"increase_win_rate": 0.019281
+			},
+			{
+				"id": 120,
+				"increase_win_rate": 0.018744
+			}
+		]
+	},
+	{
+		"id": 129,
+		"name": "Zetian",
+		"updatedAt": 1798486868433,
+		"best_counter": [
+			{
+				"id": 110,
+				"increase_win_rate": -0.024323
+			},
+			{
+				"id": 48,
+				"increase_win_rate": -0.021048
+			},
+			{
+				"id": 73,
+				"increase_win_rate": -0.019296
+			},
+			{
+				"id": 59,
+				"increase_win_rate": -0.018382
+			},
+			{
+				"id": 104,
+				"increase_win_rate": -0.01721
+			}
+		],
+		"worst_counter": [
+			{
+				"id": 20,
+				"increase_win_rate": 0.03492
+			},
+			{
+				"id": 6,
+				"increase_win_rate": 0.027216
+			},
+			{
+				"id": 24,
+				"increase_win_rate": 0.025951
+			},
+			{
+				"id": 51,
+				"increase_win_rate": 0.020203
+			},
+			{
+				"id": 16,
+				"increase_win_rate": 0.016338
+			}
+		]
+	},
+	{
+		"id": 130,
+		"name": "Obsidia",
+		"updatedAt": 1798486868433,
+		"best_counter": [
+			{
+				"id": 87,
+				"increase_win_rate": -0.037018
+			},
+			{
+				"id": 125,
+				"increase_win_rate": -0.023631
+			},
+			{
+				"id": 48,
+				"increase_win_rate": -0.023468
+			},
+			{
+				"id": 101,
+				"increase_win_rate": -0.021793
+			},
+			{
+				"id": 12,
+				"increase_win_rate": -0.020969
+			}
+		],
+		"worst_counter": [
+			{
+				"id": 51,
+				"increase_win_rate": 0.031196
+			},
+			{
+				"id": 113,
+				"increase_win_rate": 0.027226
+			},
+			{
+				"id": 97,
+				"increase_win_rate": 0.02585
+			},
+			{
+				"id": 64,
+				"increase_win_rate": 0.021754
+			},
+			{
+				"id": 61,
+				"increase_win_rate": 0.01997
+			}
+		]
+	},
+	{
+		"id": 131,
+		"name": "Sora",
+		"updatedAt": 1798486868433,
+		"best_counter": [
+			{
+				"id": 106,
+				"increase_win_rate": -0.025635
+			},
+			{
+				"id": 78,
+				"increase_win_rate": -0.0219
+			},
+			{
+				"id": 114,
+				"increase_win_rate": -0.019784
+			},
+			{
+				"id": 4,
+				"increase_win_rate": -0.018571
+			},
+			{
+				"id": 22,
+				"increase_win_rate": -0.016399
+			}
+		],
+		"worst_counter": [
+			{
+				"id": 34,
+				"increase_win_rate": 0.040441
+			},
+			{
+				"id": 14,
+				"increase_win_rate": 0.02864
+			},
+			{
+				"id": 8,
+				"increase_win_rate": 0.022847
+			},
+			{
+				"id": 94,
+				"increase_win_rate": 0.022155
+			},
+			{
+				"id": 90,
+				"increase_win_rate": 0.019574
+			}
+		]
+	},
+	{
+		"id": 132,
+		"name": "Marcel",
+		"updatedAt": 1798486868433,
+		"best_counter": [
+			{
+				"id": 55,
+				"increase_win_rate": -0.042525
+			},
+			{
+				"id": 112,
+				"increase_win_rate": -0.040931
+			},
+			{
+				"id": 81,
+				"increase_win_rate": -0.030718
+			},
+			{
+				"id": 53,
+				"increase_win_rate": -0.030305
+			},
+			{
+				"id": 34,
+				"increase_win_rate": -0.029215
+			}
+		],
+		"worst_counter": [
+			{
+				"id": 93,
+				"increase_win_rate": 0.056134
+			},
+			{
+				"id": 27,
+				"increase_win_rate": 0.037005
+			},
+			{
+				"id": 9,
+				"increase_win_rate": 0.028967
+			},
+			{
+				"id": 70,
+				"increase_win_rate": 0.02747
+			},
+			{
+				"id": 124,
+				"increase_win_rate": 0.026202
+			}
+		]
+	},
+	{
+		"id": 133,
+		"name": "Hirara",
+		"updatedAt": 1798486868433,
+		"best_counter": [
+			{
+				"id": 106,
+				"increase_win_rate": -0.02934
+			},
+			{
+				"id": 3,
+				"increase_win_rate": -0.028145
+			},
+			{
+				"id": 134,
+				"increase_win_rate": -0.019695
+			},
+			{
+				"id": 12,
+				"increase_win_rate": -0.019493
+			},
+			{
+				"id": 74,
+				"increase_win_rate": -0.019392
+			}
+		],
+		"worst_counter": [
+			{
+				"id": 8,
+				"increase_win_rate": 0.026348
+			},
+			{
+				"id": 113,
+				"increase_win_rate": 0.026003
+			},
+			{
+				"id": 27,
+				"increase_win_rate": 0.024536
+			},
+			{
+				"id": 69,
+				"increase_win_rate": 0.022925
+			},
+			{
+				"id": 83,
+				"increase_win_rate": 0.022408
+			}
+		]
+	},
+	{
+		"id": 134,
+		"name": "Dori",
+		"updatedAt": 1798486868433,
+		"best_counter": [
+			{
+				"id": 46,
+				"increase_win_rate": -0.019766
+			},
+			{
+				"id": 7,
+				"increase_win_rate": -0.01698
+			},
+			{
+				"id": 41,
+				"increase_win_rate": -0.015092
+			},
+			{
+				"id": 60,
+				"increase_win_rate": -0.014709
+			},
+			{
+				"id": 22,
+				"increase_win_rate": -0.014422
+			}
+		],
+		"worst_counter": [
+			{
+				"id": 20,
+				"increase_win_rate": 0.034265
+			},
+			{
+				"id": 24,
+				"increase_win_rate": 0.027553
+			},
+			{
+				"id": 133,
+				"increase_win_rate": 0.019695
+			},
+			{
+				"id": 89,
+				"increase_win_rate": 0.018709
+			},
+			{
+				"id": 76,
+				"increase_win_rate": 0.018255
+			}
+		]
+	}
+]
