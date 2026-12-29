@@ -4,6 +4,7 @@ import { buildCacheKey, cacheKvLayer } from "@/middleware/cache";
 import type { Env } from "@/types";
 import { createDb } from "@/db";
 import { heroRolesEnum } from "@repo/database";
+import { DEFAULT_RANK } from "@repo/utils";
 import { foldName } from "@/services/name-match";
 
 const cv = "v1.0.1";
@@ -48,7 +49,7 @@ heroesRouter.get("/", async (c) => {
 			roles,
 			limit: limitNum,
 			sort,
-			rank: rank?.toLowerCase() ?? "overall",
+			rank: rank?.toLowerCase() ?? DEFAULT_RANK,
 			include: includeFields,
 			minBanRate: minBanRate ? parseFloat(minBanRate) : undefined,
 			minWinRate: minWinRate ? parseFloat(minWinRate) : undefined,
@@ -71,7 +72,7 @@ heroesRouter.get("/list", async (c) => {
 heroesRouter.get("/meta", async (c) => {
 	const query = c.req.query("name");
 	const name = query && foldName(query);
-	const rank = c.req.query("rank")?.trim().toLowerCase() || "overall";
+	const rank = c.req.query("rank")?.trim().toLowerCase() || DEFAULT_RANK;
 
 	if (!name) {
 		return c.json({ error: "name is required" }, 400);
@@ -94,7 +95,7 @@ heroesRouter.get("/meta", async (c) => {
 });
 
 heroesRouter.get("/matchups", async (c) => {
-	const rank = c.req.query("rank")?.trim().toLowerCase() || "overall";
+	const rank = c.req.query("rank")?.trim().toLowerCase() || DEFAULT_RANK;
 	const cacheKey = buildCacheKey`${cv}:heroes:matchups:${rank}`;
 
 	const db = createDb(c.env.HYPERDRIVE.connectionString);
@@ -136,7 +137,7 @@ heroesRouter.get("/:name/:rank", async (c) => {
 });
 
 heroesRouter.get("/stats_by_role", async (c) => {
-	const resolvedRank = c.req.query("rank")?.toLowerCase() ?? "overall";
+	const resolvedRank = c.req.query("rank")?.toLowerCase() ?? DEFAULT_RANK;
 	const cacheKey = buildCacheKey`heroes:stats_by_role:${resolvedRank}`;
 	const db = createDb(c.env.HYPERDRIVE.connectionString);
 
@@ -159,7 +160,7 @@ heroesRouter.get("/quadrant_data", async (c) => {
 });
 
 heroesRouter.get("/table", async (c) => {
-	const rank = c.req.query("rank")?.trim().toLowerCase() || "overall";
+	const rank = c.req.query("rank")?.trim().toLowerCase() || DEFAULT_RANK;
 	const cacheKey = buildCacheKey`${cv}:heroes:table:${rank}`;
 
 	const db = createDb(c.env.HYPERDRIVE.connectionString);
