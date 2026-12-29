@@ -17,6 +17,9 @@ export function SuggestionList({
 	enemies: PickableHero[];
 	rank: string;
 }) {
+	// Past 3 enemies, a value like +15.5% only fits on a phone when the values take the whole row.
+	const crowded = enemies.length > 3;
+
 	return (
 		<ol aria-label="Suggested heroes" className="divide-y border-y">
 			{suggestions.map(({ hero, total, against }) => (
@@ -27,13 +30,15 @@ export function SuggestionList({
 						search={{ rank }}
 						className="grid grid-cols-[auto_1fr_auto] items-center gap-x-2 rounded-md py-1.5 outline-none hover:bg-accent focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-inset active:bg-accent"
 					>
-						{/* Under 390px the 5 values only fit across the whole row, so the portrait stays up top. */}
 						<Img
 							src={hero.image}
 							alt=""
 							width={40}
 							height={40}
-							className="size-8 rounded-lg bg-muted object-cover min-[390px]:row-span-2 min-[390px]:size-10"
+							className={cn(
+								"rounded-lg bg-muted object-cover",
+								crowded ? "size-8 sm:row-span-2 sm:size-10" : "row-span-2 size-10",
+							)}
 						/>
 						<span className="flex min-w-0 items-baseline gap-2">
 							<span className="truncate font-medium">{hero.name}</span>
@@ -47,7 +52,14 @@ export function SuggestionList({
 							{signed(total)}
 							<span className="sr-only"> total</span>
 						</span>
-						<ul className="col-span-3 mt-0.5 grid grid-cols-5 gap-x-0.5 min-[390px]:col-span-2 min-[390px]:col-start-2">
+						<ul
+							className={cn(
+								"mt-0.5 grid gap-x-0.5",
+								crowded
+									? "col-span-3 grid-cols-5 sm:col-span-2 sm:col-start-2"
+									: "col-span-2 col-start-2 grid-cols-3 sm:grid-cols-5",
+							)}
+						>
 							{enemies.map((enemy, place) => {
 								const change = against[place];
 								return (
