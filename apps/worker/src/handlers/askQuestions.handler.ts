@@ -90,7 +90,10 @@ export const askQuestionsHandler = async (c: Context<AuthedEnv>) => {
 		async () => {
 			return await DbService.executeSqlQuery(sqlResult.sql, readonlyDb, QUERY_TIMEOUT_MS);
 		},
-		{ ttlSeconds: QUERY_RESULT_TTL_SECONDS },
+		{
+			ttlSeconds: QUERY_RESULT_TTL_SECONDS,
+			isUnfilled: (result) => Array.isArray(result) && result.length === 0,
+		},
 	);
 
 	if ("error" in queryResult) {

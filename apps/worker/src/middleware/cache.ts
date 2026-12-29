@@ -8,6 +8,12 @@ export const buildCacheKey = (parts: TemplateStringsArray, ...values: string[]) 
 		...values.map((value) => value.replaceAll("%", "%25").replaceAll(":", "%3A")),
 	);
 
+type CacheOptions<T> = {
+	ttlSeconds?: number;
+	// A rank fills at the next sync, so a stored empty answer would hide its stats until the TTL ends.
+	isUnfilled?: (fresh: T) => boolean;
+};
+
 class CacheKvLayer {
 	private readonly namespace: string;
 	private readonly ttlSeconds: number;
@@ -58,7 +64,7 @@ class CacheKvLayer {
 		c: Context,
 		cacheKey: string,
 		compute: () => Promise<T | Response | null>,
-		{ ttlSeconds }: { ttlSeconds?: number } = {},
+		{ ttlSeconds, isUnfilled }: CacheOptions<T> = {},
 	): Promise<Response | undefined> {
 		const pathname = new URL(c.req.url).pathname;
 		const cacheHit = await this.readCache(cacheKey);
@@ -82,6 +88,7 @@ class CacheKvLayer {
 		}
 
 		if (fresh == null) return;
+		if (isUnfilled?.(fresh)) return c.json(fresh);
 
 		await c.env.KV.put(cacheKey, JSON.stringify(fresh), {
 			expirationTtl: ttlSeconds ?? this.ttlSeconds,
@@ -95,7 +102,7 @@ class CacheKvLayer {
 		c: Context,
 		cacheKey: string,
 		compute: () => Promise<T>,
-		{ ttlSeconds }: { ttlSeconds?: number } = {},
+		{ ttlSeconds, isUnfilled }: CacheOptions<T> = {},
 	) {
 		const pathname = new URL(c.req.url).pathname;
 		const cacheHit = await this.readCache(cacheKey);
@@ -109,6 +116,7 @@ class CacheKvLayer {
 		const fresh = await compute();
 		// Callers return { error } instead of throwing, so skip caching it or one failure is served for the whole TTL.
 		if (fresh !== null && typeof fresh === "object" && Object.hasOwn(fresh, "error")) return fresh;
+		if (isUnfilled?.(fresh)) return fresh;
 
 		await c.env.KV.put(cacheKey, JSON.stringify(fresh), {
 			expirationTtl: ttlSeconds ?? this.ttlSeconds,

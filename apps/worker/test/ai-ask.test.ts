@@ -1,5 +1,6 @@
 import { inspect } from "node:util";
-import { QUESTION_MAX_LENGTH, usersTable } from "@repo/database";
+import { heroMetaDataTable, QUESTION_MAX_LENGTH, usersTable } from "@repo/database";
+import { eq } from "drizzle-orm";
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { ASK_RATE_LIMIT } from "../src/durable-objects/rateLimitBucket";
 import {
@@ -40,7 +41,7 @@ import {
 	UPSTREAM_DETAIL,
 } from "./helpers/model";
 import { network } from "./helpers/network";
-import { userRow } from "./helpers/seed";
+import { HEROES, metaRow, userRow } from "./helpers/seed";
 
 const USER = "user_test";
 const FUNDED = newUserCredits(Date.now());
@@ -279,6 +280,39 @@ describe("POST /v1/ai/ask after a failure", () => {
 
 		expect((await ask(body, undefined, api)).status).toBe(MODEL_FAILED_STATUS);
 		expect((await ask(body, undefined, api)).status).toBe(200);
+	});
+});
+
+describe("POST /v1/ai/ask about a rank with no rows yet", () => {
+	const rank = RANK_IDS[1];
+	const rows = HEROES.map((hero) => metaRow(hero, rank));
+	const [{ name }] = rows;
+	const clear = () =>
+		withDatabase((db) => db.delete(heroMetaDataTable).where(eq(heroMetaDataTable.rank, rank)));
+	const fill = () => withDatabase((db) => db.insert(heroMetaDataTable).values(rows));
+	beforeAll(clear);
+	afterAll(async () => {
+		await clear();
+		await fill();
+		await setCredits(FUNDED);
+	});
+
+	it("reads the database again once the rank has rows", async () => {
+		const sql = `SELECT name FROM hero_metas WHERE rank = '${rank}'`;
+		serveModel({
+			sql: says(JSON.stringify({ sql, explanation: "x" })),
+			answer: streams(ANSWER),
+		});
+		const api = createApi();
+		const prompt = async () => (await answerCall().clone().text()) as string;
+
+		await ask({ question: "who is in epic?" }, undefined, api);
+		expect(await prompt()).not.toContain(name);
+
+		await fill();
+		await ask({ question: "who is in epic?" }, undefined, api);
+
+		expect(await prompt()).toContain(name);
 	});
 });
 
