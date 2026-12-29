@@ -1,12 +1,16 @@
 import type { Locator, Page } from "@playwright/test";
 import { fileURLToPath } from "node:url";
 import { suggest } from "../../apps/web/src/features/counters/suggest";
+import { RARE_LABEL, RARE_PICK_RATE } from "../../apps/web/src/features/tier-list/tierize";
 import { FIXTURE_PORT } from "../lib/ports";
 import { exactly, fixture } from "./fixtures";
 import { expect, test } from "./test";
 
 type Matchups = Parameters<typeof suggest>[0];
-type Row = { profile: { id: number; name: string; url_name: string } };
+type Row = {
+	profile: { id: number; name: string; url_name: string };
+	meta: { pick_rate: number };
+};
 
 const MATCHUPS = (rank: string) => `/v1/heroes/matchups?rank=${rank}`;
 const TABLE = (rank: string) => `/v1/heroes/table?rank=${rank}`;
@@ -37,7 +41,7 @@ const removes = (...names: string[]) => names.map((name) => `Remove ${name}`);
 
 const suggestedNames = (page: Page) =>
 	suggestions(page)
-		.locator("a > span:first-of-type")
+		.locator("a > span:first-of-type > span:first-child")
 		.evaluateAll((all) => all.map((span) => span.textContent));
 
 const press = (target: Locator, isPhone: boolean | undefined) =>
@@ -106,6 +110,44 @@ test("counters shows each suggestion with its total and every enemy", async ({
 		await expect(cell).toHaveText(change === null ? "no data" : signed(change));
 	}
 	await expect(page.getByRole("list", { name: "Suggested heroes" })).toContainText("no data");
+});
+
+test("counters shows a recorded loss with a minus and lists only heroes who come out ahead", async ({
+	page,
+	expectApiRoutes,
+}) => {
+	expectApiRoutes(...BOTH("glory"));
+	const enemies = ["Miya", "Tigreal", "Layla", "Fanny", "Estes"];
+	const all = expected(enemies);
+	const place = all.findIndex(({ against }) => against.some((change) => (change ?? 0) < 0));
+	expect(place, "the fixture has a suggestion with a recorded loss").toBeGreaterThanOrEqual(0);
+	const enemy = all[place].against.findIndex((change) => (change ?? 0) < 0);
+
+	await open(page, "/counters?enemies=miya,tigreal,layla,fanny,estes");
+	await expect(suggestions(page)).toHaveCount(all.length);
+	const cell = suggestions(page).nth(place).getByRole("listitem").nth(enemy);
+	await expect(cell).toHaveText(signed(all[place].against[enemy]!));
+	await expect(cell).toHaveText(/^-/);
+	await expect(page.getByText("minus means it loses")).toBeVisible();
+	await expect(suggestions(page).filter({ hasText: /-[\d.]+% total/ })).toHaveCount(0);
+	await expect(suggestions(page).filter({ hasText: "+0.0% total" })).toHaveCount(0);
+});
+
+test("counters marks the rarely picked suggestions", async ({ page, expectApiRoutes }) => {
+	expectApiRoutes(...BOTH("glory"));
+	const enemies = ["Miya", "Tigreal", "Layla"];
+	const rows = fixture<Row[]>("/v1/heroes/table", { rank: "glory" });
+	const rare = expected(enemies)
+		.filter(({ id }) => rows.find((row) => row.profile.id === id)!.meta.pick_rate < RARE_PICK_RATE)
+		.map(({ name }) => name);
+	expect(rare.length).toBeGreaterThan(0);
+	expect(rare.length).toBeLessThan(expected(enemies).length);
+
+	await open(page, "/counters?enemies=miya,tigreal,layla");
+	const marked = suggestions(page).filter({ hasText: RARE_LABEL });
+	expect(
+		await marked.locator("a > span:first-of-type > span:first-child").allTextContents(),
+	).toEqual(rare);
 });
 
 test("counters picks by tapping, removes a pick and refetches nothing", async ({
