@@ -84,7 +84,7 @@ export const LoreDetailClient = ({ wiki }: LoreDetailClientProps) => {
 					{metadata.wordCount > 0 && (
 						<span className="flex items-center gap-1.5">
 							<BookOpenIcon className="h-4 w-4" />
-							{metadata.wordCount.toLocaleString()} words
+							{metadata.wordCount.toLocaleString("en-US")} words
 						</span>
 					)}
 				</div>
