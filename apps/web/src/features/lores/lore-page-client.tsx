@@ -216,7 +216,7 @@ export const LorePageClient = ({ wikis, day }: LorePageClientProps) => {
 					<div className="mb-4 flex items-center gap-2">
 						<StarIcon className="h-5 w-5 text-amber-500" />
 						<h2 className="text-lg font-semibold">Lore of the Day</h2>
-						<span className="text-sm text-muted-foreground">— rotates daily</span>
+						<span className="text-sm text-muted-foreground">changes daily</span>
 					</div>
 					<FeaturedLoreCard wiki={loreOfTheDay} />
 				</section>
