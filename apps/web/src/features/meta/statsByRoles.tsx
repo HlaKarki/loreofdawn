@@ -1,5 +1,6 @@
 import type { StatsByRolesType } from "@repo/database";
 import { UpdatedAtLabel } from "@/components/updated-at-label";
+import { getWinRateColor } from "@/features/stats/table-styles";
 import { tidyLabel } from "@/lib/utils";
 
 type StatsByRolesProps = {
@@ -44,7 +45,9 @@ export const StatsByRoles = ({ data, lastUpdated }: StatsByRolesProps) => {
 								<td className="px-2 py-3 text-right font-mono text-xs text-muted-foreground sm:text-sm">
 									{role.heroCount}
 								</td>
-								<td className="px-2 py-3 text-right font-mono text-xs font-semibold text-emerald-500 sm:text-sm">
+								<td
+									className={`px-2 py-3 text-right font-mono text-xs font-semibold sm:text-sm ${getWinRateColor(role.averageWinRate)}`}
+								>
 									{percent(role.averageWinRate)}
 								</td>
 								<td className="px-2 py-3 text-right font-mono text-xs font-semibold sm:text-sm">

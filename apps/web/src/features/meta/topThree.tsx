@@ -2,6 +2,7 @@ import { Link } from "@tanstack/react-router";
 import type { ConsolidatedHeroOptional } from "@repo/database";
 import { Img } from "@/components/img";
 import { UpdatedAtLabel } from "@/components/updated-at-label";
+import { getWinRateColor } from "@/features/stats/table-styles";
 import { tidyLabel } from "@/lib/utils";
 import { resolveImageSrc } from "@/lib/images";
 
@@ -60,7 +61,7 @@ export const TopThree = ({ data, title = "Top Heroes", description, rank }: TopT
 								{hero.meta && (
 									<div className="col-span-3 grid grid-cols-3 gap-2 pl-14 sm:pl-0">
 										{[
-											["Win", hero.meta.win_rate, "text-emerald-500"],
+											["Win", hero.meta.win_rate, getWinRateColor(hero.meta.win_rate)],
 											["Pick", hero.meta.pick_rate, "text-foreground"],
 											["Ban", hero.meta.ban_rate, "text-primary"],
 										].map(([label, value, color]) => (
