@@ -1,6 +1,6 @@
 import type { Locator, Page } from "@playwright/test";
 import { fileURLToPath } from "node:url";
-import { TIERS, tierize } from "../../apps/web/src/features/tier-list/tierize";
+import { isRarelyPicked, TIERS, tierize } from "../../apps/web/src/features/tier-list/tierize";
 import { FIXTURE_PORT } from "../lib/ports";
 import { exactly, fixture, percent, BOARD_LABEL, DEFAULT_LABEL, RANK_NAME } from "./fixtures";
 import { expect, test } from "./test";
@@ -86,7 +86,7 @@ test.describe("tier list in the server HTML", () => {
 	test("shows the win rate and the rarely picked mark", async ({ page, expectApiRoutes }) => {
 		expectApiRoutes(TABLE(DEFAULT_RANK));
 		const rows = table(DEFAULT_RANK);
-		const rare = rows.filter(({ meta }) => meta.pick_rate < 0.003);
+		const rare = rows.filter(({ meta }) => isRarelyPicked(meta.pick_rate, meta.ban_rate));
 		const edith = rows.find(({ profile }) => profile.url_name === "edith")!;
 
 		await page.goto(`/tier-list?rank=${DEFAULT_RANK}`);

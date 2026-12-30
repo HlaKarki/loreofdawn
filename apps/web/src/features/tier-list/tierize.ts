@@ -19,7 +19,9 @@ export const TIERS = Object.keys(TIER_PERCENTS) as Tier[];
 
 export type TierEntry<T extends Rates> = { tier: Tier; hero: T; rare: boolean };
 
-export const isRarelyPicked = (pickRate: number) => pickRate < RARE_PICK_RATE;
+// Nobody can pick a banned hero, so the floor shrinks as the ban rate grows.
+export const isRarelyPicked = (pickRate: number, banRate: number) =>
+	pickRate < RARE_PICK_RATE * (1 - banRate);
 
 const score = ({ winRate, banRate, pickRate }: Rates) =>
 	winRate - EVEN_WIN_RATE + BAN_WEIGHT * banRate + PICK_WEIGHT * pickRate;
@@ -36,7 +38,7 @@ export function tierize<T extends Rates>(rows: readonly T[]): TierEntry<T>[] {
 	});
 
 	return sorted.map((hero, place) => {
-		const rare = isRarelyPicked(hero.pickRate);
+		const rare = isRarelyPicked(hero.pickRate, hero.banRate);
 		const placed = ends.find(({ end }) => place < end)!.tier;
 		const barredFromS = rare || hero.winRate < EVEN_WIN_RATE;
 		return { tier: barredFromS && placed === "S" ? "A" : placed, hero, rare };

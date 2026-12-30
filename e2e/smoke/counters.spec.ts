@@ -1,7 +1,7 @@
 import type { Locator, Page } from "@playwright/test";
 import { fileURLToPath } from "node:url";
 import { suggest } from "../../apps/web/src/features/counters/suggest";
-import { RARE_LABEL, RARE_PICK_RATE } from "../../apps/web/src/features/tier-list/tierize";
+import { isRarelyPicked, RARE_LABEL } from "../../apps/web/src/features/tier-list/tierize";
 import { FIXTURE_PORT } from "../lib/ports";
 import { exactly, fixture, DEFAULT_LABEL, RANK_NAME } from "./fixtures";
 import { expect, test } from "./test";
@@ -10,7 +10,7 @@ import { BOARD_DEFAULT_RANK, DEFAULT_RANK } from "../../packages/utils/src/ranks
 type Matchups = Parameters<typeof suggest>[0];
 type Row = {
 	profile: { id: number; name: string; url_name: string };
-	meta: { pick_rate: number };
+	meta: { pick_rate: number; ban_rate: number };
 };
 
 const MATCHUPS = (rank: string) => `/v1/heroes/matchups?rank=${rank}`;
@@ -161,7 +161,10 @@ test("counters marks the rarely picked suggestions", async ({ page, expectApiRou
 	const enemies = ["Miya", "Tigreal", "Layla"];
 	const rows = fixture<Row[]>("/v1/heroes/table", { rank: BOARD_DEFAULT_RANK });
 	const rare = expected(enemies)
-		.filter(({ id }) => rows.find((row) => row.profile.id === id)!.meta.pick_rate < RARE_PICK_RATE)
+		.filter(({ id }) => {
+			const { meta } = rows.find((row) => row.profile.id === id)!;
+			return isRarelyPicked(meta.pick_rate, meta.ban_rate);
+		})
 		.map(({ name }) => name);
 	expect(rare.length).toBeGreaterThan(0);
 	expect(rare.length).toBeLessThan(expected(enemies).length);

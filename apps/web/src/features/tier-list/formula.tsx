@@ -30,8 +30,9 @@ export function TierFormula() {
 				the next {C}% are C and the rest are D.
 			</p>
 			<p>
-				A hero with a pick rate under {formatPercentage(RARE_PICK_RATE)} is marked {RARE_LABEL},
-				because its win rate rests on few games.
+				A hero's pick rate is divided by the share of games where it was not banned. A hero under{" "}
+				{formatPercentage(RARE_PICK_RATE)} after that is marked {RARE_LABEL}, because its win rate
+				rests on few games.
 			</p>
 			<p>
 				A rarely picked hero, or one with a win rate under {even}, cannot be in S. One that places
