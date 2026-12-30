@@ -95,6 +95,18 @@ describe("tierize", () => {
 		expect(tierize([hero("Edge", { pickRate: RARE_PICK_RATE })])[0].rare).toBe(false);
 	});
 
+	it("does not mark a hero whose low pick rate comes from heavy bans", () => {
+		const banned = hero("Banned", { winRate: 0.557, banRate: 0.74, pickRate: 0.0029 });
+
+		expect(tierize([banned])[0]).toMatchObject({ tier: "S", rare: false });
+	});
+
+	it("still marks a heavily banned hero that is seldom picked when open", () => {
+		const banned = hero("Banned", { banRate: 0.74, pickRate: RARE_PICK_RATE * 0.2 });
+
+		expect(tierize([banned])[0].rare).toBe(true);
+	});
+
 	it("orders equal scores by name", () => {
 		expect(tierize([hero("Zhask"), hero("Aamon")]).map((entry) => entry.hero.name)).toEqual([
 			"Aamon",

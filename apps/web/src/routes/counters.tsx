@@ -35,7 +35,7 @@ const toPickable = ({ profile, meta }: ConsolidatedHeroOptional): PickableHero =
 	name: profile.name,
 	urlName: profile.url_name,
 	image: resolveImageSrc(profile.images.head, profile.images.head_big),
-	rare: isRarelyPicked(meta.pick_rate),
+	rare: isRarelyPicked(meta.pick_rate, meta.ban_rate),
 });
 
 export const Route = createFileRoute("/counters")({
