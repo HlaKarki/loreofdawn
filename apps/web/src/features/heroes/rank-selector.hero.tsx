@@ -1,34 +1,43 @@
 import { RANKS, type RankId } from "@repo/utils";
 import { useNavigate } from "@tanstack/react-router";
-import { Button } from "@/components/ui/button";
+import {
+	Select,
+	SelectContent,
+	SelectItem,
+	SelectTrigger,
+	SelectValue,
+} from "@/components/ui/select";
 
-export function HeroRankSelector({ rank: currentRank }: { rank: RankId }) {
+export function HeroRankSelector({ rank }: { rank: RankId }) {
 	const navigate = useNavigate();
 
-	const handleRankChange = (rank: RankId) => {
-		navigate({ to: ".", search: (prev) => ({ ...prev, rank }) });
-	};
-
 	return (
-		<div className="mb-6 flex flex-wrap items-center gap-2">
+		<div className="flex items-center gap-2">
 			<span className="text-sm text-muted-foreground">Rank:</span>
-			<div className="flex flex-wrap gap-1">
-				{RANKS.map((rank) => (
-					<Button
-						key={rank.id}
-						variant={currentRank === rank.id ? "default" : "outline"}
-						size="sm"
-						onClick={() => handleRankChange(rank.id)}
-						className={
-							currentRank === rank.id
-								? "bg-amber-500 text-amber-950 hover:bg-amber-600"
-								: "border-border/60"
-						}
-					>
-						{rank.label}
-					</Button>
-				))}
-			</div>
+			<Select
+				value={rank}
+				onValueChange={(value) =>
+					navigate({
+						to: ".",
+						search: (prev) => ({ ...prev, rank: value as RankId }),
+						resetScroll: false,
+					})
+				}
+			>
+				<SelectTrigger
+					aria-label="Rank"
+					className="w-[120px] border-amber-500/30 bg-amber-500/5 font-medium"
+				>
+					<SelectValue />
+				</SelectTrigger>
+				<SelectContent>
+					{RANKS.map((option) => (
+						<SelectItem key={option.id} value={option.id}>
+							{option.label}
+						</SelectItem>
+					))}
+				</SelectContent>
+			</Select>
 		</div>
 	);
 }

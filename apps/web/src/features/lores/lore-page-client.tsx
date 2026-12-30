@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 import { cn, tidyLabel } from "@/lib/utils";
 import { pickFeaturedLores, pickLoreOfTheDay } from "./featured-lores";
+import { quoted } from "./quoted";
 
 export type WikiListing = {
 	hero: string;
@@ -215,7 +216,7 @@ export const LorePageClient = ({ wikis, day }: LorePageClientProps) => {
 					<div className="mb-4 flex items-center gap-2">
 						<StarIcon className="h-5 w-5 text-amber-500" />
 						<h2 className="text-lg font-semibold">Lore of the Day</h2>
-						<span className="text-sm text-muted-foreground">— rotates daily</span>
+						<span className="text-sm text-muted-foreground">changes daily</span>
 					</div>
 					<FeaturedLoreCard wiki={loreOfTheDay} />
 				</section>
@@ -376,7 +377,7 @@ const FeaturedLoreCard = ({ wiki }: { wiki: WikiListing }) => {
 
 					{wiki.metadata.hook && (
 						<blockquote className="border-l-4 border-amber-500 pl-4 italic text-foreground/80">
-							"{wiki.metadata.hook}"
+							{quoted(wiki.metadata.hook)}
 						</blockquote>
 					)}
 				</div>

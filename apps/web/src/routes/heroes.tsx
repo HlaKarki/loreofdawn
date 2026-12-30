@@ -1,4 +1,4 @@
-import { Outlet, createFileRoute } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 
 const ogImage = "https://loreofdawn.com/og-image.png";
 const ogTitle = "MLBB Heroes Directory | Lore of Dawn";
@@ -26,13 +26,4 @@ export const Route = createFileRoute("/heroes")({
 			{ name: "twitter:image", content: ogImage },
 		],
 	}),
-	component: HeroLayout,
 });
-
-function HeroLayout() {
-	return (
-		<main className="font-quicksand">
-			<Outlet />
-		</main>
-	);
-}

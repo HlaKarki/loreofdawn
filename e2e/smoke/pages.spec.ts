@@ -1,6 +1,8 @@
 import type { Page, TestInfo } from "@playwright/test";
 import { fileURLToPath } from "node:url";
 import { TABLE_CONFIG } from "../../apps/web/src/features/stats/table-styles";
+import { tierize } from "../../apps/web/src/features/tier-list/tierize";
+import { FIXTURE_PORT } from "../lib/ports";
 import {
 	exactly,
 	fixture,
@@ -9,6 +11,7 @@ import {
 	slugName,
 	today,
 	BOARD_LABEL,
+	RATES,
 	DEFAULT_LABEL,
 	RANK_NAME,
 } from "./fixtures";
@@ -95,39 +98,43 @@ test("home shows meta stats and finds a hero", async ({ page, expectApiRoutes },
 	const heroOfTheDay = heroes[today() % heroes.length];
 
 	await open(page, "/");
-	await expect(page.getByText(`Explore ${heroes.length}+ heroes`)).toBeVisible();
-	await expect(page.getByRole("link", { name: /Most Banned/ })).toContainText(topBanned(board), {
-		ignoreCase: true,
-	});
+	await expect(page.getByRole("link", { name: `all ${heroes.length} heroes` })).toHaveAttribute(
+		"href",
+		"/heroes",
+	);
+	const main = page.getByRole("main");
+	await expect(main.getByRole("link", { name: /^Counter picker/ })).toHaveAttribute(
+		"href",
+		"/counters",
+	);
+	await expect(main.getByRole("link", { name: /^Tier list/ })).toHaveAttribute(
+		"href",
+		"/tier-list",
+	);
+	for (const [label, key] of [
+		["Most banned", "ban_rate"],
+		["Most picked", "pick_rate"],
+		["Highest win rate", "win_rate"],
+	] as const) {
+		const leader = [...board].sort((a, b) => b.meta[key] - a.meta[key])[0];
+		const top = page.getByRole("list", { name: label }).getByRole("link").first();
+		await expect(top).toContainText(leader.profile.name, { ignoreCase: true });
+		await expect(top).toContainText(percent(leader.meta[key]));
+		await expect(top).toHaveAttribute(
+			"href",
+			`/heroes/${leader.profile.url_name}?rank=${BOARD_DEFAULT_RANK}`,
+		);
+	}
 
-	const featured = page
-		.locator("section")
-		.filter({ has: page.getByText("Hero of the Day", { exact: true }) })
-		.last();
+	const featured = page.getByRole("region", { name: "Hero of the day" });
 	await expect(
-		featured.getByRole("heading", { level: 2, name: exactly(heroOfTheDay.profile.name) }),
+		featured.getByRole("heading", { level: 3, name: exactly(heroOfTheDay.profile.name) }),
 	).toBeVisible();
 	await expect(featured).toContainText(percent(heroOfTheDay.meta.win_rate));
-	await expect(featured.getByRole("link", { name: "View Hero" })).toHaveAttribute(
+	await expect(featured.getByRole("link", { name: "View hero" })).toHaveAttribute(
 		"href",
 		`/heroes/${heroOfTheDay.profile.url_name}`,
 	);
-
-	const quickAccess = sectionWith(page, 2, "Explore");
-	await expect(quickAccess).toContainText(`${heroes.length}+ heroes`);
-	await expect(quickAccess.getByRole("link")).toHaveCount(4);
-	for (const [title, href] of [
-		["Hero Lores", "/lores"],
-		["Hero Directory", "/heroes"],
-		["Statistics", "/stats"],
-		["Meta Report", "/meta"],
-	]) {
-		await expect(
-			quickAccess
-				.getByRole("link")
-				.filter({ has: page.getByRole("heading", { level: 3, name: title }) }),
-		).toHaveAttribute("href", href);
-	}
 
 	const search = page.getByPlaceholder("Search heroes by name...");
 	await search.click();
@@ -185,27 +192,51 @@ test("the manifest icons exist at their declared sizes", async ({ request, expec
 });
 
 test("hero detail shows every section", async ({ page, expectApiRoutes }, info) => {
-	expectApiRoutes(`/v1/heroes/edith/${DEFAULT_RANK}`, "/v1/wikis/names");
+	expectApiRoutes(`/v1/heroes/edith/${DEFAULT_RANK}`, RATES(DEFAULT_RANK), "/v1/wikis/names");
 	const hero = fixture<HeroDetail>(`/v1/heroes/edith/${DEFAULT_RANK}`);
+	// The tier comes from another route than the tier list's, so compare it with that route's rows.
+	const { tier } = tierize(
+		fixture<Hero[]>("/v1/heroes/table", { rank: DEFAULT_RANK }).map(({ profile, meta }) => ({
+			name: profile.name,
+			urlName: profile.url_name,
+			winRate: meta.win_rate,
+			banRate: meta.ban_rate,
+			pickRate: meta.pick_rate,
+		})),
+	).find((entry) => entry.hero.urlName === "edith")!;
+	const region = (name: string) => page.getByRole("region", { name });
 
 	await open(page, "/heroes/edith");
 	await expect(page.getByRole("heading", { level: 1, name: exactly("Edith") })).toBeVisible();
 	await expect(
-		page.getByText("Win Rate", { exact: true }).first().locator("xpath=following-sibling::div[1]"),
+		page.getByText("Win Rate", { exact: true }).first().locator("xpath=following-sibling::dd[1]"),
 	).toHaveText(percent(hero.meta.win_rate));
+	await expect(page.getByRole("link", { name: `${tier} tier list` })).toHaveAttribute(
+		"href",
+		`/tier-list?rank=${DEFAULT_RANK}`,
+	);
 	await expect(
-		card(page, "Skills")
-			.getByRole("heading", { name: exactly(hero.profile.skills[0].name) })
+		page.getByRole("main").getByRole("link", { name: "Counters", exact: true }),
+	).toHaveAttribute("href", `/counters?enemies=edith&rank=${DEFAULT_RANK}`);
+	await expect(
+		region("Skills")
+			.getByRole("heading", { level: 3, name: exactly(hero.profile.skills[0].name) })
 			.first(),
 	).toBeVisible();
 	await expect(
-		card(page, "Strong Against").getByRole("img", {
+		region("Strong Against").getByRole("link", {
 			name: exactly(hero.profile.relation.strong_against[0].heroes[0].name),
 		}),
 	).toBeVisible();
 	await expect(
-		card(page, "Best Teammates").getByText(exactly(hero.matchups.most_compatible[0].name)),
+		region("Best Teammates").getByText(exactly(hero.matchups.most_compatible[0].name)),
 	).toBeVisible();
+
+	const [matchups, skills] = [
+		await region("Countered By").boundingBox(),
+		await region("Skills").boundingBox(),
+	];
+	expect(matchups!.y + matchups!.height).toBeLessThanOrEqual(skills!.y);
 
 	const graph = page
 		.locator("div.select-none")
@@ -214,6 +245,58 @@ test("hero detail shows every section", async ({ page, expectApiRoutes }, info) 
 	await expect(graph).toContainText(monthDay(hero.graph.trend_end));
 	await expect(graph.locator(".recharts-area-curve")).toBeVisible();
 	await screenshot(page, "hero-edith", info);
+});
+
+test("a hero page renders without its tier when the rank's rates fail", async ({
+	page,
+	request,
+	expectApiRoutes,
+}) => {
+	expectApiRoutes(`/v1/heroes/edith/${DEFAULT_RANK}`, RATES(DEFAULT_RANK), "/v1/wikis/names");
+	await request.get(`http://127.0.0.1:${FIXTURE_PORT}/__answer`, {
+		params: { route: RATES(DEFAULT_RANK), with: "500" },
+	});
+
+	await open(page, "/heroes/edith");
+
+	await expect(
+		page.getByText("Tier", { exact: true }).locator("xpath=following-sibling::dd[1]"),
+	).toHaveText("no data");
+	await expect(page.getByRole("region", { name: "Skills" })).toBeVisible();
+});
+
+test("a phone keeps Ask Dawn in the header, off every page's content", async ({
+	page,
+	expectApiRoutes,
+}, info) => {
+	const onPhone = info.project.name === "mobile";
+	expectApiRoutes(
+		...(onPhone
+			? [
+					`/v1/heroes/edith/${DEFAULT_RANK}`,
+					RATES(DEFAULT_RANK),
+					"/v1/heroes/assets/edith",
+					"/v1/heroes/list",
+					"/v1/wikis/edith",
+					"/v1/wikis/names",
+				]
+			: []),
+	);
+	test.skip(!onPhone, "the button floats in the margin on a desktop");
+
+	for (const path of ["/heroes/edith", "/lores/edith"]) {
+		await open(page, path);
+		await expect(page.locator("main")).toHaveCount(1);
+		await page.evaluate(() => scrollTo(0, document.body.scrollHeight));
+		const [button, header, menu] = [
+			await page.getByRole("button", { name: /ASK\s*DAWN/ }).boundingBox(),
+			await page.locator("header").first().boundingBox(),
+			await page.getByRole("button", { name: "Toggle navigation" }).boundingBox(),
+		];
+		expect(button!.y, path).toBeGreaterThanOrEqual(header!.y);
+		expect(button!.y + button!.height, path).toBeLessThanOrEqual(header!.y + header!.height);
+		expect(button!.x + button!.width, path).toBeLessThanOrEqual(menu!.x);
+	}
 });
 
 test("lores lists stories and searches them", async ({ page, expectApiRoutes }, info) => {
@@ -270,7 +353,7 @@ test("lore detail shows every section", async ({ page, expectApiRoutes }, info) 
 	await open(page, "/lores/edith");
 	await expect(page.getByRole("heading", { level: 1, name: exactly("Edith") })).toBeVisible();
 	await expect(sectionWith(page, 2, "Profile")).toContainText(profileStart);
-	await expect(sectionWith(page, 2, "Backstory")).toContainText(wiki.metadata.openingLine);
+	await expect(sectionWith(page, 2, "Backstory")).toContainText(`“${wiki.metadata.openingLine}”`);
 	await expect(
 		sectionWith(page, 2, "Relationships & Connections")
 			.getByRole("link", { name: slugName(wiki.metadata.relationships.allies[0]) })

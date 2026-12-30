@@ -1,110 +1,81 @@
-import { Link } from "@tanstack/react-router";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
 import type { ConsolidatedHeroOptional } from "@repo/database";
-import { tidyLabel } from "@/lib/utils";
-import { BookOpen, BarChart3, Star } from "lucide-react";
+import { Link } from "@tanstack/react-router";
+import { BookOpen } from "lucide-react";
+import { Img } from "@/components/img";
+import { Button } from "@/components/ui/button";
+import { formatPercentage } from "@/features/stats/table-styles";
 import { resolveImageSrc } from "@/lib/images";
+import { tidyLabel } from "@/lib/utils";
 
 type HeroOfTheDayProps = {
 	hero: ConsolidatedHeroOptional | null;
 	loreSlug: string | null;
 };
 
-const formatPercent = (value?: number, digits = 1) =>
-	value === undefined ? "—" : `${(value * 100).toFixed(digits)}%`;
-
 export const HeroOfTheDay = ({ hero, loreSlug }: HeroOfTheDayProps) => {
 	if (!hero) return null;
 
-	const heroSlug = hero.profile.url_name;
+	const { profile, meta } = hero;
 	const image = resolveImageSrc(
-		hero.profile.images.painting,
-		hero.profile.images.squarehead_big,
-		hero.profile.images.head_big,
+		profile.images.head_big,
+		profile.images.squarehead_big,
+		profile.images.painting,
 	);
 
 	return (
-		<section className="group relative h-full overflow-hidden rounded-2xl border border-border/60 bg-card">
-			<div className="absolute inset-0">
-				<img src={image} alt="" className="h-full w-full object-cover object-top" />
-				<div className="absolute inset-0 bg-gradient-to-t from-card via-card/90 to-card/40" />
+		<section aria-labelledby="hero-of-the-day">
+			<h2 id="hero-of-the-day" className="text-lg font-semibold">
+				Hero of the day
+			</h2>
+
+			<div className="mt-2 flex gap-3">
+				<Img
+					src={image}
+					alt=""
+					width={80}
+					height={80}
+					className="size-20 shrink-0 rounded-lg bg-muted object-cover"
+				/>
+				<div className="min-w-0">
+					<h3 className="font-semibold">{profile.name}</h3>
+					<p className="text-xs text-muted-foreground">
+						{profile.roles.map((role) => tidyLabel(role.title)).join(", ")}
+					</p>
+					{profile.tagline && (
+						<p className="mt-1 line-clamp-3 text-sm text-muted-foreground">{profile.tagline}</p>
+					)}
+				</div>
 			</div>
 
-			<div className="relative flex h-full flex-col justify-end p-5 sm:p-6">
-				<div className="mb-auto flex items-center gap-2">
-					<Badge className="gap-1.5 bg-amber-500 text-amber-950 hover:bg-amber-500">
-						<Star className="h-3 w-3" />
-						Hero of the Day
-					</Badge>
-				</div>
+			{meta && (
+				<dl className="mt-3 grid grid-cols-3 gap-2 border-y py-2">
+					{[
+						{ label: "Win Rate", value: meta.win_rate },
+						{ label: "Pick Rate", value: meta.pick_rate },
+						{ label: "Ban Rate", value: meta.ban_rate },
+					].map(({ label, value }) => (
+						<div key={label}>
+							<dt className="text-xs text-muted-foreground">{label}</dt>
+							<dd className="text-lg font-bold tabular-nums">{formatPercentage(value)}</dd>
+						</div>
+					))}
+				</dl>
+			)}
 
-				<div className="mt-32 space-y-4 sm:mt-40">
-					<div>
-						<div className="mb-2 flex flex-wrap gap-1.5">
-							{hero.profile.roles.map((role) => (
-								<Badge
-									key={role.title}
-									variant="outline"
-									className="border-border/40 bg-background/60 backdrop-blur-sm text-xs"
-								>
-									{tidyLabel(role.title)}
-								</Badge>
-							))}
-						</div>
-						<h2 className="text-2xl font-bold sm:text-3xl">{hero.profile.name}</h2>
-						<p className="mt-1 line-clamp-2 text-sm text-muted-foreground">
-							{hero.profile.tagline || "Spotlighted for their performance and lore today."}
-						</p>
-					</div>
-
-					<div className="flex flex-wrap items-center gap-4 text-sm">
-						<div className="flex items-center gap-1.5">
-							<span className="font-semibold text-emerald-500">
-								{formatPercent(hero.meta?.win_rate)}
-							</span>
-							<span className="text-muted-foreground">WR</span>
-						</div>
-						<div className="flex items-center gap-1.5">
-							<span className="font-semibold text-sky-500">
-								{formatPercent(hero.meta?.pick_rate, 2)}
-							</span>
-							<span className="text-muted-foreground">PR</span>
-						</div>
-						<div className="flex items-center gap-1.5">
-							<span className="font-semibold text-amber-500">
-								{formatPercent(hero.meta?.ban_rate)}
-							</span>
-							<span className="text-muted-foreground">BR</span>
-						</div>
-					</div>
-
-					<div className="flex flex-wrap gap-2">
-						{loreSlug && (
-							<Button
-								asChild
-								size="sm"
-								className="gap-1.5 bg-amber-500 text-amber-950 hover:bg-amber-600"
-							>
-								<Link to="/lores/$hero" params={{ hero: loreSlug }}>
-									<BookOpen className="h-3.5 w-3.5" />
-									Read lore
-								</Link>
-							</Button>
-						)}
-						<Button
-							asChild
-							variant="secondary"
-							size="sm"
-							className="gap-1.5 bg-background/60 backdrop-blur-sm"
-						>
-							<Link to="/heroes/$hero" params={{ hero: heroSlug }}>
-								<BarChart3 className="h-3.5 w-3.5" />
-								View Hero
-							</Link>
-						</Button>
-					</div>
-				</div>
+			<div className="mt-3 flex flex-wrap gap-2">
+				<Button asChild variant="secondary" className="h-10">
+					<Link to="/heroes/$hero" params={{ hero: profile.url_name }}>
+						View hero
+					</Link>
+				</Button>
+				{loreSlug && (
+					<Button asChild variant="ghost" className="h-10 gap-2">
+						<Link to="/lores/$hero" params={{ hero: loreSlug }}>
+							<BookOpen aria-hidden="true" className="size-4" />
+							Read lore
+						</Link>
+					</Button>
+				)}
 			</div>
 		</section>
 	);

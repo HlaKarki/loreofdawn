@@ -1,99 +1,41 @@
-import { Link } from "@tanstack/react-router";
 import type { MlHeroProfile } from "@repo/database";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { tidyLabel, toUrlName } from "@/lib/utils";
-import { Img } from "@/components/img";
+import { HeroTile } from "@/components/hero-tile";
 import { resolveImageSrc } from "@/lib/images";
+import { tidyLabel, toUrlName } from "@/lib/utils";
 
-function HeroTile({ name, image, rank }: { name: string; image: string; rank: string }) {
-	return (
-		<Link
-			to="/heroes/$hero"
-			params={{ hero: toUrlName(name) }}
-			search={{ rank }}
-			aria-label={tidyLabel(name)}
-			className="group relative aspect-square overflow-hidden rounded"
-		>
-			<Img
-				src={resolveImageSrc(image)}
-				alt={tidyLabel(name)}
-				sizes={"256px"}
-				className="absolute inset-0 h-full w-full object-cover"
-			/>
-			<div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 via-black/60 to-transparent px-1.5 pb-1.5 pt-6 transition [@media(hover:hover)]:opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100">
-				<span className="block break-words text-[11px] font-medium leading-snug text-white">
-					{tidyLabel(name)}
-				</span>
-			</div>
-		</Link>
-	);
-}
+const GROUPS = [
+	{ key: "strong_against", title: "Strong Against" },
+	{ key: "weak_against", title: "Weak Against" },
+	{ key: "compatible_with", title: "Compatible With" },
+] as const;
 
-export const HeroRelationship = ({ data, rank }: { data: MlHeroProfile; rank: string }) => {
-	return (
-		<div className="mb-6 grid gap-6 lg:grid-cols-3">
-			{data.relation?.strong_against?.length > 0 && (
-				<Card>
-					<CardHeader>
-						<CardTitle>Strong Against</CardTitle>
-						<CardDescription>Heroes this hero counters</CardDescription>
-					</CardHeader>
-					<CardContent className="space-y-3">
-						{data.relation.strong_against.map((relation, idx) => (
-							<div key={idx}>
-								<p className="mb-2 text-sm text-muted-foreground">{relation.description}</p>
-								<div className="grid grid-cols-4 gap-2 sm:grid-cols-5">
-									{relation.heroes.map((h) => (
-										<HeroTile key={h.id} name={h.name} image={h.image} rank={rank} />
-									))}
-								</div>
-							</div>
-						))}
-					</CardContent>
-				</Card>
-			)}
-
-			{data.relation?.weak_against?.length > 0 && (
-				<Card>
-					<CardHeader>
-						<CardTitle>Weak Against</CardTitle>
-						<CardDescription>Heroes that counter this hero</CardDescription>
-					</CardHeader>
-					<CardContent className="space-y-3">
-						{data.relation.weak_against.map((relation, idx) => (
-							<div key={idx}>
-								<p className="mb-2 text-sm text-muted-foreground">{relation.description}</p>
-								<div className="grid grid-cols-4 gap-2 sm:grid-cols-5">
-									{relation.heroes.map((h) => (
-										<HeroTile key={h.id} name={h.name} image={h.image} rank={rank} />
-									))}
-								</div>
-							</div>
-						))}
-					</CardContent>
-				</Card>
-			)}
-
-			{data.relation?.compatible_with?.length > 0 && (
-				<Card>
-					<CardHeader>
-						<CardTitle>Compatible With</CardTitle>
-						<CardDescription>Heroes that synergize well</CardDescription>
-					</CardHeader>
-					<CardContent className="space-y-3">
-						{data.relation.compatible_with.map((relation, idx) => (
-							<div key={idx}>
-								<p className="mb-2 text-sm text-muted-foreground">{relation.description}</p>
-								<div className="grid grid-cols-4 gap-2 sm:grid-cols-5">
-									{relation.heroes.map((h) => (
-										<HeroTile key={h.id} name={h.name} image={h.image} rank={rank} />
-									))}
-								</div>
-							</div>
-						))}
-					</CardContent>
-				</Card>
-			)}
-		</div>
-	);
-};
+export const HeroRelationship = ({ data, rank }: { data: MlHeroProfile; rank: string }) => (
+	<div className="grid gap-6 lg:grid-cols-3 lg:gap-x-8">
+		{GROUPS.map(({ key, title }) =>
+			data.relation?.[key]?.length ? (
+				<section key={key} aria-labelledby={key}>
+					<h2 id={key} className="mb-1 text-lg font-semibold">
+						{title}
+					</h2>
+					{data.relation[key].map((relation, place) => (
+						<div key={place} className="border-t py-2">
+							<p className="text-sm text-muted-foreground">{relation.description}</p>
+							<ul className="mt-2 grid grid-cols-5 gap-1">
+								{relation.heroes.map((hero) => (
+									<li key={hero.id}>
+										<HeroTile
+											name={tidyLabel(hero.name)}
+											urlName={toUrlName(hero.name)}
+											image={resolveImageSrc(hero.image)}
+											rank={rank}
+										/>
+									</li>
+								))}
+							</ul>
+						</div>
+					))}
+				</section>
+			) : null,
+		)}
+	</div>
+);

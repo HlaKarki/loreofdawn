@@ -6,8 +6,8 @@ export const Route = createFileRoute("/lores")({
 
 function LoreLayout() {
 	return (
-		<main className="font-quicksand">
+		<div className="font-quicksand">
 			<Outlet />
-		</main>
+		</div>
 	);
 }

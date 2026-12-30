@@ -2,6 +2,7 @@ import type { APIRequestContext, Page } from "@playwright/test";
 import { BOARD_DEFAULT_RANK, DEFAULT_RANK, rankLabel, RANKS } from "../../packages/utils/src/ranks";
 import { FIXTURE_PORT } from "../lib/ports";
 import { EMPTY_RANK } from "../routes";
+import { RATES } from "./fixtures";
 import { expect, test } from "./test";
 
 const LABELS = RANKS.map((rank) => rank.label);
@@ -36,7 +37,7 @@ for (const [path, routes] of [
 	["/stats", [TABLE(EMPTY_RANK)]],
 	["/meta", metaRoutes(EMPTY_RANK)],
 	["/counters", [MATCHUPS(EMPTY_RANK), TABLE(EMPTY_RANK)]],
-	["/heroes/edith", [`/v1/heroes/edith/${EMPTY_RANK}`, "/v1/wikis/names"]],
+	["/heroes/edith", [`/v1/heroes/edith/${EMPTY_RANK}`, RATES(EMPTY_RANK), "/v1/wikis/names"]],
 ] as const) {
 	test(`${path} says the stats of an empty rank are not in yet`, async ({
 		page,
@@ -76,12 +77,11 @@ test("the rank picker lists every rank, and an empty one can be left again", asy
 });
 
 test("a hero page offers every rank", async ({ page, expectApiRoutes }) => {
-	expectApiRoutes(`/v1/heroes/edith/${DEFAULT_RANK}`, "/v1/wikis/names");
+	expectApiRoutes(`/v1/heroes/edith/${DEFAULT_RANK}`, RATES(DEFAULT_RANK), "/v1/wikis/names");
 	await open(page, "/heroes/edith");
 
-	for (const name of LABELS) {
-		await expect(page.getByRole("button", { name, exact: true })).toBeVisible();
-	}
+	await page.getByRole("combobox").press("Enter");
+	await expect(page.getByRole("option")).toHaveText(LABELS);
 });
 
 test("the home page picker lists every rank and names the empty one", async ({
@@ -117,7 +117,7 @@ test("a hero page shows the rates of a rank that has no history yet", async ({
 	page,
 	expectApiRoutes,
 }) => {
-	expectApiRoutes(`/v1/heroes/chang'e/${EMPTY_RANK}`, "/v1/wikis/names");
+	expectApiRoutes(`/v1/heroes/chang'e/${EMPTY_RANK}`, RATES(EMPTY_RANK), "/v1/wikis/names");
 
 	await open(page, `/heroes/chang'e?rank=${EMPTY_RANK}`);
 

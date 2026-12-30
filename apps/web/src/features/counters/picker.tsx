@@ -147,8 +147,7 @@ export function CounterPicker({
 				</p>
 			)}
 
-			{/* The right padding leaves room for the floating chat button. */}
-			{searchBox("h-15 pr-18 sm:hidden")}
+			{searchBox("sm:hidden")}
 		</section>
 	);
 }

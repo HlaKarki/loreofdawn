@@ -17,6 +17,7 @@ import {
 	ChevronRightIcon,
 } from "lucide-react";
 import { cn, tidyLabel } from "@/lib/utils";
+import { quoted } from "./quoted";
 import type { RelatedTarget } from "./related-links";
 
 type LoreDetailClientProps = {
@@ -98,7 +99,7 @@ export const LoreDetailClient = ({ wiki, related }: LoreDetailClientProps) => {
 
 				{metadata.hook && (
 					<blockquote className="mb-6 border-l-4 border-amber-500 pl-4 text-lg italic text-foreground/80">
-						"{metadata.hook}"
+						{quoted(metadata.hook)}
 					</blockquote>
 				)}
 
@@ -220,7 +221,9 @@ export const LoreDetailClient = ({ wiki, related }: LoreDetailClientProps) => {
 					<section>
 						<h2 className="mb-2 text-2xl font-semibold">Backstory</h2>
 						{metadata.openingLine && (
-							<p className="mb-6 text-sm italic text-muted-foreground">"{metadata.openingLine}"</p>
+							<p className="mb-6 text-sm italic text-muted-foreground">
+								{quoted(metadata.openingLine)}
+							</p>
 						)}
 						<div className="prose prose-slate dark:prose-invert max-w-none prose-headings:font-semibold prose-a:text-amber-600 dark:prose-a:text-amber-400">
 							<ReactMarkdown remarkPlugins={[remarkGfm]}>{sections.story.markdown}</ReactMarkdown>

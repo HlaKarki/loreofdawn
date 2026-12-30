@@ -1,11 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, Target, TrendingUp } from "lucide-react";
 import type { ConsolidatedHeroOptional } from "@repo/database";
-import { Button } from "@/components/ui/button";
 import { HeroOfTheDay } from "@/features/landing/hero-of-the-day";
 import { HeroSearch } from "@/features/landing/heroSearch";
-import { QuickAccessCards } from "@/features/landing/quick-access-cards";
-import { QuickStats } from "@/features/landing/quick-stats";
+import { TopMeta } from "@/features/landing/top-meta";
 import { fetchLoreNames } from "@/features/lores/lore-names";
 import { loreSlugFor } from "@/features/lores/related-links";
 import { ALL_HEROES_LIMIT, makeUrl } from "@/lib/utils.api";
@@ -41,63 +38,56 @@ export const Route = createFileRoute("/")({
 	component: Home,
 });
 
+const ACTION =
+	"rounded-lg border p-3 outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-background";
+const TEXT_LINK = "underline underline-offset-4 hover:text-foreground";
+
 function Home() {
 	const { heroCount, heroOfTheDay, loreSlug } = Route.useLoaderData();
 
 	return (
-		<div className="min-h-screen">
-			<div className="container mx-auto max-w-6xl px-4 py-8 sm:py-12">
-				<section className="relative mb-12">
-					<div className="text-center">
-						<h1 className="mb-4 text-4xl font-bold tracking-tight sm:text-5xl lg:text-6xl">
-							Master the{" "}
-							<span className="bg-gradient-to-r from-amber-500 to-orange-500 bg-clip-text text-transparent">
-								Land of Dawn
-							</span>
-						</h1>
+		<div className="mx-auto w-full max-w-6xl px-4 sm:px-6">
+			<h1 className="text-2xl font-bold tracking-tight sm:text-3xl">
+				Mobile Legends stats and lore
+			</h1>
+			<p className="mt-1 text-sm text-muted-foreground">
+				Win, pick and ban rates, matchups and{" "}
+				<Link to="/lores" className={TEXT_LINK}>
+					lore
+				</Link>{" "}
+				for{" "}
+				<Link to="/heroes" className={TEXT_LINK}>
+					all {heroCount} heroes
+				</Link>
+				.
+			</p>
 
-						<p className="mx-auto mb-8 max-w-2xl text-lg text-muted-foreground">
-							Explore {heroCount}+ heroes with live meta stats, deep lore, and matchup insights.
-							Make every draft count.
-						</p>
+			<div className="mt-4 max-w-xl">
+				<HeroSearch />
 
-						<div className="mx-auto mb-8 max-w-xl">
-							<HeroSearch />
-						</div>
+				<div className="mt-2 grid grid-cols-2 gap-2">
+					<Link
+						to="/counters"
+						className={`${ACTION} border-brand bg-brand text-brand-foreground hover:bg-brand/90`}
+					>
+						<span className="block font-semibold">Counter picker</span>
+						<span className="block text-xs">Pick the enemies and see who beats them.</span>
+					</Link>
+					<Link
+						to="/tier-list"
+						className={`${ACTION} border-brand/40 bg-brand/10 hover:bg-brand/20`}
+					>
+						<span className="block font-semibold">Tier list</span>
+						<span className="block text-xs text-muted-foreground">
+							See how strong your heroes are.
+						</span>
+					</Link>
+				</div>
+			</div>
 
-						<div className="flex flex-wrap items-center justify-center gap-3">
-							<Button
-								asChild
-								size="lg"
-								className="gap-2 bg-amber-500 text-amber-950 hover:bg-amber-600"
-							>
-								<Link to="/meta">
-									<TrendingUp className="h-4 w-4" />
-									View meta
-								</Link>
-							</Button>
-							<Button asChild variant="outline" size="lg" className="gap-2">
-								<Link to="/heroes">
-									<Target className="h-4 w-4" />
-									Browse heroes
-								</Link>
-							</Button>
-							<Button asChild variant="ghost" size="lg" className="gap-2">
-								<Link to="/lores">
-									Read lores
-									<ArrowRight className="h-4 w-4" />
-								</Link>
-							</Button>
-						</div>
-					</div>
-				</section>
-
-				<section className="mb-12 grid grid-cols-1 gap-6 lg:grid-cols-2">
-					<HeroOfTheDay hero={heroOfTheDay} loreSlug={loreSlug} />
-					<QuickStats />
-				</section>
-
-				<QuickAccessCards heroCount={heroCount} />
+			<div className="mt-8 grid gap-8 lg:grid-cols-[minmax(0,1fr)_20rem] lg:items-start">
+				<TopMeta />
+				<HeroOfTheDay hero={heroOfTheDay} loreSlug={loreSlug} />
 			</div>
 		</div>
 	);
