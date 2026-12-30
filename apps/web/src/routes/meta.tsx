@@ -12,7 +12,6 @@ import { makeUrl } from "@/lib/utils.api";
 
 type StatsByRolesResponse = {
 	rank: string;
-	lastUpdated: number;
 	data: StatsByRolesType[];
 };
 
@@ -121,7 +120,7 @@ function MetaContent({
 						rank={rank}
 						description="Less picked heroes with strong win rates"
 					/>
-					<StatsByRoles data={roleStats.data} lastUpdated={roleStats.lastUpdated} />
+					<StatsByRoles data={roleStats.data} lastUpdated={metaPicks[0]?.meta?.updatedAt} />
 					<QuadrantChart data={quadrantData} rank={rank} />
 				</div>
 			)}

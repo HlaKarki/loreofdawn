@@ -30,9 +30,7 @@ const TILES = "mt-1 grid min-h-30 grid-cols-5 gap-1 sm:mt-0";
 const LINK = "underline underline-offset-4 hover:text-foreground";
 
 export function TopMeta() {
-	// The links out carry a rank only once one is picked here, so the saved rank still applies before that.
-	const [picked, setPicked] = useState<RankId>();
-	const rank = picked ?? BOARD_DEFAULT_RANK;
+	const [rank, setRank] = useState<RankId>(BOARD_DEFAULT_RANK);
 	// Null means the fetch failed, so an empty list can only mean the rank has no stats.
 	const [fetched, setHeroes] = useState<ConsolidatedHeroOptional[] | null>([]);
 	const [isLoading, setIsLoading] = useState(true);
@@ -63,7 +61,8 @@ export function TopMeta() {
 
 	const heroes = fetched ?? [];
 	const updatedAt = Math.max(0, ...heroes.map((hero) => hero.meta?.updatedAt ?? 0));
-	const linkSearch = picked ? { rank: picked } : {};
+	// The links name this rank, so they carry it past the saved one.
+	const linkSearch = { rank };
 
 	return (
 		<section aria-labelledby="top-meta">
@@ -71,7 +70,7 @@ export function TopMeta() {
 				<h2 id="top-meta" className="text-lg font-semibold">
 					Top of the meta
 				</h2>
-				<Select value={rank} onValueChange={(value) => setPicked(value as RankId)}>
+				<Select value={rank} onValueChange={(value) => setRank(value as RankId)}>
 					<SelectTrigger
 						aria-label="Rank"
 						className="w-[120px] border-amber-500/30 bg-amber-500/5 font-medium"

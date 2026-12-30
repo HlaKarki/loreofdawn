@@ -127,6 +127,11 @@ test("home shows meta stats and finds a hero", async ({ page, expectApiRoutes },
 		);
 	}
 
+	await expect(main.getByRole("link", { name: /^Full .* tier list$/ })).toHaveAttribute(
+		"href",
+		`/tier-list?rank=${BOARD_DEFAULT_RANK}`,
+	);
+
 	const featured = page.getByRole("region", { name: "Hero of the day" });
 	await expect(
 		featured.getByRole("heading", { level: 3, name: exactly(heroOfTheDay.profile.name) }),
@@ -495,32 +500,39 @@ test("stats restores saved presets and column choices", async ({ page, expectApi
 	await open(page, "/stats");
 	await page.waitForLoadState("networkidle");
 
-	await page.getByRole("button", { name: "Table options" }).click();
-	await page.getByText("Columns", { exact: true }).hover();
-	await page.getByRole("menuitemcheckbox", { name: "Difficulty" }).click();
-	await expect(
-		page.getByRole("table").getByRole("columnheader", { name: "Difficulty" }),
-	).toBeVisible();
+	const options = page.getByRole("button", { name: "Table options" });
+	const dialog = page.getByRole("dialog", { name: "Table options" });
+	const header = (name: string) => page.getByRole("table").getByRole("columnheader", { name });
+	await options.click();
+	await expect(dialog.getByRole("checkbox", { name: "Hero" })).toHaveCount(0);
+	await dialog.getByRole("checkbox", { name: "Difficulty" }).check();
+	// The open dialog hides the page from role queries, so close it before reading the table.
+	await page.keyboard.press("Escape");
+	await expect(header("Difficulty")).toBeVisible();
 	await expect
 		.poll(() => page.evaluate(() => localStorage.getItem("stats-column-visibility")))
 		.toContain("difficulty");
 	await page.reload();
-	await expect(
-		page.getByRole("table").getByRole("columnheader", { name: "Difficulty" }),
-	).toBeVisible();
+	await expect(header("Difficulty")).toBeVisible();
+	await page.waitForLoadState("networkidle");
+	await options.click();
+	await dialog.getByRole("button", { name: "Reset columns" }).click();
+	await page.keyboard.press("Escape");
+	await expect(header("Difficulty")).toHaveCount(0);
 
 	await page.getByPlaceholder("Search heroes...").fill("Edith");
-	await page.getByRole("button", { name: "Table options" }).click();
-	await page.getByText("Saved presets", { exact: true }).hover();
-	await page.getByRole("button", { name: "Save Current Filters" }).click();
-	await page.getByLabel("Preset Name").fill("Edith search");
-	await page.getByRole("button", { name: "Save Preset" }).click();
-	await expect(page.getByPlaceholder("Search heroes...")).toHaveValue("Edith");
+	await options.click();
+	await dialog.getByLabel("Preset name").fill("Edith search");
+	await dialog.getByRole("button", { name: "Save", exact: true }).click();
 	await page.reload();
-	await page.getByRole("button", { name: "Table options" }).click();
-	await page.getByText("Saved presets", { exact: true }).hover();
-	await page.getByRole("button", { name: /Edith search/ }).click();
+	await page.waitForLoadState("networkidle");
+	await options.click();
+	await dialog.getByRole("button", { name: "Edith search", exact: true }).click();
+	await expect(dialog).toHaveCount(0);
 	await expect(page.getByPlaceholder("Search heroes...")).toHaveValue("Edith");
+	await options.click();
+	await dialog.getByRole("button", { name: "Delete preset Edith search" }).click();
+	await expect(dialog.getByRole("button", { name: "Edith search", exact: true })).toHaveCount(0);
 });
 
 test("stats restores the rank picked on an earlier visit", async ({ page, expectApiRoutes }) => {
@@ -656,4 +668,48 @@ test("meta shows the rank picked on stats", async ({ page, expectApiRoutes }) =>
 	await expect(page).toHaveURL(new RegExp(`/meta\\?rank=${DEFAULT_RANK}$`));
 	await expect(rankSelector(page)).toHaveText(DEFAULT_LABEL);
 	await expect(page.getByText(new RegExp(`^Rank: ${DEFAULT_RANK}$`, "i"))).toBeVisible();
+});
+
+test("stats keeps rate filters after the options close, and takes them from a keyboard", async ({
+	page,
+	expectApiRoutes,
+}) => {
+	expectApiRoutes(`/v1/heroes/table?rank=${BOARD_DEFAULT_RANK}`);
+	const rows = fixture<Hero[]>("/v1/heroes/table", { rank: BOARD_DEFAULT_RANK });
+	const winners = rows.filter(({ meta }) => meta.win_rate >= 0.52);
+	const both = winners.filter(({ meta }) => meta.ban_rate <= 0.1);
+
+	await open(page, "/stats");
+	await page.waitForLoadState("networkidle");
+	const options = page.getByRole("button", { name: /^Table options/ });
+	const dialog = page.getByRole("dialog", { name: "Table options" });
+	const winRate = dialog.getByRole("spinbutton", { name: "Win rate" });
+	const banRate = dialog.getByRole("spinbutton", { name: "Ban rate" });
+	const total = (count: number) => page.getByText(new RegExp(`of ${count} heroes`));
+
+	await options.focus();
+	await page.keyboard.press("Enter");
+	for (let press = 0; press < 6; press++) {
+		if (await winRate.evaluate((input) => input === document.activeElement)) break;
+		await page.keyboard.press("Tab");
+	}
+	await expect(winRate).toBeFocused();
+	const box = (await dialog.boundingBox())!;
+	expect(box.x).toBeGreaterThanOrEqual(0);
+	expect(box.x + box.width).toBeLessThanOrEqual(page.viewportSize()!.width);
+
+	await page.keyboard.type("52");
+	await dialog.getByRole("button", { name: "Win rate: at most" }).click();
+	await expect(total(winners.length)).toBeVisible();
+	await banRate.fill("10");
+	await expect(total(both.length)).toBeVisible();
+	await page.keyboard.press("Escape");
+	await expect(options).toHaveText("Table options (2)");
+
+	await options.click();
+	await expect(winRate).toHaveValue("52");
+	await expect(banRate).toHaveValue("10");
+	await winRate.fill("");
+	await banRate.fill("");
+	await expect(total(rows.length)).toBeVisible();
 });

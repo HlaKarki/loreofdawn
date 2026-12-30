@@ -27,28 +27,18 @@ import {
 	SelectTrigger,
 	SelectValue,
 } from "@/components/ui/select";
-import {
-	DropdownMenu,
-	DropdownMenuCheckboxItem,
-	DropdownMenuContent,
-	DropdownMenuLabel,
-	DropdownMenuSeparator,
-	DropdownMenuSub,
-	DropdownMenuSubContent,
-	DropdownMenuSubTrigger,
-	DropdownMenuItem,
-	DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
-import { Eye, Search, SlidersHorizontal } from "lucide-react";
+import { Search } from "lucide-react";
 import { cn, tidyLabel } from "@/lib/utils";
-import { RatesFilter, type RateFilter } from "./rates-filter";
-import { DensityToggle, type TableDensity, getDensityConfig } from "./density-toggle";
+import type { RateFilter } from "./rates-filter";
+import { type TableDensity, getDensityConfig } from "./density-toggle";
 import { ExportCsv } from "./export-csv";
-import { FilterPresets, type FilterPreset } from "./filter-presets";
+import type { FilterPreset } from "./filter-presets";
+import { TableOptions } from "./table-options";
 import { createColumns } from "./columns";
 import type { StatsTableHero } from "./stats-table-hero";
 
 const COLUMN_VISIBILITY_KEY = "stats-column-visibility";
+const DEFAULT_COLUMNS: VisibilityState = { difficulty: false };
 
 interface DataTableProps {
 	data: StatsTableHero[];
@@ -77,7 +67,7 @@ export function DataTable({ data, rank }: DataTableProps) {
 		[densityConfig, rank, isMobile],
 	);
 
-	const [columnVisibility, setColumnVisibility] = useState<VisibilityState>({ difficulty: false });
+	const [columnVisibility, setColumnVisibility] = useState<VisibilityState>(DEFAULT_COLUMNS);
 	const [visibilityReady, setVisibilityReady] = useState(false);
 	const visibleColumnState = useMemo(
 		() =>
@@ -104,7 +94,7 @@ export function DataTable({ data, rank }: DataTableProps) {
 			const saved = window.localStorage.getItem(COLUMN_VISIBILITY_KEY);
 			if (saved) setColumnVisibility(JSON.parse(saved) as VisibilityState);
 		} catch {
-			setColumnVisibility({ difficulty: false });
+			setColumnVisibility(DEFAULT_COLUMNS);
 		}
 		setVisibilityReady(true);
 	}, []);
@@ -271,75 +261,25 @@ export function DataTable({ data, rank }: DataTableProps) {
 						rank={rank}
 					/>
 
-					<DropdownMenu>
-						<DropdownMenuTrigger asChild>
-							<Button variant="outline" size="sm" className="h-9">
-								<SlidersHorizontal className="h-4 w-4 sm:mr-2" />
-								<span>Table options</span>
-							</Button>
-						</DropdownMenuTrigger>
-						<DropdownMenuContent align="end" className="w-52">
-							<DropdownMenuLabel>Table options</DropdownMenuLabel>
-							<DropdownMenuSeparator />
-							<DensityToggle density={density} onDensityChange={setDensity} />
-							<DropdownMenuSeparator />
-							<FilterPresets
-								currentFilters={{
-									role: selectedRole,
-									lane: selectedLane,
-									rateFilters,
-									globalFilter,
-								}}
-								onLoadPreset={handleLoadPreset}
-							/>
-							<RatesFilter
-								onFilterChange={setRateFilters}
-								onSortChange={(columnId) => setSorting([{ id: columnId, desc: true }])}
-							/>
-							<DropdownMenuSub>
-								<DropdownMenuSubTrigger>
-									<Eye className="mr-2 h-4 w-4" />
-									Columns
-								</DropdownMenuSubTrigger>
-								<DropdownMenuSubContent className="w-48">
-									<DropdownMenuItem
-										onSelect={() => {
-											const allVisible = table
-												.getAllColumns()
-												.filter((c) => c.getCanHide())
-												.every((c) => c.getIsVisible());
-											table.getAllColumns().forEach((column) => {
-												if (column.getCanHide()) column.toggleVisibility(!allVisible);
-											});
-										}}
-									>
-										Show{" "}
-										{table
-											.getAllColumns()
-											.filter((c) => c.getCanHide())
-											.every((c) => c.getIsVisible())
-											? "fewer"
-											: "all"}{" "}
-										columns
-									</DropdownMenuItem>
-									<DropdownMenuSeparator />
-									{table
-										.getAllColumns()
-										.filter((column) => column.getCanHide())
-										.map((column) => (
-											<DropdownMenuCheckboxItem
-												key={column.id}
-												className="capitalize"
-												checked={column.getIsVisible()}
-												onCheckedChange={(value) => column.toggleVisibility(!!value)}
-											>
-												{column.id.replace("meta.", "").replace("profile.", "")}
-											</DropdownMenuCheckboxItem>
-										))}
-								</DropdownMenuSubContent>
-							</DropdownMenuSub>
-						</DropdownMenuContent>
-					</DropdownMenu>
+					<TableOptions
+						table={table}
+						density={density}
+						onDensityChange={setDensity}
+						currentFilters={{
+							role: selectedRole,
+							lane: selectedLane,
+							rateFilters,
+							globalFilter,
+						}}
+						onRatesChange={(filters, edited) => {
+							setRateFilters(filters);
+							if (filters.some((filter) => filter.type === edited)) {
+								setSorting([{ id: `meta.${edited}`, desc: true }]);
+							}
+						}}
+						onLoadPreset={handleLoadPreset}
+						onResetColumns={() => setColumnVisibility(DEFAULT_COLUMNS)}
+					/>
 				</div>
 			</div>
 

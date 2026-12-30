@@ -81,7 +81,6 @@ const RATES_SIZE = 66;
 const MOBILE_INDEX_SIZE = 26;
 const MOBILE_HERO_SIZE = 112;
 const MOBILE_RATES_SIZE = 52;
-const MOBILE_GUTTER_SIZE = 64;
 
 export const createColumns = (
 	densityConfig: DensityConfig,
@@ -106,6 +105,7 @@ export const createColumns = (
 	{
 		id: "profile.name",
 		accessorKey: "profile.name",
+		enableHiding: false,
 		header: () => <div className={cn("text-center font-semibold", densityConfig.header)}>Hero</div>,
 		cell: ({ row }) => {
 			const hero = row.original.profile;
@@ -229,18 +229,6 @@ export const createColumns = (
 		),
 		size: isMobile ? MOBILE_RATES_SIZE : RATES_SIZE,
 	},
-	...(isMobile
-		? [
-				{
-					id: "mobile-gutter",
-					header: () => null,
-					cell: () => null,
-					size: MOBILE_GUTTER_SIZE,
-					enableHiding: false,
-					enableSorting: false,
-				},
-			]
-		: []),
 	{
 		id: "role",
 		accessorFn: (row) => row.profile.roles[0]?.title || "Unknown",

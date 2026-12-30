@@ -1,14 +1,10 @@
-import {
-	DropdownMenuLabel,
-	DropdownMenuRadioGroup,
-	DropdownMenuRadioItem,
-	DropdownMenuSeparator,
-	DropdownMenuSub,
-	DropdownMenuSubContent,
-	DropdownMenuSubTrigger,
-} from "@/components/ui/dropdown-menu";
+const DENSITIES = [
+	{ value: "compact", label: "Compact" },
+	{ value: "normal", label: "Normal" },
+	{ value: "comfortable", label: "Comfortable" },
+] as const;
 
-export type TableDensity = "compact" | "normal" | "comfortable";
+export type TableDensity = (typeof DENSITIES)[number]["value"];
 
 interface DensityToggleProps {
 	density: TableDensity;
@@ -17,36 +13,23 @@ interface DensityToggleProps {
 
 export function DensityToggle({ density, onDensityChange }: DensityToggleProps) {
 	return (
-		<DropdownMenuSub>
-			<DropdownMenuSubTrigger>Row spacing</DropdownMenuSubTrigger>
-			<DropdownMenuSubContent className="w-44">
-				<DropdownMenuLabel>Table Density</DropdownMenuLabel>
-				<DropdownMenuSeparator />
-				<DropdownMenuRadioGroup
-					value={density}
-					onValueChange={onDensityChange as (value: string) => void}
-				>
-					<DropdownMenuRadioItem value="compact">
-						<div className="flex flex-col">
-							<span>Compact</span>
-							<span className="text-xs text-muted-foreground">Less spacing</span>
-						</div>
-					</DropdownMenuRadioItem>
-					<DropdownMenuRadioItem value="normal">
-						<div className="flex flex-col">
-							<span>Normal</span>
-							<span className="text-xs text-muted-foreground">Default spacing</span>
-						</div>
-					</DropdownMenuRadioItem>
-					<DropdownMenuRadioItem value="comfortable">
-						<div className="flex flex-col">
-							<span>Comfortable</span>
-							<span className="text-xs text-muted-foreground">More spacing</span>
-						</div>
-					</DropdownMenuRadioItem>
-				</DropdownMenuRadioGroup>
-			</DropdownMenuSubContent>
-		</DropdownMenuSub>
+		<fieldset>
+			<legend className="mb-2 text-sm font-semibold">Row spacing</legend>
+			<div className="flex flex-wrap gap-x-4 gap-y-2">
+				{DENSITIES.map(({ value, label }) => (
+					<label key={value} className="flex items-center gap-2 text-sm">
+						<input
+							type="radio"
+							name="table-density"
+							className="accent-primary"
+							checked={density === value}
+							onChange={() => onDensityChange(value)}
+						/>
+						{label}
+					</label>
+				))}
+			</div>
+		</fieldset>
 	);
 }
 

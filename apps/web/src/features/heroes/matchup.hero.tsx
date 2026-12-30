@@ -43,66 +43,70 @@ export const HeroMatchup = ({
 	data: MlMatchupSummary;
 	name: string;
 	rank: string;
-}) => (
-	<div>
-		<p className="mb-3 text-sm text-muted-foreground">
-			The large number is how much each matchup or pairing changes {name}'s win rate.
-		</p>
-		<div className="grid gap-6 lg:grid-cols-2 lg:gap-x-8">
-			{LISTS.map(({ key, title }) =>
-				data[key]?.length ? (
-					<section key={key} aria-labelledby={key}>
-						<h2 id={key} className="mb-1 text-lg font-semibold">
-							{title}
-						</h2>
-						<ul className="divide-y border-y">
-							{data[key].slice(0, 5).map((hero) => (
-								<li key={hero.id} className="relative flex items-center gap-3 py-1.5">
-									<Img
-										src={resolveImageSrc(hero.image)}
-										alt=""
-										width={40}
-										height={40}
-										className="size-10 shrink-0 rounded-lg bg-muted object-cover"
-									/>
-									<div className="min-w-0 flex-1">
-										{/* The link stretches over the row, which leaves the stat popovers outside the anchor. */}
-										<Link
-											to="/heroes/$hero"
-											params={{ hero: toUrlName(hero.name) }}
-											search={{ rank }}
-											className="block truncate font-medium outline-none after:absolute after:inset-0 after:rounded-md hover:after:bg-accent/30 focus-visible:after:ring-2 focus-visible:after:ring-brand"
-										>
-											{tidyLabel(hero.name)}
-										</Link>
-										<div className="flex gap-2 text-xs">
-											<StatLabel
-												abbr="WR"
-												full="Win Rate"
-												value={formatPercentage(hero.win_rate)}
-											/>
-											<StatLabel
-												abbr="PR"
-												full="Pick Rate"
-												value={formatPercentage(hero.pick_rate)}
-											/>
+}) => {
+	if (!LISTS.some(({ key }) => data[key]?.length)) return null;
+
+	return (
+		<div>
+			<p className="mb-3 text-sm text-muted-foreground">
+				The large number is how much each matchup or pairing changes {name}'s win rate.
+			</p>
+			<div className="grid gap-6 lg:grid-cols-2 lg:gap-x-8">
+				{LISTS.map(({ key, title }) =>
+					data[key]?.length ? (
+						<section key={key} aria-labelledby={key}>
+							<h2 id={key} className="mb-1 text-lg font-semibold">
+								{title}
+							</h2>
+							<ul className="divide-y border-y">
+								{data[key].slice(0, 5).map((hero) => (
+									<li key={hero.id} className="relative flex items-center gap-3 py-1.5">
+										<Img
+											src={resolveImageSrc(hero.image)}
+											alt=""
+											width={40}
+											height={40}
+											className="size-10 shrink-0 rounded-lg bg-muted object-cover"
+										/>
+										<div className="min-w-0 flex-1">
+											{/* The link stretches over the row, which leaves the stat popovers outside the anchor. */}
+											<Link
+												to="/heroes/$hero"
+												params={{ hero: toUrlName(hero.name) }}
+												search={{ rank }}
+												className="block truncate font-medium outline-none after:absolute after:inset-0 after:rounded-md hover:after:bg-accent/30 focus-visible:after:ring-2 focus-visible:after:ring-brand"
+											>
+												{tidyLabel(hero.name)}
+											</Link>
+											<div className="flex gap-2 text-xs">
+												<StatLabel
+													abbr="WR"
+													full="Win Rate"
+													value={formatPercentage(hero.win_rate)}
+												/>
+												<StatLabel
+													abbr="PR"
+													full="Pick Rate"
+													value={formatPercentage(hero.pick_rate)}
+												/>
+											</div>
 										</div>
-									</div>
-									<span
-										className={cn(
-											"text-lg font-bold tabular-nums",
-											hero.increase_win_rate < 0 ? "text-destructive" : "text-brand",
-										)}
-									>
-										{hero.increase_win_rate > 0 && "+"}
-										{formatPercentage(hero.increase_win_rate)}
-									</span>
-								</li>
-							))}
-						</ul>
-					</section>
-				) : null,
-			)}
+										<span
+											className={cn(
+												"text-lg font-bold tabular-nums",
+												hero.increase_win_rate < 0 ? "text-destructive" : "text-brand",
+											)}
+										>
+											{hero.increase_win_rate > 0 && "+"}
+											{formatPercentage(hero.increase_win_rate)}
+										</span>
+									</li>
+								))}
+							</ul>
+						</section>
+					) : null,
+				)}
+			</div>
 		</div>
-	</div>
-);
+	);
+};
