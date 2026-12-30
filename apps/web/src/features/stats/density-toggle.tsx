@@ -1,14 +1,12 @@
 import {
-	DropdownMenu,
-	DropdownMenuContent,
 	DropdownMenuLabel,
 	DropdownMenuRadioGroup,
 	DropdownMenuRadioItem,
 	DropdownMenuSeparator,
-	DropdownMenuTrigger,
+	DropdownMenuSub,
+	DropdownMenuSubContent,
+	DropdownMenuSubTrigger,
 } from "@/components/ui/dropdown-menu";
-import { Button } from "@/components/ui/button";
-import { LayoutGrid } from "lucide-react";
 
 export type TableDensity = "compact" | "normal" | "comfortable";
 
@@ -19,14 +17,9 @@ interface DensityToggleProps {
 
 export function DensityToggle({ density, onDensityChange }: DensityToggleProps) {
 	return (
-		<DropdownMenu>
-			<DropdownMenuTrigger asChild>
-				<Button variant="outline" size="sm" className="h-10">
-					<LayoutGrid className="h-4 w-4 sm:mr-2" />
-					<span className="hidden sm:inline">Density</span>
-				</Button>
-			</DropdownMenuTrigger>
-			<DropdownMenuContent align="end" className="w-[180px]">
+		<DropdownMenuSub>
+			<DropdownMenuSubTrigger>Row spacing</DropdownMenuSubTrigger>
+			<DropdownMenuSubContent className="w-44">
 				<DropdownMenuLabel>Table Density</DropdownMenuLabel>
 				<DropdownMenuSeparator />
 				<DropdownMenuRadioGroup
@@ -52,8 +45,8 @@ export function DensityToggle({ density, onDensityChange }: DensityToggleProps) 
 						</div>
 					</DropdownMenuRadioItem>
 				</DropdownMenuRadioGroup>
-			</DropdownMenuContent>
-		</DropdownMenu>
+			</DropdownMenuSubContent>
+		</DropdownMenuSub>
 	);
 }
 
@@ -63,8 +56,9 @@ export function getDensityConfig(density: TableDensity) {
 			return {
 				cell: "px-1 py-0.5 sm:px-2",
 				header: "px-1 py-1 sm:px-2",
-				showHeroImage: false,
-				heroImageSize: 0,
+				showHeroImage: true,
+				heroImageSize: 28,
+				showRoleLaneIcons: false,
 				fontSize: {
 					header: "text-[10px] sm:text-xs",
 					cellDefault: "text-[10px] sm:text-xs",
@@ -80,6 +74,7 @@ export function getDensityConfig(density: TableDensity) {
 				header: "px-2 py-3 sm:px-4",
 				showHeroImage: true,
 				heroImageSize: 56,
+				showRoleLaneIcons: true,
 				fontSize: {
 					header: "text-sm sm:text-base",
 					cellDefault: "text-sm sm:text-base",
@@ -94,7 +89,8 @@ export function getDensityConfig(density: TableDensity) {
 				cell: "px-1 py-1 sm:px-3",
 				header: "px-1 py-2 sm:px-3",
 				showHeroImage: true,
-				heroImageSize: 48,
+				heroImageSize: 36,
+				showRoleLaneIcons: false,
 				fontSize: {
 					header: "text-xs sm:text-sm",
 					cellDefault: "text-xs sm:text-sm",

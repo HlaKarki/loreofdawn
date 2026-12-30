@@ -1,10 +1,10 @@
 import { Button } from "@/components/ui/button";
 import { Download } from "lucide-react";
-import type { ConsolidatedHeroOptional } from "@repo/database";
 import { formatPercentage } from "./table-styles";
+import type { StatsTableHero } from "./stats-table-hero";
 
 interface ExportCsvProps {
-	data: ConsolidatedHeroOptional[];
+	data: StatsTableHero[];
 	rank: string;
 }
 

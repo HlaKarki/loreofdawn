@@ -8,7 +8,7 @@ import {
 	TableRow,
 } from "@/components/ui/table";
 
-const ROWS = 20;
+const ROWS = 50;
 const COLUMNS = 8;
 
 export function TableSkeleton() {

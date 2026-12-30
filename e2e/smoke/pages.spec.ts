@@ -1,6 +1,5 @@
 import type { Page, TestInfo } from "@playwright/test";
 import { fileURLToPath } from "node:url";
-import { TABLE_CONFIG } from "../../apps/web/src/features/stats/table-styles";
 import {
 	exactly,
 	fixture,
@@ -42,7 +41,15 @@ type WikiDetail = {
 		trivia: { markdown: string }[];
 	};
 };
-type RoleStats = { data: { role: string; averageWinRate: number; heroCount: string }[] };
+type RoleStats = {
+	data: {
+		role: string;
+		averageWinRate: number;
+		averagePickRate: number;
+		averageBanRate: number;
+		heroCount: string;
+	}[];
+};
 type QuadrantPoint = { winRate: number | null; pickRate: number | null };
 
 const topBanned = (heroes: Hero[]): string =>
@@ -75,9 +82,6 @@ const sectionWith = (page: Page, level: number, name: string) =>
 
 const card = (page: Page, title: string) =>
 	page.locator('[data-slot="card"]').filter({ has: page.getByText(title, { exact: true }) });
-
-const statValue = (page: Page, label: string) =>
-	page.getByText(label, { exact: true }).first().locator("xpath=../following-sibling::div[1]");
 
 test("home shows meta stats and finds a hero", async ({ page, expectApiRoutes }, info) => {
 	expectApiRoutes(
@@ -318,7 +322,10 @@ test("lore detail keeps the double quotes in the text", async ({ page, expectApi
 		.toContainText(firstQuotation(trivia.map((fact) => fact.markdown)));
 });
 
-test("meta shows every section", async ({ page, expectApiRoutes }, info) => {
+test("meta shows ranked picks, role rates, and the performance matrix", async ({
+	page,
+	expectApiRoutes,
+}, info) => {
 	expectApiRoutes(
 		`/v1/heroes?filter.max_ban_rate=0.08&filter.max_pick_rate=0.05&filter.min_ban_rate=0.01&filter.min_win_rate=0.52&include=meta&limit=3&rank=${BOARD_DEFAULT_RANK}&sort=-win_rate,pick_rate`,
 		`/v1/heroes?include=meta&limit=3&rank=${BOARD_DEFAULT_RANK}&sort=-ban_rate,-win_rate,-pick_rate`,
@@ -342,78 +349,101 @@ test("meta shows every section", async ({ page, expectApiRoutes }, info) => {
 		rank: BOARD_DEFAULT_RANK,
 	});
 	const roles = fixture<RoleStats>("/v1/heroes/stats_by_role", { rank: BOARD_DEFAULT_RANK }).data;
-	const topRole = [...roles].sort((a, b) => b.averageWinRate - a.averageWinRate)[0];
-	const heroCount = roles.reduce((sum, role) => sum + Number(role.heroCount), 0);
 	const points = fixture<QuadrantPoint[]>("/v1/heroes/quadrant_data", {
 		rank: BOARD_DEFAULT_RANK,
 	}).filter((point) => point.winRate !== null && point.pickRate !== null);
 
 	await open(page, "/meta");
-	await expect(statValue(page, "Meta King")).toHaveText(picks[0].profile.name);
-	await expect(statValue(page, "Hidden Gem")).toHaveText(gems[0].profile.name);
-	await expect(statValue(page, "Dominant Role")).toHaveText(`${topRole.role}s`, {
-		ignoreCase: true,
-	});
-
+	await expect(page.getByRole("heading", { level: 1, name: "Meta Report" })).toBeVisible();
+	await expect(page.getByRole("link", { name: "Tier list", exact: true })).toHaveAttribute(
+		"href",
+		new RegExp(`/tier-list\\?rank=${BOARD_DEFAULT_RANK}`),
+	);
 	for (const [title, heroes] of [
 		["Meta Picks", picks],
 		["Hidden Gems", gems],
 	] as const) {
+		const section = sectionWith(page, 2, title);
+		await expect(section).toBeVisible();
+		if (heroes[0])
+			await expect(section.getByRole("link").first()).toContainText(heroes[0].profile.name);
+	}
+
+	await expect(page.getByRole("heading", { name: "Role Comparison" })).toBeVisible();
+	for (const role of roles) {
+		await expect(page.getByRole("rowheader", { name: exactly(role.role) })).toBeVisible();
 		await expect(
 			page
-				.locator("div.mb-12")
-				.filter({ has: page.getByRole("heading", { level: 2, name: title }) })
-				.getByRole("heading", { level: 2, name: exactly(heroes[0].profile.name) }),
-		).toBeVisible();
+				.getByRole("row")
+				.filter({ has: page.getByRole("rowheader", { name: exactly(role.role) }) }),
+		).toContainText(percent(role.averageWinRate));
 	}
-
-	await expect(page.getByRole("heading", { name: "Role Performance" })).toBeVisible();
-	await expect(page.getByText(`${heroCount} heroes across ${roles.length} roles`)).toBeVisible();
-	for (const role of roles) {
-		await expect(page.getByText(`${role.heroCount} heroes in pool`).first()).toBeVisible();
-	}
-
-	const insights = await card(page, "Meta Insights").boundingBox();
-	const leader = await card(page, "Meta Leader").boundingBox();
-	if (!insights || !leader) throw new Error("the role insight cards have no box");
-	if (info.project.name === "desktop") {
-		expect(leader.x).toBeGreaterThanOrEqual(insights.x + insights.width);
-		expect(leader.y).toBe(insights.y);
-	} else {
-		expect(leader.y).toBeGreaterThanOrEqual(insights.y + insights.height);
-		expect(leader.x).toBe(insights.x);
-	}
-
 	await expect(page.getByRole("heading", { name: "Performance Matrix" })).toBeVisible();
 	await expect(page.locator(".recharts-scatter-symbol")).toHaveCount(points.length);
 	await screenshot(page, "meta", info);
 });
 
-test("stats ranks heroes by ban rate", async ({ page, expectApiRoutes }, info) => {
+test("stats shows the ranked table with 50 rows per page", async ({
+	page,
+	expectApiRoutes,
+}, info) => {
 	expectApiRoutes(`/v1/heroes/table?rank=${BOARD_DEFAULT_RANK}`);
 	const rows = fixture<Hero[]>("/v1/heroes/table", { rank: BOARD_DEFAULT_RANK });
-	const { balancedHeroes, metaKings, forgottenHeroes } = TABLE_CONFIG.overview;
-	const counts = {
-		"Total Heroes": rows.length,
-		Balanced: rows.filter(
-			({ meta }) => meta.win_rate >= balancedHeroes.min && meta.win_rate <= balancedHeroes.max,
-		).length,
-		"Meta Kings": rows.filter(({ meta }) => meta.ban_rate > metaKings.min).length,
-		Forgotten: rows.filter(({ meta }) => meta.pick_rate < forgottenHeroes.max).length,
-	};
 
 	await open(page, "/stats");
-	await expect(page.getByRole("heading", { level: 1, name: /Hero\s+Statistics/ })).toBeVisible();
-	for (const [label, count] of Object.entries(counts)) {
-		await expect(statValue(page, label)).toHaveText(String(count));
-	}
-	await expect(
-		page
+	await expect(page.getByRole("heading", { level: 1, name: "Hero Statistics" })).toBeVisible();
+	await expect(page.getByRole("table").locator("tbody tr")).toHaveCount(Math.min(50, rows.length));
+	await expect(page.getByRole("table").locator("tbody tr").first()).toContainText(topBanned(rows), {
+		ignoreCase: true,
+	});
+	await expect(page.getByRole("button", { name: "Table options" })).toBeVisible();
+	if (info.project.name === "mobile") {
+		const rate = page
 			.getByRole("table")
-			.getByText(exactly(topBanned(rows)))
-			.first(),
-	).toBeVisible();
+			.getByRole("row")
+			.filter({ hasText: "Kalea" })
+			.getByText("1.2%", { exact: true });
+		const [rateBox, chatBox] = await Promise.all([
+			rate.boundingBox(),
+			page.getByRole("button", { name: /ASK DAWN/i }).boundingBox(),
+		]);
+		if (!rateBox || !chatBox) throw new Error("the mobile table rate or chat control has no box");
+		expect(rateBox.x + rateBox.width).toBeLessThan(chatBox.x);
+	}
 	await screenshot(page, "stats", info);
+});
+
+test("stats restores saved presets and column choices", async ({ page, expectApiRoutes }) => {
+	expectApiRoutes(`/v1/heroes/table?rank=${BOARD_DEFAULT_RANK}`);
+	await open(page, "/stats");
+	await page.waitForLoadState("networkidle");
+
+	await page.getByRole("button", { name: "Table options" }).click();
+	await page.getByText("Columns", { exact: true }).hover();
+	await page.getByRole("menuitemcheckbox", { name: "Difficulty" }).click();
+	await expect(
+		page.getByRole("table").getByRole("columnheader", { name: "Difficulty" }),
+	).toBeVisible();
+	await expect
+		.poll(() => page.evaluate(() => localStorage.getItem("stats-column-visibility")))
+		.toContain("difficulty");
+	await page.reload();
+	await expect(
+		page.getByRole("table").getByRole("columnheader", { name: "Difficulty" }),
+	).toBeVisible();
+
+	await page.getByPlaceholder("Search heroes...").fill("Edith");
+	await page.getByRole("button", { name: "Table options" }).click();
+	await page.getByText("Saved presets", { exact: true }).hover();
+	await page.getByRole("button", { name: "Save Current Filters" }).click();
+	await page.getByLabel("Preset Name").fill("Edith search");
+	await page.getByRole("button", { name: "Save Preset" }).click();
+	await expect(page.getByPlaceholder("Search heroes...")).toHaveValue("Edith");
+	await page.reload();
+	await page.getByRole("button", { name: "Table options" }).click();
+	await page.getByText("Saved presets", { exact: true }).hover();
+	await page.getByRole("button", { name: /Edith search/ }).click();
+	await expect(page.getByPlaceholder("Search heroes...")).toHaveValue("Edith");
 });
 
 test("stats restores the rank picked on an earlier visit", async ({ page, expectApiRoutes }) => {
