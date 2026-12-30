@@ -23,7 +23,7 @@ const SORT_OPTIONS = [
 type SortOption = (typeof SORT_OPTIONS)[number]["value"];
 
 const formatPercent = (value?: number, digits = 1) =>
-	value === undefined ? "—" : `${(value * 100).toFixed(digits)}%`;
+	value === undefined ? "n/a" : `${(value * 100).toFixed(digits)}%`;
 
 const toListedHero = ({ profile, meta }: ConsolidatedHeroOptional) => ({
 	id: profile.id,

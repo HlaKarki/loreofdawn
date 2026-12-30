@@ -1,9 +1,9 @@
 import { Link } from "@tanstack/react-router";
-import { resolveImageSrc } from "@/lib/images";
-import { Badge } from "@/components/ui/badge";
 import type { ConsolidatedHeroOptional } from "@repo/database";
+import { Img } from "@/components/img";
 import { UpdatedAtLabel } from "@/components/updated-at-label";
 import { tidyLabel } from "@/lib/utils";
+import { resolveImageSrc } from "@/lib/images";
 
 type TopThreeProps = {
 	data: ConsolidatedHeroOptional[];
@@ -13,82 +13,73 @@ type TopThreeProps = {
 };
 
 export const TopThree = ({ data, title = "Top Heroes", description, rank }: TopThreeProps) => {
-	const updatedAt = data.length > 0 ? data[0]?.meta?.updatedAt : undefined;
+	const updatedAt = data[0]?.meta?.updatedAt;
 
 	return (
-		<div className="mb-12">
-			<div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-				<div className="flex-1">
-					<h2 className="text-2xl font-bold">{title}</h2>
-					{description && (
-						<p className="mt-1 text-sm text-muted-foreground sm:text-base">{description}</p>
-					)}
+		<section>
+			<div className="mb-4 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+				<div>
+					<h2 className="text-2xl font-bold tracking-tight">{title}</h2>
+					{description && <p className="mt-1 text-sm text-muted-foreground">{description}</p>}
 				</div>
 				{updatedAt && <UpdatedAtLabel date={updatedAt} />}
 			</div>
 
-			<div className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3 md:gap-6">
-				{data.map((hero) => {
-					const image = resolveImageSrc(
-						hero.profile.images.painting,
-						hero.profile.images.squarehead_big,
-						hero.profile.images.head_big,
-					);
-
-					return (
-						<Link
-							key={hero.profile.id}
-							to="/heroes/$hero"
-							params={{ hero: hero.profile.url_name }}
-							search={{ rank }}
-							className="block overflow-hidden rounded-2xl border border-border/60 bg-card transition-colors hover:border-border hover:bg-accent/30"
-						>
-							<div className="relative h-48">
-								<img
+			{data.length > 0 && (
+				<div className="overflow-hidden rounded-xl border border-border/60 bg-card">
+					{data.map((hero, index) => {
+						const image = resolveImageSrc(
+							hero.profile.images.squarehead,
+							hero.profile.images.squarehead_big,
+							hero.profile.images.head,
+							hero.profile.images.head_big,
+						);
+						return (
+							<Link
+								key={hero.profile.id}
+								to="/heroes/$hero"
+								params={{ hero: hero.profile.url_name }}
+								search={{ rank }}
+								className="grid grid-cols-[2rem_2.75rem_minmax(0,1fr)] items-center gap-x-3 gap-y-1 border-b border-border/50 px-3 py-2 transition-colors last:border-b-0 hover:bg-accent/40 sm:grid-cols-[2rem_2.75rem_minmax(0,1fr)_repeat(3,6.25rem)] sm:gap-4 sm:px-4 sm:py-3"
+							>
+								<span className="text-center font-mono text-xs text-muted-foreground">
+									0{index + 1}
+								</span>
+								<Img
 									src={image}
 									alt={hero.profile.name}
-									className="w-full h-full object-cover object-top"
+									className="h-9 w-9 rounded-full object-cover sm:h-11 sm:w-11"
+									sizes="44px"
 								/>
-								<div className="absolute inset-0 bg-gradient-to-t from-background/95 to-transparent" />
-								<h2 className="absolute bottom-4 left-4 text-2xl font-bold">{hero.profile.name}</h2>
-							</div>
-
-							<div className="p-4">
-								<div className="flex gap-2 mb-3 flex-wrap">
-									{hero.profile.roles.map((role) => (
-										<Badge key={role.title} variant="secondary" className="bg-background/60">
-											{tidyLabel(role.title)}
-										</Badge>
-									))}
+								<div className="min-w-0">
+									<h3 className="truncate font-semibold">{hero.profile.name}</h3>
+									<p className="truncate text-xs text-muted-foreground">
+										{hero.profile.roles.map((role) => tidyLabel(role.title)).join(", ")}
+									</p>
 								</div>
-
 								{hero.meta && (
-									<div className="grid grid-cols-3 gap-2 text-sm">
-										<div>
-											<div className="text-muted-foreground text-xs">Win Rate</div>
-											<div className="text-lg font-semibold text-emerald-600 dark:text-emerald-400">
-												{(hero.meta.win_rate * 100).toFixed(1)}%
+									<div className="col-span-3 grid grid-cols-3 gap-2 pl-14 sm:pl-0">
+										{[
+											["Win", hero.meta.win_rate, "text-emerald-500"],
+											["Pick", hero.meta.pick_rate, "text-foreground"],
+											["Ban", hero.meta.ban_rate, "text-primary"],
+										].map(([label, value, color]) => (
+											<div key={String(label)} className="text-right sm:text-left">
+												<span className="block text-[9px] uppercase tracking-wide text-muted-foreground sm:text-[10px]">
+													{label}
+												</span>
+												<span className={`font-mono text-xs font-semibold sm:text-sm ${color}`}>
+													{(Number(value) * 100).toFixed(1)}%
+												</span>
 											</div>
-										</div>
-										<div>
-											<div className="text-muted-foreground text-xs">Pick Rate</div>
-											<div className="text-lg font-semibold">
-												{(hero.meta.pick_rate * 100).toFixed(1)}%
-											</div>
-										</div>
-										<div>
-											<div className="text-muted-foreground text-xs">Ban Rate</div>
-											<div className="text-lg font-semibold text-amber-600 dark:text-amber-400">
-												{(hero.meta.ban_rate * 100).toFixed(1)}%
-											</div>
-										</div>
+										))}
 									</div>
 								)}
-							</div>
-						</Link>
-					);
-				})}
-			</div>
-		</div>
+							</Link>
+						);
+					})}
+				</div>
+			)}
+		</section>
 	);
 };

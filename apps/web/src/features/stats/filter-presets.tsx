@@ -1,12 +1,12 @@
 import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import {
-	DropdownMenu,
-	DropdownMenuContent,
 	DropdownMenuGroup,
 	DropdownMenuLabel,
 	DropdownMenuSeparator,
-	DropdownMenuTrigger,
+	DropdownMenuSub,
+	DropdownMenuSubContent,
+	DropdownMenuSubTrigger,
 } from "@/components/ui/dropdown-menu";
 import {
 	Dialog,
@@ -98,15 +98,13 @@ export function FilterPresets({ currentFilters, onLoadPreset }: FilterPresetsPro
 
 	return (
 		<>
-			<DropdownMenu>
-				<DropdownMenuTrigger asChild>
-					<Button variant="outline" size="sm" className="h-10">
-						<Star className="h-4 w-4 sm:mr-2" />
-						<span className="hidden sm:inline">Presets</span>
-					</Button>
-				</DropdownMenuTrigger>
-				<DropdownMenuContent align="end" className="w-[280px]">
-					<DropdownMenuLabel>Filter Presets</DropdownMenuLabel>
+			<DropdownMenuSub>
+				<DropdownMenuSubTrigger>
+					<Star className="mr-2 h-4 w-4" />
+					Saved presets
+				</DropdownMenuSubTrigger>
+				<DropdownMenuSubContent className="w-[280px]">
+					<DropdownMenuLabel>Saved presets</DropdownMenuLabel>
 					<DropdownMenuSeparator />
 
 					{presets.length === 0 ? (
@@ -154,8 +152,8 @@ export function FilterPresets({ currentFilters, onLoadPreset }: FilterPresetsPro
 							Save Current Filters
 						</Button>
 					</div>
-				</DropdownMenuContent>
-			</DropdownMenu>
+				</DropdownMenuSubContent>
+			</DropdownMenuSub>
 
 			<Dialog open={saveDialogOpen} onOpenChange={setSaveDialogOpen}>
 				<DialogContent className="sm:max-w-[425px]">

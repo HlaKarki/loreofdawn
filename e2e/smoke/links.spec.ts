@@ -250,7 +250,7 @@ test("meta links its hero cards at the shown rank", async ({ page, expectApiRout
 	);
 	const picks = fixture<Hero[]>("/v1/heroes", picksQuery);
 	const gems = fixture<Hero[]>("/v1/heroes", gemsQuery);
-	const expected = [picks[0], gems[0], ...picks, ...gems].map(
+	const expected = [...picks, ...gems].map(
 		(hero) => `/heroes/${hero.profile.url_name}?rank=${BOARD_DEFAULT_RANK}`,
 	);
 
@@ -261,11 +261,33 @@ test("meta links its hero cards at the shown rank", async ({ page, expectApiRout
 
 test("stats links heroes at the shown rank", async ({ page, expectApiRoutes }) => {
 	expectApiRoutes(`/v1/heroes/table?rank=${BOARD_DEFAULT_RANK}`);
+	const heroes = fixture<Hero[]>("/v1/heroes/table", { rank: BOARD_DEFAULT_RANK });
 
 	await page.goto("/stats");
 	await expect(
 		page.getByRole("table").locator(`a[href$="?rank=${BOARD_DEFAULT_RANK}"]`),
-	).toHaveCount(10);
+	).toHaveCount(Math.min(50, heroes.length));
+});
+
+test("stats and meta keep their canonical urls and titles", async ({
+	request,
+	expectApiRoutes,
+}) => {
+	expectApiRoutes(
+		`/v1/heroes/table?rank=${BOARD_DEFAULT_RANK}`,
+		`/v1/heroes?filter.max_ban_rate=0.08&filter.max_pick_rate=0.05&filter.min_ban_rate=0.01&filter.min_win_rate=0.52&include=meta&limit=3&rank=${BOARD_DEFAULT_RANK}&sort=-win_rate,pick_rate`,
+		`/v1/heroes?include=meta&limit=3&rank=${BOARD_DEFAULT_RANK}&sort=-ban_rate,-win_rate,-pick_rate`,
+		`/v1/heroes/quadrant_data?rank=${BOARD_DEFAULT_RANK}`,
+		`/v1/heroes/stats_by_role?rank=${BOARD_DEFAULT_RANK}`,
+	);
+	const stats = await head(request, "/stats");
+	const meta = await head(request, "/meta");
+	expect(stats.title).toEqual([
+		"Statistics - Hero Win Rates, Pick Rates & Ban Rates | Lore of Dawn",
+	]);
+	expect(stats.canonical).toEqual(["https://loreofdawn.com/stats"]);
+	expect(meta.title).toEqual(["Meta Report | Lore of Dawn"]);
+	expect(meta.canonical).toEqual(["https://loreofdawn.com/meta"]);
 });
 
 test("hero tiles show their names without a pointer", async ({ page, expectApiRoutes }) => {
@@ -322,6 +344,7 @@ test.describe("in a German browser outside UTC", () => {
 			request,
 			expectApiRoutes,
 		}) => {
+			await request.get(`http://127.0.0.1:${FIXTURE_PORT}/__reset`);
 			expectApiRoutes(...routes);
 			const served = await (await request.get(path)).text();
 			expect(served).toMatch(/<time [^>]*>[^<]*UTC<\/time>/);

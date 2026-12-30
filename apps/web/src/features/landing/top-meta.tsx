@@ -145,7 +145,7 @@ export function TopMeta() {
 						Meta report
 					</Link>
 				</p>
-				{updatedAt > 0 && !isLoading && <UpdatedAtLabel date={updatedAt} prefix="Updated" />}
+				{updatedAt > 0 && !isLoading && <UpdatedAtLabel date={updatedAt} />}
 			</div>
 		</section>
 	);

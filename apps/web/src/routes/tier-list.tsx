@@ -80,7 +80,7 @@ function TierListPage() {
 
 			<div className="mt-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
 				<RankSelector />
-				{updatedAt && <UpdatedAtLabel date={updatedAt} prefix="Updated" />}
+				{updatedAt && <UpdatedAtLabel date={updatedAt} />}
 			</div>
 
 			{entries.length > 0 && (

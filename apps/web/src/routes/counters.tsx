@@ -119,7 +119,7 @@ function CountersPage() {
 
 			<div className="mt-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
 				<RankSelector />
-				{hasStats && updatedAt && <UpdatedAtLabel date={updatedAt} prefix="Updated" />}
+				{hasStats && updatedAt && <UpdatedAtLabel date={updatedAt} />}
 			</div>
 
 			{hasStats ? (

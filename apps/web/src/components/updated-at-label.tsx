@@ -9,20 +9,14 @@ const utcLabel = (d: Date) => {
 	return `${MONTHS[d.getUTCMonth()]} ${d.getUTCDate()}, ${hour % 12 || 12}:${minute} ${hour < 12 ? "AM" : "PM"} UTC`;
 };
 
-export function UpdatedAtLabel({
-	date,
-	prefix = "Live from MLBB ·",
-}: {
-	date: number;
-	prefix?: string;
-}) {
+export function UpdatedAtLabel({ date }: { date: number }) {
 	// The server cannot know the visitor's locale or time zone, so both render UTC until hydration.
 	const hydrated = useHydrated();
 	const d = new Date(date);
 
 	return (
 		<p className="text-xs text-muted-foreground">
-			{prefix}{" "}
+			Updated{" "}
 			<time dateTime={d.toISOString()}>
 				{hydrated
 					? d.toLocaleString(undefined, {
