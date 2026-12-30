@@ -83,13 +83,7 @@ function MetaContent({
 		<>
 			<header className="mb-8 flex flex-col gap-5 border-b border-border/60 pb-6 sm:flex-row sm:items-end sm:justify-between">
 				<div>
-					<p className="mb-2 text-xs font-semibold uppercase tracking-[0.18em] text-primary">
-						Ranked play
-					</p>
 					<h1 className="text-3xl font-bold tracking-tight sm:text-4xl">Meta Report</h1>
-					<p className="mt-2 max-w-2xl text-muted-foreground">
-						Top picks, hidden strengths, and role performance at your rank
-					</p>
 				</div>
 				<div className="flex flex-wrap items-center gap-3">
 					<RankSelector />
@@ -108,20 +102,10 @@ function MetaContent({
 				<NoRankStats rank={rank} />
 			) : (
 				<div className="space-y-10">
-					<TopThree
-						data={metaPicks}
-						title="Meta Picks"
-						rank={rank}
-						description="The most contested heroes at this rank"
-					/>
-					<TopThree
-						data={hiddenGems}
-						title="Hidden Gems"
-						rank={rank}
-						description="Less picked heroes with strong win rates"
-					/>
+					<TopThree data={metaPicks} title="Meta Picks" rank={rank} />
+					<TopThree data={hiddenGems} title="Hidden Gems" rank={rank} />
 					<StatsByRoles data={roleStats.data} lastUpdated={metaPicks[0]?.meta?.updatedAt} />
-					<QuadrantChart data={quadrantData} rank={rank} />
+					<QuadrantChart data={quadrantData} />
 				</div>
 			)}
 		</>

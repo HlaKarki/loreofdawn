@@ -35,22 +35,11 @@ function StatLabel({ abbr, full, value }: { abbr: string; full: string; value: s
 	);
 }
 
-export const HeroMatchup = ({
-	data,
-	name,
-	rank,
-}: {
-	data: MlMatchupSummary;
-	name: string;
-	rank: string;
-}) => {
+export const HeroMatchup = ({ data, rank }: { data: MlMatchupSummary; rank: string }) => {
 	if (!LISTS.some(({ key }) => data[key]?.length)) return null;
 
 	return (
 		<div>
-			<p className="mb-3 text-sm text-muted-foreground">
-				The large number is how much each matchup or pairing changes {name}'s win rate.
-			</p>
 			<div className="grid gap-6 lg:grid-cols-2 lg:gap-x-8">
 				{LISTS.map(({ key, title }) =>
 					data[key]?.length ? (

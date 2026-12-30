@@ -128,9 +128,6 @@ export function FilterPresets({ currentFilters, onLoadPreset }: FilterPresetsPro
 					Save
 				</Button>
 			</form>
-			{!hasActiveFilters && (
-				<p className="text-xs text-muted-foreground">Set a filter or a search to save it.</p>
-			)}
 		</fieldset>
 	);
 }

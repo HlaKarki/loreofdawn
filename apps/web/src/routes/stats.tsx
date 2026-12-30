@@ -57,9 +57,6 @@ function StatsContent({ rank, tableData }: { rank: RankId; tableData: StatsTable
 				<div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
 					<div>
 						<h1 className="text-3xl font-bold tracking-tight sm:text-4xl">Hero Statistics</h1>
-						<p className="mt-1 text-muted-foreground">
-							Win, pick, and ban rates for every hero at your rank
-						</p>
 					</div>
 					<div className="flex items-center gap-3">
 						{tableData[0] && <UpdatedAtLabel date={tableData[0].meta.updatedAt} />}

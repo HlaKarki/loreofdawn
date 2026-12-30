@@ -99,10 +99,6 @@ test("home shows meta stats and finds a hero", async ({ page, expectApiRoutes },
 	const heroOfTheDay = heroes[today() % heroes.length];
 
 	await open(page, "/");
-	await expect(page.getByRole("link", { name: `all ${heroes.length} heroes` })).toHaveAttribute(
-		"href",
-		"/heroes",
-	);
 	const main = page.getByRole("main");
 	await expect(main.getByRole("link", { name: /^Counter picker/ })).toHaveAttribute(
 		"href",
@@ -589,7 +585,7 @@ test("stats restores the saved rank when a header link arrives without one", asy
 	);
 	const leader = topBanned(fixture<Hero[]>("/v1/heroes/table", { rank: DEFAULT_RANK }));
 	const firstRow = page.getByRole("table").locator("tbody tr").first();
-	const lores = page.getByRole("heading", { level: 1, name: /Explore epic/ });
+	const lores = page.getByRole("heading", { level: 1, name: "Lores" });
 
 	await open(page, "/stats");
 	await page.waitForLoadState("networkidle");
@@ -667,7 +663,6 @@ test("meta shows the rank picked on stats", async ({ page, expectApiRoutes }) =>
 	await clickHeaderLink(page, "Meta");
 	await expect(page).toHaveURL(new RegExp(`/meta\\?rank=${DEFAULT_RANK}$`));
 	await expect(rankSelector(page)).toHaveText(DEFAULT_LABEL);
-	await expect(page.getByText(new RegExp(`^Rank: ${DEFAULT_RANK}$`, "i"))).toBeVisible();
 });
 
 test("stats keeps rate filters after the options close, and takes them from a keyboard", async ({

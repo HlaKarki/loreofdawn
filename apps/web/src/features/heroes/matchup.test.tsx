@@ -16,6 +16,6 @@ describe("HeroMatchup", () => {
 			least_compatible: [],
 		};
 
-		expect(renderToString(<HeroMatchup data={data} name="Edith" rank="glory" />)).toBe("");
+		expect(renderToString(<HeroMatchup data={data} rank="glory" />)).toBe("");
 	});
 });

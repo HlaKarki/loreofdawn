@@ -13,14 +13,8 @@ export function TierFormula() {
 	const even = `${EVEN_WIN_RATE * 100}%`;
 
 	return (
-		<section
-			id="formula"
-			aria-labelledby="formula-title"
-			className="mt-8 max-w-prose scroll-mt-20 space-y-2 text-sm text-muted-foreground"
-		>
-			<h2 id="formula-title" className="text-base font-semibold text-foreground">
-				How the tiers are worked out
-			</h2>
+		<details className="mt-8 max-w-prose space-y-2 text-sm text-muted-foreground">
+			<summary className="cursor-pointer text-foreground">How tiers work</summary>
 			<p>
 				A hero's score at a rank is its win rate minus {even}, plus {BAN_WEIGHT} times its ban rate,
 				plus {PICK_WEIGHT} times its pick rate.
@@ -38,7 +32,6 @@ export function TierFormula() {
 				A rarely picked hero, or one with a win rate under {even}, cannot be in S. One that places
 				there is listed in A.
 			</p>
-			<p>Each hero's page shows all three rates.</p>
-		</section>
+		</details>
 	);
 }

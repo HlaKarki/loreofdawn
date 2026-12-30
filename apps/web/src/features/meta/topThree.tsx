@@ -9,11 +9,10 @@ import { resolveImageSrc } from "@/lib/images";
 type TopThreeProps = {
 	data: ConsolidatedHeroOptional[];
 	title?: string;
-	description?: string;
 	rank: string;
 };
 
-export const TopThree = ({ data, title = "Top Heroes", description, rank }: TopThreeProps) => {
+export const TopThree = ({ data, title = "Top Heroes", rank }: TopThreeProps) => {
 	const updatedAt = data[0]?.meta?.updatedAt;
 
 	return (
@@ -21,7 +20,6 @@ export const TopThree = ({ data, title = "Top Heroes", description, rank }: TopT
 			<div className="mb-4 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
 				<div>
 					<h2 className="text-2xl font-bold tracking-tight">{title}</h2>
-					{description && <p className="mt-1 text-sm text-muted-foreground">{description}</p>}
 				</div>
 				{updatedAt && <UpdatedAtLabel date={updatedAt} />}
 			</div>

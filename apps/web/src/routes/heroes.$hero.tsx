@@ -114,7 +114,7 @@ function HeroPage() {
 			<div className="mx-auto w-full max-w-6xl px-4 sm:px-6">
 				<HeroHeader data={profile} metadata={meta} tier={tier} loreSlug={loreSlug} rank={rank} />
 				<div className="mt-8 space-y-10">
-					{matchups && <HeroMatchup data={matchups} name={displayName} rank={rank} />}
+					{matchups && <HeroMatchup data={matchups} rank={rank} />}
 					<HeroSkills data={profile} />
 					<HeroRelationship data={profile} rank={rank} />
 					{graph?.points?.length ? <HeroGraph data={graph} /> : null}

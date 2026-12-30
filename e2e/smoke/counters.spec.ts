@@ -65,7 +65,7 @@ test.describe("counters in the server HTML", () => {
 		await expect(
 			page.getByRole("heading", { level: 1, name: "Mobile Legends Counter Picker" }),
 		).toBeVisible();
-		await expect(page.getByText("Pick up to 5 enemy heroes")).toBeVisible();
+		await expect(page.getByText("Pick up to 5 enemies.")).toBeVisible();
 		await expect(heroes(page).getByRole("link")).toHaveCount(roster.length);
 		await expect(slots(page)).toHaveCount(0);
 		await expect(page.getByRole("list", { name: "Suggested heroes" })).toHaveCount(0);
@@ -81,7 +81,6 @@ test.describe("counters in the server HTML", () => {
 
 		await page.goto("/counters?enemies=miya,tigreal,layla");
 		await expect.poll(() => picked(page)).toEqual(removes(...enemies));
-		await expect(page.getByText("The data holds only 5 counters per hero.")).toBeVisible();
 		await expect
 			.poll(() => suggestedNames(page))
 			.toEqual(expected(enemies).map(({ name }) => name));
@@ -133,7 +132,6 @@ test("counters shows a recorded loss with a minus and lists only heroes who come
 	const cell = suggestions(page).nth(place).getByRole("listitem").nth(enemy);
 	await expect(cell).toHaveText(signed(all[place].against[enemy]!));
 	await expect(cell).toHaveText(/^-/);
-	await expect(page.getByText("minus means it loses")).toBeVisible();
 	await expect(suggestions(page).filter({ hasText: /-[\d.]+% total/ })).toHaveCount(0);
 	await expect(suggestions(page).filter({ hasText: "+0.0% total" })).toHaveCount(0);
 });

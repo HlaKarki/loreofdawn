@@ -26,7 +26,6 @@ export const Route = createFileRoute("/")({
 		const heroOfTheDay = pickHeroOfTheDay(allHeroes);
 
 		return {
-			heroCount: allHeroes.length,
 			heroOfTheDay,
 			loreSlug: heroOfTheDay && loreSlugFor(loreNames, heroOfTheDay.profile.url_name),
 		};
@@ -40,28 +39,15 @@ export const Route = createFileRoute("/")({
 
 const ACTION =
 	"rounded-lg border p-3 outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-background";
-const TEXT_LINK = "underline underline-offset-4 hover:text-foreground";
 
 function Home() {
-	const { heroCount, heroOfTheDay, loreSlug } = Route.useLoaderData();
+	const { heroOfTheDay, loreSlug } = Route.useLoaderData();
 
 	return (
 		<div className="mx-auto w-full max-w-6xl px-4 sm:px-6">
 			<h1 className="text-2xl font-bold tracking-tight sm:text-3xl">
 				Mobile Legends stats and lore
 			</h1>
-			<p className="mt-1 text-sm text-muted-foreground">
-				Win, pick and ban rates, matchups and{" "}
-				<Link to="/lores" className={TEXT_LINK}>
-					lore
-				</Link>{" "}
-				for{" "}
-				<Link to="/heroes" className={TEXT_LINK}>
-					all {heroCount} heroes
-				</Link>
-				.
-			</p>
-
 			<div className="mt-4 max-w-xl">
 				<HeroSearch />
 
@@ -71,16 +57,12 @@ function Home() {
 						className={`${ACTION} border-brand bg-brand text-brand-foreground hover:bg-brand/90`}
 					>
 						<span className="block font-semibold">Counter picker</span>
-						<span className="block text-xs">Pick the enemies and see who beats them.</span>
 					</Link>
 					<Link
 						to="/tier-list"
 						className={`${ACTION} border-brand/40 bg-brand/10 hover:bg-brand/20`}
 					>
 						<span className="block font-semibold">Tier list</span>
-						<span className="block text-xs text-muted-foreground">
-							See how strong your heroes are.
-						</span>
 					</Link>
 				</div>
 			</div>
