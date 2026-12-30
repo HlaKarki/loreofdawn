@@ -7,7 +7,7 @@ import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { ALL_HEROES_LIMIT, makeUrl } from "@/lib/utils.api";
-import { tidyLabel } from "@/lib/utils";
+import { cn, tidyLabel } from "@/lib/utils";
 import { resolveImageSrc } from "@/lib/images";
 import { Search, SlidersHorizontal, ArrowUpDown, Loader2 } from "lucide-react";
 
@@ -23,7 +23,7 @@ const SORT_OPTIONS = [
 type SortOption = (typeof SORT_OPTIONS)[number]["value"];
 
 const formatPercent = (value?: number, digits = 1) =>
-	value === undefined ? "—" : `${(value * 100).toFixed(digits)}%`;
+	value === undefined ? "n/a" : `${(value * 100).toFixed(digits)}%`;
 
 const toListedHero = ({ profile, meta }: ConsolidatedHeroOptional) => ({
 	id: profile.id,
@@ -137,10 +137,7 @@ function HeroesPage() {
 	return (
 		<div className="container mx-auto max-w-6xl px-4 pb-16 pt-8">
 			<header className="mb-8">
-				<h1 className="mb-2 text-3xl font-bold tracking-tight sm:text-4xl">Heroes</h1>
-				<p className="text-muted-foreground">
-					Browse all {heroes.length} heroes with stats, counters, and builds
-				</p>
+				<h1 className="text-3xl font-bold tracking-tight sm:text-4xl">Heroes</h1>
 			</header>
 
 			<div className="mb-6 space-y-4">
@@ -195,7 +192,12 @@ function HeroesPage() {
 				</div>
 			</div>
 
-			<p className="mb-4 text-sm text-muted-foreground">
+			<p
+				className={cn(
+					"mb-4 text-sm text-muted-foreground",
+					filteredHeroes.length === heroes.length && "sr-only",
+				)}
+			>
 				Showing {filteredHeroes.length} of {heroes.length} heroes
 			</p>
 

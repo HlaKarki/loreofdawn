@@ -4,6 +4,7 @@ import { BOARD_DEFAULT_RANK, DEFAULT_RANK, rankLabel, RANKS } from "../../packag
 import { FIXTURE_DIR, fixtureFile } from "../lib/fixture-path";
 
 export const BOARD_LABEL = rankLabel(BOARD_DEFAULT_RANK);
+export const RATES = (rank: string) => `/v1/heroes/meta?name=all&rank=${rank}`;
 export const DEFAULT_LABEL = rankLabel(DEFAULT_RANK);
 export const RANK_NAME = new RegExp(`^(${RANKS.map((rank) => rank.label).join("|")})$`);
 

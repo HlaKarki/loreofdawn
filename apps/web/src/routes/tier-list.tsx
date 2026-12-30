@@ -80,7 +80,7 @@ function TierListPage() {
 
 			<div className="mt-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
 				<RankSelector />
-				{updatedAt && <UpdatedAtLabel date={updatedAt} prefix="Updated" />}
+				{updatedAt && <UpdatedAtLabel date={updatedAt} />}
 			</div>
 
 			{entries.length > 0 && (
@@ -89,13 +89,6 @@ function TierListPage() {
 						<FilterChips param="role" allLabel="All roles" options={roles} selected={role} />
 						<FilterChips param="lane" allLabel="All lanes" options={lanes} selected={lane} />
 					</div>
-
-					<p className="mt-3 mb-1 text-xs text-muted-foreground">
-						The number under each hero is its win rate.{" "}
-						<a href="#formula" className="underline underline-offset-4 hover:text-foreground">
-							How tiers work
-						</a>
-					</p>
 				</>
 			)}
 

@@ -103,7 +103,8 @@ export const AiChat = ({ tokenTimeoutMs }: { tokenTimeoutMs: number }) => {
 	}, [isSignedIn]);
 
 	return (
-		<div className={"fixed bottom-4 right-4 z-50"}>
+		// On a phone the button sits in the header, left of the account and menu buttons, so it covers no content.
+		<div className="fixed right-4 bottom-4 z-50 max-sm:top-3 max-sm:right-24 max-sm:bottom-auto">
 			<Dialog open={showAuthModal} onOpenChange={setShowAuthModal}>
 				<DialogContent className="sm:max-w-md p-0 border-none bg-transparent shadow-none">
 					<DialogTitle className="sr-only">Sign in</DialogTitle>
@@ -115,8 +116,7 @@ export const AiChat = ({ tokenTimeoutMs }: { tokenTimeoutMs: number }) => {
 				<DrawerTrigger asChild>
 					<div className="relative flex items-center justify-center group">
 						<motion.span
-							data-ask-dawn-halo
-							className="absolute h-[90px] w-[90px] rounded-full bg-primary/5 blur-xl"
+							className="absolute h-[90px] w-[90px] rounded-full bg-primary/5 blur-xl max-sm:hidden"
 							animate={{ scale: [1, 1.08, 1] }}
 							transition={{
 								duration: 3,
@@ -126,8 +126,7 @@ export const AiChat = ({ tokenTimeoutMs }: { tokenTimeoutMs: number }) => {
 						/>
 
 						<motion.span
-							data-ask-dawn-halo
-							className="absolute h-[65px] w-[65px] rounded-full border border-primary/30"
+							className="absolute h-[65px] w-[65px] rounded-full border border-primary/30 max-sm:hidden"
 							animate={{
 								opacity: [0.3, 0.7, 0.3],
 								scale: [1, 1.06, 1],
@@ -140,8 +139,7 @@ export const AiChat = ({ tokenTimeoutMs }: { tokenTimeoutMs: number }) => {
 						/>
 
 						<motion.span
-							data-ask-dawn-halo
-							className="absolute h-[75px] w-[75px] rounded-full border border-primary/20"
+							className="absolute h-[75px] w-[75px] rounded-full border border-primary/20 max-sm:hidden"
 							animate={{
 								opacity: [0, 0.3, 0],
 								scale: [1, 1.3],
@@ -156,16 +154,16 @@ export const AiChat = ({ tokenTimeoutMs }: { tokenTimeoutMs: number }) => {
 						<Button
 							type="button"
 							className={cn(
-								"relative size-[60px] rounded-full",
+								"relative size-[60px] rounded-full max-sm:h-10 max-sm:w-auto max-sm:px-3",
 								"bg-background/60 text-primary border border-primary/20",
 								"hover:bg-primary/20 hover:border-primary/30",
 								"focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50",
 								"text-xs",
 							)}
 						>
-							<div className="flex flex-col items-center gap-0.5">
+							<div className="flex flex-col items-center gap-0.5 max-sm:flex-row max-sm:gap-1">
 								<span>ASK</span>
-								<span className="text-[10px] text-muted-foreground font-normal group-hover:text-primary">
+								<span className="text-[10px] text-muted-foreground font-normal group-hover:text-primary max-sm:text-xs">
 									DAWN
 								</span>
 							</div>

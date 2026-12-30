@@ -204,15 +204,15 @@ describe("GET /v1/heroes/quadrant_data", () => {
 });
 
 describe("GET /v1/heroes/stats_by_role", () => {
-	it("averages the rates of each role", async () => {
+	it("averages the rates of each role, counting a hero under its first role", async () => {
 		const { get } = createApi();
 		const { status, body } = await get(`/v1/heroes/stats_by_role?rank=${DEFAULT_RANK}`);
 		expect(status).toBe(200);
 		const rows = (body as { data: { role: string }[] }).data;
-		const roles = [...new Set<string>(HEROES.flatMap((hero) => hero.roles))].sort();
+		const roles = [...new Set<string>(HEROES.map((hero) => hero.roles[0]))].sort();
 		const expected = roles.map((role) => {
-			const metas = HEROES.filter((hero) => (hero.roles as readonly string[]).includes(role)).map(
-				(hero) => metaRow(hero, DEFAULT_RANK),
+			const metas = HEROES.filter((hero) => hero.roles[0] === role).map((hero) =>
+				metaRow(hero, DEFAULT_RANK),
 			);
 			const average = (rate: "pick_rate" | "ban_rate" | "win_rate") =>
 				expect.closeTo(metas.reduce((sum, meta) => sum + meta[rate], 0) / metas.length, 5);

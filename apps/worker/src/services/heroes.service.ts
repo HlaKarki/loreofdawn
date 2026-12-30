@@ -237,7 +237,8 @@ export class HeroService {
 	}
 
 	async getStatsByRoles(rank: string = DEFAULT_RANK): Promise<{ data: StatsByRolesType[] }> {
-		const role = sql<string>`jsonb_array_elements(roles)->>'title'`;
+		// A hero's first role is its main one, so each hero counts once.
+		const role = sql<string>`roles->0->>'title'`;
 
 		const stats: StatsByRolesType[] = await this.db
 			.select({

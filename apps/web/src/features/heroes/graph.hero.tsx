@@ -101,20 +101,20 @@ export const HeroGraph: React.FC<{ data: MlGraphData }> = ({ data }) => {
 	const rightGradId = rightMetric ? CHART_CONFIG[rightMetric].gradientId : leftGradId;
 
 	return (
-		<div className="mt-6 md:mt-10 rounded-xl md:rounded-2xl border border-border/60 p-3 md:p-6 select-none">
+		<div className="border-y py-4 select-none">
 			<div className="mb-3 md:mb-4 flex flex-col gap-2 md:gap-3">
 				<div className="flex items-start justify-between gap-2">
 					<div>
-						<h3 className="text-base md:text-lg font-semibold">
+						<h2 className="text-lg font-semibold">
 							{isDualAxis ? "Metrics Comparison" : `${CHART_CONFIG[leftMetric].label} over time`}
-						</h3>
+						</h2>
 						<p className="text-xs md:text-sm text-muted-foreground">
 							{new Date(data.trend_start!).toLocaleDateString("en-US", {
 								month: "short",
 								day: "numeric",
 								timeZone: "UTC",
 							})}{" "}
-							–{" "}
+							to{" "}
 							{new Date(data.trend_end!).toLocaleDateString("en-US", {
 								month: "short",
 								day: "numeric",
@@ -209,7 +209,7 @@ export const HeroGraph: React.FC<{ data: MlGraphData }> = ({ data }) => {
 							tickFormatter={(v) => pct(v, v < 0.1 ? 3 : 2)}
 							tickLine={false}
 							axisLine={false}
-							width={48}
+							width={52}
 							tick={{ fontSize: 11 }}
 						/>
 
@@ -221,7 +221,7 @@ export const HeroGraph: React.FC<{ data: MlGraphData }> = ({ data }) => {
 								tickFormatter={(v) => pct(v, v < 0.1 ? 3 : 2)}
 								tickLine={false}
 								axisLine={false}
-								width={48}
+								width={52}
 								tick={{ fontSize: 11 }}
 							/>
 						)}
@@ -308,7 +308,7 @@ export const HeroGraph: React.FC<{ data: MlGraphData }> = ({ data }) => {
 						style={{ background: leftColorVar }}
 					/>
 					<span>
-						{CHART_CONFIG[leftMetric].label}: <strong>{pct(leftDomain[0])}</strong> –{" "}
+						{CHART_CONFIG[leftMetric].label}: <strong>{pct(leftDomain[0])}</strong> to{" "}
 						<strong>{pct(leftDomain[1])}</strong>
 					</span>
 				</div>
@@ -319,7 +319,7 @@ export const HeroGraph: React.FC<{ data: MlGraphData }> = ({ data }) => {
 							style={{ background: rightColorVar }}
 						/>
 						<span>
-							{CHART_CONFIG[rightMetric].label}: <strong>{pct(rightDomain[0])}</strong> –{" "}
+							{CHART_CONFIG[rightMetric].label}: <strong>{pct(rightDomain[0])}</strong> to{" "}
 							<strong>{pct(rightDomain[1])}</strong>
 						</span>
 					</div>

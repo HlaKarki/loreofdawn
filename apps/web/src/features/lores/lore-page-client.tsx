@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 import { cn, tidyLabel } from "@/lib/utils";
 import { pickFeaturedLores, pickLoreOfTheDay } from "./featured-lores";
+import { quoted } from "./quoted";
 
 export type WikiListing = {
 	hero: string;
@@ -121,17 +122,7 @@ export const LorePageClient = ({ wikis, day }: LorePageClientProps) => {
 	return (
 		<div className="mx-auto flex w-full max-w-screen sm:max-w-7xl flex-col gap-10 px-4 pb-16 pt-8 sm:px-6 lg:px-8">
 			<section className="text-center">
-				<h1 className="mb-4 text-4xl font-bold tracking-tight sm:text-5xl">
-					Explore epic{" "}
-					<span className="bg-gradient-to-r from-amber-500 to-orange-500 bg-clip-text text-transparent">
-						tales & legends
-					</span>
-				</h1>
-
-				<p className="mx-auto mb-8 max-w-2xl text-lg text-muted-foreground">
-					Discover rich hero stories with themes, moods, and deep narrative connections. Filter by
-					emotion and find your next favorite lore.
-				</p>
+				<h1 className="mb-4 text-4xl font-bold tracking-tight sm:text-5xl">Lores</h1>
 
 				<div className="mx-auto mb-6 max-w-xl">
 					<div className="relative">
@@ -215,7 +206,6 @@ export const LorePageClient = ({ wikis, day }: LorePageClientProps) => {
 					<div className="mb-4 flex items-center gap-2">
 						<StarIcon className="h-5 w-5 text-amber-500" />
 						<h2 className="text-lg font-semibold">Lore of the Day</h2>
-						<span className="text-sm text-muted-foreground">— rotates daily</span>
 					</div>
 					<FeaturedLoreCard wiki={loreOfTheDay} />
 				</section>
@@ -376,7 +366,7 @@ const FeaturedLoreCard = ({ wiki }: { wiki: WikiListing }) => {
 
 					{wiki.metadata.hook && (
 						<blockquote className="border-l-4 border-amber-500 pl-4 italic text-foreground/80">
-							"{wiki.metadata.hook}"
+							{quoted(wiki.metadata.hook)}
 						</blockquote>
 					)}
 				</div>

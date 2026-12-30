@@ -78,6 +78,7 @@ test.describe("tier list in the server HTML", () => {
 				page.getByRole("heading", { level: 1, name: "Mobile Legends Tier List" }),
 			).toBeVisible();
 			await expectTiers(page, rows, rank);
+			await page.getByText("How tiers work").click();
 			await expect(page.getByText("plus 0.05 times its ban rate")).toBeVisible();
 			await expect(page.getByText("one with a win rate under 50%, cannot be in S")).toBeVisible();
 		});

@@ -1,10 +1,10 @@
 import { Button } from "@/components/ui/button";
 import { Download } from "lucide-react";
-import type { ConsolidatedHeroOptional } from "@repo/database";
 import { formatPercentage } from "./table-styles";
+import type { StatsTableHero } from "./stats-table-hero";
 
 interface ExportCsvProps {
-	data: ConsolidatedHeroOptional[];
+	data: StatsTableHero[];
 	rank: string;
 }
 
@@ -44,7 +44,13 @@ export function ExportCsv({ data, rank }: ExportCsvProps) {
 	};
 
 	return (
-		<Button variant="outline" size="sm" className="h-10" onClick={handleExport}>
+		<Button
+			variant="outline"
+			size="sm"
+			className="h-10"
+			aria-label="Export CSV"
+			onClick={handleExport}
+		>
 			<Download className="h-4 w-4 sm:mr-2" />
 			<span className="hidden sm:inline">Export CSV</span>
 		</Button>

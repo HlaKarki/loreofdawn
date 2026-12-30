@@ -17,7 +17,6 @@ export default function Footer() {
 
 					<div className="text-xs text-muted-foreground flex items-center gap-3">
 						<span suppressHydrationWarning>© {new Date().getUTCFullYear()} Lore of Dawn</span>
-						<span>·</span>
 						<a
 							href="https://buymeacoffee.com/hlakarki"
 							target="_blank"

@@ -1,6 +1,6 @@
 import type { APIRequestContext, Locator, Page } from "@playwright/test";
 import { FIXTURE_PORT } from "../lib/ports";
-import { exactly, fixture, today } from "./fixtures";
+import { exactly, fixture, today, RATES } from "./fixtures";
 import { expect, test } from "./test";
 import { BOARD_DEFAULT_RANK, DEFAULT_RANK } from "../../packages/utils/src/ranks";
 
@@ -103,7 +103,11 @@ test.describe("in the server HTML", () => {
 		page,
 		expectApiRoutes,
 	}) => {
-		expectApiRoutes(`/v1/heroes/edith/${BOARD_DEFAULT_RANK}`, "/v1/wikis/names");
+		expectApiRoutes(
+			`/v1/heroes/edith/${BOARD_DEFAULT_RANK}`,
+			RATES(BOARD_DEFAULT_RANK),
+			"/v1/wikis/names",
+		);
 		const { profile, matchups } = fixture<HeroDetail>(`/v1/heroes/edith/${BOARD_DEFAULT_RANK}`);
 		const related = Object.values(profile.relation).flatMap((groups) =>
 			groups.flatMap((group) => group.heroes),
@@ -155,7 +159,7 @@ test("every spelling of a lore names one canonical url", async ({ request, expec
 });
 
 test("hero titles name the site", async ({ request, expectApiRoutes }) => {
-	expectApiRoutes(`/v1/heroes/edith/${DEFAULT_RANK}`, "/v1/wikis/names");
+	expectApiRoutes(`/v1/heroes/edith/${DEFAULT_RANK}`, RATES(DEFAULT_RANK), "/v1/wikis/names");
 	const page = await head(request, "/heroes/edith");
 	expect(page.title).toEqual(["Edith - Stats, Abilities & Matchups | Lore of Dawn"]);
 	expect(page.robots.join()).not.toContain("noindex");
@@ -166,6 +170,7 @@ test("unknown hero and lore pages ask not to be indexed", async ({ request, expe
 		"/v1/heroes/assets/nobody",
 		"/v1/heroes/list",
 		`/v1/heroes/nobody/${DEFAULT_RANK}`,
+		RATES(DEFAULT_RANK),
 		"/v1/wikis/names",
 		"/v1/wikis/nobody",
 	);
@@ -245,7 +250,7 @@ test("meta links its hero cards at the shown rank", async ({ page, expectApiRout
 	);
 	const picks = fixture<Hero[]>("/v1/heroes", picksQuery);
 	const gems = fixture<Hero[]>("/v1/heroes", gemsQuery);
-	const expected = [picks[0], gems[0], ...picks, ...gems].map(
+	const expected = [...picks, ...gems].map(
 		(hero) => `/heroes/${hero.profile.url_name}?rank=${BOARD_DEFAULT_RANK}`,
 	);
 
@@ -256,25 +261,48 @@ test("meta links its hero cards at the shown rank", async ({ page, expectApiRout
 
 test("stats links heroes at the shown rank", async ({ page, expectApiRoutes }) => {
 	expectApiRoutes(`/v1/heroes/table?rank=${BOARD_DEFAULT_RANK}`);
+	const heroes = fixture<Hero[]>("/v1/heroes/table", { rank: BOARD_DEFAULT_RANK });
 
 	await page.goto("/stats");
 	await expect(
 		page.getByRole("table").locator(`a[href$="?rank=${BOARD_DEFAULT_RANK}"]`),
-	).toHaveCount(10);
+	).toHaveCount(Math.min(50, heroes.length));
 });
 
-test("hero cards show their names without a pointer", async ({ page, expectApiRoutes }, info) => {
-	expectApiRoutes(`/v1/heroes/edith/${DEFAULT_RANK}`, "/v1/wikis/names");
+test("stats and meta keep their canonical urls and titles", async ({
+	request,
+	expectApiRoutes,
+}) => {
+	expectApiRoutes(
+		`/v1/heroes/table?rank=${BOARD_DEFAULT_RANK}`,
+		`/v1/heroes?filter.max_ban_rate=0.08&filter.max_pick_rate=0.05&filter.min_ban_rate=0.01&filter.min_win_rate=0.52&include=meta&limit=3&rank=${BOARD_DEFAULT_RANK}&sort=-win_rate,pick_rate`,
+		`/v1/heroes?include=meta&limit=3&rank=${BOARD_DEFAULT_RANK}&sort=-ban_rate,-win_rate,-pick_rate`,
+		`/v1/heroes/quadrant_data?rank=${BOARD_DEFAULT_RANK}`,
+		`/v1/heroes/stats_by_role?rank=${BOARD_DEFAULT_RANK}`,
+	);
+	const stats = await head(request, "/stats");
+	const meta = await head(request, "/meta");
+	expect(stats.title).toEqual([
+		"Statistics - Hero Win Rates, Pick Rates & Ban Rates | Lore of Dawn",
+	]);
+	expect(stats.canonical).toEqual(["https://loreofdawn.com/stats"]);
+	expect(meta.title).toEqual(["Meta Report | Lore of Dawn"]);
+	expect(meta.canonical).toEqual(["https://loreofdawn.com/meta"]);
+});
+
+test("hero tiles show their names without a pointer", async ({ page, expectApiRoutes }) => {
+	expectApiRoutes(`/v1/heroes/edith/${DEFAULT_RANK}`, RATES(DEFAULT_RANK), "/v1/wikis/names");
 	const { profile } = fixture<HeroDetail>(`/v1/heroes/edith/${DEFAULT_RANK}`);
 	const name = profile.relation.strong_against[0].heroes[0].name;
 
 	await page.goto("/heroes/edith");
 	await page.waitForLoadState("networkidle");
-	const overlay = page
+	const label = page
+		.getByRole("region", { name: "Strong Against" })
 		.getByRole("link", { name: exactly(name) })
-		.first()
-		.locator("div");
-	await expect(overlay).toHaveCSS("opacity", info.project.name === "mobile" ? "1" : "0");
+		.getByText(exactly(name));
+	await expect(label).toBeVisible();
+	await expect(label).toHaveCSS("opacity", "1");
 });
 
 test("a stat label opens its popover without leaving the page", async ({
@@ -282,7 +310,11 @@ test("a stat label opens its popover without leaving the page", async ({
 	expectApiRoutes,
 }, info) => {
 	const onPhone = info.project.name === "mobile";
-	expectApiRoutes(...(onPhone ? [`/v1/heroes/edith/${DEFAULT_RANK}`, "/v1/wikis/names"] : []));
+	expectApiRoutes(
+		...(onPhone
+			? [`/v1/heroes/edith/${DEFAULT_RANK}`, RATES(DEFAULT_RANK), "/v1/wikis/names"]
+			: []),
+	);
 	test.skip(!onPhone, "the popover exists only on a phone");
 
 	await page.goto("/heroes/edith");
@@ -312,6 +344,7 @@ test.describe("in a German browser outside UTC", () => {
 			request,
 			expectApiRoutes,
 		}) => {
+			await request.get(`http://127.0.0.1:${FIXTURE_PORT}/__reset`);
 			expectApiRoutes(...routes);
 			const served = await (await request.get(path)).text();
 			expect(served).toMatch(/<time [^>]*>[^<]*UTC<\/time>/);
@@ -340,6 +373,7 @@ test("a hero with no lore gets no lore link", async ({ page, expectApiRoutes }) 
 	expectApiRoutes(
 		`/v1/heroes/edith/${DEFAULT_RANK}`,
 		`/v1/heroes/sora/${DEFAULT_RANK}`,
+		RATES(DEFAULT_RANK),
 		"/v1/wikis/names",
 	);
 
@@ -357,7 +391,7 @@ for (const answer of ["404", "drop"]) {
 		request,
 		expectApiRoutes,
 	}) => {
-		expectApiRoutes(`/v1/heroes/sora/${DEFAULT_RANK}`, "/v1/wikis/names");
+		expectApiRoutes(`/v1/heroes/sora/${DEFAULT_RANK}`, RATES(DEFAULT_RANK), "/v1/wikis/names");
 		await answerWith(request, "/v1/wikis/names", answer);
 
 		expect((await page.goto("/heroes/sora"))?.status()).toBe(200);

@@ -24,7 +24,7 @@ export function TierGrid({ entries, rank }: { entries: TierEntry<TileHero>[]; ra
 						{tier}
 					</span>
 					<span className="sr-only">tier</span>
-					<span className="text-sm font-normal text-muted-foreground tabular-nums">
+					<span className="sr-only">
 						{inTier.length === 1 ? "1 hero" : `${inTier.length} heroes`}
 					</span>
 				</h2>

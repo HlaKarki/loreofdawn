@@ -114,7 +114,7 @@ const CustomTooltip = ({ active, payload }: any) => {
 	);
 };
 
-export const QuadrantChart = ({ data, rank }: { data: QuadrantDataType[]; rank: string }) => {
+export const QuadrantChart = ({ data }: { data: QuadrantDataType[] }) => {
 	const [selectedRole, setSelectedRole] = useState<string | null>(null);
 
 	const { medianPickRate, chartData } = useMemo(() => {
@@ -149,16 +149,7 @@ export const QuadrantChart = ({ data, rank }: { data: QuadrantDataType[]; rank: 
 			<div className="flex flex-col gap-2 mb-6 sm:flex-row sm:items-center sm:justify-between">
 				<div>
 					<h2 className="text-2xl font-bold">Performance Matrix</h2>
-					<p className="text-sm text-muted-foreground mt-1">
-						Discover hidden gems and meta dominators. Bubble size represents ban pressure.
-					</p>
 				</div>
-				<Badge
-					variant="outline"
-					className="w-fit gap-1.5 border-amber-500/30 bg-amber-500/5 px-2.5 py-1 text-xs font-semibold capitalize sm:px-3 sm:py-1.5"
-				>
-					Rank: {rank}
-				</Badge>
 			</div>
 
 			<Card className="rounded-2xl border-border/60 bg-gradient-to-br from-card via-card to-card/50">

@@ -94,13 +94,9 @@ function CountersPage() {
 	const results = (
 		<div className="min-w-0">
 			{picks.length === 0 ? (
-				<p className="text-sm">Pick up to {MAX_ENEMIES} enemy heroes to see who counters them.</p>
+				<p className="text-sm">Pick up to {MAX_ENEMIES} enemies.</p>
 			) : (
 				<>
-					<p className="mb-2 text-xs text-muted-foreground">
-						Plus means the hero beats that enemy, minus means it loses. The data holds only 5
-						counters per hero.
-					</p>
 					{suggestions.length > 0 ? (
 						<SuggestionList suggestions={suggestions} enemies={picks} rank={rank} />
 					) : (
@@ -119,7 +115,7 @@ function CountersPage() {
 
 			<div className="mt-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
 				<RankSelector />
-				{hasStats && updatedAt && <UpdatedAtLabel date={updatedAt} prefix="Updated" />}
+				{hasStats && updatedAt && <UpdatedAtLabel date={updatedAt} />}
 			</div>
 
 			{hasStats ? (
